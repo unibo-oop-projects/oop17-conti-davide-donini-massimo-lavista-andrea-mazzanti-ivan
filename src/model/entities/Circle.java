@@ -29,4 +29,12 @@ public class Circle implements Shape {
         return this.radius;
     }
 
+    /**
+     * @return the description of the circle
+     */
+    @Override
+    public String toString() {
+            return "Circle[radius: " + this.radius + "]";
+    }
+
 }

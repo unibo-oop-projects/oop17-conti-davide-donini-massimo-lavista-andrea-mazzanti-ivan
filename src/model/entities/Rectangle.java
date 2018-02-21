@@ -40,4 +40,11 @@ public class Rectangle implements Shape {
         return this.width;
     }
 
+    /**
+     * @return the description of the rectangle
+     */
+    @Override
+    public String toString() {
+            return "Rectangle[height: " + this.height + ", width: " + this.width + "]";
+    }
 }
