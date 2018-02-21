@@ -21,4 +21,25 @@ public interface Entity {
      * @return entity's shape
      */
     Shape getShape();
+
+    /**
+     * 
+     * @param position
+     *            to set
+     */
+    void setPosition(Position position);
+
+    /**
+     * 
+     * @param velocity
+     *            to set
+     */
+    void setVelocity(Velocity velocity);
+
+    /**
+     * 
+     * @param shape
+     *            to set
+     */
+    void setShape(Shape shape);
 }
