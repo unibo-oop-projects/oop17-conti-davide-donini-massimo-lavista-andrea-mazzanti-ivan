@@ -1,5 +1,10 @@
 package model.entities;
 
+/**
+ * Represent the health of the entity 
+ *
+ */
+
 public interface Living {
 
     /**
