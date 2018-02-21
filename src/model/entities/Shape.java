@@ -2,7 +2,7 @@ package model.entities;
 
 /**
  * 
- * Represent the shape of the entity
+ * Represent the shape of the entity.
  *
  */
 
