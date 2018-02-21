@@ -1,31 +1,20 @@
 package model.entities;
 
-/** 
- * Generic Entity Interface that represent its position in the game
+/**
+ * Class that represent the entity's position in the game.
+
  */
-public interface Position {
+public class Position extends Pair<Double, Double> {
 
     /** 
-     * Getter method for this entity's position axis X.
-     * @return position axis X
+     * Constructor that passes this entity's position parameters to the super-class.
+     * @param x 
+     *          This entity's position axis X
+     * 
+     * @param y 
+     *          This entity's position axis Y
      */
-    double getPosX();
-    
-    /** 
-     * Getter method for this entity's position axis Y.
-     * @return position axis Y
-     */
-    double getPosY();
-    
-    /** 
-     * Setter method for this entity's position axis X.
-     * @return position axis X
-     */
-    double setPosX(double X);
-    
-    /** 
-     * Setter method for this entity's position axis Y.
-     * @return position axis Y
-     */
-    double setPosY(double Y);
+    public Position(final double x, final double y) {
+        super(x, y);
+    }
 }
