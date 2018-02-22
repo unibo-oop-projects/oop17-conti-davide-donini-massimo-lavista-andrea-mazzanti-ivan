@@ -1,4 +1,5 @@
 package model.entities;
+
 /**
  * Represent the power up.
  */
@@ -10,9 +11,15 @@ public interface PowerUp extends Entity {
     PowerUpType getType();
 
     /**
-     * 
-     * @return an unmodifiable view of the specified power up. 
-     * Attempts to modify the returned power up result in an UnsupportedOperationException.
+     * Update the power up's status in the game.
      */
-    PowerUp getUnmodifiablePowerUp();
+    void update();
+
+    /**
+     * 
+     * @return an unmodifiable view of the specified power up. Attempts to modify
+     *         the returned power up result in an UnsupportedOperationException.
+     */
+    PowerUp unmodifiablePowerUp();
+
 }

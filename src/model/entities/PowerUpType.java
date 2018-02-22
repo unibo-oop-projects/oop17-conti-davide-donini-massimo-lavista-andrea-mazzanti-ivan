@@ -1,7 +1,7 @@
 package model.entities;
 
 /**
- * Enum used to classify power ups.
+ * Enumeration used to classify power ups.
  */
 public enum PowerUpType {
     /**
