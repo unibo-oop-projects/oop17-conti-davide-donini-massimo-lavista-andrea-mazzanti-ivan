@@ -16,19 +16,19 @@ public class PositionImpl implements Position {
      * @param y 
      *          This entity's position axis Y
      */
-    public Position(final double x, final double y) {
+    public PositionImpl(final double x, final double y) {
         this.x = x;
         this.y = y;
     }
 
     @Override
     public Position sum(final Velocity v) {
-        return new Position(x + v.getX(), y + v.getY());
+        return new PositionImpl(x + v.getX(), y + v.getY());
     }
 
     @Override
     public Velocity sub(final Position p) {
-        return new Velocity(x - v.getX(), y - v.getY());
+        return new VelocityImpl(x - p.getX(), y - p.getY());
     }
 
     @Override
@@ -39,6 +39,12 @@ public class PositionImpl implements Position {
     @Override
     public double getY() {
         return this.y;
+    }
+    /**
+     * @return the description of the rectangle
+     */
+    public String toString(){
+        return "Position[x: "+ this.x + ",y: " + this.y +"]";
     }
 
 }
