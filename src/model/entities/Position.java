@@ -17,4 +17,14 @@ public class Position extends Pair<Double, Double> {
     public Position(final double x, final double y) {
         super(x, y);
     }
+
+    /**
+     * @param v
+     *        The velocity of the entity.
+     */
+    public void sum(final Velocity v) {
+        super.setX(super.getX() + v.getX());
+        super.setY(super.getY() + v.getY());
+    }
+
 }
