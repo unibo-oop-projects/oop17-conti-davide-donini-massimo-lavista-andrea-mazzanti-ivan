@@ -33,24 +33,24 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     }
 
     @Override
-    public double getLife() {
+    public final double getLife() {
         return this.life;
     }
 
     @Override
-    public void decreaseLife(final double decrease) {
+    public final void decreaseLife(final double decrease) {
         final double updateLife = this.life - decrease;
         this.life = updateLife > 0 ? updateLife : MIN_LIFE;
     }
 
     @Override
-    public void incrementLife(final double increment) {
+    public final void incrementLife(final double increment) {
         final double updateLife = this.life + increment;
         this.life = updateLife < 100 ? updateLife : MAX_LIFE; 
     }
 
     @Override
-    public double getCollisionDamage() {
+    public final double getCollisionDamage() {
         return this.colissionDamage;
     }
 
