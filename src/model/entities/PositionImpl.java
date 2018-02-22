@@ -3,9 +3,10 @@ package model.entities;
 /**
  * Class that represent the entity's position in the game.
  */
-public class PositionImpl {
+public class PositionImpl implements Position {
 
-    private final double x, y;
+    private final double x;
+    private final double y;
 
     /** 
      * Constructor that passes this entity's position parameters to the super-class.
