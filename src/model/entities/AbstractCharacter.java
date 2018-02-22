@@ -9,7 +9,7 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     private static final double MIN_LIFE = 0.0;
 
     private double life;
-    private final double maxLife;
+    private double maxLife;
     private final double colissionDamage;
 
     /**
@@ -42,20 +42,15 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
 
     @Override
     public final void decreaseLife(final double decrease) {
-        final double updateLife = this.life - this.computeLife();
+        final double updateLife = this.life - decrease;
         this.life = updateLife > MIN_LIFE ? updateLife : MIN_LIFE;
     }
 
     @Override
     public final void incrementLife(final double increment) {
-        final double updateLife = this.life + this.computeLife();
+        final double updateLife = this.life + increment;
         this.life = updateLife < this.maxLife ? updateLife : this.maxLife; 
     }
-
-    /**
-     * @return the new life
-     */
-    protected abstract double computeLife();
 
     @Override
     public final double getCollisionDamage() {
