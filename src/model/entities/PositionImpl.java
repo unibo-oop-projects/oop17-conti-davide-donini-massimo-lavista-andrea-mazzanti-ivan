@@ -40,11 +40,13 @@ public class PositionImpl implements Position {
     public double getY() {
         return this.y;
     }
+
     /**
-     * @return the description of the rectangle
+     * @return the description of the position
      */
-    public String toString(){
-        return "Position[x: "+ this.x + ",y: " + this.y +"]";
+    @Override
+    public String toString() {
+        return "Position[x: " + this.x + ",y: " + this.y + "]";
     }
 
 }
