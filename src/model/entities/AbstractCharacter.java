@@ -7,9 +7,9 @@ package model.entities;
 public abstract class AbstractCharacter extends AbstractEntity implements Character {
 
     private static final double MIN_LIFE = 0.0;
-    private static final double MAX_LIFE = 100.0;
 
     private double life;
+    private final double maxLife;
     private final double colissionDamage;
 
     /**
@@ -22,13 +22,16 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
      *            initial entity's shape.
      * @param life
      *            initial entity's life.
+     * @param maxLife
+     *            maximum life that the entity can take on.
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      */
     public AbstractCharacter(final Position position, final Velocity velocity, final Shape shape, 
-            final double life, final double collisionDamage) {
+            final double life, final double maxLife, final double collisionDamage) {
         super(position, velocity, shape);
         this.life = life;
+        this.maxLife = maxLife;
         this.colissionDamage = collisionDamage;
     }
 
@@ -39,15 +42,20 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
 
     @Override
     public final void decreaseLife(final double decrease) {
-        final double updateLife = this.life - decrease;
-        this.life = updateLife > 0 ? updateLife : MIN_LIFE;
+        final double updateLife = this.life - this.computeLife();
+        this.life = updateLife > MIN_LIFE ? updateLife : MIN_LIFE;
     }
 
     @Override
     public final void incrementLife(final double increment) {
-        final double updateLife = this.life + increment;
-        this.life = updateLife < 100 ? updateLife : MAX_LIFE; 
+        final double updateLife = this.life + this.computeLife();
+        this.life = updateLife < this.maxLife ? updateLife : this.maxLife; 
     }
+
+    /**
+     * @return the new life
+     */
+    protected abstract double computeLife();
 
     @Override
     public final double getCollisionDamage() {
