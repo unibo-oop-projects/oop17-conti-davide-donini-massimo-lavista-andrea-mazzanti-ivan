@@ -9,7 +9,7 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     private static final double MIN_LIFE = 0.0;
 
     private double life;
-    private double maxLife;
+    private final double maxLife;
     private final double colissionDamage;
 
     /**
