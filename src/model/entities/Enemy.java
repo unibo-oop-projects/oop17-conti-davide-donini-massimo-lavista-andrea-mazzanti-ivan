@@ -6,6 +6,6 @@ package model.entities;
  *
  */
 
-public interface Enemy {
+public interface Enemy extends Character {
 
 }
