@@ -68,7 +68,7 @@ public final class UnmodifiablePowerUp implements PowerUp {
     }
 
     @Override
-    public void update() {
+    public void update(final int time) {
         unsopportedOperation();
     }
 
