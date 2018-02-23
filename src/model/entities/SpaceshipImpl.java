@@ -55,4 +55,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     }
 
+    @Override
+    public Bullet getBullet() {
+        return this.bullet;
+    }
+
 }
