@@ -5,7 +5,7 @@ package model.entities;
  *
  */
 
-public interface Living {
+public interface Living extends Entity {
 
     /**
      * Get the health of this entity.
