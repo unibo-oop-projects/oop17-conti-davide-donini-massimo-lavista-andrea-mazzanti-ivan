@@ -4,7 +4,7 @@ package model.entities;
  * Represent the player.
  */
 
-public interface Spaceship extends Character {
+public interface Spaceship extends Character, Shooter {
 
     /**
      * @param powerUp
