@@ -5,7 +5,7 @@ package model.entities;
  * Represent the bullet.
  *
  */
-public interface Bullet {
+public interface Bullet extends Entity {
 
     /**
      * @return the damage of the bullet.
