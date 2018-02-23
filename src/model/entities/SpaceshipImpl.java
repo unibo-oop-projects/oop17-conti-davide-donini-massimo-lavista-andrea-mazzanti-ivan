@@ -5,10 +5,11 @@ package model.entities;
  */
 public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
-    private static final double INITIAL_BULLET_DAMAGE = 25;
-    private static final double INITIAL_FIRE_RATE = 15;
+    private static final double INITIAL_BULLET_DAMAGE = 25.0;
+    private static final double INITIAL_FIRE_RATE = 15.0;
+    private static final double RADIUS_BULLET_SHAPE = 1;
 
-    private final Bullet bullet;
+    private double bulletDamage;
     private double fireRate;
 
     /**
@@ -30,13 +31,15 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public SpaceshipImpl(final Position position, final Velocity velocity, final Shape shape, 
             final double life, final double maxLife, final double collisionDamage) {
         super(position, velocity, shape, life, maxLife, collisionDamage);
-        this.bullet = new BulletImpl(INITIAL_BULLET_DAMAGE, BulletType.FRIENDLY);
+        this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
     }
 
     @Override
-    public void shoot() {
-        // TODO Auto-generated method stub
+    public Bullet shoot() {
+        return new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
+                new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
+                this.bulletDamage, BulletType.FRIENDLY);
     }
 
     @Override
@@ -45,19 +48,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public BulletType getBulletType() {
-        return this.bullet.getBulletType();
-    }
-
-    @Override
     public void pickUpPowerUp(final PowerUp powerUp) {
         // TODO Auto-generated method stub
 
-    }
-
-    @Override
-    public Bullet getBullet() {
-        return this.bullet;
     }
 
 }

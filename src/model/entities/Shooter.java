@@ -6,10 +6,9 @@ package model.entities;
 public interface Shooter {
 
     /**
-     * Method that create a bullet.
-     * 
+     * @return new Bullet
      */
-    void shoot();
+    Bullet shoot();
 
     /**
      * Getter for the rate of fire.
@@ -18,16 +17,4 @@ public interface Shooter {
      */
     double getFireRate();
 
-    /**
-     * Getter for the type of bullet.
-     * @return bullet type
-     * 
-     */
-    BulletType getBulletType();
-
-    /**
-     * Getter for the bullet.
-     * @return bullet type
-     */
-    Bullet getBullet();
 }

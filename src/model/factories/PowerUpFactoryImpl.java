@@ -16,7 +16,7 @@ import model.entities.VelocityImpl;
  */
 public class PowerUpFactoryImpl implements PowerUpFactory {
 
-    private static final int RADIUS_POWER_UP_SHAPE = 1;
+    private static final double RADIUS_POWER_UP_SHAPE = 1;
     private static final Velocity POWER_UP_VELOCITY = new VelocityImpl(0.0, -1.0);
     private static final Shape POWER_UP_SHAPE = new Circle(RADIUS_POWER_UP_SHAPE);
 

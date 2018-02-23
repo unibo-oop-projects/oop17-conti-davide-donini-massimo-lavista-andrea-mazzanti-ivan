@@ -3,19 +3,28 @@ package model.entities;
 /**
  * Represent the bullet of the entity shoot.
  */
-public class BulletImpl implements Bullet {
+public class BulletImpl extends AbstractEntity implements Bullet {
 
     private double damage;
     private final BulletType bulletType;
 
     /**
      * The constructor of the class BulletImpl.
+     * 
+     * @param position
+     *            initial entity's position.
+     * @param velocity
+     *            initial entity's velocity.
+     * @param shape
+     *            initial entity's shape.
      * @param damage
      *          the damage of the bullet.
      * @param bulletType
      *          the type of the bullet.
      */
-    public BulletImpl(final double damage, final BulletType bulletType) {
+    public BulletImpl(final Position position, final Velocity velocity, final Shape shape, final double damage, 
+            final BulletType bulletType) {
+        super(position, velocity, shape);
         this.damage = damage;
         this.bulletType = bulletType;
     }
@@ -30,9 +39,6 @@ public class BulletImpl implements Bullet {
         return this.bulletType;
     }
 
-    @Override
-    public void setDamage(final double damage) {
-        this.damage = damage;
-    }
+
 
 }

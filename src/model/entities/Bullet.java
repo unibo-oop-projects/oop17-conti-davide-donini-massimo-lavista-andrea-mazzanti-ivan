@@ -13,13 +13,8 @@ public interface Bullet {
     double getDamage();
 
     /**
-     * @param damage
-     *          the new damage of the bullet.
-     */
-    void setDamage(double damage);
-
-    /**
      * @return the type of the bullet.
      */
     BulletType getBulletType();
+
 }
