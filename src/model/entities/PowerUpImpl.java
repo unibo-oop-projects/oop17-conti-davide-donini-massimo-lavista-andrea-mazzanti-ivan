@@ -30,13 +30,13 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
     }
 
     @Override
-    public void update() {
-        /* Update position */
+    public PowerUp unmodifiablePowerUp() {
+        return new UnmodifiablePowerUp(this);
     }
 
     @Override
-    public PowerUp unmodifiablePowerUp() {
-        return new UnmodifiablePowerUp(this);
+    public void update() {
+        /* Update position */
     }
 
 }
