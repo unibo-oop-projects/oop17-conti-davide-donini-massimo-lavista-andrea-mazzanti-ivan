@@ -15,4 +15,14 @@ public interface Character extends Living {
 
     double getCollisionDamage();
 
+    /**
+     * @return the sum of the elapsed.
+     */
+    double getCounterElapsed();
+
+    /**
+     * Reset the variable 'counterElapsed'.
+     */
+    void resetCounterElapsed();
+
 }
