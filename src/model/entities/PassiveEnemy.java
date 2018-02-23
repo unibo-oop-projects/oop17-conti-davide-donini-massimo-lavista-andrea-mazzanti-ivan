@@ -40,11 +40,6 @@ public class PassiveEnemy extends AbstractEnemy {
         this.createRandomPowerUp();
     }
 
-    @Override
-    public void updateState(final int elapsed) {
-        this.setPosition(this.getPosition().sum(this.getVelocity().mul(elapsed * MILLIS)));
-    }
-
     /**
      * Set the power up that may spawn after the enemy death.
      */

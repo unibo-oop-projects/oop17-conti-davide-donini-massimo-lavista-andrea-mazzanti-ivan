@@ -40,7 +40,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     @Override
     public Optional<Bullet> shoot() {
         if (super.getCounterElapsed() >= this.fireRate) {
-            super.resetCounterElapsed();
+            super.setCounterElapsed(0);
             return Optional.of(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
                     new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
                     this.bulletDamage, BulletType.FRIENDLY));

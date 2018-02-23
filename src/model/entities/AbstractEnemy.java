@@ -32,11 +32,6 @@ public abstract class AbstractEnemy extends AbstractCharacter implements Enemy {
     }
 
     /**
-     * Method that updates the enemy's state.
-     */
-    abstract void updateState(int elapsed);
-
-    /**
      * @return the power up that may spawn after the enemy death.
      */
     abstract Optional<PowerUpType> getPowerUp();

@@ -18,11 +18,13 @@ public interface Character extends Living {
     /**
      * @return the sum of the elapsed.
      */
-    double getCounterElapsed();
+    int getCounterElapsed();
 
     /**
      * Reset the variable 'counterElapsed'.
+     * @param counterElapsed 
+     *                  to set
      */
-    void resetCounterElapsed();
+    void setCounterElapsed(int counterElapsed);
 
 }

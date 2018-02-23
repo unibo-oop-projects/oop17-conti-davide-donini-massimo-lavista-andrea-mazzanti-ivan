@@ -11,7 +11,7 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     private double life;
     private final double maxLife;
     private final double colissionDamage;
-    private double counterElapsed;
+    private int counterElapsed;
 
     /**
      * 
@@ -34,7 +34,7 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
         this.life = life;
         this.maxLife = maxLife;
         this.colissionDamage = collisionDamage;
-        this.counterElapsed = 0.0;
+        this.counterElapsed = 0;
     }
 
     @Override
@@ -60,19 +60,12 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     }
 
     @Override
-    public void update(final int time) {
-        super.update(time);
-        this.counterElapsed += time;
-    }
-
-    @Override
-    public double getCounterElapsed() {
+    public int getCounterElapsed() {
         return this.counterElapsed;
     }
 
     @Override
-    public void resetCounterElapsed() {
-        this.counterElapsed = 0.0;
+    public void setCounterElapsed(final int counterElapsed) {
+        this.counterElapsed = counterElapsed;
     }
-
 }
