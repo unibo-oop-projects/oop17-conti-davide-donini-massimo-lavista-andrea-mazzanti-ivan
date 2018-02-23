@@ -39,7 +39,7 @@ public final class UnmodifiablePowerUp implements PowerUp {
      *            ignored
      */
     public void setPosition(final Position position) {
-        unsopportedOperation();
+        throw new UnsupportedOperationException();
     }
 
     /**
@@ -49,7 +49,7 @@ public final class UnmodifiablePowerUp implements PowerUp {
      *            ignored
      */
     public void setVelocity(final Velocity velocity) {
-        unsopportedOperation();
+        throw new UnsupportedOperationException();
     }
 
     /**
@@ -59,7 +59,7 @@ public final class UnmodifiablePowerUp implements PowerUp {
      *            ignored
      */
     public void setShape(final Shape shape) {
-        unsopportedOperation();
+        throw new UnsupportedOperationException();
     }
 
     @Override
@@ -69,16 +69,12 @@ public final class UnmodifiablePowerUp implements PowerUp {
 
     @Override
     public void update(final int time) {
-        unsopportedOperation();
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public PowerUp unmodifiablePowerUp() {
         return this;
-    }
-
-    private void unsopportedOperation() {
-        throw new UnsupportedOperationException();
     }
 
 }

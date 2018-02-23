@@ -12,7 +12,7 @@ public interface PowerUp extends Entity {
 
     /**
      * 
-     * @return an unmodifiable view of the specified power up. Attempts to modify
+     * @return an unmodifiable view of this power up. Attempts to modify
      *         the returned power up result in an UnsupportedOperationException.
      */
     PowerUp unmodifiablePowerUp();
