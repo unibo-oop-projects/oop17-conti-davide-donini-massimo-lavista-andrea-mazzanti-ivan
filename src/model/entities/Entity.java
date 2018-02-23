@@ -45,6 +45,9 @@ public interface Entity {
 
     /**
      * Update entity's status.
+     * 
+     * @param time
+     *            time elapsed from last update
      */
-    void update();
+    void update(int time);
 }
