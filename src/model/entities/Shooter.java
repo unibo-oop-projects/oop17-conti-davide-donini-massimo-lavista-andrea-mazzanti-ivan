@@ -1,5 +1,7 @@
 package model.entities;
 
+import java.util.Optional;
+
 /**
  * This interface is implemented by entity who can shoot.
  */
@@ -8,7 +10,7 @@ public interface Shooter {
     /**
      * @return new Bullet
      */
-    Bullet shoot();
+    Optional<Bullet> shoot();
 
     /**
      * Getter for the rate of fire.
