@@ -1,6 +1,9 @@
 package model.entities;
 
-public class BulletImpl implements Bullet{
+/**
+ * Represent the bullet of the entity shoot.
+ */
+public class BulletImpl implements Bullet {
 
     private double damage;
     private final BulletType bulletType;
