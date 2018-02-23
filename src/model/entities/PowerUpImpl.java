@@ -31,7 +31,11 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
 
     @Override
     public PowerUp unmodifiablePowerUp() {
-        return new UnmodifiablePowerUp(this);
+        final PowerUpType t = this.getType();
+        final Position p = this.getPosition();
+        final Velocity v = this.getVelocity();
+        final Shape s = this.getShape();
+        return new UnmodifiablePowerUp(new PowerUpImpl(t, p, v, s));
     }
 
     @Override
