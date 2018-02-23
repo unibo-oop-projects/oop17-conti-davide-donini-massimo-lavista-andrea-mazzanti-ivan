@@ -10,7 +10,7 @@ public class KamikazeEnemy extends PassiveEnemy {
     private static final int TIME_BEFORE_STOP = 500;
     private static final int TIME_BEFORE_KAMIKAZE = 500;
     private boolean kamikazed;
-    private final Position spaceshipPosition;
+    private final Spaceship spaceship;
 
     /**
      * 
@@ -26,15 +26,15 @@ public class KamikazeEnemy extends PassiveEnemy {
      *            maximum life that the enemy can take on.
      * @param collisionDamage
      *            damage issued from the collision with other entity.
-     * @param spaceshipPosition
+     * @param spaceship
      *            where the kamikaze will go.
      */
 
     public KamikazeEnemy(final Position position, final Velocity velocity, final Shape shape, final double life,
-            final double maxLife, final double collisionDamage, final Position spaceshipPosition) {
+            final double maxLife, final double collisionDamage, final Spaceship spaceship) {
         super(position, velocity, shape, life, maxLife, collisionDamage);
         this.kamikazed = false;
-        this.spaceshipPosition = spaceshipPosition;
+        this.spaceship = spaceship;
     }
 
     @Override
@@ -47,7 +47,7 @@ public class KamikazeEnemy extends PassiveEnemy {
                 this.setVelocity(new VelocityImpl(0, 0));
             } else if (this.getCounterElapsed() > TIME_BEFORE_KAMIKAZE) {
                 this.kamikazed = true;
-                this.setVelocity(this.getPosition().sub(this.spaceshipPosition));
+                this.setVelocity(this.getPosition().sub(this.spaceship.getPosition()));
             }
         }
     }
