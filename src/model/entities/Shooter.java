@@ -24,4 +24,10 @@ public interface Shooter {
      * 
      */
     BulletType getBulletType();
+
+    /**
+     * Getter for the bullet.
+     * @return bullet type
+     */
+    Bullet getBullet();
 }
