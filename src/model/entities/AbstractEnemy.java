@@ -1,0 +1,32 @@
+package model.entities;
+
+/**
+ * This abstract class factories the common methods between different types of enemies.
+ * 
+ */
+
+public abstract class AbstractEnemy extends AbstractCharacter implements Enemy {
+
+    /**
+     * 
+     * @param position
+     *            initial entity's position.
+     * @param velocity
+     *            initial entity's velocity.
+     * @param shape
+     *            initial entity's shape.
+     * @param life
+     *            initial entity's life.
+     * @param maxLife
+     *            maximum life that the entity can take on.
+     * @param collisionDamage
+     *            damage issued from the collision with other entity.
+     */
+
+    public AbstractEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
+            final double collisionDamage) {
+        super(position, velocity, shape, life, maxLife, collisionDamage);
+
+    }
+
+}
