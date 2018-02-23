@@ -42,4 +42,9 @@ public interface Entity {
      *            to set
      */
     void setShape(Shape shape);
+
+    /**
+     * Update entity's status.
+     */
+    void update();
 }

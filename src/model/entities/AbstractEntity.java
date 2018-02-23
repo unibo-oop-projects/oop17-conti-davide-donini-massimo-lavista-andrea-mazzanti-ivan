@@ -55,4 +55,7 @@ public abstract class AbstractEntity implements Entity {
         this.shape = shape;
     }
 
+    @Override
+    public abstract void update();
+
 }
