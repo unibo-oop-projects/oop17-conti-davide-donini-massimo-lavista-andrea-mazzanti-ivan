@@ -19,7 +19,7 @@ public interface Velocity {
 
     /**
      * @param fact
-     *          use to computer a new velocity
+     *          use to compute a new velocity
      * @return new velocity
      */
     Velocity mul(double fact);
