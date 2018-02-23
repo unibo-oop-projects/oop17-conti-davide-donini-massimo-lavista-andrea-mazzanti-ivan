@@ -6,6 +6,8 @@ package model.entities;
  */
 public abstract class AbstractEntity implements Entity {
 
+    private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
+
     private Position position;
     private Velocity velocity;
     private Shape shape;
@@ -56,6 +58,9 @@ public abstract class AbstractEntity implements Entity {
     }
 
     @Override
-    public abstract void update(int time);
+    public void update(final int time) {
+        this.setPosition(this.getPosition().sum(this.getVelocity().
+                mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time)));
+    }
 
 }
