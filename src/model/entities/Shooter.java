@@ -10,7 +10,7 @@ public interface Shooter {
     /**
      * @return new Bullet
      */
-    Optional<Bullet> shoot();
+    Bullet shoot();
 
     /**
      * Getter for the rate of fire.
