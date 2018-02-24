@@ -11,7 +11,12 @@ public class UnmodifiableGameData implements GameData {
 
     private final GameData gameData;
 
-    public UnmodifiableGameData(GameData gameData) {
+    /**
+     * 
+     * @param gameData
+     *            game data to wrap into this class
+     */
+    public UnmodifiableGameData(final GameData gameData) {
         this.gameData = gameData;
     }
 
@@ -45,32 +50,56 @@ public class UnmodifiableGameData implements GameData {
         return this.gameData.getNumAttackPowerUp();
     }
 
-    @Override
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     * @param life
+     *            ignored
+     */
     public void updateLife(final int life) {
         throw new UnsupportedOperationException();
     }
 
-    @Override
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     * @param score
+     *            ignored
+     */
     public void addScore(final int score) {
         throw new UnsupportedOperationException();
     }
 
-    @Override
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     */
     public void increaseNumEnemiesDead() {
         throw new UnsupportedOperationException();
     }
 
-    @Override
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     * @param timer
+     *            ignored
+     */
     public void addTime(final Temporal timer) {
         throw new UnsupportedOperationException();
     }
 
-    @Override
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     */
     public void increaseNumAttackPowerUp() {
         throw new UnsupportedOperationException();
     }
 
-    @Override
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     */
     public void increaseNumRateOfFirePowerUp() {
         throw new UnsupportedOperationException();
     }
