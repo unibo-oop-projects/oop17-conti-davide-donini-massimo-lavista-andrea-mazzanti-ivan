@@ -34,5 +34,5 @@ public abstract class AbstractEnemy extends AbstractCharacter implements Enemy {
     /**
      * @return the power up that may spawn after the enemy death.
      */
-    abstract Optional<PowerUpType> getPowerUp();
+    public abstract Optional<PowerUpType> getPowerUp();
 }

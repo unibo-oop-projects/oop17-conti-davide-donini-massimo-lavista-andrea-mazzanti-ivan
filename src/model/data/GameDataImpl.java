@@ -95,7 +95,7 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public void addTime(Temporal time) {
+    public void addTime(final Temporal time) {
         this.timer.addTo(time);
     }
 

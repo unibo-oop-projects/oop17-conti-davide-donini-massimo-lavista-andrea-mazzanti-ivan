@@ -8,11 +8,11 @@ import java.util.Optional;
 public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
-    private static final double INITIAL_FIRE_RATE = 100.0;
+    private static final int INITIAL_FIRE_RATE = 100;
     private static final double RADIUS_BULLET_SHAPE = 1.0;
 
     private double bulletDamage;
-    private double fireRate;
+    private int fireRate;
     private boolean isShooting;
 
     /**
@@ -51,7 +51,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public double getFireRate() {
+    public int getFireRate() {
         return this.fireRate;
     }
 
@@ -70,7 +70,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public boolean getIsShooting() {
+    public boolean isShooting() {
         return this.isShooting;
     }
 

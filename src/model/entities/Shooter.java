@@ -17,6 +17,6 @@ public interface Shooter {
      * @return fire rate
      * 
      */
-    double getFireRate();
+    int getFireRate();
 
 }
