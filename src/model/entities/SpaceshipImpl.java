@@ -1,7 +1,5 @@
 package model.entities;
 
-import java.util.Optional;
-
 /**
  * Represent the player.
  */
@@ -40,14 +38,10 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public Optional<Bullet> shoot() {
-        if (this.isShooting && super.getCounterElapsed() >= this.fireRate) {
-            super.setCounterElapsed(0);
-            return Optional.of(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                    super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
-                    this.bulletDamage, BulletType.FRIENDLY));
-        }
-        return Optional.empty();
+    public Bullet shoot() {
+        return new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
+                this.bulletDamage, BulletType.FRIENDLY);
     }
 
     @Override
@@ -73,7 +67,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public boolean canShoot() {
-        return this.isShooting;
+        return this.isShooting && super.getCounterElapsed() == this.fireRate;
     }
 
 }
