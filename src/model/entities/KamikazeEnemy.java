@@ -43,9 +43,9 @@ public class KamikazeEnemy extends PassiveEnemy {
 
         if (!this.kamikazed) {
             this.setCounterElapsed(this.getCounterElapsed() + elapsed);
-            if (super.getCounterElapsed() > TIME_BEFORE_STOP) {
+            if (super.getCounterElapsed() < TIME_BEFORE_STOP) {
                 super.setVelocity(new VelocityImpl(0, 0));
-            } else if (super.getCounterElapsed() > TIME_BEFORE_STOP + TIME_BEFORE_KAMIKAZE) {
+            } else if (super.getCounterElapsed() < TIME_BEFORE_STOP + TIME_BEFORE_KAMIKAZE) {
                 this.kamikazed = true;
                 super.setVelocity(this.spaceship.getPosition().sub(super.getPosition()));
             }
