@@ -8,10 +8,15 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final int INITIAL_FIRE_RATE = 100;
     private static final double RADIUS_BULLET_SHAPE = 1.0;
+    private static final double LIFE_POWER_UP = 1.0;
+    private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
+    private static final int DURATION_SHIELD = 1000;
 
     private double bulletDamage;
     private int fireRate;
     private boolean isShooting;
+    private boolean shield;
+    private int shieldCounterElapsed;
 
     /**
      * The constructor of the class SpaceshipImpl.
@@ -35,6 +40,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
         this.isShooting = false;
+        this.shield = false;
+        this.shieldCounterElapsed = 0;
     }
 
     @Override
@@ -51,7 +58,16 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public void pickUpPowerUp(final PowerUpType powerUp) {
-        
+        if (powerUp == PowerUpType.LIFE) {
+            super.incrementLife(LIFE_POWER_UP);
+        } else if (powerUp == PowerUpType.ATTACK_DAMAGE) {
+            this.bulletDamage += this.bulletDamage * ATTACK_DAMAGE_POWER_UP;
+        } else if (powerUp == PowerUpType.DEFENCE) {
+            this.shield = true;
+            this.shieldCounterElapsed = 0;
+        } else if (powerUp == PowerUpType.RATE_OF_FIRE) {
+            /*To complete*/
+        } 
 
     }
 
@@ -78,6 +94,19 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         } else if (super.getCollisionDamage() > this.fireRate) {
            super.setCounterElapsed(this.fireRate); 
         }
+        if (this.shield) {
+            this.shieldCounterElapsed += time;
+            if (this.shieldCounterElapsed >= DURATION_SHIELD) {
+                this.shield = false;
+            }
+        }
+    }
+
+    @Override
+    public void decreaseLife(final double decrease) {
+       if (!this.shield) {
+           super.decreaseLife(decrease);
+       }
     }
 
 }
