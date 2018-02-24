@@ -19,4 +19,9 @@ public interface Shooter {
      */
     int getFireRate();
 
+    /**
+     * @return true if the entity can shoot, otherwise false.
+     */
+    boolean canShoot();
+
 }
