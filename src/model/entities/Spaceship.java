@@ -10,7 +10,7 @@ public interface Spaceship extends Character, Shooter {
      * @param powerUp
      *          the power up that develop the spaceship.
      */
-    void pickUpPowerUp(PowerUp powerUp);
+    void pickUpPowerUp(PowerUpType powerUp);
 
     /**
      * @return true if the spaceship is shooting, false otherwise.

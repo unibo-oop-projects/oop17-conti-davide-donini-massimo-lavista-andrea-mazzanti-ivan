@@ -50,8 +50,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public void pickUpPowerUp(final PowerUp powerUp) {
-        // TODO Auto-generated method stub
+    public void pickUpPowerUp(final PowerUpType powerUp) {
+        
 
     }
 
