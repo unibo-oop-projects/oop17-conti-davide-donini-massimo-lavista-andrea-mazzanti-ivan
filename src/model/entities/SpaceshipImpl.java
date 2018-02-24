@@ -79,4 +79,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.isShooting = isShooting;
     }
 
+    @Override
+    public boolean canShoot() {
+        return this.isShooting;
+    }
+
 }
