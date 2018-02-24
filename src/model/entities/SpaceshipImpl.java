@@ -62,14 +62,6 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public void updatePosition(final int elapsed) {
-        super.updatePosition(elapsed);
-        if (this.isShooting) {
-            super.setCounterElapsed(super.getCounterElapsed() + elapsed);
-        }
-    }
-
-    @Override
     public boolean isShooting() {
         return this.isShooting;
     }
