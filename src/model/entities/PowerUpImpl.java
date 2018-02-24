@@ -39,7 +39,7 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
     }
 
     @Override
-    public void update(final int time) {
+    public void updatePosition(final int time) {
         /* Update position */
     }
 

@@ -38,8 +38,8 @@ public class KamikazeEnemy extends PassiveEnemy {
     }
 
     @Override
-    public void update(final int elapsed) {
-        super.update(elapsed);
+    public void updatePosition(final int elapsed) {
+        super.updatePosition(elapsed);
 
         if (!this.kamikazed) {
             this.setCounterElapsed(this.getCounterElapsed() + elapsed);

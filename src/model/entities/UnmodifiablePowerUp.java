@@ -68,7 +68,7 @@ public final class UnmodifiablePowerUp implements PowerUp {
     }
 
     @Override
-    public void update(final int time) {
+    public void updatePosition(final int time) {
         throw new UnsupportedOperationException();
     }
 

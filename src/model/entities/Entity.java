@@ -49,5 +49,5 @@ public interface Entity {
      * @param time
      *            time elapsed from last update
      */
-    void update(int time);
+    void updatePosition(int time);
 }
