@@ -13,6 +13,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private double bulletDamage;
     private double fireRate;
+    private boolean isShooting;
 
     /**
      * The constructor of the class SpaceshipImpl.
@@ -35,14 +36,15 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super(position, velocity, shape, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
+        this.isShooting = false;
     }
 
     @Override
     public Optional<Bullet> shoot() {
-        if (super.getCounterElapsed() >= this.fireRate) {
+        if (this.isShooting && super.getCounterElapsed() >= this.fireRate) {
             super.setCounterElapsed(0);
-            return Optional.of(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
-                    new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
+            return Optional.of(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                    super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
                     this.bulletDamage, BulletType.FRIENDLY));
         }
         return Optional.empty();
@@ -57,6 +59,24 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public void pickUpPowerUp(final PowerUp powerUp) {
         // TODO Auto-generated method stub
 
+    }
+
+    @Override
+    public void update(final int elapsed) {
+        super.update(elapsed);
+        if (this.isShooting) {
+            super.setCounterElapsed(super.getCounterElapsed() + elapsed);
+        }
+    }
+
+    @Override
+    public boolean getIsShooting() {
+        return this.isShooting;
+    }
+
+    @Override
+    public void setIsShooting(final boolean isShooting) {
+        this.isShooting = isShooting;
     }
 
 }

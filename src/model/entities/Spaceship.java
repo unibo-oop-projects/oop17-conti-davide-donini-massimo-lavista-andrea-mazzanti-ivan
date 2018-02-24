@@ -12,4 +12,16 @@ public interface Spaceship extends Character, Shooter {
      */
     void pickUpPowerUp(PowerUp powerUp);
 
+    /**
+     * @return true if the spaceship is shooting, false otherwise.
+     */
+    boolean getIsShooting();
+
+    /**
+     * 
+     * @param isShooting
+     *          to set
+     */
+    void setIsShooting(boolean isShooting);
+
 }
