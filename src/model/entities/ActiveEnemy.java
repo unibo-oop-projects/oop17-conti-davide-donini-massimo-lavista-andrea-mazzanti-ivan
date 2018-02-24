@@ -1,0 +1,73 @@
+package model.entities;
+
+/**
+ * 
+ * An enemy that can shoot.
+ *
+ */
+public class ActiveEnemy extends AbstractEnemy implements Shooter {
+
+    /**
+     * Enemy's bullet damage.
+     */
+    protected static final int DAMAGE = 1;
+    /**
+     * Enemy's bullet height.
+     */
+    protected static final double BULLET_HEIGHT = 1;
+    /**
+     * Enemy's bullet base.
+     */
+    protected static final int BULLET_BASE = 1;
+    private final int fireRate;
+
+    /**
+     * 
+     * @param position
+     *            initial enemy's position.
+     * @param velocity
+     *            initial enemy's velocity.
+     * @param shape
+     *            initial enemy's shape.
+     * @param life
+     *            initial enemy's life.
+     * @param maxLife
+     *            maximum life that the enemy can take on.
+     * @param collisionDamage
+     *            damage issued from the collision with other entity.
+     * @param fireRate
+     *            of the enemy.
+     */
+    public ActiveEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
+            final double collisionDamage, final int fireRate) {
+        super(position, velocity, shape, life, maxLife, collisionDamage);
+        this.fireRate = fireRate;
+    }
+
+    @Override
+    public Bullet shoot() {
+        super.setCounterElapsed(0);
+        return new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), new VelocityImpl(super.getVelocity().getX() / 2, -1), new IsoscelesTriangle(BULLET_HEIGHT, BULLET_BASE), 
+                DAMAGE, BulletType.ENEMY);
+    }
+
+    @Override
+    public int getFireRate() {
+        return this.fireRate;
+    }
+
+    @Override
+    public boolean canShoot() {
+        return super.getCounterElapsed() >= this.fireRate;
+    }
+
+    @Override
+    public void updatePosition(final int time) {
+        super.updatePosition(time);
+        if (super.getCounterElapsed() < this.fireRate) {
+            super.setCounterElapsed(super.getCounterElapsed() + time);
+        }
+    }
+
+}

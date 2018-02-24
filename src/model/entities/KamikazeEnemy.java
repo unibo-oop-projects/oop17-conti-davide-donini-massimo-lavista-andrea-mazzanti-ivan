@@ -5,7 +5,7 @@ package model.entities;
  * A passive enemy who will try to collide with the spaceship.
  *
  */
-public class KamikazeEnemy extends PassiveEnemy {
+public class KamikazeEnemy extends AbstractEnemy {
 
     private static final int TIME_BEFORE_STOP = 500;
     private static final int TIME_BEFORE_KAMIKAZE = 500;
@@ -27,7 +27,7 @@ public class KamikazeEnemy extends PassiveEnemy {
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      * @param spaceship
-     *            where the kamikaze will go.
+     *            used to get the position where the kamikaze will go.
      */
 
     public KamikazeEnemy(final Position position, final Velocity velocity, final Shape shape, final double life,
