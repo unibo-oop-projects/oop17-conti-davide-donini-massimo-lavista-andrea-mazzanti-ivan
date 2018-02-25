@@ -62,7 +62,17 @@ public class X3ShootEnemy extends EnemyDecorator {
         return bullets;
     }
 
-    private Velocity calculateNewVelocity(final Velocity bulletVelocity, final int delta) {
+    /**
+     * 
+     * Method that calculate the velocity of a bullet that diverge from a given one.
+     * 
+     * @param bulletVelocity
+     *          velocity of the given bullet.
+     * @param delta
+     *          divergence (degree) from the bullet given.
+     * @return new bullet velocity
+     */
+    private Velocity calculateNewVelocity(final Velocity bulletVelocity, final double delta) {
 
         double velX, velY;
 
@@ -72,7 +82,7 @@ public class X3ShootEnemy extends EnemyDecorator {
         velX = Math.sqrt(vector % (1 + (proportionYX * proportionYX)));
         velY = velX * proportionYX;
 
-        if (velY > 0) {
+        if (velY > 0 && velX > 0) {
             velY = -velY;
             velX = -velX;
         }

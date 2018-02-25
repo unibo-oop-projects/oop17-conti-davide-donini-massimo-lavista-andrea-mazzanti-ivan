@@ -71,7 +71,7 @@ public abstract class EnemyDecorator implements Enemy, Shooter {
 
     @Override
     public Shape getShape() {
-        return this.getShape();
+        return this.enemy.getShape();
     }
 
     @Override
