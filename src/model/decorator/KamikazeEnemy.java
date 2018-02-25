@@ -1,0 +1,52 @@
+package model.decorator;
+
+import model.entities.Enemy;
+import model.entities.Spaceship;
+import model.entities.VelocityImpl;
+
+/**
+ * 
+ * A passive enemy who will try to collide with the spaceship.
+ *
+ */
+public class KamikazeEnemy extends EnemyDecorator {
+
+    private static final int TIME_BEFORE_STOP = 500;
+    private static final int TIME_BEFORE_KAMIKAZE = 500;
+    private boolean kamikazed;
+    private boolean stopped;
+    private final Spaceship spaceship;
+    private int time;
+
+    /**
+     * 
+     * @param enemy
+     *            decorated.
+     * @param spaceship
+     *            used to get the position where the kamikaze will go.
+     */
+    public KamikazeEnemy(final Enemy enemy, final Spaceship spaceship) {
+        super(enemy);
+        this.kamikazed = false;
+        this.stopped = false;
+        this.spaceship = spaceship;
+        this.time = 0;
+    }
+
+    @Override
+    public void updatePosition(final int elapsed) {
+        super.updatePosition(elapsed);
+
+        if (!this.kamikazed) {
+            this.time += elapsed;
+            if (this.time > TIME_BEFORE_STOP && !(this.stopped)) {
+                this.stopped = true;
+                super.setVelocity(new VelocityImpl(0, 0));
+            }
+            if (this.time > TIME_BEFORE_STOP + TIME_BEFORE_KAMIKAZE) {
+                this.kamikazed = true;
+                super.setVelocity(this.spaceship.getPosition().sub(super.getPosition()));
+            }
+        }
+    }
+}

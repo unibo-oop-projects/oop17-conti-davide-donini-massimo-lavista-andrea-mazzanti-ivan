@@ -1,0 +1,84 @@
+package model.entities;
+
+import java.util.Arrays;
+import java.util.Collection;
+
+/**
+ * 
+ * An enemy that can shoot.
+ *
+ */
+public class ActiveEnemy extends PassiveEnemy implements Shooter {
+
+    /**
+     * Enemy's bullet damage.
+     */
+    public static final int DAMAGE = 1;
+    /**
+     * Enemy's bullet height.
+     */
+    public static final double BULLET_HEIGHT = 1;
+    /**
+     * Enemy's bullet base.
+     */
+    public static final int BULLET_BASE = 1;
+    private final int fireRate;
+
+    /**
+     * 
+     * @param position
+     *            initial enemy's position.
+     * @param velocity
+     *            initial enemy's velocity.
+     * @param shape
+     *            initial enemy's shape.
+     * @param life
+     *            initial enemy's life.
+     * @param maxLife
+     *            maximum life that the enemy can take on.
+     * @param collisionDamage
+     *            damage issued from the collision with other entity.
+     * @param fireRate
+     *            of the enemy.
+     */
+    public ActiveEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
+            final double collisionDamage, final int fireRate) {
+        super(position, velocity, shape, life, maxLife, collisionDamage);
+        this.fireRate = fireRate;
+    }
+
+    @Override
+    public Collection<Bullet> shoot() {
+        super.setCounterElapsed(0);
+        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), this.getBulletVelocity(), 
+                new IsoscelesTriangle(BULLET_HEIGHT, BULLET_BASE), DAMAGE, BulletType.ENEMY));
+    }
+
+    @Override
+    public int getFireRate() {
+        return this.fireRate;
+    }
+
+    @Override
+    public boolean canShoot() {
+        return super.getCounterElapsed() >= this.fireRate;
+    }
+
+    @Override
+    public void updatePosition(final int time) {
+        super.updatePosition(time);
+        if (super.getCounterElapsed() < this.fireRate) {
+            super.setCounterElapsed(super.getCounterElapsed() + time);
+        }
+    }
+
+    /**
+     * 
+     * @return the bullet's velocity.
+     */
+    public Velocity getBulletVelocity() {
+        return new VelocityImpl(super.getVelocity().getX() / 2, -1);
+    }
+
+}

@@ -4,13 +4,12 @@ import java.util.Optional;
 import java.util.Random;
 
 /**
+ * This abstract class factories the common methods between different types of enemies.
  * 
- * Class which represents a passive enemy (that doesn't shoot).
- * This enemy doesn't change its direction and speed.
- *
  */
 
-public class PassiveEnemy extends AbstractEnemy {
+public class PassiveEnemy extends AbstractCharacter implements Enemy {
+
 
     private static final int LIFE_POX = 50;
     private static final int DEFENCE_POX = 50;
@@ -23,9 +22,9 @@ public class PassiveEnemy extends AbstractEnemy {
      * @param position
      *            initial enemy's position.
      * @param velocity
-     *            enemy's velocity.
+     *            initial enemy's velocity.
      * @param shape
-     *            enemy's shape.
+     *            initial enemy's shape.
      * @param life
      *            initial enemy's life.
      * @param maxLife
@@ -33,6 +32,7 @@ public class PassiveEnemy extends AbstractEnemy {
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      */
+
     public PassiveEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
             final double collisionDamage) {
         super(position, velocity, shape, life, maxLife, collisionDamage);
@@ -59,9 +59,10 @@ public class PassiveEnemy extends AbstractEnemy {
 
     }
 
-    @Override
+    /**
+     * @return the power up that may spawn after the enemy death.
+     */
     public Optional<PowerUpType> getPowerUp() {
         return this.powerUp;
     }
-
 }

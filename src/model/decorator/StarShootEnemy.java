@@ -1,0 +1,60 @@
+package model.decorator;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import model.entities.ActiveEnemy;
+import model.entities.Bullet;
+import model.entities.BulletImpl;
+import model.entities.BulletType;
+import model.entities.Enemy;
+import model.entities.IsoscelesTriangle;
+import model.entities.PositionImpl;
+import model.entities.VelocityImpl;
+
+/**
+ * 
+ * Decorator for enemies that shoot a certain number of bullets at time equidistant from each other.
+ *
+ */
+public class StarShootEnemy extends EnemyDecorator {
+
+    private static final int SHOOTS_NUMBER = 16;
+    private final ActiveEnemy enemy;
+    /**
+     * 
+     * @param enemy 
+     *          decorated.
+     */
+    public StarShootEnemy(final Enemy enemy) {
+        super(enemy);
+
+        if (enemy instanceof ActiveEnemy && !(enemy instanceof X3ShootEnemy)) {
+            this.enemy = (ActiveEnemy) enemy;
+        } else {
+            throw new UnsupportedOperationException();
+        }
+
+    }
+
+    @Override
+    public Collection<Bullet> shoot() {
+        super.setCounterElapsed(0);
+
+        final double delta = Math.atan(this.enemy.getBulletVelocity().getY()
+                / (this.enemy.getBulletVelocity().getX() != 0 ? this.enemy.getBulletVelocity().getX() : ZERO));
+        final double speed = Math.sqrt(((this.enemy.getBulletVelocity().getX()) * (this.enemy.getBulletVelocity().getX()))
+                + ((this.enemy.getBulletVelocity().getY()) * (this.enemy.getBulletVelocity().getY())));
+
+        List<Bullet> bullets = new ArrayList<>();
+
+        for (int i = 0; i < SHOOTS_NUMBER; i++) {
+            bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
+                    new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed, Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed), 
+                    new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
+        }
+
+        return bullets;
+    }
+}

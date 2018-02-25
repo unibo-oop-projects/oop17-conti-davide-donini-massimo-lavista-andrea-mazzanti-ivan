@@ -1,5 +1,8 @@
 package model.entities;
 
+import java.util.Arrays;
+import java.util.Collection;
+
 /**
  * Represent the player.
  */
@@ -45,10 +48,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public Bullet shoot() {
-        return new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+    public Collection<Bullet> shoot() {
+        super.setCounterElapsed(0);
+        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
-                this.bulletDamage, BulletType.FRIENDLY);
+                this.bulletDamage, BulletType.FRIENDLY));
     }
 
     @Override
@@ -83,7 +87,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public boolean canShoot() {
-        return this.isShooting && super.getCounterElapsed() == this.fireRate;
+        return this.isShooting && super.getCounterElapsed() >= this.fireRate;
     }
 
     @Override
@@ -91,8 +95,6 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super.updatePosition(time);
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
-        } else if (super.getCollisionDamage() > this.fireRate) {
-           super.setCounterElapsed(this.fireRate); 
         }
         if (this.shield) {
             this.shieldCounterElapsed += time;

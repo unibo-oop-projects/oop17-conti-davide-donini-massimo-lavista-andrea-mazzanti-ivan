@@ -1,0 +1,126 @@
+package model.decorator;
+
+import java.util.Collection;
+
+import model.entities.ActiveEnemy;
+import model.entities.Bullet;
+import model.entities.Enemy;
+import model.entities.Position;
+import model.entities.Shape;
+import model.entities.Shooter;
+import model.entities.Velocity;
+
+/**
+ * 
+ * Abstract class for enemy's decorations.
+ *
+ */
+
+public abstract class EnemyDecorator implements Enemy, Shooter {
+
+
+    /**
+     * Zero approximated.
+     */
+    public static final double ZERO = 0.00000001;
+    private final Enemy enemy;
+
+    /**
+     * 
+     * @param enemy
+     *           decorated.
+     */
+    public EnemyDecorator(final Enemy enemy) {
+        this.enemy = enemy;
+    }
+
+    @Override
+    public double getCollisionDamage() {
+        return this.enemy.getCollisionDamage();
+    }
+
+    @Override
+    public int getCounterElapsed() {
+        return this.enemy.getCounterElapsed();
+    }
+
+    @Override
+    public void setCounterElapsed(final int counterElapsed) {
+        this.enemy.setCounterElapsed(counterElapsed);
+    }
+
+    @Override
+    public double getLife() {
+        return this.enemy.getLife();
+    }
+
+    @Override
+    public void decreaseLife(final double decrease) {
+        this.enemy.decreaseLife(decrease);
+    }
+
+    @Override
+    public void incrementLife(final double increment) {
+        this.enemy.incrementLife(increment);
+    }
+
+    @Override
+    public Position getPosition() {
+        return this.enemy.getPosition();
+    }
+
+    @Override
+    public Velocity getVelocity() {
+        return this.enemy.getVelocity();
+    }
+
+    @Override
+    public Shape getShape() {
+        return this.enemy.getShape();
+    }
+
+    @Override
+    public void setPosition(final Position position) {
+        this.enemy.setPosition(position);
+    }
+
+    @Override
+    public void setVelocity(final Velocity velocity) {
+        this.enemy.setVelocity(velocity);
+    }
+
+    @Override
+    public void setShape(final Shape shape) {
+        this.enemy.setShape(shape);
+    }
+
+    @Override
+    public void updatePosition(final int time) {
+        this.enemy.updatePosition(time);
+    }
+
+    @Override
+    public Collection<Bullet> shoot() {
+        if (this.enemy instanceof ActiveEnemy) {
+            return ((ActiveEnemy) this.enemy).shoot();
+        }
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public int getFireRate() {
+        if (this.enemy instanceof ActiveEnemy) {
+            return ((ActiveEnemy) this.enemy).getFireRate();
+        }
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean canShoot() {
+        if (this.enemy instanceof ActiveEnemy) {
+            return ((ActiveEnemy) this.enemy).canShoot();
+        }
+        return false;
+    }
+
+}
