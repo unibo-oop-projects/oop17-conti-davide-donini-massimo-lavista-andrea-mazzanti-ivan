@@ -32,7 +32,7 @@ public class X3ShootEnemy extends EnemyDecorator {
     public X3ShootEnemy(final Enemy enemy) {
         super(enemy);
 
-        if (enemy instanceof ActiveEnemy) {
+        if (enemy instanceof ActiveEnemy && !(enemy instanceof StarShootEnemy)) {
             this.enemy = ((ActiveEnemy) enemy);
         }
         throw new UnsupportedOperationException();
