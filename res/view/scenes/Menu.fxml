@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.*?>
+<?import javafx.geometry.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.stage.Stage?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" 
+			xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.MenuControllerImpl">
+   <top>
+      <Label text="MAGNUM CHAOS" BorderPane.alignment="CENTER" />
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" text="New Game" onAction="#newGame">
+               <VBox.margin>
+                  <Insets left="350.0" right="350.0" top="70.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" text="Settings" onAction="#openSettings">
+               <VBox.margin>
+                  <Insets left="350.0" right="50.0" top="35.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" text="Manual" onAction="#openManual">
+               <VBox.margin>
+                  <Insets left="350.0" right="50.0" top="35.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" text="Exit" onAction="#quitGame">
+               <VBox.margin>
+                  <Insets left="350.0" right="50.0" top="35.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
