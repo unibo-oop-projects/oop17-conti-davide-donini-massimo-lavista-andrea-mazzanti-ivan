@@ -21,19 +21,17 @@ import model.entities.VelocityImpl;
 public class StarShootEnemy extends EnemyDecorator {
 
     private static final int SHOOTS_NUMBER = 16;
-    private final double speed;
+    private final ActiveEnemy enemy;
     /**
      * 
      * @param enemy 
      *          decorated.
-     * @param speed
-     *          of the bullet.
      */
-    public StarShootEnemy(final Enemy enemy, final double speed) {
+    public StarShootEnemy(final Enemy enemy) {
         super(enemy);
 
         if (enemy instanceof ActiveEnemy) {
-            this.speed = speed;
+            this.enemy = (ActiveEnemy) enemy;
         } else {
             throw new UnsupportedOperationException();
         }
@@ -44,11 +42,16 @@ public class StarShootEnemy extends EnemyDecorator {
     public Collection<Bullet> shoot() {
         super.setCounterElapsed(0);
 
+        final double delta = Math.atan(this.enemy.getBulletVelocity().getY()
+                / (this.enemy.getBulletVelocity().getX() != 0 ? this.enemy.getBulletVelocity().getX() : ZERO));
+        final double speed = Math.sqrt(((this.enemy.getBulletVelocity().getX()) * (this.enemy.getBulletVelocity().getX()))
+                + ((this.enemy.getBulletVelocity().getY()) * (this.enemy.getBulletVelocity().getY())));
+
         List<Bullet> bullets = new ArrayList<>();
 
         for (int i = 0; i < SHOOTS_NUMBER; i++) {
             bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
-                    new VelocityImpl(Math.cos(360 / SHOOTS_NUMBER * i) * this.speed, Math.sin(360 / SHOOTS_NUMBER * i) * this.speed), 
+                    new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed, Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed), 
                     new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
         }
 

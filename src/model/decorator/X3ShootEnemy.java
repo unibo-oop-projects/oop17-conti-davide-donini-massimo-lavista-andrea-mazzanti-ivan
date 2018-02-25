@@ -22,7 +22,6 @@ import model.entities.VelocityImpl;
 public class X3ShootEnemy extends EnemyDecorator {
 
     private static final int DEGREE_DISTANCE = 20;
-    private static final double ZERO = 0.00000001;
     private final ActiveEnemy enemy;
 
     /**
@@ -77,7 +76,7 @@ public class X3ShootEnemy extends EnemyDecorator {
         double velX, velY;
 
         double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX())) + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
-        double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO) + delta);
+        double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
 
         velX = Math.sqrt(vector % (1 + (proportionYX * proportionYX)));
         velY = velX * proportionYX;

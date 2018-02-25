@@ -18,6 +18,11 @@ import model.entities.Velocity;
 
 public abstract class EnemyDecorator implements Enemy, Shooter {
 
+
+    /**
+     * Zero approximated.
+     */
+    public static final double ZERO = 0.00000001;
     private final Enemy enemy;
 
     /**
