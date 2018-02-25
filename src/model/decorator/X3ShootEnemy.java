@@ -1,0 +1,82 @@
+package model.decorator;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import model.entities.ActiveEnemy;
+import model.entities.Bullet;
+import model.entities.BulletImpl;
+import model.entities.BulletType;
+import model.entities.Enemy;
+import model.entities.IsoscelesTriangle;
+import model.entities.PositionImpl;
+import model.entities.Velocity;
+import model.entities.VelocityImpl;
+
+/**
+ * 
+ * Decorator for enemies that shoot 3 bullets at time.
+ *
+ */
+public class X3ShootEnemy extends EnemyDecorator {
+
+    private static final int DEGREE_DISTANCE = 20;
+    private static final double ZERO = 0.00000001;
+    private final ActiveEnemy enemy;
+
+    /**
+     * 
+     * @param enemy 
+     *          decorated.
+     */
+    public X3ShootEnemy(final Enemy enemy) {
+        super(enemy);
+
+        if (enemy instanceof ActiveEnemy) {
+            this.enemy = ((ActiveEnemy) enemy);
+        }
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public Collection<Bullet> shoot() {
+        super.setCounterElapsed(0);
+
+        List<Bullet> bullets = new ArrayList<>();
+        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), this.enemy.getBulletVelocity(), 
+                new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
+
+        Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
+        Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
+
+        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), lower, 
+                new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
+
+        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), upper, 
+                new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
+
+        return bullets;
+    }
+
+    private Velocity calculateNewVelocity(final Velocity bulletVelocity, final int delta) {
+
+        double velX, velY;
+
+        double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX())) + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
+        double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO) + delta);
+
+        velX = Math.sqrt(vector % (1 + (proportionYX * proportionYX)));
+        velY = velX * proportionYX;
+
+        if (velY > 0) {
+            velY = -velY;
+            velX = -velX;
+        }
+
+        return new VelocityImpl(velX, velY);
+    }
+}

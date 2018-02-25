@@ -1,26 +1,32 @@
-package model.entities;
+package model.decorator;
 
 import java.util.Collection;
 
+import model.entities.ActiveEnemy;
+import model.entities.Bullet;
+import model.entities.Enemy;
+import model.entities.Position;
+import model.entities.Shape;
+import model.entities.Shooter;
+import model.entities.Velocity;
+
 /**
  * 
- * Decorator that made an enemy stop after a certain number of milliseconds.
+ * Abstract class for enemy's decorations.
  *
  */
-public class StopEnemy implements Enemy, Shooter {
+
+public abstract class EnemyDecorator implements Enemy, Shooter {
 
     private final Enemy enemy;
-    private int timeBeforeStop;
 
     /**
      * 
      * @param enemy
      *           decorated.
-     * @param timeBeforeStop .
      */
-    public StopEnemy(final Enemy enemy, final int timeBeforeStop) {
+    public EnemyDecorator(final Enemy enemy) {
         this.enemy = enemy;
-        this.timeBeforeStop = timeBeforeStop;
     }
 
     @Override
@@ -85,12 +91,6 @@ public class StopEnemy implements Enemy, Shooter {
 
     @Override
     public void updatePosition(final int time) {
-        if (this.timeBeforeStop > 0) {
-            this.timeBeforeStop -= time;
-            if (this.timeBeforeStop <= 0) {
-                this.setVelocity(new VelocityImpl(0, 0));
-            }
-        }
         this.enemy.updatePosition(time);
     }
 

@@ -13,15 +13,15 @@ public class ActiveEnemy extends PassiveEnemy implements Shooter {
     /**
      * Enemy's bullet damage.
      */
-    protected static final int DAMAGE = 1;
+    public static final int DAMAGE = 1;
     /**
      * Enemy's bullet height.
      */
-    protected static final double BULLET_HEIGHT = 1;
+    public static final double BULLET_HEIGHT = 1;
     /**
      * Enemy's bullet base.
      */
-    protected static final int BULLET_BASE = 1;
+    public static final int BULLET_BASE = 1;
     private final int fireRate;
 
     /**
@@ -51,7 +51,7 @@ public class ActiveEnemy extends PassiveEnemy implements Shooter {
     public Collection<Bullet> shoot() {
         super.setCounterElapsed(0);
         return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), new VelocityImpl(super.getVelocity().getX() / 2, -1), 
+                super.getPosition().getY()), this.getBulletVelocity(), 
                 new IsoscelesTriangle(BULLET_HEIGHT, BULLET_BASE), DAMAGE, BulletType.ENEMY));
     }
 
@@ -71,6 +71,14 @@ public class ActiveEnemy extends PassiveEnemy implements Shooter {
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }
+    }
+
+    /**
+     * 
+     * @return the bullet's velocity.
+     */
+    public Velocity getBulletVelocity() {
+        return new VelocityImpl(super.getVelocity().getX() / 2, -1);
     }
 
 }

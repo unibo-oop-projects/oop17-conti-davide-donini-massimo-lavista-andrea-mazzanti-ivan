@@ -1,8 +1,5 @@
 package model.entities;
 
-import java.util.Arrays;
-import java.util.Collection;
-
 /**
  * 
  * An enemy that shoot towards the spaceship.
@@ -38,11 +35,8 @@ public class AimEnemy extends ActiveEnemy {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
-        super.setCounterElapsed(0);
-        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), this.spaceship.getPosition().sub(super.getPosition()), 
-                new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
+    public Velocity getBulletVelocity() {
+        return this.spaceship.getPosition().sub(super.getPosition());
     }
 
 }
