@@ -1,5 +1,8 @@
 package model.entities;
 
+import java.util.Arrays;
+import java.util.Collection;
+
 /**
  * 
  * An enemy that can shoot.
@@ -45,11 +48,11 @@ public class ActiveEnemy extends PassiveEnemy implements Shooter {
     }
 
     @Override
-    public Bullet shoot() {
+    public Collection<Bullet> shoot() {
         super.setCounterElapsed(0);
-        return new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), new VelocityImpl(super.getVelocity().getX() / 2, -1), new IsoscelesTriangle(BULLET_HEIGHT, BULLET_BASE), 
-                DAMAGE, BulletType.ENEMY);
+        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+                super.getPosition().getY()), new VelocityImpl(super.getVelocity().getX() / 2, -1), 
+                new IsoscelesTriangle(BULLET_HEIGHT, BULLET_BASE), DAMAGE, BulletType.ENEMY));
     }
 
     @Override

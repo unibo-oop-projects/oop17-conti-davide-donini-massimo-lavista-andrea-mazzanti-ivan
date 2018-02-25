@@ -1,5 +1,8 @@
 package model.entities;
 
+import java.util.Arrays;
+import java.util.Collection;
+
 /**
  * Represent the player.
  */
@@ -45,11 +48,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public Bullet shoot() {
+    public Collection<Bullet> shoot() {
         super.setCounterElapsed(0);
-        return new BulletImpl(new PositionImpl(super.getPosition().getX(), 
+        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
-                this.bulletDamage, BulletType.FRIENDLY);
+                this.bulletDamage, BulletType.FRIENDLY));
     }
 
     @Override

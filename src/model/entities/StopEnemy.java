@@ -1,5 +1,7 @@
 package model.entities;
 
+import java.util.Collection;
+
 /**
  * 
  * Decorator that made an enemy stop after a certain number of milliseconds.
@@ -93,7 +95,7 @@ public class StopEnemy implements Enemy, Shooter {
     }
 
     @Override
-    public Bullet shoot() {
+    public Collection<Bullet> shoot() {
         if (this.enemy instanceof ActiveEnemy) {
             return ((ActiveEnemy) this.enemy).shoot();
         }

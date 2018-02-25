@@ -1,6 +1,6 @@
 package model.entities;
 
-import java.util.Optional;
+import java.util.Collection;
 
 /**
  * This interface is implemented by entity who can shoot.
@@ -10,7 +10,7 @@ public interface Shooter {
     /**
      * @return new Bullet
      */
-    Bullet shoot();
+    Collection<Bullet> shoot();
 
     /**
      * Getter for the rate of fire.
