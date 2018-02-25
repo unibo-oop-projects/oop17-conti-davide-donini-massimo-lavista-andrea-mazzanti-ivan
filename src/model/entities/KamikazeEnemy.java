@@ -5,7 +5,7 @@ package model.entities;
  * A passive enemy who will try to collide with the spaceship.
  *
  */
-public class KamikazeEnemy extends AbstractEnemy {
+public class KamikazeEnemy extends PassiveEnemy {
 
     private static final int TIME_BEFORE_STOP = 500;
     private static final int TIME_BEFORE_KAMIKAZE = 500;

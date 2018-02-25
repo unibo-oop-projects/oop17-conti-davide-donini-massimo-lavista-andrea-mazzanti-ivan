@@ -5,7 +5,7 @@ package model.entities;
  * An enemy that can shoot.
  *
  */
-public class ActiveEnemy extends AbstractEnemy implements Shooter {
+public class ActiveEnemy extends PassiveEnemy implements Shooter {
 
     /**
      * Enemy's bullet damage.
