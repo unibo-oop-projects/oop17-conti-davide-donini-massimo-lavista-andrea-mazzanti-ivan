@@ -42,13 +42,13 @@ public class X3ShootEnemy extends EnemyDecorator {
     public Collection<Bullet> shoot() {
         super.setCounterElapsed(0);
 
-        List<Bullet> bullets = new ArrayList<>();
+        final List<Bullet> bullets = new ArrayList<>();
         bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), this.enemy.getBulletVelocity(), 
                 new IsoscelesTriangle(ActiveEnemy.BULLET_HEIGHT, ActiveEnemy.BULLET_BASE), ActiveEnemy.DAMAGE, BulletType.ENEMY));
 
-        Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
-        Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
+        final Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
+        final Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
         bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), lower, 
@@ -75,8 +75,8 @@ public class X3ShootEnemy extends EnemyDecorator {
 
         double velX, velY;
 
-        double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX())) + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
-        double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
+        final double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX())) + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
+        final double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
 
         velX = Math.sqrt(vector % (1 + (proportionYX * proportionYX)));
         velY = velX * proportionYX;
