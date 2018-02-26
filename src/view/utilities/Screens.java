@@ -6,43 +6,45 @@ package view.utilities;
  * 
  *
  */
-public enum Scenes {
+public enum Screens {
     /**
      * The Game scene.
      */
-    GAME("/view/scenes/Game.fxml"),
+    GAME("Game.fxml"),
     /**
      * The Pause scene.
      */
-    PAUSE("/view/scenes/Pause.fxml"),
+    PAUSE("Pause.fxml"),
     /**
      * The game mode selection scene.
      */
-    SELECTMODE("/view/scenes/SelectMode.fxml"),
+    SELECTMODE("SelectMode.fxml"),
     /**
      * The Main Menu scene.
      */
-    MENU("/view/scenes/Menu.fxml"),
+    MENU("Menu.fxml"),
     /**
      * The Settings scene.
      */
-    SETTINGS("/view/scenes/Settings.fxml"),
+    SETTINGS("Settings.fxml"),
     /**
      * The Manual scene.
      */
-    MANUAL("/view/scenes/Manual.fxml");
+    MANUAL("Manual.fxml");
 
+    private static final String PATH = "/view/scenes/";
     private final String sceneName;
 
-    Scenes(final String sceneName) {
+    Screens(final String sceneName) {
         this.sceneName = sceneName;
     }
 
     /**
      * Provides the scene names.
-     * @return the string of the scenes.
+     * 
+     * @return the scenes name string.
      */
     public String toString() {
-        return this.sceneName;
+        return Screens.PATH + this.sceneName;
     }
 }

@@ -15,8 +15,7 @@ public class GameInit {
      *            arguments.
      */
     public static void main(final String[] args) {
-        final ViewInit viewinit = new ViewInitImpl();
-        viewinit.viewLauncher();
+        new ViewInitImpl().viewLauncher();
     }
 
 }

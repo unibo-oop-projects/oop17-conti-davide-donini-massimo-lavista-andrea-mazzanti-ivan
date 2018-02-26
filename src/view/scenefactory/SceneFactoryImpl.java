@@ -2,7 +2,7 @@ package view.scenefactory;
 
 import javafx.scene.Scene;
 import view.scenemanager.SceneManagerImpl;
-import view.utilities.Scenes;
+import view.utilities.Screens;
 
 /**
  * 
@@ -32,32 +32,32 @@ public final class SceneFactoryImpl implements SceneFactory {
 
     @Override
     public void openMenuScene() {
-        new SceneManagerImpl(this.scene, Scenes.MENU);
+        new SceneManagerImpl(this.scene, Screens.MENU);
     }
 
     @Override
     public void openSettingsScene() {
-        new SceneManagerImpl(this.scene, Scenes.SETTINGS);
+        new SceneManagerImpl(this.scene, Screens.SETTINGS);
     }
 
     @Override
     public void openManualScene() {
-        new SceneManagerImpl(this.scene, Scenes.MANUAL);
+        new SceneManagerImpl(this.scene, Screens.MANUAL);
     }
 
     @Override
     public void openPauseScene() {
-        new SceneManagerImpl(this.scene, Scenes.PAUSE);
+        new SceneManagerImpl(this.scene, Screens.PAUSE);
     }
 
     @Override
     public void openGameScene() {
-        new SceneManagerImpl(this.scene, Scenes.GAME);
+        new SceneManagerImpl(this.scene, Screens.GAME);
     }
 
     @Override
     public void openSelectModeScene() {
-        new SceneManagerImpl(this.scene, Scenes.SELECTMODE);
+        new SceneManagerImpl(this.scene, Screens.SELECTMODE);
     }
 
 }

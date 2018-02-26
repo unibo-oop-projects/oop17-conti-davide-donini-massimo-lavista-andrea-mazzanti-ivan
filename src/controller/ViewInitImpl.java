@@ -6,7 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import view.scenefactory.SceneFactoryImpl;
-import view.utilities.Scenes;
+import view.utilities.Screens;
 
 /**
  * 
@@ -17,7 +17,7 @@ public class ViewInitImpl extends Application implements ViewInit {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final Parent root = FXMLLoader.load(getClass().getResource(Scenes.MENU.toString()));
+        final Parent root = FXMLLoader.load(getClass().getResource(Screens.MENU.toString()));
         final Scene scene = new Scene(root, 800, 600);
 
         SceneFactoryImpl.getClasse().setScene(scene);

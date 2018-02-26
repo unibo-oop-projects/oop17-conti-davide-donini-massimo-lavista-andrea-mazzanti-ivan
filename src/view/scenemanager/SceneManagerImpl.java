@@ -6,7 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 
-import view.utilities.Scenes;
+import view.utilities.Screens;
 
 /**
  * 
@@ -15,18 +15,18 @@ import view.utilities.Scenes;
  */
 public class SceneManagerImpl implements SceneManager {
     private final Scene scene;
-    private final Scenes scenes;
+    private final Screens screens;
 
     /**
      * 
      * @param scene
      *            the scene that must be loaded.
-     * @param scenes
+     * @param screens
      *            the required scene name.
      */
-    public SceneManagerImpl(final Scene scene, final Scenes scenes) {
+    public SceneManagerImpl(final Scene scene, final Screens screens) {
         this.scene = scene;
-        this.scenes = scenes;
+        this.screens = screens;
         this.loadScene();
     }
 
@@ -35,7 +35,7 @@ public class SceneManagerImpl implements SceneManager {
         Parent root;
         try {
 
-            root = FXMLLoader.load(getClass().getResource(this.scenes.toString()));
+            root = FXMLLoader.load(getClass().getResource(this.screens.toString()));
             this.scene.setRoot(root);
 
         } catch (IOException e) {

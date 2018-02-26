@@ -32,7 +32,7 @@ public class MenuControllerImpl implements MenuController {
     @Override
     @FXML
     public void quitGame() {
-        System.exit(0);
+        Runtime.getRuntime().exit(0);
     }
 
 }
