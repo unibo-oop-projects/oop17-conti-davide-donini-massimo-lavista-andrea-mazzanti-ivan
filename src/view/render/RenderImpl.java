@@ -1,0 +1,41 @@
+package view.render;
+
+import javafx.application.Platform;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Label;
+
+import java.util.List;
+
+/**
+ * 
+ * Implements the necessaries methods for rendering.
+ *
+ */
+public class RenderImpl implements Render {
+    private final Canvas canvas;
+    private final List<Label> labels;
+    private final GraphicsContext gamecanvas;
+
+    /**
+     * 
+     * @param canvas
+     *            the game canvas object.
+     * @param labels
+     *            the labels that display the game data.
+     */
+    public RenderImpl(final Canvas canvas, final List<Label> labels) {
+        this.canvas = canvas;
+        this.labels = labels;
+        this.gamecanvas = this.canvas.getGraphicsContext2D();
+    }
+
+    @Override
+    public void render() {
+        //TODO: draw example...remove it.
+        Platform.runLater(() -> {    
+            this.gamecanvas.fillOval(70, 80, 25, 25);
+        });
+    }
+
+}

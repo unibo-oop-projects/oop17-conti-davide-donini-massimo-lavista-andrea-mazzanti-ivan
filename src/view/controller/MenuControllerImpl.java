@@ -13,7 +13,7 @@ public class MenuControllerImpl implements MenuController {
     @Override
     @FXML
     public void newGame() {
-        SceneFactoryImpl.getClasse().openGameScene();
+        SceneFactoryImpl.getClasse().openSelectModeScene();
     }
 
     @Override

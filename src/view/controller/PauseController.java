@@ -2,9 +2,13 @@ package view.controller;
 
 /**
  * 
- * Implements the pause scene of the game.
+ * Represents the pause scene of the game.
  *
  */
-public class PauseController extends AbstractSecondarySceneController {
+public interface PauseController {
 
+    /**
+     * Resumes the game.
+     */
+    void resumeGame();
 }

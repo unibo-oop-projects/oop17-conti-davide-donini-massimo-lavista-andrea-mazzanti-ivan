@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.SelectModeControllerImpl">
+   <top>
+      <Label text="GAME MODE SELECTION" BorderPane.alignment="CENTER" />
+   </top>
+   <bottom>
+      <Button mnemonicParsing="false" onAction="#backtoMenu" text="Back to Menu" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="25.0" />
+         </BorderPane.margin>
+      </Button>
+   </bottom>
+   <center>
+      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button layoutX="346.0" layoutY="170.0" mnemonicParsing="false" onAction="#storyMode" prefHeight="25.0" prefWidth="107.0" text="STORY MODE" />
+            <Button layoutX="346.0" layoutY="254.0" mnemonicParsing="false" onAction="#survivalMode" text="SURVIVAL MODE" />
+         </children>
+      </Pane>
+   </center>
+</BorderPane>
