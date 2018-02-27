@@ -8,7 +8,7 @@ import java.time.temporal.Temporal;
  */
 public class GameDataImpl implements GameData {
 
-    private int life;
+    private double life;
     private int score;
     private int numEnemiesDied;
     private Duration timer;
@@ -33,7 +33,7 @@ public class GameDataImpl implements GameData {
      * @param numRateOfFire
      *            to set
      */
-    public GameDataImpl(final int life, final int score, final int numEnemiesDied, final Duration timer,
+    public GameDataImpl(final double life, final int score, final int numEnemiesDied, final Duration timer,
             final int numAttack, final int numRateOfFire, final boolean defensePowerUp) {
         this.life = life;
         this.score = score;
@@ -52,7 +52,7 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public int getLife() {
+    public double getLife() {
         return this.life;
     }
 
@@ -87,7 +87,7 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public void updateLife(final int life) {
+    public void updateLife(final double life) {
         this.life = life;
     }
 
@@ -128,7 +128,7 @@ public class GameDataImpl implements GameData {
 
     @Override
     public GameData unmodifiableGameData() {
-        final int l = this.getLife();
+        final double l = this.getLife();
         final int s = this.getScore();
         final int e = this.getNumEnemiesDied();
         final Duration t = this.getTimer();

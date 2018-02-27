@@ -28,32 +28,32 @@ public abstract class AbstractEntity implements Entity {
     }
 
     @Override
-    public final Position getPosition() {
+    public Position getPosition() {
         return this.position;
     }
 
     @Override
-    public final Velocity getVelocity() {
+    public Velocity getVelocity() {
         return this.velocity;
     }
 
     @Override
-    public final Shape getShape() {
+    public Shape getShape() {
         return this.shape;
     }
 
     @Override
-    public final void setPosition(final Position position) {
+    public void setPosition(final Position position) {
         this.position = position;
     }
 
     @Override
-    public final void setVelocity(final Velocity velocity) {
+    public void setVelocity(final Velocity velocity) {
         this.velocity = velocity;
     }
 
     @Override
-    public final void setShape(final Shape shape) {
+    public void setShape(final Shape shape) {
         this.shape = shape;
     }
 

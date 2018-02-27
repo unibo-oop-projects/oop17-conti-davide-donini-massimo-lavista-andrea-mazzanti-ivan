@@ -12,7 +12,7 @@ public interface GameData {
      * 
      * @return the life of the spaceship
      */
-    int getLife();
+    double getLife();
 
     /**
      * 
@@ -55,7 +55,7 @@ public interface GameData {
      * @param life
      *            set spaceship's life
      */
-    void updateLife(int life);
+    void updateLife(double life);
 
     /**
      * 

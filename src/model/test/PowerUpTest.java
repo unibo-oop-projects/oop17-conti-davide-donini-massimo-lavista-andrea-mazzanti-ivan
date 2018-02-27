@@ -1,6 +1,5 @@
 package model.test;
 
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
@@ -18,6 +17,9 @@ import model.entities.VelocityImpl;
 import model.factories.PowerUpFactory;
 import model.factories.PowerUpFactoryImpl;
 
+/**
+ * Test for power up.
+ */
 public class PowerUpTest {
 
     /**
