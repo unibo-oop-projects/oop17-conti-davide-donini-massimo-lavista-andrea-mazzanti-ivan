@@ -69,10 +69,10 @@ public class PowerUpTest {
             Assert.fail();
         }
     }
-
+    /*
     /**
      * Test for power up type.
-     */
+     *
     @org.junit.Test
     public void testPowerUpType() {
         final PowerUpFactory factory = new PowerUpFactoryImpl();
@@ -85,4 +85,5 @@ public class PowerUpTest {
             assertTrue(Arrays.asList(PowerUpType.values()).contains(p.getType()), "Power up type valid");
         }
     }
+    */
 }
