@@ -63,13 +63,13 @@ public final class UnmodifiablePowerUp implements PowerUp {
     }
 
     @Override
-    public PowerUpType getType() {
-        return this.powerUp.getType();
+    public void updatePosition(final int time) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public void updatePosition(final int time) {
-        throw new UnsupportedOperationException();
+    public PowerUpType getType() {
+        return this.powerUp.getType();
     }
 
     @Override

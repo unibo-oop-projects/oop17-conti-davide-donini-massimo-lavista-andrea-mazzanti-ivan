@@ -49,6 +49,11 @@ public class UnmodifiableGameData implements GameData {
     public int getNumRateOfFirePowerUp() {
         return this.gameData.getNumAttackPowerUp();
     }
+    
+    @Override
+    public boolean isDefensePowerUpActive() {
+        return this.gameData.isDefensePowerUpActive();
+    }
 
     /**
      * UnomodifiableGameData doesn't support setPosition operation.
@@ -101,6 +106,22 @@ public class UnmodifiableGameData implements GameData {
      * 
      */
     public void increaseNumRateOfFirePowerUp() {
+        throw new UnsupportedOperationException();
+    }
+    
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     */
+    public void turnOnDefensePowerUp() {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * UnomodifiableGameData doesn't support setPosition operation.
+     * 
+     */
+    public void turnOffDefensePowerUp() {
         throw new UnsupportedOperationException();
     }
 
