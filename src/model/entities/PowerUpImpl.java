@@ -38,9 +38,4 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
         return new UnmodifiablePowerUp(new PowerUpImpl(t, p, v, s));
     }
 
-    @Override
-    public void updatePosition(final int time) {
-        /* Update position */
-    }
-
 }

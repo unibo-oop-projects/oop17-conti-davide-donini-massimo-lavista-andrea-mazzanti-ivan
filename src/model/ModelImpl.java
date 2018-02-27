@@ -3,8 +3,10 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import model.data.GameData;
+import model.data.GameDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Circle;
@@ -36,6 +38,12 @@ public class ModelImpl implements Model {
     private final List<Enemy> enemies = new ArrayList<>();
     private final List<Bullet> bullets = new ArrayList<>();
     private final List<PowerUp> powerUp = new ArrayList<>();
+    private final GameData gameData;
+
+    public ModelImpl() {
+        this.gameData = new GameDataImpl();
+    }
+    
 
     @Override
     public Spaceship getSpaceship() {
@@ -54,13 +62,14 @@ public class ModelImpl implements Model {
 
     @Override
     public List<PowerUp> getPowerUp() {
-        return Collections.unmodifiableList(this.powerUp);
+        return Collections.unmodifiableList(this.powerUp.stream()
+                .map(PowerUp::unmodifiablePowerUp)
+                .collect(Collectors.toList()));
     }
 
     @Override
     public GameData getGameData() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameData.unmodifiableGameData();
     }
 
     @Override

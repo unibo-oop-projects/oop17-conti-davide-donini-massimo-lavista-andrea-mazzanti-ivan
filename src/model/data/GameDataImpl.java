@@ -14,6 +14,7 @@ public class GameDataImpl implements GameData {
     private Duration timer;
     private int numAttack;
     private int numRateOfFire;
+    private boolean defensePowerUp;
 
     /**
      * 
@@ -33,20 +34,21 @@ public class GameDataImpl implements GameData {
      *            to set
      */
     public GameDataImpl(final int life, final int score, final int numEnemiesDied, final Duration timer,
-            final int numAttack, final int numRateOfFire) {
+            final int numAttack, final int numRateOfFire, final boolean defensePowerUp) {
         this.life = life;
         this.score = score;
         this.numEnemiesDied = numEnemiesDied;
         this.timer = timer;
         this.numAttack = numAttack;
         this.numRateOfFire = numRateOfFire;
+        this.defensePowerUp = defensePowerUp;
     }
 
     /**
      * Constructor used to initialize data when new game start.
      */
     public GameDataImpl() {
-        this(0, 0, 0, Duration.ZERO, 0, 0);
+        this(0, 0, 0, Duration.ZERO, 0, 0, false);
     }
 
     @Override
@@ -80,6 +82,11 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
+    public boolean isDefensePowerUpActive() {
+        return this.defensePowerUp;
+    }
+
+    @Override
     public void updateLife(final int life) {
         this.life = life;
     }
@@ -110,14 +117,25 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
+    public void turnOnDefensePowerUp() {
+        this.defensePowerUp = true;
+    }
+
+    @Override
+    public void turnOffDefensePowerUp() {
+        this.defensePowerUp = false;
+    }
+
+    @Override
     public GameData unmodifiableGameData() {
         final int l = this.getLife();
         final int s = this.getScore();
         final int e = this.getNumEnemiesDied();
         final Duration t = this.getTimer();
         final int a = this.getNumAttackPowerUp();
-        final int r  = this.getNumRateOfFirePowerUp();
-        return new UnmodifiableGameData(new GameDataImpl(l, s, e, t, a, r));
+        final int r = this.getNumRateOfFirePowerUp();
+        final boolean d = this.isDefensePowerUpActive();
+        return new UnmodifiableGameData(new GameDataImpl(l, s, e, t, a, r, d));
     }
 
 }

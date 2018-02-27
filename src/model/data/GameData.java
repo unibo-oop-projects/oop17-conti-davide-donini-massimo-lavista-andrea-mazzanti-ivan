@@ -46,6 +46,12 @@ public interface GameData {
 
     /**
      * 
+     * @return true if spaceship has got defense power up
+     */
+    boolean isDefensePowerUpActive();
+
+    /**
+     * 
      * @param life
      *            set spaceship's life
      */
@@ -82,10 +88,20 @@ public interface GameData {
     void increaseNumRateOfFirePowerUp();
 
     /**
+     * Defense power up is active.
+     */
+    void turnOnDefensePowerUp();
+
+    /**
+     * Defense power up isn't active.
+     */
+    void turnOffDefensePowerUp();
+
+    /**
      * 
-     * @return an unmodifiable view of this game data. Attempts to modify
-     *         the returned power up result in an UnsupportedOperationException.
-     * @throws CloneNotSupportedException 
+     * @return an unmodifiable view of this game data. Attempts to modify the
+     *         returned power up result in an UnsupportedOperationException.
+     * @throws CloneNotSupportedException
      */
     GameData unmodifiableGameData();
 
