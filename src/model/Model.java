@@ -49,14 +49,6 @@ public interface Model {
     void init();
 
     /**
-     * Process the input.
-     * 
-     * @param inputs
-     *            a list of input given by the users
-     */
-    void processInput(List<Input> inputs);
-
-    /**
      * Update the state of the application.
      * 
      * @param timeElapsed

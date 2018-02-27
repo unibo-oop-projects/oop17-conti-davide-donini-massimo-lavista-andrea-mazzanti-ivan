@@ -66,14 +66,9 @@ public class ModelImpl implements Model {
     @Override
     public void init() {
         // TODO Auto-generated method stub
-        
-    }
-
-    @Override
-    public void processInput(List<Input> inputs) {
-        // TODO Auto-generated method stub
 
     }
+
 
     @Override
     public void update(final int timeElapsed) {
