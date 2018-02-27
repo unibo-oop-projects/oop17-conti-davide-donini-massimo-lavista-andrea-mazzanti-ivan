@@ -31,19 +31,23 @@ public class ModelImpl implements Model {
     private static final double MAX_LIFE_SPACESHIP = 3.0;
     private static final double DAMAGE_COLLISION_DAMAGE_SPACESHIP = 100.0;
 
-    private final Spaceship spaship = new SpaceshipImpl(new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, 
-            INIT_POSITION_AXIS_Y_SPACESHIP), new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, 
-                    INIT_VELOCITY_AXIS_Y_SPACESHIP), new Circle(RADIUS_SPACESHIP_SHAPE), INIT_LIFE_SPACESHIP, 
-            MAX_LIFE_SPACESHIP, DAMAGE_COLLISION_DAMAGE_SPACESHIP);
-    private final List<Enemy> enemies = new ArrayList<>();
-    private final List<Bullet> bullets = new ArrayList<>();
-    private final List<PowerUp> powerUp = new ArrayList<>();
+    private final Spaceship spaship;
+    private final List<Enemy> enemies;
+    private final List<Bullet> bullets;
+    private final List<PowerUp> powerUp;
     private final GameData gameData;
 
     public ModelImpl() {
+        this.spaship = new SpaceshipImpl(new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, 
+                INIT_POSITION_AXIS_Y_SPACESHIP), new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, 
+                INIT_VELOCITY_AXIS_Y_SPACESHIP), new Circle(RADIUS_SPACESHIP_SHAPE), INIT_LIFE_SPACESHIP, 
+                MAX_LIFE_SPACESHIP, DAMAGE_COLLISION_DAMAGE_SPACESHIP);
+        this.enemies = new ArrayList<>();
+        this.bullets = new ArrayList<>();
+        this.powerUp = new ArrayList<>();
         this.gameData = new GameDataImpl();
     }
-    
+
 
     @Override
     public Spaceship getSpaceship() {
