@@ -3,7 +3,7 @@ package controller.input;
 /**
  * This command allow at the spaceship of moves to the left.
  */
-public class MoveLeft extends AbstractCommand {
+public class MoveLeft extends AbstractMovementCommand {
 
     private static final double VELOCITY_AXIS_X_SPACESHIP = -2.0;
     private static final double VELOCITY_AXIS_Y_SPACESHIP = 0.0;

@@ -3,7 +3,7 @@ package controller.input;
 /**
  * This command allow at the spaceship of moves upwards.
  */
-public class MoveUp extends AbstractCommand {
+public class MoveUp extends AbstractMovementCommand {
 
     private static final double VELOCITY_AXIS_X_SPACESHIP = 0.0;
     private static final double VELOCITY_AXIS_Y_SPACESHIP = 2.0;

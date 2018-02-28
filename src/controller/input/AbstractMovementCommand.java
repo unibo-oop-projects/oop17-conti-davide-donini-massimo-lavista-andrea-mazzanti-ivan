@@ -7,7 +7,7 @@ import model.entities.VelocityImpl;
 /**
  * This class factories the common method between the commands.
  */
-public abstract class AbstractCommand implements Command {
+public abstract class AbstractMovementCommand implements Command {
 
     @Override
     public void execute(final Model model) {
