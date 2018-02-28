@@ -10,7 +10,7 @@
       <Label text="SETTINGS" BorderPane.alignment="CENTER" />
    </top>
    <bottom>
-      <Button mnemonicParsing="false" onAction="#backtoMenu" text="Back to Menu" BorderPane.alignment="CENTER">
+      <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="25.0" />
          </BorderPane.margin>

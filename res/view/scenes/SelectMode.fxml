@@ -10,18 +10,26 @@
       <Label text="GAME MODE SELECTION" BorderPane.alignment="CENTER" />
    </top>
    <bottom>
-      <Button mnemonicParsing="false" onAction="#backtoMenu" text="Back to Menu" BorderPane.alignment="CENTER">
+      <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="25.0" />
          </BorderPane.margin>
       </Button>
    </bottom>
    <center>
-      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="346.0" layoutY="170.0" mnemonicParsing="false" onAction="#storyMode" prefHeight="25.0" prefWidth="107.0" text="STORY MODE" />
-            <Button layoutX="346.0" layoutY="254.0" mnemonicParsing="false" onAction="#survivalMode" text="SURVIVAL MODE" />
+            <Button mnemonicParsing="false" onAction="#storyMode" text="STORY MODE">
+               <VBox.margin>
+                  <Insets left="300.0" top="125.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#survivalMode" text="SURVIVAL MODE">
+               <VBox.margin>
+                  <Insets left="300.0" top="75.0" />
+               </VBox.margin>
+            </Button>
          </children>
-      </Pane>
+      </VBox>
    </center>
 </BorderPane>

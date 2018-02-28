@@ -1,6 +1,5 @@
 package view.controller;
 
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,11 +28,10 @@ public class GameSceneControllerImpl implements GameSceneController {
     @Override
     public void initialize() {
 
-        this.gridtable.getChildren().stream().forEach(node -> {
-            if (node instanceof Label && node.getId() != null) {
-                this.labelmap.put(node.getId(), (Label) node);
-            }
-        });
+        this.gridtable.getChildren().stream()
+        .filter(node -> node instanceof Label)
+        .filter(node -> node.getId() != null)
+        .forEach(node -> this.labelmap.put(node.getId(), (Label) node));
 
         new ViewRenderImpl(canvas, labelmap);
     }

@@ -12,14 +12,14 @@
             <Label text="MANUAL" BorderPane.alignment="CENTER" />
          </top>
          <bottom>
-            <Button mnemonicParsing="false" text="Back to Menu" BorderPane.alignment="CENTER" onAction="#backtoMenu">
+            <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets bottom="25.0" />
                </BorderPane.margin>
             </Button>
          </bottom>
          <center>
-            <TextArea prefHeight="200.0" prefWidth="200.0" text="Use WASD to move your Spaceship and press SPACE BAR to shoot!&#10;Press Esc to pause the game.&#10;&#10;Kill all the enemies to win!!!" BorderPane.alignment="CENTER" />
+            <TextArea editable="false" prefHeight="533.0" prefWidth="800.0" text="&#10;&#10;&#10;&#10;&#10;&#10;Use WASD to move your Spaceship and press SPACE BAR to shoot!&#10;&#10;&#10;Press Esc to pause the game.&#10;&#10;&#10;Kill all the enemies to win!!!" BorderPane.alignment="CENTER" />
          </center>
       </BorderPane>
    </center>

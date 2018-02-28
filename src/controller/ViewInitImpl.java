@@ -24,7 +24,10 @@ public class ViewInitImpl extends Application implements ViewInit {
 
         stage.setTitle("MAGNUM CHAOS");
         stage.setResizable(false);
+
         stage.setScene(scene);
+        stage.getScene().getStylesheets().add("/view/style/style.css");
+
         stage.show();
     }
 
