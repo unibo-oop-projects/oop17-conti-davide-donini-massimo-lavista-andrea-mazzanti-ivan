@@ -87,9 +87,6 @@ public class ModelImpl implements Model {
     public void update(final int timeElapsed) {
         this.powerUp.forEach(p -> p.updatePosition(timeElapsed));
         this.spaship.updatePosition(timeElapsed);
-        if (this.spaship.canShoot()) {
-            this.bullets.addAll(this.spaship.shoot());
-        }
         this.enemies.forEach(e -> {
             e.updatePosition(timeElapsed);
             if (e instanceof ActiveEnemy) {
