@@ -12,7 +12,7 @@ import java.util.List;
  * Implements the necessaries methods for rendering.
  *
  */
-public class RenderImpl implements Render {
+public class ViewRenderImpl implements ViewRender {
     private final Canvas canvas;
     private final List<Label> labels;
     private final GraphicsContext gamecanvas;
@@ -24,7 +24,7 @@ public class RenderImpl implements Render {
      * @param labels
      *            the labels that display the game data.
      */
-    public RenderImpl(final Canvas canvas, final List<Label> labels) {
+    public ViewRenderImpl(final Canvas canvas, final List<Label> labels) {
         this.canvas = canvas;
         this.labels = labels;
         this.gamecanvas = this.canvas.getGraphicsContext2D();

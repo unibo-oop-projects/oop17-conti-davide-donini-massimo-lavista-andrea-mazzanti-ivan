@@ -7,7 +7,7 @@ import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
-import view.render.RenderImpl;
+import view.render.ViewRenderImpl;
 
 /**
  * 
@@ -41,7 +41,7 @@ public class GameSceneControllerImpl implements GameSceneController {
         labels.addAll(Arrays.asList(this.lifelabel, this.damagelabel, this.ratelabel, this.shieldlabel, this.killslabel,
                 this.scorelabel, this.timelabel));
 
-        new RenderImpl(canvas, labels);
+        new ViewRenderImpl(canvas, labels);
     }
 
     @Override
