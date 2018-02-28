@@ -27,6 +27,9 @@ public class KamikazeEnemy extends EnemyDecorator {
      */
     public KamikazeEnemy(final Enemy enemy, final Spaceship spaceship) {
         super(enemy);
+        if (enemy instanceof StopEnemy) {
+            throw new UnsupportedOperationException();
+        }
         this.kamikazed = false;
         this.stopped = false;
         this.spaceship = spaceship;

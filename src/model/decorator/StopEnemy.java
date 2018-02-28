@@ -20,6 +20,9 @@ public class StopEnemy extends EnemyDecorator {
      */
     public StopEnemy(final Enemy enemy, final int timeBeforeStop) {
         super(enemy);
+        if (enemy instanceof KamikazeEnemy) {
+            throw new UnsupportedOperationException();
+        }
         this.timeBeforeStop = timeBeforeStop;
     }
 
