@@ -1,0 +1,21 @@
+package controller.input;
+
+/**
+ * This command allow at the spaceship of moves to the left.
+ */
+public class MoveLeft extends AbstractCommand {
+
+    private static final double VELOCITY_AXIS_X_SPACESHIP = -2.0;
+    private static final double VELOCITY_AXIS_Y_SPACESHIP = 0.0;
+
+    @Override
+    public double getVelocityAxisX() {
+        return VELOCITY_AXIS_X_SPACESHIP;
+    }
+
+    @Override
+    public double getVelocityAxisY() {
+        return VELOCITY_AXIS_Y_SPACESHIP;
+    }
+
+}
