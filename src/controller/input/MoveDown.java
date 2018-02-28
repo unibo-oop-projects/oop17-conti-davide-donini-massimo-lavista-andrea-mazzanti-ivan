@@ -5,17 +5,17 @@ package controller.input;
  */
 public class MoveDown extends AbstractMovementCommand {
 
-    private static final double VELOCITY_AXIS_X_SPACESHIP = 0.0;
-    private static final double VELOCITY_AXIS_Y_SPACESHIP = -2.0;
+    private static final double VELOCITY_AXIS_X = 0.0;
+    private static final double VELOCITY_AXIS_Y = -2.0;
 
     @Override
     protected double getVelocityAxisX() {
-        return VELOCITY_AXIS_X_SPACESHIP;
+        return VELOCITY_AXIS_X;
     }
 
     @Override
     protected double getVelocityAxisY() {
-        return VELOCITY_AXIS_Y_SPACESHIP;
+        return VELOCITY_AXIS_Y;
     }
 
 }
