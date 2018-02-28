@@ -56,12 +56,12 @@ public class ModelImpl implements Model {
 
     @Override
     public List<Enemy> getEnemies() {
-        return Collections.unmodifiableList(this.enemies);
+        return this.enemies;
     }
 
     @Override
     public List<Bullet> getBullets() {
-        return Collections.unmodifiableList(this.bullets);
+        return this.bullets;
     }
 
     @Override
