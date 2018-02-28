@@ -21,11 +21,11 @@ public abstract class AbstractCommand implements Command {
     /**
      * @return the velocity on the axis x.
      */
-    public abstract double getVelocityAxisX();
+    protected abstract double getVelocityAxisX();
 
     /**
      * @return the velocity on the axis y.
      */
-    public abstract double getVelocityAxisY();
+    protected abstract double getVelocityAxisY();
 
 }

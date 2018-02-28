@@ -9,12 +9,12 @@ public class MoveRight extends AbstractCommand {
     private static final double VELOCITY_AXIS_Y_SPACESHIP = 0.0;
 
     @Override
-    public double getVelocityAxisX() {
+    protected double getVelocityAxisX() {
         return VELOCITY_AXIS_X_SPACESHIP;
     }
 
     @Override
-    public double getVelocityAxisY() {
+    protected double getVelocityAxisY() {
         return VELOCITY_AXIS_Y_SPACESHIP;
     }
 
