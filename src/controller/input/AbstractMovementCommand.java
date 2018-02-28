@@ -5,7 +5,7 @@ import model.entities.Spaceship;
 import model.entities.VelocityImpl;
 
 /**
- * This class factories the common method between the commands.
+ * This class factories the common method between the movement commands.
  */
 public abstract class AbstractMovementCommand implements Command {
 
