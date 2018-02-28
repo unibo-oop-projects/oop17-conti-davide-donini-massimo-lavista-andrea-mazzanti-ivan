@@ -6,6 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 
@@ -14,7 +15,7 @@ import java.util.List;
  */
 public class ViewRenderImpl implements ViewRender {
     private final Canvas canvas;
-    private final List<Label> labels;
+    private final Map<String, Label> labels;
     private final GraphicsContext gamecanvas;
 
     /**
@@ -24,7 +25,7 @@ public class ViewRenderImpl implements ViewRender {
      * @param labels
      *            the labels that display the game data.
      */
-    public ViewRenderImpl(final Canvas canvas, final List<Label> labels) {
+    public ViewRenderImpl(final Canvas canvas, final Map<String, Label> labels) {
         this.canvas = canvas;
         this.labels = labels;
         this.gamecanvas = this.canvas.getGraphicsContext2D();
@@ -32,8 +33,8 @@ public class ViewRenderImpl implements ViewRender {
 
     @Override
     public void render() {
-        //TODO: draw example...remove it.
-        Platform.runLater(() -> {    
+        // TODO: draw example...remove it.
+        Platform.runLater(() -> {
             this.gamecanvas.fillOval(70, 80, 25, 25);
         });
     }

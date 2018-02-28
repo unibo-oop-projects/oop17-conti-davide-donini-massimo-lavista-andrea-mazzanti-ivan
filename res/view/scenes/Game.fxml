@@ -18,7 +18,7 @@
          </children></AnchorPane>
     <AnchorPane maxHeight="600.0" maxWidth="200.0" minHeight="600.0" minWidth="200.0" prefHeight="600.0" prefWidth="200.0">
          <children>
-            <GridPane layoutY="60.0" prefHeight="540.0" prefWidth="200.0">
+            <GridPane layoutY="60.0" prefHeight="540.0" prefWidth="200.0" fx:id="gridtable">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
