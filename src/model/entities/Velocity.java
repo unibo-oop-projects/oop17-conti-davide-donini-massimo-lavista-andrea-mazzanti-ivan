@@ -25,16 +25,16 @@ public interface Velocity {
     Velocity mul(double fact);
 
     /**
-     * Getter position axis x.
+     * Getter velocity axis x.
      *
-     * @return the position axis x.
+     * @return the velocity axis x.
      */
     double getX();
 
     /**
-     * Getter position axis y.
+     * Getter velocity axis y.
      *
-     * @return the position axis y.
+     * @return the velocity axis y.
      */
     double getY();
 
