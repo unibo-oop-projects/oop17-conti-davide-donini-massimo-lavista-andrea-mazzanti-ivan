@@ -21,37 +21,37 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public int getLife() {
+    public final double getLife() {
         return this.gameData.getLife();
     }
 
     @Override
-    public int getScore() {
+    public final int getScore() {
         return this.gameData.getScore();
     }
 
     @Override
-    public int getNumEnemiesDied() {
+    public final int getNumEnemiesDied() {
         return this.gameData.getNumEnemiesDied();
     }
 
     @Override
-    public Duration getTimer() {
+    public final Duration getTimer() {
         return this.gameData.getTimer();
     }
 
     @Override
-    public int getNumAttackPowerUp() {
+    public final int getNumAttackPowerUp() {
         return this.gameData.getNumAttackPowerUp();
     }
 
     @Override
-    public int getNumRateOfFirePowerUp() {
+    public final int getNumRateOfFirePowerUp() {
         return this.gameData.getNumAttackPowerUp();
     }
-    
+
     @Override
-    public boolean isDefensePowerUpActive() {
+    public final boolean isDefensePowerUpActive() {
         return this.gameData.isDefensePowerUpActive();
     }
 
@@ -61,7 +61,7 @@ public class UnmodifiableGameData implements GameData {
      * @param life
      *            ignored
      */
-    public void updateLife(final int life) {
+    public void updateLife(final double life) {
         throw new UnsupportedOperationException();
     }
 
@@ -108,7 +108,7 @@ public class UnmodifiableGameData implements GameData {
     public void increaseNumRateOfFirePowerUp() {
         throw new UnsupportedOperationException();
     }
-    
+
     /**
      * UnomodifiableGameData doesn't support setPosition operation.
      * 
@@ -126,7 +126,7 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public GameData unmodifiableGameData() {
+    public final GameData unmodifiableGameData() {
         return this;
     }
 

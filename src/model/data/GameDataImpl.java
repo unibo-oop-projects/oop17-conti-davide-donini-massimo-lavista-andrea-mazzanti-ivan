@@ -32,6 +32,8 @@ public class GameDataImpl implements GameData {
      *            to set
      * @param numRateOfFire
      *            to set
+     * @param defensePowerUp
+     *            to set
      */
     public GameDataImpl(final double life, final int score, final int numEnemiesDied, final Duration timer,
             final int numAttack, final int numRateOfFire, final boolean defensePowerUp) {
@@ -52,82 +54,82 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public double getLife() {
+    public final double getLife() {
         return this.life;
     }
 
     @Override
-    public int getScore() {
+    public final int getScore() {
         return this.score;
     }
 
     @Override
-    public int getNumEnemiesDied() {
+    public final int getNumEnemiesDied() {
         return this.numEnemiesDied;
     }
 
     @Override
-    public Duration getTimer() {
+    public final Duration getTimer() {
         return this.timer;
     }
 
     @Override
-    public int getNumAttackPowerUp() {
+    public final int getNumAttackPowerUp() {
         return this.numAttack;
     }
 
     @Override
-    public int getNumRateOfFirePowerUp() {
+    public final int getNumRateOfFirePowerUp() {
         return this.numRateOfFire;
     }
 
     @Override
-    public boolean isDefensePowerUpActive() {
+    public final boolean isDefensePowerUpActive() {
         return this.defensePowerUp;
     }
 
     @Override
-    public void updateLife(final double life) {
+    public final void updateLife(final double life) {
         this.life = life;
     }
 
     @Override
-    public void addScore(final int score) {
+    public final void addScore(final int score) {
         this.score += score;
     }
 
     @Override
-    public void increaseNumEnemiesDead() {
+    public final void increaseNumEnemiesDead() {
         this.numEnemiesDied++;
     }
 
     @Override
-    public void addTime(final Temporal time) {
+    public final void addTime(final Temporal time) {
         this.timer.addTo(time);
     }
 
     @Override
-    public void increaseNumAttackPowerUp() {
+    public final void increaseNumAttackPowerUp() {
         this.numAttack++;
     }
 
     @Override
-    public void increaseNumRateOfFirePowerUp() {
+    public final void increaseNumRateOfFirePowerUp() {
         this.numRateOfFire++;
     }
 
     @Override
-    public void turnOnDefensePowerUp() {
+    public final void turnOnDefensePowerUp() {
         this.defensePowerUp = true;
     }
 
     @Override
-    public void turnOffDefensePowerUp() {
+    public final void turnOffDefensePowerUp() {
         this.defensePowerUp = false;
     }
 
     @Override
-    public GameData unmodifiableGameData() {
+    public final GameData unmodifiableGameData() {
         final double l = this.getLife();
         final int s = this.getScore();
         final int e = this.getNumEnemiesDied();
