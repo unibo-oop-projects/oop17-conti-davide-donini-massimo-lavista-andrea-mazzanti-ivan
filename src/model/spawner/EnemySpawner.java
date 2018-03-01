@@ -1,8 +1,13 @@
 package model.spawner;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
+import model.entities.Circle;
 import model.entities.Enemy;
+import model.entities.PositionImpl;
+import model.entities.VelocityImpl;
 import model.factories.EnemyFactory;
 import model.factories.EnemyFactoryImpl;
 
@@ -53,14 +58,35 @@ public class EnemySpawner implements Spawner {
     }
 
     @Override
-    public Collection<Enemy> spawn() {
-        this.timeElapsed = 0;
-        return null;
+    public int getEnemySpawned() {
+        return this.enemySpawned;
     }
 
     @Override
-    public int getEnemySpawned() {
-        return this.enemySpawned;
+    public Collection<Enemy> spawn() {
+        this.timeElapsed = 0;
+        final List<Enemy> enemies = new ArrayList<>();
+        int i = 1;
+
+        if (this.getEnemySpawned() < 1) {
+            enemies.add(enemyFactory.createBasicPassive(new PositionImpl(gameWidth / 2, gameHeight), new VelocityImpl(0, -1), 
+                    new Circle(2), 26, 26, 1));
+            this.enemySpawned++;
+            this.setSpawnDelay(2000);
+        } else if (this.getEnemySpawned() < 4) {
+            enemies.add(enemyFactory.createBasicPassive(new PositionImpl(gameWidth / i, gameHeight), new VelocityImpl(-2.5 + i, -1), 
+                    new Circle(2), 26, 26, 1));
+            this.enemySpawned++;
+            i++;
+            if (i == 3) {
+                this.setSpawnDelay(2000);
+            } else {
+                this.setSpawnDelay(200);
+            }
+        }
+
+
+        return enemies;
     }
 
 }
