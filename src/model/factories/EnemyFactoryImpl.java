@@ -5,6 +5,7 @@ import model.decorator.StarShootEnemy;
 import model.decorator.StopEnemy;
 import model.decorator.X3ShootEnemy;
 import model.entities.ActiveEnemy;
+import model.entities.ActiveEnemyImpl;
 import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
@@ -27,7 +28,7 @@ public class EnemyFactoryImpl implements EnemyFactory {
 
     @Override
     public ActiveEnemy createBasicActive(final Position position, final Velocity velocity, final Shape shape, final int life, final int maxLife, final int collisionDamage, final int fireRate) {
-        return new ActiveEnemy(position, velocity, shape, life, maxLife, collisionDamage, fireRate);
+        return new ActiveEnemyImpl(position, velocity, shape, life, maxLife, collisionDamage, fireRate);
     }
 
     @Override

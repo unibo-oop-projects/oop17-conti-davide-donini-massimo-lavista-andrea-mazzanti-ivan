@@ -7,7 +7,6 @@ import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.Position;
 import model.entities.Shape;
-import model.entities.Shooter;
 import model.entities.Velocity;
 
 /**
@@ -16,7 +15,7 @@ import model.entities.Velocity;
  *
  */
 
-public abstract class EnemyDecorator implements Enemy, Shooter {
+public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
 
 
     /**

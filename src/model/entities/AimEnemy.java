@@ -5,7 +5,7 @@ package model.entities;
  * An enemy that shoot towards the spaceship.
  *
  */
-public class AimEnemy extends ActiveEnemy {
+public class AimEnemy extends ActiveEnemyImpl {
 
     private final Spaceship spaceship;
 
