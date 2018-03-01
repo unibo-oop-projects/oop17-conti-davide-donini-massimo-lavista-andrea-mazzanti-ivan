@@ -122,4 +122,12 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return false;
     }
 
+    @Override
+    public Velocity getBulletVelocity() {
+        if (this.enemy instanceof ActiveEnemy) {
+            return ((ActiveEnemy) this.enemy).getBulletVelocity();
+        }
+        throw new UnsupportedOperationException();
+    }
+
 }

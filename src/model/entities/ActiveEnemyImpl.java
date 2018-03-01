@@ -73,10 +73,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
         }
     }
 
-    /**
-     * 
-     * @return the bullet's velocity.
-     */
+    @Override
     public Velocity getBulletVelocity() {
         return new VelocityImpl(super.getVelocity().getX() / 2, -1);
     }

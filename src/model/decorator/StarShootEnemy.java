@@ -22,7 +22,7 @@ import model.entities.VelocityImpl;
 public class StarShootEnemy extends EnemyDecorator {
 
     private static final int SHOOTS_NUMBER = 16;
-    private final ActiveEnemyImpl enemy;
+    private final ActiveEnemy enemy;
     /**
      * 
      * @param enemy 
@@ -32,7 +32,7 @@ public class StarShootEnemy extends EnemyDecorator {
         super(enemy);
 
         if (enemy instanceof ActiveEnemy && !(enemy instanceof X3ShootEnemy)) {
-            this.enemy = (ActiveEnemyImpl) enemy;
+            this.enemy = (ActiveEnemy) enemy;
         } else {
             throw new UnsupportedOperationException();
         }
@@ -48,7 +48,7 @@ public class StarShootEnemy extends EnemyDecorator {
         final double speed = Math.sqrt(((this.enemy.getBulletVelocity().getX()) * (this.enemy.getBulletVelocity().getX()))
                 + ((this.enemy.getBulletVelocity().getY()) * (this.enemy.getBulletVelocity().getY())));
 
-        List<Bullet> bullets = new ArrayList<>();
+        final List<Bullet> bullets = new ArrayList<>();
 
         for (int i = 0; i < SHOOTS_NUMBER; i++) {
             bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 

@@ -23,7 +23,7 @@ import model.entities.VelocityImpl;
 public class X3ShootEnemy extends EnemyDecorator {
 
     private static final int DEGREE_DISTANCE = 20;
-    private final ActiveEnemyImpl enemy;
+    private final ActiveEnemy enemy;
 
     /**
      * 
@@ -34,7 +34,7 @@ public class X3ShootEnemy extends EnemyDecorator {
         super(enemy);
 
         if (enemy instanceof ActiveEnemy && !(enemy instanceof StarShootEnemy)) {
-            this.enemy = ((ActiveEnemyImpl) enemy);
+            this.enemy = ((ActiveEnemy) enemy);
         }
         throw new UnsupportedOperationException();
     }
