@@ -41,6 +41,10 @@ Button {
 }
 Button:hover {
 	-fx-text-fill: #FF0000;
+	-fx-border-color: #FF0000;
+	-fx-border-radius: 20;
+	-fx-border-width: 3;
+	-fx-rotate: 10;
 }
 Label {
 	-fx-text-fill: #FFFFFF;
