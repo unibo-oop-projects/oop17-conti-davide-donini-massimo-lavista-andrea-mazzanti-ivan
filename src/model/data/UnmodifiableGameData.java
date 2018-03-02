@@ -1,8 +1,5 @@
 package model.data;
 
-import java.time.Duration;
-import java.time.temporal.Temporal;
-
 /**
  * This class is a wrapper of a game data. The power up can be read, but not
  * modified.
@@ -31,12 +28,12 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final int getNumEnemiesDied() {
-        return this.gameData.getNumEnemiesDied();
+    public final int getNumDeadEemies() {
+        return this.gameData.getNumDeadEemies();
     }
 
     @Override
-    public final Duration getTimer() {
+    public final String getTimer() {
         return this.gameData.getTimer();
     }
 
@@ -61,7 +58,7 @@ public class UnmodifiableGameData implements GameData {
      * @param life
      *            ignored
      */
-    public void updateLife(final double life) {
+    public void setLife(final double life) {
         throw new UnsupportedOperationException();
     }
 
@@ -79,7 +76,7 @@ public class UnmodifiableGameData implements GameData {
      * UnomodifiableGameData doesn't support setPosition operation.
      * 
      */
-    public void increaseNumEnemiesDead() {
+    public void increaseNumDeadEemies() {
         throw new UnsupportedOperationException();
     }
 
@@ -89,7 +86,7 @@ public class UnmodifiableGameData implements GameData {
      * @param timer
      *            ignored
      */
-    public void addTime(final Temporal timer) {
+    public void addTime(final int timer) {
         throw new UnsupportedOperationException();
     }
 

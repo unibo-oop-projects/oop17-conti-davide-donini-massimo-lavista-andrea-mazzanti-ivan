@@ -1,8 +1,5 @@
 package model.data;
 
-import java.time.Duration;
-import java.time.temporal.Temporal;
-
 /**
  * Represent the information of the current game.
  */
@@ -24,13 +21,13 @@ public interface GameData {
      * 
      * @return the number of enemies died
      */
-    int getNumEnemiesDied();
+    int getNumDeadEemies();
 
     /**
      * 
      * @return the time elapsed from the start
      */
-    Duration getTimer();
+    String getTimer();
 
     /**
      * 
@@ -55,7 +52,7 @@ public interface GameData {
      * @param life
      *            set spaceship's life
      */
-    void updateLife(double life);
+    void setLife(double life);
 
     /**
      * 
@@ -67,14 +64,14 @@ public interface GameData {
     /**
      * Increase 1 to the number of enemies dead.
      */
-    void increaseNumEnemiesDead();
+    void increaseNumDeadEemies();
 
     /**
      * 
-     * @param timer
-     *            update the timer of the game
+     * @param time
+     *            add time (in ms)
      */
-    void addTime(Temporal timer);
+    void addTime(int time);
 
     /**
      * Increase 1 to the number of attack power up taken.

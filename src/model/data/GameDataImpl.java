@@ -1,17 +1,17 @@
 package model.data;
 
-import java.time.Duration;
-import java.time.temporal.Temporal;
-
 /**
  * Class that represents the game data.
  */
 public class GameDataImpl implements GameData {
 
+    private static final int MILLISECONDS_IN_SECOND = 1000;
+    private static final int SECOND_IN_MINUTE = 60;
+
     private double life;
     private int score;
     private int numEnemiesDied;
-    private Duration timer;
+    private int timer;
     private int numAttack;
     private int numRateOfFire;
     private boolean defensePowerUp;
@@ -35,7 +35,7 @@ public class GameDataImpl implements GameData {
      * @param defensePowerUp
      *            to set
      */
-    public GameDataImpl(final double life, final int score, final int numEnemiesDied, final Duration timer,
+    public GameDataImpl(final double life, final int score, final int numEnemiesDied, final int timer,
             final int numAttack, final int numRateOfFire, final boolean defensePowerUp) {
         this.life = life;
         this.score = score;
@@ -50,7 +50,7 @@ public class GameDataImpl implements GameData {
      * Constructor used to initialize data when new game start.
      */
     public GameDataImpl() {
-        this(0, 0, 0, Duration.ZERO, 0, 0, false);
+        this(0, 0, 0, 0, 0, 0, false);
     }
 
     @Override
@@ -64,13 +64,16 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final int getNumEnemiesDied() {
+    public final int getNumDeadEemies() {
         return this.numEnemiesDied;
     }
 
     @Override
-    public final Duration getTimer() {
-        return this.timer;
+    public final String getTimer() {
+        final int m = timer / (MILLISECONDS_IN_SECOND * SECOND_IN_MINUTE);
+        final int s = (timer / MILLISECONDS_IN_SECOND) % SECOND_IN_MINUTE;
+        final int ms = timer % MILLISECONDS_IN_SECOND;
+        return String.format("%02d", m) + ":" + String.format("%02d", s) + ":" + String.format("%03d", ms);
     }
 
     @Override
@@ -89,7 +92,7 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final void updateLife(final double life) {
+    public final void setLife(final double life) {
         this.life = life;
     }
 
@@ -99,13 +102,13 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final void increaseNumEnemiesDead() {
+    public final void increaseNumDeadEemies() {
         this.numEnemiesDied++;
     }
 
     @Override
-    public final void addTime(final Temporal time) {
-        this.timer.addTo(time);
+    public final void addTime(final int time) {
+        this.timer += time;
     }
 
     @Override
@@ -130,13 +133,13 @@ public class GameDataImpl implements GameData {
 
     @Override
     public final GameData unmodifiableGameData() {
-        final double l = this.getLife();
-        final int s = this.getScore();
-        final int e = this.getNumEnemiesDied();
-        final Duration t = this.getTimer();
-        final int a = this.getNumAttackPowerUp();
-        final int r = this.getNumRateOfFirePowerUp();
-        final boolean d = this.isDefensePowerUpActive();
+        final double l = this.life;
+        final int s = this.score;
+        final int e = this.numEnemiesDied;
+        final int t = this.timer;
+        final int a = this.numAttack;
+        final int r = this.numRateOfFire;
+        final boolean d = this.defensePowerUp;
         return new UnmodifiableGameData(new GameDataImpl(l, s, e, t, a, r, d));
     }
 
