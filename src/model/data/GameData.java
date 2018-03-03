@@ -9,7 +9,7 @@ public interface GameData {
      * 
      * @return the life of the spaceship
      */
-    double getLife();
+    double getLives();
 
     /**
      * 
@@ -25,9 +25,15 @@ public interface GameData {
 
     /**
      * 
-     * @return the time elapsed from the start
+     * @return the time (in ms) elapsed from the start
      */
-    String getTimer();
+    int getTimer();
+
+    /**
+     * 
+     * @return the number of life power up taken
+     */
+    int getNumLifePowerUp();
 
     /**
      * 
@@ -43,6 +49,12 @@ public interface GameData {
 
     /**
      * 
+     * @return the number of defense power up taken
+     */
+    int getNumDefensePowerUp();
+
+    /**
+     * 
      * @return true if spaceship has got defense power up
      */
     boolean isDefensePowerUpActive();
@@ -51,8 +63,9 @@ public interface GameData {
      * 
      * @param life
      *            set spaceship's life
+     * @param byPowerUp is true if lives changing is due to a power up
      */
-    void setLife(double life);
+    void setLife(double life, boolean byPowerUp);
 
     /**
      * 
@@ -98,7 +111,6 @@ public interface GameData {
      * 
      * @return an unmodifiable view of this game data. Attempts to modify the
      *         returned power up result in an UnsupportedOperationException.
-     * @throws CloneNotSupportedException
      */
     GameData unmodifiableGameData();
 

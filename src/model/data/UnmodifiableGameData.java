@@ -1,7 +1,7 @@
 package model.data;
 
 /**
- * This class is a wrapper of a game data. The power up can be read, but not
+ * This class is a wrapper of a game data. Game data can be read, but not
  * modified.
  */
 public class UnmodifiableGameData implements GameData {
@@ -18,8 +18,8 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final double getLife() {
-        return this.gameData.getLife();
+    public final double getLives() {
+        return this.gameData.getLives();
     }
 
     @Override
@@ -33,8 +33,13 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final String getTimer() {
+    public final int getTimer() {
         return this.gameData.getTimer();
+    }
+
+    @Override
+    public final int getNumLifePowerUp() {
+        return this.gameData.getNumLifePowerUp();
     }
 
     @Override
@@ -48,6 +53,11 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
+    public final int getNumDefensePowerUp() {
+        return this.gameData.getNumDefensePowerUp();
+    }
+
+    @Override
     public final boolean isDefensePowerUpActive() {
         return this.gameData.isDefensePowerUpActive();
     }
@@ -57,8 +67,10 @@ public class UnmodifiableGameData implements GameData {
      * 
      * @param life
      *            ignored
+     * @param byPowerUp
+     *            ignored
      */
-    public void setLife(final double life) {
+    public void setLife(final double life, final boolean byPowerUp) {
         throw new UnsupportedOperationException();
     }
 

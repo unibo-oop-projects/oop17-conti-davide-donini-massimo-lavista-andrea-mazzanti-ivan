@@ -2,6 +2,7 @@ package model.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -17,14 +18,14 @@ import model.data.GameDataImpl;
  */
 public class GameDataTest {
 
-    private final GameData gm = new GameDataImpl();
+    private final GameData gd = new GameDataImpl();
     private static final double DELTA = 0.1;
 
     private void testCounter(final Runnable inc, final Supplier<Integer> get) {
         final int length = 10;
         for (int i = 1; i <= length; i++) {
             inc.run();
-            assertEquals((long) get.get(), i);
+            assertEquals((int) get.get(), i);
         }
     }
 
@@ -33,11 +34,16 @@ public class GameDataTest {
      */
     @Test
     public final void testLife() {
-        final double firstLife = 5.0, secondLife = 3.0;
-        this.gm.setLife(firstLife);
-        assertEquals(this.gm.getLife(), firstLife, DELTA);
-        this.gm.setLife(secondLife);
-        assertEquals(this.gm.getLife(), secondLife, DELTA);
+        final double firstLife = 3.0, secondLife = 4.0, thirdLife = 5.0;
+        this.gd.setLife(firstLife, false);
+        assertEquals(this.gd.getLives(), firstLife, DELTA);
+        assertEquals(this.gd.getNumLifePowerUp(), 0);
+        this.gd.setLife(secondLife, true);
+        assertEquals(this.gd.getLives(), secondLife, DELTA);
+        assertEquals(this.gd.getNumLifePowerUp(), 1);
+        this.gd.setLife(thirdLife, true);
+        assertEquals(this.gd.getLives(), thirdLife, DELTA);
+        assertEquals(this.gd.getNumLifePowerUp(), 2);
     }
 
     /**
@@ -47,11 +53,11 @@ public class GameDataTest {
     public final void testScore() {
         int score = 1000;
         final int addingScore = 500;
-        this.gm.addScore(score);
-        assertEquals((long) this.gm.getScore(), score);
+        this.gd.addScore(score);
+        assertEquals(this.gd.getScore(), score);
         score += addingScore;
-        this.gm.addScore(addingScore);
-        assertEquals((long) this.gm.getScore(), score);
+        this.gd.addScore(addingScore);
+        assertEquals(this.gd.getScore(), score);
     }
 
     /**
@@ -59,7 +65,7 @@ public class GameDataTest {
      */
     @Test
     public final void testDeadEemies() {
-        testCounter(() -> this.gm.increaseNumDeadEemies(), () -> this.gm.getNumDeadEemies());
+        testCounter(() -> this.gd.increaseNumDeadEemies(), () -> this.gd.getNumDeadEemies());
     }
 
     /**
@@ -68,13 +74,13 @@ public class GameDataTest {
     @Test
     public final void testTimer() {
         final int firstTime = 2500, secondTime = 10000, thirdTime = 120000;
-        assertEquals(this.gm.getTimer(), "00:00:000");
-        this.gm.addTime(firstTime);
-        assertEquals(this.gm.getTimer(), "00:02:500");
-        this.gm.addTime(secondTime);
-        assertEquals(this.gm.getTimer(), "00:12:500");
-        this.gm.addTime(thirdTime);
-        assertEquals(this.gm.getTimer(), "02:12:500");
+        assertEquals(this.gd.getTimer(), 0);
+        this.gd.addTime(firstTime);
+        assertEquals(this.gd.getTimer(), firstTime);
+        this.gd.addTime(secondTime);
+        assertEquals(this.gd.getTimer(), firstTime + secondTime);
+        this.gd.addTime(thirdTime);
+        assertEquals(this.gd.getTimer(), firstTime + secondTime + thirdTime);
     }
 
     /**
@@ -82,18 +88,18 @@ public class GameDataTest {
      */
     @Test
     public final void testPowerUp() {
-        testCounter(() -> this.gm.increaseNumAttackPowerUp(), () -> this.gm.getNumAttackPowerUp());
-        testCounter(() -> this.gm.increaseNumRateOfFirePowerUp(), () -> this.gm.getNumRateOfFirePowerUp());
-        assertFalse(this.gm.isDefensePowerUpActive());
-        this.gm.turnOnDefensePowerUp();
-        assertTrue(this.gm.isDefensePowerUpActive());
-        this.gm.turnOnDefensePowerUp();
-        assertTrue(this.gm.isDefensePowerUpActive());
-        this.gm.turnOffDefensePowerUp();
-        assertFalse(this.gm.isDefensePowerUpActive());
+        testCounter(() -> this.gd.increaseNumAttackPowerUp(), () -> this.gd.getNumAttackPowerUp());
+        testCounter(() -> this.gd.increaseNumRateOfFirePowerUp(), () -> this.gd.getNumRateOfFirePowerUp());
+        assertFalse(this.gd.isDefensePowerUpActive());
+        this.gd.turnOnDefensePowerUp();
+        assertTrue(this.gd.isDefensePowerUpActive());
+        this.gd.turnOnDefensePowerUp();
+        assertTrue(this.gd.isDefensePowerUpActive());
+        this.gd.turnOffDefensePowerUp();
+        assertFalse(this.gd.isDefensePowerUpActive());
     }
 
-    private void testUnsupperted(final Runnable inc) {
+    private void testUnsupported(final Runnable inc) {
         try {
             inc.run();
             fail();
@@ -104,18 +110,23 @@ public class GameDataTest {
     }
 
     /**
-     * Test power ups.
+     * Test unmodifiable game data.
      */
     @Test
     public final void testUnmodifiable() {
-        final GameData ugm = this.gm.unmodifiableGameData();
-        testUnsupperted(() -> ugm.setLife(1));
-        testUnsupperted(() -> ugm.addScore(1));
-        testUnsupperted(() -> ugm.increaseNumDeadEemies());
-        testUnsupperted(() -> ugm.addTime(1));
-        testUnsupperted(() -> ugm.increaseNumAttackPowerUp());
-        testUnsupperted(() -> ugm.increaseNumRateOfFirePowerUp());
-        testUnsupperted(() -> ugm.turnOnDefensePowerUp());
-        testUnsupperted(() -> ugm.turnOffDefensePowerUp());
+        final GameData ugd = this.gd.unmodifiableGameData();
+        testUnsupported(() -> ugd.setLife(1, true));
+        testUnsupported(() -> ugd.addScore(1));
+        testUnsupported(() -> ugd.increaseNumDeadEemies());
+        testUnsupported(() -> ugd.addTime(1));
+        testUnsupported(() -> ugd.increaseNumAttackPowerUp());
+        testUnsupported(() -> ugd.increaseNumRateOfFirePowerUp());
+        testUnsupported(() -> ugd.turnOnDefensePowerUp());
+        testUnsupported(() -> ugd.turnOffDefensePowerUp());
+        /* check if ugd is a copy of gd */
+        gd.increaseNumAttackPowerUp();
+        assertNotEquals(ugd.getNumAttackPowerUp(), gd.getNumAttackPowerUp());
+        gd.turnOnDefensePowerUp();
+        assertNotEquals(ugd.isDefensePowerUpActive(), gd.isDefensePowerUpActive());
     }
 }
