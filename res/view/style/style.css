@@ -18,8 +18,10 @@
      -fx-stroke-insets: 0, 1;
 }
 Button {
+	-fx-font-size: 27;
 	-fx-background-color: transparent;
 	-fx-text-fill: white;
+	-fx-font-weight: bold;
 }
 Button:hover {
 	-fx-text-fill: red;
