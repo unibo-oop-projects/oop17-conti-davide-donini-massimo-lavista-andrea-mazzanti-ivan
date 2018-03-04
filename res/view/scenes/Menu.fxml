@@ -7,31 +7,41 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.stage.Stage?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.MenuControllerImpl">
+<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.MenuControllerImpl">
    <top>
-      <Label text="MAGNUM CHAOS" BorderPane.alignment="CENTER" />
+      <Label id="title" text="MAGNUM CHAOS" BorderPane.alignment="CENTER" />
    </top>
    <center>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
             <Button mnemonicParsing="false" onAction="#newGame" text="NEW GAME">
                <VBox.margin>
-                  <Insets left="325.0" right="50.0" top="70.0" />
+                  <Insets bottom="25.0" />
                </VBox.margin>
             </Button>
             <Button mnemonicParsing="false" onAction="#openSettings" text="SETTINGS">
                <VBox.margin>
-                  <Insets left="325.0" right="50.0" top="35.0" />
+                  <Insets bottom="25.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#openAchievements" text="ACHIEVEMENTS">
+               <VBox.margin>
+                  <Insets bottom="25.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#openHighScores" text="HIGH SCORES">
+               <VBox.margin>
+                  <Insets bottom="25.0" />
                </VBox.margin>
             </Button>
             <Button mnemonicParsing="false" onAction="#openManual" text="MANUAL">
                <VBox.margin>
-                  <Insets left="325.0" right="50.0" top="35.0" />
+                  <Insets bottom="25.0" />
                </VBox.margin>
             </Button>
             <Button mnemonicParsing="false" onAction="#quitGame" text="EXIT">
                <VBox.margin>
-                  <Insets left="325.0" right="50.0" top="35.0" />
+                  <Insets bottom="25.0" />
                </VBox.margin>
             </Button>
          </children>

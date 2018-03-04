@@ -28,6 +28,16 @@ public interface SceneFactory {
     void openSettingsScene();
 
     /**
+     * Opens the main menu achievements scene.
+     */
+    void openAchievementsScene();
+
+    /**
+     * Opens the main menu high scores scene.
+     */
+    void openHighScoresScene();
+
+    /**
      * Opens the main menu manual scene.
      */
     void openManualScene();

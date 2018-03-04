@@ -20,7 +20,18 @@ public class MenuControllerImpl implements MenuController {
     @FXML
     public void openSettings() {
         SceneFactoryImpl.getClasse().openSettingsScene();
+    }
 
+    @Override
+    @FXML
+    public void openAchievements() {
+        SceneFactoryImpl.getClasse().openAchievementsScene();
+    }
+
+    @Override
+    @FXML
+    public void openHighScores() {
+        SceneFactoryImpl.getClasse().openHighScoresScene();
     }
 
     @Override

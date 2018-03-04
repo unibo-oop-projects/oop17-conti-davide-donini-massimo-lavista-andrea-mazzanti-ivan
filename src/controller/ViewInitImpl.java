@@ -13,7 +13,7 @@ import view.utilities.Screens;
  * Implements methods to initialize the Game.
  *
  */
-public class ViewInitImpl extends Application implements ViewInit {
+public final class ViewInitImpl extends Application implements ViewInit {
 
     @Override
     public void start(final Stage stage) throws Exception {
@@ -23,10 +23,13 @@ public class ViewInitImpl extends Application implements ViewInit {
         SceneFactoryImpl.getClasse().setScene(scene);
 
         stage.setTitle("MAGNUM CHAOS");
-        stage.setResizable(false);
-
+        // stage.setResizable(false);
         stage.setScene(scene);
-        stage.getScene().getStylesheets().add("/view/style/style.css");
+
+        stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
+
+        stage.sizeToScene();
+        stage.centerOnScreen();
 
         stage.show();
     }
@@ -34,6 +37,26 @@ public class ViewInitImpl extends Application implements ViewInit {
     @Override
     public void viewLauncher() {
         launch();
+    }
+
+    private enum StylePaths {
+        DEFAULTSYLE("style.css");
+
+        private static final String STYLEPATH = "/view/style/";
+        private final String selectedStyle;
+
+        StylePaths(final String selectedStyle) {
+            this.selectedStyle = selectedStyle;
+        }
+
+        /**
+         * Provides the style sheets names.
+         * 
+         * @return the style sheets name string.
+         */
+        public String getName() {
+            return StylePaths.STYLEPATH + this.selectedStyle;
+        }
     }
 
 }

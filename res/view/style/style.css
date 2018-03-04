@@ -1,55 +1,41 @@
-#windowFrame {
-	-fx-background-color: #000000;
-	-fx-effect: dropshadow(three-pass-box, rgba(0, 0, 50, 1), 24, 0.3, 0, 0);
-	-fx-padding: 50 50 10 50;
-	-fx-border-width: 10;
-	-fx-border-color: #FF0000;
-	-fx-border-insets: 5;
-}
-#windowHeader {
-    -fx-padding: 0 0 30 0;
-	-fx-font-size: 20;
-}
-#windowFooter {
-    -fx-padding: 25 0 0 0;
-}
-#hugeTitle {
-	-fx-padding: 50 0 0 0;
-	-fx-font-size: 30;
-}
-#subTitle {
-	-fx-font-size: 16;
-}
-#sentence {
-	-fx-padding: 10 0 0 0;
-}
-#sector {
-	-fx-padding: 10 10 10 10;
-}
-#sector:hover {
-	-fx-background-color: #725C51;
+.root {
+	-fx-background-color: black;
+	-fx-font-size: 25;
 }
 
-.root {
-	-fx-background-color: #000000;
-	-fx-font-family: "Upheaval TT (BRK)";
+#title{
+	-fx-padding: 15 0 0 0;
+	-fx-text-fill: red;
+	-fx-font-size: 35;
+}
+#gamedatalabel{
+	-fx-text-fill: red;
+	-fx-font-size: 25;
+}
+#gamedatatable Line {
+    /* 1 pixel border around the left and bottom of each cell: */
+     -fx-stroke   : red, white;
+     -fx-stroke-insets: 0, 1;
 }
 Button {
 	-fx-background-color: transparent;
-	-fx-text-fill: #FFFFFF;
-	-fx-font-size: 23;
+	-fx-text-fill: white;
 }
 Button:hover {
-	-fx-text-fill: #FF0000;
-	-fx-border-color: #FF0000;
-	-fx-border-radius: 20;
-	-fx-border-width: 3;
-	-fx-rotate: 10;
+	-fx-text-fill: red;
 }
 Label {
-	-fx-text-fill: #FFFFFF;
-	-fx-font-size: 16;
+	-fx-text-fill: white;
 }
-BorderPane {
-	-fx-padding: 10;
+ComboBox {
+	-fx-font-size: 16;
+	-fx-text-fill: white;
+}
+CheckBox{
+	-fx-font-size: 16;
+	-fx-text-fill: white;
+}
+.check-box.box {
+	-fx-background-color: transparent;
+	-fx-border-color: red;
 }

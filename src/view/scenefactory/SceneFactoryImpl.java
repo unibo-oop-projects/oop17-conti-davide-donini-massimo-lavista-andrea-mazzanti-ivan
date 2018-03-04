@@ -41,6 +41,16 @@ public final class SceneFactoryImpl implements SceneFactory {
     }
 
     @Override
+    public void openAchievementsScene() {
+        new SceneManagerImpl(this.scene, Screens.ACHIEVEMENTS);
+    }
+
+    @Override
+    public void openHighScoresScene() {
+        new SceneManagerImpl(this.scene, Screens.HIGH_SCORES);
+    }
+
+    @Override
     public void openManualScene() {
         new SceneManagerImpl(this.scene, Screens.MANUAL);
     }

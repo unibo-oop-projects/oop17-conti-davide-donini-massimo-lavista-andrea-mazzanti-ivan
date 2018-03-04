@@ -18,7 +18,7 @@ public enum Screens {
     /**
      * The game mode selection scene.
      */
-    SELECTMODE("SelectMode.fxml"),
+    SELECTMODE("ModeSelection.fxml"),
     /**
      * The Main Menu scene.
      */
@@ -30,7 +30,15 @@ public enum Screens {
     /**
      * The Manual scene.
      */
-    MANUAL("Manual.fxml");
+    MANUAL("Manual.fxml"),
+    /**
+     * The Achievements scene.
+     */
+    ACHIEVEMENTS("Achievements.fxml"),
+    /**
+     * The High scores scene.
+     */
+    HIGH_SCORES("HighScores.fxml");
 
     private static final String PATH = "/view/scenes/";
     private final String sceneName;

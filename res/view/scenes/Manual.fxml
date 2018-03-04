@@ -5,22 +5,38 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.ManualController">
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.ManualController">
+   <top>
+      <Label id="title" text="MANUAL" BorderPane.alignment="CENTER" />
+   </top>
+   <bottom>
+      <GridPane BorderPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button contentDisplay="CENTER" mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         </children>
+      </GridPane>
+   </bottom>
    <center>
-      <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <top>
-            <Label text="MANUAL" BorderPane.alignment="CENTER" />
-         </top>
-         <bottom>
-            <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" BorderPane.alignment="CENTER">
-               <BorderPane.margin>
-                  <Insets bottom="25.0" />
-               </BorderPane.margin>
-            </Button>
-         </bottom>
-         <center>
-            <TextArea editable="false" prefHeight="533.0" prefWidth="800.0" text="&#10;&#10;&#10;&#10;&#10;&#10;Use WASD to move your Spaceship and press SPACE BAR to shoot!&#10;&#10;&#10;Press Esc to pause the game.&#10;&#10;&#10;Kill all the enemies to win!!!" BorderPane.alignment="CENTER" />
-         </center>
-      </BorderPane>
+      <GridPane BorderPane.alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="0.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="0.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Use WASD to move your Spaceship!&#10;Press SPACE BAR to shoot!&#10;&#10;STORY MODE: kill all the enemies to win!&#10;&#10;SURIVIVAL MODE: kill as many enemies as you can &#10;and survive as long as possible!" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+         </children>
+      </GridPane>
    </center>
 </BorderPane>
