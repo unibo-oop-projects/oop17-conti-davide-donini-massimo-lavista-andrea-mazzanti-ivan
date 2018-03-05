@@ -8,37 +8,78 @@ public class PositionImpl implements Position {
     private final double x;
     private final double y;
 
-    /** 
+    /**
      * Constructor that passes this entity's position parameters to the super-class.
-     * @param x 
-     *          This entity's position axis X
      * 
-     * @param y 
-     *          This entity's position axis Y
+     * @param x
+     *            This entity's position axis X
+     * 
+     * @param y
+     *            This entity's position axis Y
      */
     public PositionImpl(final double x, final double y) {
         this.x = x;
         this.y = y;
     }
 
+    /**
+     * 
+     * @param position
+     *            to clone
+     */
+    public PositionImpl(final Position position) {
+        this.x = position.getX();
+        this.y = position.getY();
+    }
+
     @Override
-    public Position sum(final Velocity v) {
+    public final Position sum(final Velocity v) {
         return new PositionImpl(x + v.getX(), y + v.getY());
     }
 
     @Override
-    public Velocity sub(final Position p) {
+    public final Velocity sub(final Position p) {
         return new VelocityImpl(x - p.getX(), y - p.getY());
     }
 
     @Override
-    public double getX() {
+    public final double getX() {
         return this.x;
     }
 
     @Override
-    public double getY() {
+    public final double getY() {
         return this.y;
+    }
+
+    @Override
+    public final int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(x);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(y);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    @Override
+    public final boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final PositionImpl other = (PositionImpl) obj;
+        if (Double.doubleToLongBits(x) != Double.doubleToLongBits(other.x)) {
+            return false;
+        }
+        return Double.doubleToLongBits(y) == Double.doubleToLongBits(other.y);
     }
 
     /**

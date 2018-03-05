@@ -21,7 +21,7 @@ public class GlobalDataImpl implements GlobalData {
     private int numRateOfFirePowerUp;
     private int numDefensePowerUp;
     private int timePlayed;
-    private Collection<Integer> highscores;
+    private final Collection<Integer> highscores;
 
     static class Achievements {
 

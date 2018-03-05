@@ -12,9 +12,8 @@ public interface PowerUp extends Entity {
 
     /**
      * 
-     * @return an unmodifiable view of this power up. Attempts to modify
-     *         the returned power up result in an UnsupportedOperationException.
+     * @return an object with only data necessary to draw power up in the view.
      */
-    PowerUp unmodifiablePowerUp();
+    ViewEntity powerUpForView();
 
 }

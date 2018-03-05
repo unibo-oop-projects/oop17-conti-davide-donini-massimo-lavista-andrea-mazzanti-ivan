@@ -8,4 +8,9 @@ package model.entities;
 
 public interface Shape {
 
+    /**
+     * 
+     * @return a copy of this shape
+     */
+    Shape copy();
 }
