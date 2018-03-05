@@ -1,6 +1,8 @@
 package model.spawner;
 
 import java.util.Collection;
+import java.util.Optional;
+
 import model.entities.Enemy;
 
 /**
@@ -27,7 +29,7 @@ public interface State {
      * 
      * @return the next state of the spawner.
      */
-    State getNextState();
+    Optional<State> getNextState();
 
     /**
      * @return spawn delay.

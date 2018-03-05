@@ -1,7 +1,10 @@
 package model.spawner;
 
 import java.util.Collection;
+import java.util.Optional;
+
 import model.entities.Enemy;
+import model.entities.Spaceship;
 
 /**
  * 
@@ -16,18 +19,19 @@ public final class EnemySpawnerState implements Spawner {
     private int enemySpawned;
     private int timeElapsed;
 
-    private State state;
+    private Optional<State> state;
 
     /**
      * 
      * @param width of the screen.
      * @param height of the screen.
+     * @param spaceship of the player.
      */
-    public EnemySpawnerState(final int width, final int height) {
+    public EnemySpawnerState(final int width, final int height, final Spaceship spaceship) {
         this.spawnDelay = INITIAL_SPAWN_TIME;
         this.enemySpawned = 0;
         this.timeElapsed = 0;
-        this.state = new InitialState(width, height);
+        this.state = Optional.of(new InitialState(width, height, spaceship));
     }
 
     @Override
@@ -37,7 +41,7 @@ public final class EnemySpawnerState implements Spawner {
 
     @Override
     public boolean canSpawn() {
-        return this.timeElapsed >= this.spawnDelay;
+        return this.timeElapsed >= this.spawnDelay && this.state.isPresent();
     }
 
     @Override
@@ -53,14 +57,14 @@ public final class EnemySpawnerState implements Spawner {
     @Override
     public Collection<Enemy> spawn() {
         this.timeElapsed = 0;
-        final Collection<Enemy> enemies = this.state.spawn();
+        final Collection<Enemy> enemies = this.state.get().spawn();
         this.enemySpawned += enemies.size();
 
-        if (this.state.isStateEnded()) {
-            this.state = this.state.getNextState();
+        if (this.state.get().isStateEnded()) {
+            this.state = this.state.get().getNextState();
         }
 
-        this.setSpawnDelay(this.state.getSpawnDelay());
+        this.setSpawnDelay(this.state.get().getSpawnDelay());
 
         return enemies;
     }
