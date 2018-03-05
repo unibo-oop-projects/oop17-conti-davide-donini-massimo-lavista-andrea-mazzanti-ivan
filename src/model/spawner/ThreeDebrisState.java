@@ -52,8 +52,7 @@ public final class ThreeDebrisState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        // TODO Auto-generated method stub
-        return Optional.empty();
+        return Optional.of(new DoubleLineState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
     }
 
     @Override
