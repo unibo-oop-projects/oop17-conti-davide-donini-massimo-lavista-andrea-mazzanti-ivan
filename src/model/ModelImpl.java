@@ -61,11 +61,6 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final Spaceship getSpaceship() {
-        return this.spaceship;
-    }
-
-    @Override
     public final List<ViewEntity> getEntities() {
         return Collections
                 .unmodifiableList(this.powerUp.stream().map(PowerUp::powerUpForView).collect(Collectors.toList()));
