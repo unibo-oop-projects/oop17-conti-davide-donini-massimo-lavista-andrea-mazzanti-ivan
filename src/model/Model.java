@@ -58,4 +58,9 @@ public interface Model {
      */
     boolean isGameOver();
 
+    /**
+     * Allow at the spaceship of shoot.
+     */
+    void spaceshipShoot();
+
 }
