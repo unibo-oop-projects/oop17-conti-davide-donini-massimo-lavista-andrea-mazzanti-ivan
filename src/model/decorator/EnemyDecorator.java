@@ -1,6 +1,6 @@
 package model.decorator;
 
-import java.util.Collection;
+import java.util.List;
 
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
@@ -99,7 +99,7 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
+    public List<Bullet> shoot() {
         if (this.enemy instanceof ActiveEnemy) {
             return ((ActiveEnemy) this.enemy).shoot();
         }

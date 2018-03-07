@@ -1,7 +1,7 @@
 package model.entities;
 
 import java.util.Arrays;
-import java.util.Collection;
+import java.util.List;
 
 /**
  * 
@@ -48,7 +48,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
+    public List<Bullet> shoot() {
         super.setCounterElapsed(0);
         return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), this.getBulletVelocity(), 

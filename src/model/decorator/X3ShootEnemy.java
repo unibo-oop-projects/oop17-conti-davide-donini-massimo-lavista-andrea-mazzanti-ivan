@@ -1,7 +1,6 @@
 package model.decorator;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 import model.entities.ActiveEnemy;
@@ -40,7 +39,7 @@ public class X3ShootEnemy extends EnemyDecorator {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
+    public List<Bullet> shoot() {
         super.setCounterElapsed(0);
 
         final List<Bullet> bullets = new ArrayList<>();

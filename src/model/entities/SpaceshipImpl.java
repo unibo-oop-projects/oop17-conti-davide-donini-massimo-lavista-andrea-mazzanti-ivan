@@ -1,7 +1,7 @@
 package model.entities;
 
 import java.util.Arrays;
-import java.util.Collection;
+import java.util.List;
 
 /**
  * Represent the player.
@@ -46,7 +46,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public Collection<Bullet> shoot() {
+    public List<Bullet> shoot() {
         super.setCounterElapsed(0);
         return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
