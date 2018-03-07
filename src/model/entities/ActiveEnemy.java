@@ -1,5 +1,7 @@
 package model.entities;
 
+import model.entities.properties.Velocity;
+
 /**
  * 
  * Interface for enemies that can shoot.

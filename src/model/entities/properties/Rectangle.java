@@ -1,4 +1,4 @@
-package model.entities;
+package model.entities.properties;
 
 /**
  * This Class defines a rectangle shape with its height and width.

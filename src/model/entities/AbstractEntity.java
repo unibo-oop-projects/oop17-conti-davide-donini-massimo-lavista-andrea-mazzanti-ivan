@@ -1,5 +1,9 @@
 package model.entities;
 
+import model.entities.properties.Position;
+import model.entities.properties.Shape;
+import model.entities.properties.Velocity;
+
 /**
  * AbstractEntity contains the common data of all the entities: position,
  * velocity and shape.

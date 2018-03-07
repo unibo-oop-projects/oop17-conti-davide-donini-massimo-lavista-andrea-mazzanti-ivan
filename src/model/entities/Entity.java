@@ -1,5 +1,9 @@
 package model.entities;
 
+import model.entities.properties.Position;
+import model.entities.properties.Shape;
+import model.entities.properties.Velocity;
+
 /**
  * An entity is a component of the game.
  */

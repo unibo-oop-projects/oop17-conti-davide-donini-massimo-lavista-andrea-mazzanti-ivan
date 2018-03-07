@@ -5,13 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.Test;
 
-import model.entities.Circle;
-import model.entities.Position;
-import model.entities.PositionImpl;
+import model.entities.properties.Circle;
+import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
 import model.entities.PowerUp;
-import model.entities.Shape;
-import model.entities.Velocity;
-import model.entities.VelocityImpl;
+import model.entities.properties.Shape;
+import model.entities.properties.Velocity;
+import model.entities.properties.VelocityImpl;
 import model.entities.ViewEntity;
 import model.factories.PowerUpFactory;
 import model.factories.PowerUpFactoryImpl;

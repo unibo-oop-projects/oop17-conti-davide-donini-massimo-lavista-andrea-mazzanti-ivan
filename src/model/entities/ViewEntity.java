@@ -1,5 +1,8 @@
 package model.entities;
 
+import model.entities.properties.Position;
+import model.entities.properties.Shape;
+
 /**
  * Represent the entity's information necessary to draw it in the view.
  */

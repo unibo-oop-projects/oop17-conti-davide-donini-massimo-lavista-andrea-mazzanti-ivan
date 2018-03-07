@@ -1,7 +1,7 @@
 package model.decorator;
 
 import model.entities.Enemy;
-import model.entities.VelocityImpl;
+import model.entities.properties.VelocityImpl;
 
 /**
  * 

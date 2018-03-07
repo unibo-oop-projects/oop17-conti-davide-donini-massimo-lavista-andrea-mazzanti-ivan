@@ -5,9 +5,9 @@ import java.util.List;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
-import model.entities.Position;
-import model.entities.Shape;
-import model.entities.Velocity;
+import model.entities.properties.Position;
+import model.entities.properties.Shape;
+import model.entities.properties.Velocity;
 
 /**
  * 

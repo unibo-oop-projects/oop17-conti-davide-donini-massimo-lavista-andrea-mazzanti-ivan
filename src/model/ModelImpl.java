@@ -10,13 +10,13 @@ import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
-import model.entities.Circle;
+import model.entities.properties.Circle;
 import model.entities.Enemy;
-import model.entities.PositionImpl;
+import model.entities.properties.PositionImpl;
 import model.entities.PowerUp;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
-import model.entities.VelocityImpl;
+import model.entities.properties.VelocityImpl;
 import model.entities.ViewEntity;
 
 /**

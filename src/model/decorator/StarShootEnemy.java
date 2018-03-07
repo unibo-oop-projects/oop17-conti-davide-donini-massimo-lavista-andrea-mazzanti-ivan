@@ -9,9 +9,9 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.BulletType;
 import model.entities.Enemy;
-import model.entities.IsoscelesTriangle;
-import model.entities.PositionImpl;
-import model.entities.VelocityImpl;
+import model.entities.properties.IsoscelesTriangle;
+import model.entities.properties.PositionImpl;
+import model.entities.properties.VelocityImpl;
 
 /**
  * 

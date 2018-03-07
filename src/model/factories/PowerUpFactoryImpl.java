@@ -2,14 +2,14 @@ package model.factories;
 
 import java.util.Random;
 
-import model.entities.Circle;
-import model.entities.Position;
+import model.entities.properties.Circle;
+import model.entities.properties.Position;
 import model.entities.PowerUp;
 import model.entities.PowerUpImpl;
 import model.entities.PowerUpType;
-import model.entities.Shape;
-import model.entities.Velocity;
-import model.entities.VelocityImpl;
+import model.entities.properties.Shape;
+import model.entities.properties.Velocity;
+import model.entities.properties.VelocityImpl;
 
 /**
  * Implementation of PowerUpFactory.

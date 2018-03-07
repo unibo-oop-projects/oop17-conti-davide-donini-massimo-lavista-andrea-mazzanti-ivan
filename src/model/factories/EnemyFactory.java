@@ -8,10 +8,10 @@ import model.entities.ActiveEnemy;
 import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
-import model.entities.Position;
-import model.entities.Shape;
+import model.entities.properties.Position;
+import model.entities.properties.Shape;
 import model.entities.Spaceship;
-import model.entities.Velocity;
+import model.entities.properties.Velocity;
 
 /**
  * 

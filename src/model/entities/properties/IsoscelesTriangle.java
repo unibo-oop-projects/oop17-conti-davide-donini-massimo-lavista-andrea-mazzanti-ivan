@@ -1,4 +1,4 @@
-package model.entities;
+package model.entities.properties;
 
 /**
  * This Class defines a isosceles triangle shape with its height and base.

@@ -4,11 +4,11 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Optional;
 
-import model.entities.Circle;
+import model.entities.properties.Circle;
 import model.entities.Enemy;
-import model.entities.PositionImpl;
+import model.entities.properties.PositionImpl;
 import model.entities.Spaceship;
-import model.entities.VelocityImpl;
+import model.entities.properties.VelocityImpl;
 
 /**
  * 

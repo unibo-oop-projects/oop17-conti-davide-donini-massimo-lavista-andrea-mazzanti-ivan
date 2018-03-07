@@ -1,4 +1,4 @@
-package model.entities;
+package model.entities.properties;
 
 /**
  * Class that represent the entity's velocity in the game.

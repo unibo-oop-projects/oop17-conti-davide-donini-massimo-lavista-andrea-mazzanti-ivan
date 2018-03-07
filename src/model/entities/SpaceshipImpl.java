@@ -3,6 +3,13 @@ package model.entities;
 import java.util.Arrays;
 import java.util.List;
 
+import model.entities.properties.Circle;
+import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
+import model.entities.properties.Shape;
+import model.entities.properties.Velocity;
+import model.entities.properties.VelocityImpl;
+
 /**
  * Represent the player.
  */
