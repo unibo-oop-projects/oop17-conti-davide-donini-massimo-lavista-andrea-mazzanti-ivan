@@ -46,7 +46,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public List<Bullet> shoot() {
+    public final List<Bullet> shoot() {
         super.setCounterElapsed(0);
         return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
                 super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
@@ -54,12 +54,12 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public int getFireRate() {
+    public final int getFireRate() {
         return this.fireRate;
     }
 
     @Override
-    public void pickUpPowerUp(final PowerUpType powerUp) {
+    public final void pickUpPowerUp(final PowerUpType powerUp) {
         if (powerUp == PowerUpType.LIFE) {
             super.incrementLife(LIFE_POWER_UP);
         } else if (powerUp == PowerUpType.ATTACK) {
@@ -74,12 +74,12 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public boolean canShoot() {
+    public final boolean canShoot() {
         return super.getCounterElapsed() >= this.fireRate;
     }
 
     @Override
-    public void updatePosition(final int time) {
+    public final void updatePosition(final int time) {
         super.updatePosition(time);
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
@@ -93,7 +93,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public void decreaseLife(final double decrease) {
+    public final void decreaseLife(final double decrease) {
        if (!this.shield) {
            super.decreaseLife(decrease);
        }
