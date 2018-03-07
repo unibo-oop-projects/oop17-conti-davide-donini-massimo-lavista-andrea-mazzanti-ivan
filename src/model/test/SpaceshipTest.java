@@ -3,6 +3,7 @@ package model.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -176,8 +177,7 @@ public class SpaceshipTest {
         assertEquals(listBullets.size(), 1);
         final Bullet bullet = listBullets.get(0);
         assertEquals(bullet.getDamage(), BULLET_DAMAGE1, MARGIN_0F_ERROR1);
-        assertTrue(bullet.getBulletType() == BulletType.FRIENDLY);
-
+        assertSame(bullet.getBulletType(), BulletType.FRIENDLY);
     }
 
     /**
