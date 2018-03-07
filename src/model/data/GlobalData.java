@@ -1,8 +1,9 @@
 package model.data;
 
 import java.util.Collection;
+import java.util.Optional;
 
-import model.Pair;
+import model.utility.Pair;
 
 /**
  * Represent the information of all games played, including high scores.
@@ -58,7 +59,7 @@ public interface GlobalData {
      * 
      * @return a collection that contains high scores
      */
-    Collection<Integer> getHighscores();
+    Collection<Pair<String, Integer>> getHighScores();
 
     /**
      * 
@@ -72,8 +73,10 @@ public interface GlobalData {
      * 
      * @param gameData
      *            game data necessary to update the global data
+     * @param name
+     *            the player's name only if he does a new high score
      */
-    void addGameData(GameData gameData);
+    void addGameData(GameData gameData, Optional<String> name);
 
     /**
      * 

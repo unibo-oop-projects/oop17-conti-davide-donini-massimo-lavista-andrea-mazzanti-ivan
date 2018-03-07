@@ -1,8 +1,9 @@
 package model.data;
 
 import java.util.Collection;
+import java.util.Optional;
 
-import model.Pair;
+import model.utility.Pair;
 
 /**
  * This class is a wrapper of a global data. Global data can be read, but not
@@ -57,8 +58,8 @@ public class UnmodifiableGlobalData implements GlobalData {
     }
 
     @Override
-    public final Collection<Integer> getHighscores() {
-        return this.globalData.getHighscores();
+    public final Collection<Pair<String, Integer>> getHighScores() {
+        return this.globalData.getHighScores();
     }
 
     @Override
@@ -67,7 +68,7 @@ public class UnmodifiableGlobalData implements GlobalData {
     }
 
     @Override
-    public final void addGameData(final GameData gameData) {
+    public final void addGameData(final GameData gameData, final Optional<String> name) {
         throw new UnsupportedOperationException();
     }
 

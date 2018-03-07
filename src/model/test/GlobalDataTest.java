@@ -4,7 +4,8 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import java.util.Arrays;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.junit.Test;
 
@@ -12,6 +13,7 @@ import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
+import model.utility.Pair;
 
 /**
  * Test for global data.
@@ -44,16 +46,19 @@ public class GlobalDataTest {
     @Test
     public final void testAddingGameData() {
         final GameData gameData = generateGameData();
-        this.globalData.addGameData(gameData);
+        final Optional<String> pippo = Optional.of("pippo");
+        final Optional<String> pluto = Optional.of("pluto");
+        this.globalData.addGameData(gameData, pippo);
         assertNotEquals(globalData.getAttackPowerUp(), 2);
         assertNotEquals(globalData.getDeadEnemies(), 4);
         assertNotEquals(globalData.getTimePlayed(), 1000);
-        assertTrue(this.globalData.getHighscores().containsAll(Arrays.asList(1000, 0, 0, 0, 0)));
-        this.globalData.addGameData(gameData);
+        System.out.println(globalData.getHighScores().stream().map(e -> e.getX() + e.getY()).collect(Collectors.toList()));
+        this.globalData.addGameData(gameData, pluto);
         assertNotEquals(globalData.getLifePowerUp(), 2);
         assertNotEquals(globalData.getDefensePowerUp(), 4);
         assertNotEquals(globalData.getGamesPlayed(), 2);
-        assertTrue(this.globalData.getHighscores().containsAll(Arrays.asList(1000, 1000, 0, 0, 0)));
+        System.out.println(globalData.getHighScores().stream().map(e -> e.getX() + e.getY()).collect(Collectors.toList()));
+        assertTrue(this.globalData.getHighScores().contains(new Pair<String, Integer>("pluto", 1000)));
     }
 
     private void testUnsupported(final Runnable inc) {
@@ -72,13 +77,14 @@ public class GlobalDataTest {
     @Test
     public final void testUnmodifiable() {
         final GameData gameData = generateGameData();
-        globalData.addGameData(gameData);
+        final Optional<String> paperino = Optional.of("paperino");
+        globalData.addGameData(gameData, paperino);
         final GlobalData uGlobalData = this.globalData.unmodifiableGlobalData();
-        testUnsupported(() -> uGlobalData.addGameData(gameData));
-        globalData.addGameData(gameData);
+        testUnsupported(() -> uGlobalData.addGameData(gameData, paperino));
+        globalData.addGameData(gameData, paperino);
         assertNotEquals(globalData.getAttackPowerUp(), uGlobalData.getAttackPowerUp());
         assertNotEquals(globalData.getTimePlayed(), uGlobalData.getTimePlayed());
-        assertNotEquals(globalData.getHighscores(), uGlobalData.getHighscores());
+        assertNotEquals(globalData.getHighScores(), uGlobalData.getHighScores());
     }
 
 }
