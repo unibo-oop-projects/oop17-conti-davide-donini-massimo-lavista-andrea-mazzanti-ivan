@@ -2,24 +2,14 @@ package model;
 
 import java.util.List;
 
-import model.entities.Spaceship;
 import model.entities.ViewEntity;
 import model.data.GameData;
 import model.data.GlobalData;
-import model.entities.Bullet;
-import model.entities.Enemy;
-import model.entities.PowerUp;
 
 /**
  * Model of the application.
  */
 public interface Model {
-
-    /**
-     * 
-     * @return the spaceship
-     */
-    Spaceship getSpaceship();
 
     /**
      * 
