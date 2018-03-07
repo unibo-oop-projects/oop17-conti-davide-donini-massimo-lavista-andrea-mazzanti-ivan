@@ -59,13 +59,20 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
         return this.colissionDamage;
     }
 
-    @Override
-    public int getCounterElapsed() {
+    /**
+     * 
+     * @return the sum of the elapsed.
+     */
+    protected int getCounterElapsed() {
         return this.counterElapsed;
     }
 
-    @Override
-    public void setCounterElapsed(final int counterElapsed) {
+    /**
+     * Set the variable 'counterElapsed'.
+     * @param counterElapsed 
+     *                  to set
+     */
+    protected void setCounterElapsed(final int counterElapsed) {
         this.counterElapsed = counterElapsed;
     }
 }
