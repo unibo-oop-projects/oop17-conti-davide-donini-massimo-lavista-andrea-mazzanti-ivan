@@ -62,7 +62,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public void pickUpPowerUp(final PowerUpType powerUp) {
         if (powerUp == PowerUpType.LIFE) {
             super.incrementLife(LIFE_POWER_UP);
-        } else if (powerUp == PowerUpType.ATTACK_DAMAGE) {
+        } else if (powerUp == PowerUpType.ATTACK) {
             this.bulletDamage += this.bulletDamage * ATTACK_DAMAGE_POWER_UP;
         } else if (powerUp == PowerUpType.DEFENCE) {
             this.shield = true;
