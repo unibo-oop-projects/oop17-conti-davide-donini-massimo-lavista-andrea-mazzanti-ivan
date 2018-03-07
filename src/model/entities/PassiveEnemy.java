@@ -50,7 +50,7 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
         } else if (i < LIFE_POX + DEFENCE_POX) {
             this.powerUp = Optional.of(PowerUpType.DEFENCE);
         } else if (i < LIFE_POX + DEFENCE_POX + ATTACK_DAMAGE_POX) {
-            this.powerUp = Optional.of(PowerUpType.ATTACK_DAMAGE);
+            this.powerUp = Optional.of(PowerUpType.ATTACK);
         } else if (i < LIFE_POX + DEFENCE_POX + ATTACK_DAMAGE_POX + RATE_OF_FIRE_POX) {
             this.powerUp = Optional.of(PowerUpType.RATE_OF_FIRE);
         } else {

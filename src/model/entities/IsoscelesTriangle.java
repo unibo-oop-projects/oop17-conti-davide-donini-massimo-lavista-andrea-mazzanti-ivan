@@ -24,6 +24,15 @@ public class IsoscelesTriangle implements Shape {
     }
 
     /**
+     * 
+     * @param isoscelesTriangle that will be copied.
+     */
+    public IsoscelesTriangle(final IsoscelesTriangle isoscelesTriangle) {
+        this.height = isoscelesTriangle.getHeight();
+        this.base = isoscelesTriangle.getBase();
+    }
+
+    /**
     *
     * @return the height of the isosceles triangle.
     */
@@ -45,6 +54,11 @@ public class IsoscelesTriangle implements Shape {
     @Override
     public String toString() {
             return "IsoscelesTriangle[height: " + (this.height > 0 ? this.height : -this.height) + ", width: " + (this.base > 0 ? this.base : -this.base) + "]";
+    }
+
+    @Override
+    public final Shape copy() {
+        return new IsoscelesTriangle(this);
     }
 
 }
