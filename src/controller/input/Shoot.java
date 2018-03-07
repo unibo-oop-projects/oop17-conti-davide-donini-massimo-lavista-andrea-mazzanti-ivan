@@ -1,7 +1,6 @@
 package controller.input;
 
 import model.Model;
-import model.entities.Spaceship;
 
 /**
  * This command allow at the spaceship of shoot.
@@ -9,11 +8,8 @@ import model.entities.Spaceship;
 public class Shoot implements Command {
 
     @Override
-    public void execute(final Model model) {
-        final Spaceship spaceship = model.getSpaceship();
-        if (spaceship.canShoot()) {
-            //model.getBullets().addAll(spaceship.shoot());
-        }
+    public final void execute(final Model model) {
+        model.spaceshipShoot();
     }
 
 }
