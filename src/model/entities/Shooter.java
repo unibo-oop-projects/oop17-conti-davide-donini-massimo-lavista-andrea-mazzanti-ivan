@@ -8,7 +8,7 @@ import java.util.List;
 public interface Shooter {
 
     /**
-     * @return new Bullet
+     * @return list of the new bullets.
      */
     List<Bullet> shoot();
 
