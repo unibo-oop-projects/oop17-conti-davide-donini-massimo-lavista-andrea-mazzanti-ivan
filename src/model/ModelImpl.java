@@ -34,7 +34,7 @@ public class ModelImpl implements Model {
     private static final double MAX_LIFE_SPACESHIP = 3.0;
     private static final double DAMAGE_COLLISION_DAMAGE_SPACESHIP = 100.0;
 
-    private final Spaceship spaship;
+    private final Spaceship spaceship;
     private final List<Enemy> enemies;
     private final List<Bullet> bullets;
     private final List<PowerUp> powerUp;
@@ -49,7 +49,7 @@ public class ModelImpl implements Model {
      *            restore saves.
      */
     public ModelImpl(final GlobalData globalData) {
-        this.spaship = new SpaceshipImpl(
+        this.spaceship = new SpaceshipImpl(
                 new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, INIT_POSITION_AXIS_Y_SPACESHIP),
                 new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, INIT_VELOCITY_AXIS_Y_SPACESHIP),
                 new Circle(RADIUS_SPACESHIP_SHAPE), INIT_LIFE_SPACESHIP, MAX_LIFE_SPACESHIP,
@@ -62,7 +62,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final Spaceship getSpaceship() {
-        return this.spaship;
+        return this.spaceship;
     }
 
     @Override
@@ -89,7 +89,7 @@ public class ModelImpl implements Model {
     @Override
     public final void update(final int timeElapsed) {
         this.powerUp.forEach(p -> p.updatePosition(timeElapsed));
-        this.spaship.updatePosition(timeElapsed);
+        this.spaceship.updatePosition(timeElapsed);
         this.enemies.forEach(e -> {
             e.updatePosition(timeElapsed);
             if (e instanceof ActiveEnemy) {
@@ -107,6 +107,13 @@ public class ModelImpl implements Model {
     @Override
     public final boolean isGameOver() {
         return false;
+    }
+
+    @Override
+    public final void spaceshipShoot() {
+        if (this.spaceship.canShoot()) {
+            this.bullets.addAll(this.spaceship.shoot());
+        }
     }
 
 }
