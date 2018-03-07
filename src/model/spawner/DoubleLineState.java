@@ -18,7 +18,7 @@ import model.entities.VelocityImpl;
 public final class DoubleLineState extends AbstractState {
 
     private static final int FIRE_RATE = 700;
-    private static final int START_DELAY = 2000;
+    private static final int NEXT_DELAY = 2000;
     private static final int SPAWN_DELAY = 350;
     private static final int ENEMY_LIFE = 26;
     private static final int ENEMY_LINE = 7;
@@ -56,12 +56,12 @@ public final class DoubleLineState extends AbstractState {
     @Override
     public Optional<State> getNextState() {
         // TODO Auto-generated method stub
-        return Optional.empty();
+        return Optional.of(new FiveKamikazeState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
     }
 
     @Override
     public int getSpawnDelay() {
-        return this.enemiesSpawned == 0 ? START_DELAY : SPAWN_DELAY;
+        return this.enemiesSpawned == ENEMY_LINE * 2 ? NEXT_DELAY : SPAWN_DELAY;
     }
 
 }
