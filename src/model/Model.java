@@ -63,4 +63,13 @@ public interface Model {
      */
     void spaceshipShoot();
 
+    /**
+     * set the velocity of the spaceship.
+     * @param x
+     *          velocity axis X
+     * @param y
+     *          velocity axis Y
+     */
+    void setSpaceshipVelocity(double x, double y);
+
 }
