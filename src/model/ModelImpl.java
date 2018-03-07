@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import model.data.GameData;
 import model.data.GameDataImpl;
+import model.data.GlobalData;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Circle;
@@ -16,9 +17,11 @@ import model.entities.PowerUp;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
 import model.entities.VelocityImpl;
+import model.entities.ViewEntity;
 
 /**
- * Defines the main class of the model. Contains all the model entities and updates them.
+ * Defines the main class of the model. Contains all the model entities and
+ * updates them.
  */
 public class ModelImpl implements Model {
 
@@ -35,56 +38,56 @@ public class ModelImpl implements Model {
     private final List<Enemy> enemies;
     private final List<Bullet> bullets;
     private final List<PowerUp> powerUp;
-    private final GameData gameData;
+    private GameData gameData;
+    private final GlobalData globalData;
 
-    public ModelImpl() {
-        this.spaship = new SpaceshipImpl(new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, 
-                INIT_POSITION_AXIS_Y_SPACESHIP), new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, 
-                INIT_VELOCITY_AXIS_Y_SPACESHIP), new Circle(RADIUS_SPACESHIP_SHAPE), INIT_LIFE_SPACESHIP, 
-                MAX_LIFE_SPACESHIP, DAMAGE_COLLISION_DAMAGE_SPACESHIP);
+    /**
+     * 
+     * Initialize fields.
+     * 
+     * @param globalData
+     *            restore saves.
+     */
+    public ModelImpl(final GlobalData globalData) {
+        this.spaship = new SpaceshipImpl(
+                new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, INIT_POSITION_AXIS_Y_SPACESHIP),
+                new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, INIT_VELOCITY_AXIS_Y_SPACESHIP),
+                new Circle(RADIUS_SPACESHIP_SHAPE), INIT_LIFE_SPACESHIP, MAX_LIFE_SPACESHIP,
+                DAMAGE_COLLISION_DAMAGE_SPACESHIP);
         this.enemies = new ArrayList<>();
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
-        this.gameData = new GameDataImpl();
+        this.globalData = globalData;
     }
 
-
     @Override
-    public Spaceship getSpaceship() {
+    public final Spaceship getSpaceship() {
         return this.spaship;
     }
 
     @Override
-    public List<Enemy> getEnemies() {
-        return this.enemies;
+    public final List<ViewEntity> getEntities() {
+        return Collections
+                .unmodifiableList(this.powerUp.stream().map(PowerUp::powerUpForView).collect(Collectors.toList()));
     }
 
     @Override
-    public List<Bullet> getBullets() {
-        return this.bullets;
-    }
-
-    @Override
-    public List<PowerUp> getPowerUp() {
-        return Collections.unmodifiableList(this.powerUp.stream()
-                .map(PowerUp::unmodifiablePowerUp)
-                .collect(Collectors.toList()));
-    }
-
-    @Override
-    public GameData getGameData() {
+    public final GameData getGameData() {
         return this.gameData.unmodifiableGameData();
     }
 
     @Override
-    public void init() {
-        // TODO Auto-generated method stub
-
+    public final GlobalData getGlobalData() {
+        return this.globalData.unmodifiableGlobalData();
     }
 
+    @Override
+    public final void init() {
+        this.gameData = new GameDataImpl();
+    }
 
     @Override
-    public void update(final int timeElapsed) {
+    public final void update(final int timeElapsed) {
         this.powerUp.forEach(p -> p.updatePosition(timeElapsed));
         this.spaship.updatePosition(timeElapsed);
         this.enemies.forEach(e -> {
@@ -102,8 +105,7 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public boolean isGameOver() {
-        // TODO Auto-generated method stub
+    public final boolean isGameOver() {
         return false;
     }
 

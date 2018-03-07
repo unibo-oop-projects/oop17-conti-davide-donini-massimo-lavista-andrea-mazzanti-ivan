@@ -3,7 +3,9 @@ package model;
 import java.util.List;
 
 import model.entities.Spaceship;
+import model.entities.ViewEntity;
 import model.data.GameData;
+import model.data.GlobalData;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.PowerUp;
@@ -21,21 +23,9 @@ public interface Model {
 
     /**
      * 
-     * @return the list of the enemies
+     * @return the list of entities
      */
-    List<Enemy> getEnemies();
-
-    /**
-     * 
-     * @return the list of the bullets
-     */
-    List<Bullet> getBullets();
-
-    /**
-     * 
-     * @return the list of the power up
-     */
-    List<PowerUp> getPowerUp();
+    List<ViewEntity> getEntities();
 
     /**
      * 
@@ -44,7 +34,13 @@ public interface Model {
     GameData getGameData();
 
     /**
-     * Initialize the logic of the application.
+     * 
+     * @return the global data
+     */
+    GlobalData getGlobalData();
+
+    /**
+     * Initialize state of model to start the game.
      */
     void init();
 

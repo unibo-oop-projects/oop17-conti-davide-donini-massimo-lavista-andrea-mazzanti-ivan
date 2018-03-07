@@ -12,7 +12,7 @@ public class Shoot implements Command {
     public void execute(final Model model) {
         final Spaceship spaceship = model.getSpaceship();
         if (spaceship.canShoot()) {
-            model.getBullets().addAll(spaceship.shoot());
+            //model.getBullets().addAll(spaceship.shoot());
         }
     }
 
