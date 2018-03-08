@@ -1,6 +1,6 @@
 package view.scenefactory;
 
-import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 /**
  * 
@@ -8,14 +8,13 @@ import javafx.scene.Scene;
  *
  */
 public interface SceneFactory {
-
     /**
-     * Sets a new game scene.
+     * Sets a new game stage.
      * 
-     * @param scene
-     *            the scene that must to be loaded.
+     * @param stage
+     *            the stage that must to be loaded.
      */
-    void setScene(Scene scene);
+    void setStage(Stage stage);
 
     /**
      * Opens the main menu scene.

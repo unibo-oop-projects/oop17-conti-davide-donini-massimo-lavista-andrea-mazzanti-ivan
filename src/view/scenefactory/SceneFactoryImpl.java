@@ -1,6 +1,6 @@
 package view.scenefactory;
 
-import javafx.scene.Scene;
+import javafx.stage.Stage;
 import view.scenemanager.SceneManagerImpl;
 import view.utilities.Screens;
 
@@ -11,7 +11,7 @@ import view.utilities.Screens;
  */
 public final class SceneFactoryImpl implements SceneFactory {
     private static final SceneFactoryImpl SINGLETON = new SceneFactoryImpl();
-    private Scene scene;
+    private Stage stage;
 
     private SceneFactoryImpl() {
     }
@@ -24,50 +24,49 @@ public final class SceneFactoryImpl implements SceneFactory {
     public static SceneFactoryImpl getClasse() {
         return SINGLETON;
     }
-
     @Override
-    public void setScene(final Scene scene) {
-        this.scene = scene;
+    public void setStage(final Stage stage) {
+        this.stage = stage;
     }
 
     @Override
     public void openMenuScene() {
-        new SceneManagerImpl(this.scene, Screens.MENU);
+        new SceneManagerImpl(this.stage, Screens.MENU);
     }
 
     @Override
     public void openSettingsScene() {
-        new SceneManagerImpl(this.scene, Screens.SETTINGS);
+        new SceneManagerImpl(this.stage, Screens.SETTINGS);
     }
 
     @Override
     public void openAchievementsScene() {
-        new SceneManagerImpl(this.scene, Screens.ACHIEVEMENTS);
+        new SceneManagerImpl(this.stage, Screens.ACHIEVEMENTS);
     }
 
     @Override
     public void openHighScoresScene() {
-        new SceneManagerImpl(this.scene, Screens.HIGH_SCORES);
+        new SceneManagerImpl(this.stage, Screens.HIGH_SCORES);
     }
 
     @Override
     public void openManualScene() {
-        new SceneManagerImpl(this.scene, Screens.MANUAL);
+        new SceneManagerImpl(this.stage, Screens.MANUAL);
     }
 
     @Override
     public void openPauseScene() {
-        new SceneManagerImpl(this.scene, Screens.PAUSE);
+        new SceneManagerImpl(this.stage, Screens.PAUSE);
     }
 
     @Override
     public void openGameScene() {
-        new SceneManagerImpl(this.scene, Screens.GAME);
+        new SceneManagerImpl(this.stage, Screens.GAME);
     }
 
     @Override
     public void openSelectModeScene() {
-        new SceneManagerImpl(this.scene, Screens.SELECTMODE);
+        new SceneManagerImpl(this.stage, Screens.SELECTMODE);
     }
 
 }
