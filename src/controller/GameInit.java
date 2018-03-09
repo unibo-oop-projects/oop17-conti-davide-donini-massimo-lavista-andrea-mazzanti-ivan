@@ -5,7 +5,10 @@ package controller;
  * Provides methods to initialize the Game.
  *
  */
-public class GameInit {
+public final class GameInit {
+
+    private GameInit() {
+    }
 
     /**
      * 

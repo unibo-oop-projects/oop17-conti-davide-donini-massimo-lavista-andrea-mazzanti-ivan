@@ -8,15 +8,13 @@
 	-fx-text-fill: red;
 	-fx-font-size: 35;
 }
-#gamedatalabel{
-	-fx-text-fill: red;
-	-fx-font-size: 25;
+
+#gamedatatable{
+	-fx-font-size: 20;
+	-fx-border-width: 3;
+	-fx-border-color: #E50000;
 }
-#gamedatatable Line {
-    /* 1 pixel border around the left and bottom of each cell: */
-     -fx-stroke   : red, white;
-     -fx-stroke-insets: 0, 1;
-}
+
 Button {
 	-fx-font-size: 27;
 	-fx-background-color: transparent;
