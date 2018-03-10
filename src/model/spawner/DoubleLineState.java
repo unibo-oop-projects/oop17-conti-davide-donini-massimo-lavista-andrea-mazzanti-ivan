@@ -41,10 +41,10 @@ public final class DoubleLineState extends AbstractState {
         this.enemiesSpawned++;
         if (this.enemiesSpawned <= ENEMY_LINE) {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(new PositionImpl(super.getGameWidth(), super.getGameHeight() * PROPORTION_Y), 
-                    new VelocityImpl(-1, 0), new Circle(2), ENEMY_LIFE, ENEMY_LIFE, 1, FIRE_RATE));
+                    new VelocityImpl(-1, 0), new Circle(2), ENEMY_LIFE, FIRE_RATE));
         } else {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(new PositionImpl(0, super.getGameHeight() * PROPORTION_Y), 
-                    new VelocityImpl(1, 0), new Circle(2), ENEMY_LIFE, ENEMY_LIFE, 1, FIRE_RATE));
+                    new VelocityImpl(1, 0), new Circle(2), ENEMY_LIFE, FIRE_RATE));
         }
     }
 

@@ -54,6 +54,24 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
         this.fireRate = fireRate;
     }
 
+    /**
+     * 
+     * @param position
+     *            initial entity's position.
+     * @param velocity
+     *            initial entity's velocity.
+     * @param shape
+     *            initial entity's shape.
+     * @param life
+     *            initial entity's life.
+     * @param fireRate
+     *            of the enemy.
+     */
+    public ActiveEnemyImpl(final Position position, final Velocity velocity, final Shape shape, 
+            final double life, final int fireRate) {
+        this(position, velocity, shape, life, life, 1, fireRate);
+    }
+
     @Override
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);

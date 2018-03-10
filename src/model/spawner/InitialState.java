@@ -33,7 +33,7 @@ public final class InitialState extends AbstractState {
     @Override
     public Collection<Enemy> spawn() {
         return Arrays.asList(super.getEnemyFactory().createBasicPassive(new PositionImpl(super.getGameWidth() / 2, super.getGameHeight()),
-                new VelocityImpl(0, -1), new Circle(2), ENEMY_LIFE, ENEMY_LIFE, 1));
+                new VelocityImpl(0, -1), new Circle(2), ENEMY_LIFE));
     }
 
     @Override

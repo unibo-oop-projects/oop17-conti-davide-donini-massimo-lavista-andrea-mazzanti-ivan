@@ -19,21 +19,24 @@ import model.entities.properties.Velocity;
  * Implementation of an enemy factory.
  *
  */
-public class EnemyFactoryImpl implements EnemyFactory {
+public final class EnemyFactoryImpl implements EnemyFactory {
 
     @Override
-    public PassiveEnemy createBasicPassive(final Position position, final Velocity velocity, final Shape shape, final int life, final int maxLife, final int collisionDamage) {
-        return new PassiveEnemy(position, velocity, shape, life, maxLife, collisionDamage);
+    public PassiveEnemy createBasicPassive(final Position position, final Velocity velocity, 
+            final Shape shape, final int life) {
+        return new PassiveEnemy(position, velocity, shape, life);
     }
 
     @Override
-    public ActiveEnemy createBasicActive(final Position position, final Velocity velocity, final Shape shape, final int life, final int maxLife, final int collisionDamage, final int fireRate) {
-        return new ActiveEnemyImpl(position, velocity, shape, life, maxLife, collisionDamage, fireRate);
+    public ActiveEnemy createBasicActive(final Position position, final Velocity velocity, 
+            final Shape shape, final int life, final int fireRate) {
+        return new ActiveEnemyImpl(position, velocity, shape, life, fireRate);
     }
 
     @Override
-    public AimEnemy createAimEnemy(final Position position, final Velocity velocity, final Shape shape, final int life, final int maxLife, final int collisionDamage, final int fireRate, final Spaceship spaceship) {
-        return new AimEnemy(position, velocity, shape, life, maxLife, collisionDamage, fireRate, spaceship);
+    public AimEnemy createAimEnemy(final Position position, final Velocity velocity, final Shape shape, 
+            final int life, final int fireRate, final Spaceship spaceship) {
+        return new AimEnemy(position, velocity, shape, life, fireRate, spaceship);
     }
 
     @Override

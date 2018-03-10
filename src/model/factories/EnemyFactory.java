@@ -25,37 +25,30 @@ public interface EnemyFactory {
      * @param velocity of the enemy.
      * @param shape of the enemy.
      * @param life of the enemy.
-     * @param maxLife of the enemy.
-     * @param collisionDamage of the enemy.
      * @return a passive enemy.
      */
-    PassiveEnemy createBasicPassive(Position position, Velocity velocity, Shape shape, int life, int maxLife, int collisionDamage);
+    PassiveEnemy createBasicPassive(Position position, Velocity velocity, Shape shape, int life);
 
     /**
      * @param position of the enemy.
      * @param velocity of the enemy.
      * @param shape of the enemy.
      * @param life of the enemy.
-     * @param maxLife of the enemy.
-     * @param collisionDamage of the enemy.
      * @param fireRate of the enemy.
      * @return an active enemy.
      */
-    ActiveEnemy createBasicActive(Position position, Velocity velocity, Shape shape, int life, int maxLife, int collisionDamage, int fireRate);
+    ActiveEnemy createBasicActive(Position position, Velocity velocity, Shape shape, int life, int fireRate);
 
     /**
      * @param position of the enemy.
      * @param velocity of the enemy.
      * @param shape of the enemy.
      * @param life of the enemy.
-     * @param maxLife of the enemy.
-     * @param collisionDamage of the enemy.
      * @param fireRate of the enemy.
      * @param spaceship that the enemy will aim.
      * @return an active enemy that aims at the spaceship.
      */
-    AimEnemy createAimEnemy(Position position, Velocity velocity, Shape shape, int life, int maxLife,
-            int collisionDamage, int fireRate, Spaceship spaceship);
+    AimEnemy createAimEnemy(Position position, Velocity velocity, Shape shape, int life, int fireRate, Spaceship spaceship);
 
     /**
      * @param enemy decorated.
@@ -73,12 +66,14 @@ public interface EnemyFactory {
 
     /**
      * 
+     * @param enemy decorated.
      * @return an active enemy that shoots 3 bullets at time.
      */
     X3ShootEnemy createX3ShootEnemy(Enemy enemy);
 
     /**
      * 
+     * @param enemy decorated.
      * @return an active enemy that shoot in all directions.
      */
     StarShootEnemy createStarShootEnemy(Enemy enemy);

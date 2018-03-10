@@ -38,6 +38,26 @@ public class AimEnemy extends ActiveEnemyImpl {
         this.spaceship = spaceship;
     }
 
+    /**
+     * 
+     * @param position
+     *            initial entity's position.
+     * @param velocity
+     *            initial entity's velocity.
+     * @param shape
+     *            initial entity's shape.
+     * @param life
+     *            initial entity's life.
+     * @param fireRate
+     *            of the enemy.
+     * @param spaceship
+     *            that the enemy will try to destroy.
+     */
+    public AimEnemy(final Position position, final Velocity velocity, final Shape shape, 
+            final double life, final int fireRate, final Spaceship spaceship) {
+        this(position, velocity, shape, life, life, 1, fireRate, spaceship);
+    }
+
     @Override
     public Velocity getBulletVelocity() {
         return this.spaceship.getPosition().sub(super.getPosition());

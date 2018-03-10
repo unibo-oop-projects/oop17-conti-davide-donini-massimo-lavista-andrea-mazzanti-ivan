@@ -40,7 +40,7 @@ public class FiveKamikazeState extends AbstractState {
         for (int i = 1; i <= KAMIKAZE_NUMBER; i++) {
             enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
                     new PositionImpl(super.getGameWidth() * PROPORTION * i, super.getGameHeight()), new VelocityImpl(0, -1), 
-                    new IsoscelesTriangle(2, 2), ENEMY_LIFE, ENEMY_LIFE, 1), super.getSpaceship()));
+                    new IsoscelesTriangle(2, 2), ENEMY_LIFE), super.getSpaceship()));
         }
 
         return enemies;

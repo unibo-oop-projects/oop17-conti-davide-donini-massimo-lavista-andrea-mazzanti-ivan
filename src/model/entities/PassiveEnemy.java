@@ -44,6 +44,22 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
     }
 
     /**
+     * 
+     * @param position
+     *            initial entity's position.
+     * @param velocity
+     *            initial entity's velocity.
+     * @param shape
+     *            initial entity's shape.
+     * @param life
+     *            initial entity's life.
+     */
+    public PassiveEnemy(final Position position, final Velocity velocity, final Shape shape, 
+            final double life) {
+        this(position, velocity, shape, life, life, 1);
+    }
+
+    /**
      * Set the power up that may spawn after the enemy death.
      */
     private void createRandomPowerUp() {
