@@ -23,7 +23,7 @@ public final class StaticSettings {
     private static final int DEFAULT_Y_RESOLUTION = 600;
     private static final Pair<Integer, Integer> DEFAULT_RESOLUTION = new Pair<>(DEFAULT_X_RESOLUTION,
             DEFAULT_Y_RESOLUTION);
-    private static final List<String> SUPPORTED_RESOLUTIONS_LIST = new ArrayList<>();
+    private static final List<Pair<Integer, Integer>> SUPPORTED_RESOLUTIONS_LIST = new ArrayList<>();
 
     private static final List<Integer> FPS_LIST = new ArrayList<Integer>(Arrays.asList(10, 20, 30, 50, 60));
     private static final int DEFAULT_FPS = 60;
@@ -92,10 +92,10 @@ public final class StaticSettings {
      * @return the X scale factor.
      */
     public static double getScaleFactorX() {
-        final double x = selectedresolution.getKey();
-        final double y = DEFAULT_RESOLUTION.getKey();
+        final double width = selectedresolution.getKey();
+        final double defaultwidth = DEFAULT_RESOLUTION.getKey();
 
-        return x / y;
+        return width / defaultwidth;
     }
 
     /**
@@ -105,10 +105,10 @@ public final class StaticSettings {
      * @return the Y scale factor.
      */
     public static double getScaleFactorY() {
-        final double x = selectedresolution.getValue();
-        final double y = DEFAULT_RESOLUTION.getValue();
+        final double height = selectedresolution.getValue();
+        final double defaultheight = DEFAULT_RESOLUTION.getValue();
 
-        return x / y;
+        return height / defaultheight;
     }
 
     /**
@@ -120,33 +120,31 @@ public final class StaticSettings {
         return FPS_LIST;
     }
 
+    /**
+     * Provides the resolutions supported by this screen.
+     */
     private static void getScreenResolutions() {
-        final GraphicsDevice[] devices = GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices();
+        final List<GraphicsDevice> devices = new ArrayList<>(
+                Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()));
 
-        for (int i = 0; i < devices.length; i++) {
+        devices.stream().forEach(device -> {
+            final List<DisplayMode> modes = new ArrayList<>(Arrays.asList(device.getDisplayModes()));
 
-            final GraphicsDevice dev = devices[i];
-            final DisplayMode[] modes = dev.getDisplayModes();
-
-            for (int j = 0; j < modes.length; j++) {
-
-                final DisplayMode m = modes[j];
-                SUPPORTED_RESOLUTIONS_LIST.add(m.getWidth() + "x" + m.getHeight());
-
-            }
-        }
+            modes.stream().forEach(mode -> {
+                SUPPORTED_RESOLUTIONS_LIST.add(new Pair<Integer, Integer>(mode.getWidth(), mode.getHeight()));
+            });
+        });
     }
 
+    /**
+     * Sorts the provided resolutions supported by this screen.
+     */
     private static void sortScreenResolutions() {
-        Collections.sort(SUPPORTED_RESOLUTIONS_LIST, new Comparator<String>() {
-            public int compare(final String o1, final String o2) {
-                return extractInt(o1) - extractInt(o2);
-            }
+        Collections.sort(SUPPORTED_RESOLUTIONS_LIST, new Comparator<Pair<Integer, Integer>>() {
 
-            int extractInt(final String s) {
-                final String[] ress = s.split("x");
-
-                return Integer.parseInt(ress[0]);
+            @Override
+            public int compare(final Pair<Integer, Integer> resolution1, final Pair<Integer, Integer> resolution2) {
+                return resolution1.getKey() - resolution2.getKey();
             }
         });
     }
@@ -160,7 +158,8 @@ public final class StaticSettings {
         StaticSettings.getScreenResolutions();
         StaticSettings.sortScreenResolutions();
 
-        return SUPPORTED_RESOLUTIONS_LIST.stream().distinct().collect(Collectors.toList());
+        return SUPPORTED_RESOLUTIONS_LIST.stream().distinct()
+                .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList());
     }
 
 }
