@@ -1,8 +1,10 @@
 package settings.defaultsettings;
 
+import java.awt.Dimension;
 import java.awt.DisplayMode;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -10,6 +12,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 import javafx.util.Pair;
 
 /**
@@ -124,6 +128,8 @@ public final class StaticSettings {
      * Provides the resolutions supported by this screen.
      */
     private static void getScreenResolutions() {
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+
         final List<GraphicsDevice> devices = new ArrayList<>(
                 Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()));
 
@@ -131,7 +137,15 @@ public final class StaticSettings {
             final List<DisplayMode> modes = new ArrayList<>(Arrays.asList(device.getDisplayModes()));
 
             modes.stream().forEach(mode -> {
-                SUPPORTED_RESOLUTIONS_LIST.add(new Pair<Integer, Integer>(mode.getWidth(), mode.getHeight()));
+
+                /*
+                 * Required to resolve a bug when the set up resolution of this screen is lower than the
+                 * maximum resolution.
+                 */
+                if ((mode.getWidth() <= screenSize.getWidth()) && (mode.getHeight() <= screenSize.getHeight())) {
+                    SUPPORTED_RESOLUTIONS_LIST.add(new Pair<Integer, Integer>(mode.getWidth(), mode.getHeight()));
+                }
+
             });
         });
     }
