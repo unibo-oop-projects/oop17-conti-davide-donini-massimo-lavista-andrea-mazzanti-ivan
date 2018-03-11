@@ -7,7 +7,7 @@
 
 <BorderPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.ManualController">
    <top>
-      <Label id="title" text="MANUALE" BorderPane.alignment="CENTER" />
+      <Label id="title" text="MANUAL" BorderPane.alignment="CENTER" />
    </top>
    <center>
       <VBox alignment="CENTER" prefHeight="500.0" prefWidth="800.0">

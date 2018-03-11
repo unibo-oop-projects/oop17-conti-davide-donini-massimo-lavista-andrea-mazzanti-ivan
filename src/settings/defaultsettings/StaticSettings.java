@@ -118,7 +118,7 @@ public final class StaticSettings {
     /**
      * Provides the default FPS list.
      * 
-     * @return the default FPS list.
+     * @return an Integer List of the default FPS.
      */
     public static List<Integer> getFpsList() {
         return FPS_LIST;
@@ -166,7 +166,7 @@ public final class StaticSettings {
     /**
      * Provides all the resolutions supported by the current screen.
      * 
-     * @return the resolutions supported by the current screen.
+     * @return a String List of the resolutions supported by the current screen.
      */
     public static List<String> getSupportedResolutionsList() {
         StaticSettings.getScreenResolutions();
