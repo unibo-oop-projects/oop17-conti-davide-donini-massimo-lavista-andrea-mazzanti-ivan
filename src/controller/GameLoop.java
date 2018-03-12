@@ -50,8 +50,7 @@ public class GameLoop extends Thread implements Controller {
                 int elapsed = (int) (current - lastTime);
                 this.processInput();
                 this.model.update(elapsed);
-                final List<ViewEntity> stateModel = this.model.getEntities();
-                this.view.setStateModel(stateModel);
+                this.view.setStateModel(this.model.getEntities());
                 this.waitForNextFrame(current);
                 lastTime = current;
         }
