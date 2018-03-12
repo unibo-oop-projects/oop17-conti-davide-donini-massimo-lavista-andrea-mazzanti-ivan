@@ -4,8 +4,15 @@ import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
+import javafx.stage.StageStyle;
+import model.entities.ViewEntity;
 
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Semaphore;
+
+import controller.Controller;
+import controller.GameLoop;
 
 /**
  * 
@@ -13,9 +20,17 @@ import java.util.Map;
  *
  */
 public class ViewRenderImpl implements ViewRender {
+
+    private static final int GREEN_SEMAPHORE = 1;
+
+    private final Controller controller;
     private final Canvas canvas;
     private final Map<String, Label> labels;
     private final GraphicsContext gamecanvas;
+    private List<ViewEntity> currentStateModel;
+    private List<ViewEntity> nextStateModel;
+    private final Semaphore stateModelMutex;
+
 
     /**
      * 
@@ -28,14 +43,36 @@ public class ViewRenderImpl implements ViewRender {
         this.canvas = canvas;
         this.labels = labels;
         this.gamecanvas = this.canvas.getGraphicsContext2D();
+        this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
+        this.controller = new GameLoop(this);
     }
 
     @Override
-    public void render() {
+    public final void render() {
+        try {
+            this.stateModelMutex.acquire();
+            this.currentStateModel = this.nextStateModel;
+            this.stateModelMutex.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         // TODO: draw example...remove it.
+        //rendering the currentStateModel.
         Platform.runLater(() -> {
             this.gamecanvas.fillOval(70, 80, 25, 25);
         });
+    }
+
+    @Override
+    public final void setStateModel(final List<ViewEntity> stateModel) {
+        try {
+            this.stateModelMutex.acquire();
+            this.nextStateModel = stateModel;
+            this.stateModelMutex.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
 }
