@@ -1,11 +1,12 @@
 package controller;
 
 import java.util.LinkedList;
-import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
 import controller.input.Command;
 import model.Model;
+import model.ModelImpl;
 import model.entities.ViewEntity;
 import view.render.ViewRender;
 
@@ -32,10 +33,9 @@ public class GameLoop extends Thread implements Controller {
      *          the view of the application.
      */
     public GameLoop(final ViewRender view) {
+        super();
         this.view = view;
-        /*TODO LAVISTA ANDREA
-        this.model = new ModelImpl();
-        */
+        this.model = new ModelImpl(Optional.empty());
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
         this.running = true;
@@ -46,8 +46,8 @@ public class GameLoop extends Thread implements Controller {
     public final void run() {
         long lastTime = System.currentTimeMillis();
         while (this.running) {
-                long current = System.currentTimeMillis();
-                int elapsed = (int) (current - lastTime);
+                final long current = System.currentTimeMillis();
+                final int elapsed = (int) (current - lastTime);
                 this.processInput();
                 this.model.update(elapsed);
                 this.view.setStateModel(this.model.getEntities());

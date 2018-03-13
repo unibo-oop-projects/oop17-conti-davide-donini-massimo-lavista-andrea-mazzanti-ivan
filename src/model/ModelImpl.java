@@ -3,11 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
+import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.properties.Circle;
@@ -48,7 +50,7 @@ public class ModelImpl implements Model {
      * @param globalData
      *            restore saves.
      */
-    public ModelImpl(final GlobalData globalData) {
+    public ModelImpl(final Optional<GlobalData> globalData) {
         this.spaceship = new SpaceshipImpl(
                 new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, INIT_POSITION_AXIS_Y_SPACESHIP),
                 new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, INIT_VELOCITY_AXIS_Y_SPACESHIP),
@@ -57,7 +59,7 @@ public class ModelImpl implements Model {
         this.enemies = new ArrayList<>();
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
-        this.globalData = globalData;
+        this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
     }
 
     @Override
