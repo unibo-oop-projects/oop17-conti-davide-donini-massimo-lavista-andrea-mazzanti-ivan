@@ -20,7 +20,7 @@ public class GameSceneControllerImpl implements GameSceneController {
     private Canvas canvas;
 
     @FXML
-    private GridPane gridtable;
+    private GridPane gridpane;
 
     private final Map<String, Label> labelmap = new HashMap<>();
 
@@ -28,7 +28,7 @@ public class GameSceneControllerImpl implements GameSceneController {
     @Override
     public void initialize() {
 
-        this.gridtable.getChildren().stream()
+        this.gridpane.getChildren().stream()
         .filter(node -> node instanceof Label)
         .filter(node -> node.getId() != null)
         .forEach(node -> this.labelmap.put(node.getId(), (Label) node));
