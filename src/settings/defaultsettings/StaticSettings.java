@@ -135,8 +135,8 @@ public final class StaticSettings {
                  * Required when the resolution of this screen is lower than its maximum
                  * resolution.
                  */
-                .filter(mode -> (mode.getWidth() <= screensize.getWidth())
-                        && (mode.getHeight() <= screensize.getHeight()))
+                .filter(mode -> (mode.getWidth() <= screensize.getWidth()))
+                .filter(mode -> (mode.getHeight() <= screensize.getHeight()))
                 .map(res -> new Pair<>(res.getWidth(), res.getHeight())).collect(Collectors.toList());
     }
 
