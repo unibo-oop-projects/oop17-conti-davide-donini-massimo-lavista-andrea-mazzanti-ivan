@@ -23,4 +23,17 @@ public interface ViewRender {
      */
     void setStateModel(List<ViewEntity> stateModel);
 
+    /**
+     * Check if the render is running.
+     * @return true if the render is running, false otherwise.
+     */
+    boolean isRunning();
+
+    /**
+     * 
+     * @param running
+     *          to set.
+     */
+    void setRunning(boolean running);
+
 }

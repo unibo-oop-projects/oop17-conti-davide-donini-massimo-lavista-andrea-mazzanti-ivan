@@ -8,6 +8,7 @@ import controller.input.Command;
 import model.Model;
 import model.ModelImpl;
 import model.entities.ViewEntity;
+import utility.StaticUtilities;
 import view.render.ViewRender;
 
 /**
@@ -46,37 +47,29 @@ public class GameLoop extends Thread implements Controller {
     public final void run() {
         long lastTime = System.currentTimeMillis();
         while (this.running) {
-                final long current = System.currentTimeMillis();
+                long current = System.currentTimeMillis();
                 final int elapsed = (int) (current - lastTime);
                 this.processInput();
                 this.model.update(elapsed);
                 this.view.setStateModel(this.model.getEntities());
-                this.waitForNextFrame(current);
+                StaticUtilities.waitForNextFrame(PERIOD, current);
                 lastTime = current;
         }
     }
 
-    private void waitForNextFrame(final long current) {
-        final long dt = System.currentTimeMillis() - current;
-        if (dt < PERIOD) {
-            try {
-                Thread.sleep(PERIOD - dt);
-            } catch (final Exception e) {
-                e.printStackTrace();
-            }
-        }
-}
-
     @Override
     public final synchronized void stopGameLoop() {
         this.running = false;
+        this.view.setRunning(false);
     }
 
     @Override
     public final synchronized void resumeGameLoop() {
-        if (!this.running) {
+        if (!this.running && !this.view.isRunning()) {
             this.running = true;
+            this.view.setRunning(true);
             super.start();
+            this.view.render();
         }
     }
 
