@@ -6,10 +6,6 @@ package view.controller;
  *
  */
 public interface GameSceneController {
-    /**
-     * Initializes the Game Render Class.
-     */
-    void initialize();
 
     /**
      * Starts GameLoop.
