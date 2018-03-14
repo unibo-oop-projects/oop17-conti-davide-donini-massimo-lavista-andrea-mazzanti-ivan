@@ -4,6 +4,8 @@ import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 import javafx.stage.StageStyle;
 import model.entities.ViewEntity;
 import settings.defaultsettings.StaticSettings;
@@ -35,7 +37,6 @@ public class ViewRenderImpl implements ViewRender {
     private List<ViewEntity> nextStateModel;
     private final Semaphore stateModelMutex;
 
-
     /**
      * 
      * @param canvas
@@ -66,6 +67,7 @@ public class ViewRenderImpl implements ViewRender {
             // TODO: draw example...remove it.
             //rendering the currentStateModel.
             Platform.runLater(() -> {
+                this.gamecanvas.setFill(Color.RED);
                 this.gamecanvas.fillOval(70, 80, 25, 25);
             });
 

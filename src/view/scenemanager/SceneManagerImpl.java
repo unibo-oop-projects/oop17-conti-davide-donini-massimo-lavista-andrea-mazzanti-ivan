@@ -56,7 +56,7 @@ public class SceneManagerImpl implements SceneManager {
             this.stage.setResizable(false);
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
-          //this.stage.setFullScreen(true);
+            //this.stage.setFullScreen(true);
             this.stage.show();
 
         } catch (IOException e) {
