@@ -25,8 +25,7 @@ public class GameSceneControllerImpl implements GameSceneController {
     private final Map<String, Label> labelmap = new HashMap<>();
 
     @FXML
-    @Override
-    public void initialize() {
+    private void initialize() {
 
         this.gridpane.getChildren().stream()
         .filter(node -> node instanceof Label)
