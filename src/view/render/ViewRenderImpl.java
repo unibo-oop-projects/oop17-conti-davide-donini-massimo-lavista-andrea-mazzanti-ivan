@@ -50,11 +50,13 @@ public class ViewRenderImpl implements ViewRender {
         this.gamecanvas = this.canvas.getGraphicsContext2D();
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
         this.controller = new GameLoop(this);
+        //prova
+        this.render();
     }
 
     @Override
     public final void render() {
-        while (this.running) {
+    //    while (this.running) {
             final long current = System.currentTimeMillis();
             try {
                 this.stateModelMutex.acquire();
@@ -67,11 +69,27 @@ public class ViewRenderImpl implements ViewRender {
             //rendering the currentStateModel.
             Platform.runLater(() -> {
                 this.gamecanvas.setFill(Color.RED);
+                this.gamecanvas.setStroke(Color.YELLOW);
+                this.gamecanvas.setLineWidth(2.0);
                 this.gamecanvas.fillOval(70, 80, 25, 25);
+                this.gamecanvas.strokeOval(70, 80, 25, 25);
+
+                this.gamecanvas.fillRect(20, 40, 40, 20);
+                this.gamecanvas.strokeRect(20, 40, 40, 20);
+
+                this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
+                this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
+
+
+                final Image image = new Image("http://icons.iconarchive.com/icons/jozef89/origami-birds/72/bird-blue-icon.png");
+                this.gamecanvas.drawImage(image, 150, 300, 50, 50);
+
+                this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
+                this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 350, 350, 300, 300);
             });
 
             StaticUtilities.waitForNextFrame(PERIOD, current);
-        }
+      //  }
     }
 
     @Override
