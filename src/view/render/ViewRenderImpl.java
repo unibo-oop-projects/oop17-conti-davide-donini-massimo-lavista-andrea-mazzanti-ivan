@@ -54,9 +54,8 @@ public class ViewRenderImpl implements ViewRender {
 
     @Override
     public final void render() {
-        long lastTime = System.currentTimeMillis();
         while (this.running) {
-            long current = System.currentTimeMillis();
+            final long current = System.currentTimeMillis();
             try {
                 this.stateModelMutex.acquire();
                 this.currentStateModel = this.nextStateModel;
@@ -72,7 +71,6 @@ public class ViewRenderImpl implements ViewRender {
             });
 
             StaticUtilities.waitForNextFrame(PERIOD, current);
-            lastTime = current;
         }
     }
 
