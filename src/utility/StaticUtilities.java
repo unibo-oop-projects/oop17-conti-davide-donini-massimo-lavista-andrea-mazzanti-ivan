@@ -13,11 +13,11 @@ public final class StaticUtilities {
      * 
      * @param period
      *          total time available to perform the cycle phase. 
-     * @param current
+     * @param start
      *          start time of the cycle phase.
      */
-    public static void waitForNextFrame(final int period, final long current) {
-        final long dt = System.currentTimeMillis() - current;
+    public static void waitForNextFrame(final int period, final long start) {
+        final long dt = System.currentTimeMillis() - start;
         if (dt < period) {
             try {
                 Thread.sleep(period - dt);
