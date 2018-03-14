@@ -1,7 +1,6 @@
 package settings.defaultsettings;
 
 import java.awt.Dimension;
-import java.awt.DisplayMode;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
@@ -12,8 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javafx.geometry.Rectangle2D;
-import javafx.stage.Screen;
 import javafx.util.Pair;
 
 /**
@@ -23,16 +20,16 @@ import javafx.util.Pair;
  *
  */
 public final class StaticSettings {
+
     private static final int DEFAULT_X_RESOLUTION = 800;
     private static final int DEFAULT_Y_RESOLUTION = 600;
     private static final Pair<Integer, Integer> DEFAULT_RESOLUTION = new Pair<>(DEFAULT_X_RESOLUTION,
             DEFAULT_Y_RESOLUTION);
-    private static final List<Pair<Integer, Integer>> SUPPORTED_RESOLUTIONS_LIST = new ArrayList<>();
+    private static Pair<Integer, Integer> selectedresolution = DEFAULT_RESOLUTION;
+    private static List<Pair<Integer, Integer>> supportedresolutionslist = new ArrayList<>();
 
     private static final List<Integer> FPS_LIST = new ArrayList<Integer>(Arrays.asList(10, 20, 30, 50, 60));
     private static final int DEFAULT_FPS = 60;
-
-    private static Pair<Integer, Integer> selectedresolution = DEFAULT_RESOLUTION;
     private static int selectedFPS = DEFAULT_FPS;
 
     private StaticSettings() {
@@ -128,33 +125,26 @@ public final class StaticSettings {
      * Provides the resolutions supported by this screen.
      */
     private static void getScreenResolutions() {
-        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        final Dimension screensize = Toolkit.getDefaultToolkit().getScreenSize();
 
         final List<GraphicsDevice> devices = new ArrayList<>(
                 Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()));
 
-        devices.stream().forEach(device -> {
-            final List<DisplayMode> modes = new ArrayList<>(Arrays.asList(device.getDisplayModes()));
-
-            modes.stream().forEach(mode -> {
-
+        supportedresolutionslist = devices.stream().flatMap(device -> Arrays.asList(device.getDisplayModes()).stream())
                 /*
-                 * Required to resolve a bug when the set up resolution of this screen is lower than the
-                 * maximum resolution.
+                 * Required when the resolution of this screen is lower than its maximum
+                 * resolution.
                  */
-                if ((mode.getWidth() <= screenSize.getWidth()) && (mode.getHeight() <= screenSize.getHeight())) {
-                    SUPPORTED_RESOLUTIONS_LIST.add(new Pair<Integer, Integer>(mode.getWidth(), mode.getHeight()));
-                }
-
-            });
-        });
+                .filter(mode -> (mode.getWidth() <= screensize.getWidth())
+                        && (mode.getHeight() <= screensize.getHeight()))
+                .map(res -> new Pair<>(res.getWidth(), res.getHeight())).collect(Collectors.toList());
     }
 
     /**
      * Sorts the provided resolutions supported by this screen.
      */
     private static void sortScreenResolutions() {
-        Collections.sort(SUPPORTED_RESOLUTIONS_LIST, new Comparator<Pair<Integer, Integer>>() {
+        Collections.sort(supportedresolutionslist, new Comparator<Pair<Integer, Integer>>() {
 
             @Override
             public int compare(final Pair<Integer, Integer> resolution1, final Pair<Integer, Integer> resolution2) {
@@ -172,7 +162,7 @@ public final class StaticSettings {
         StaticSettings.getScreenResolutions();
         StaticSettings.sortScreenResolutions();
 
-        return SUPPORTED_RESOLUTIONS_LIST.stream().distinct()
+        return supportedresolutionslist.stream().distinct()
                 .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList());
     }
 
