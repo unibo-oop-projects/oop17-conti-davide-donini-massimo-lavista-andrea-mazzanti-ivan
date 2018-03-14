@@ -47,7 +47,7 @@ public class GameLoop extends Thread implements Controller {
     public final void run() {
         long lastTime = System.currentTimeMillis();
         while (this.running) {
-                long current = System.currentTimeMillis();
+                final long current = System.currentTimeMillis();
                 final int elapsed = (int) (current - lastTime);
                 this.processInput();
                 this.model.update(elapsed);
