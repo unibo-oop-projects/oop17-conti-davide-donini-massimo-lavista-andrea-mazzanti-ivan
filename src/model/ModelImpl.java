@@ -1,7 +1,6 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -68,8 +67,14 @@ public class ModelImpl implements Model {
 
     @Override
     public final List<ViewEntity> getEntities() {
-        return Collections
-                .unmodifiableList(this.powerUp.stream().map(PowerUp::getEntityForView).collect(Collectors.toList()));
+        final List<ViewEntity> entities = new ArrayList<>();
+
+        entities.addAll(this.powerUp.stream().map(PowerUp::getEntityForView).collect(Collectors.toList()));
+        entities.addAll(this.enemies.stream().map(Enemy::getEntityForView).collect(Collectors.toList()));
+        entities.addAll(this.bullets.stream().map(Bullet::getEntityForView).collect(Collectors.toList()));
+        entities.add(this.spaceship.getEntityForView());
+
+        return entities;
     }
 
     @Override
@@ -96,12 +101,15 @@ public class ModelImpl implements Model {
 
         this.powerUp.forEach(p -> p.update(timeElapsed));
         this.spaceship.update(timeElapsed);
+        if (this.spaceship.canShoot()) {
+            this.bullets.addAll(this.spaceship.shoot());
+        }
         this.enemies.forEach(e -> {
             e.update(timeElapsed);
             if (e instanceof ActiveEnemy) {
-                final ActiveEnemy activeEnemy = (ActiveEnemy) e;
-                if (activeEnemy.canShoot()) {
-                    this.bullets.addAll(activeEnemy.shoot());
+                final ActiveEnemy enemy = (ActiveEnemy) e;
+                if (enemy.canShoot()) {
+                    this.bullets.addAll(enemy.shoot());
                 }
             }
         });
