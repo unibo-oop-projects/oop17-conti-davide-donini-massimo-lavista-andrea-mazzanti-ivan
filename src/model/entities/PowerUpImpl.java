@@ -34,7 +34,7 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
     }
 
     @Override
-    public ViewEntity powerUpForView() {
+    public ViewEntity getEntityForView() {
         final EntityType type;
         switch (this.type) {
             case LIFE:
@@ -52,5 +52,4 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
         }
         return new ViewEntityImpl(this.getPosition(), this.getShape(), type);
     }
-
 }

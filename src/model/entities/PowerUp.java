@@ -10,10 +10,4 @@ public interface PowerUp extends Entity {
      */
     PowerUpType getType();
 
-    /**
-     * 
-     * @return an object with only data necessary to draw power up in the view.
-     */
-    ViewEntity powerUpForView();
-
 }

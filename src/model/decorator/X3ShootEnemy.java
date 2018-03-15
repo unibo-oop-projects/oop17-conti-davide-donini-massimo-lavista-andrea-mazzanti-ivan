@@ -9,6 +9,9 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.BulletType;
 import model.entities.Enemy;
+import model.entities.EntityType;
+import model.entities.ViewEntity;
+import model.entities.ViewEntityImpl;
 import model.entities.properties.IsoscelesTriangle;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
@@ -19,7 +22,7 @@ import model.entities.properties.VelocityImpl;
  * Decorator for enemies that shoot 3 bullets at time.
  *
  */
-public class X3ShootEnemy extends EnemyDecorator {
+public final class X3ShootEnemy extends EnemyDecorator {
 
     private static final int DEGREE_DISTANCE = 20;
     private final ActiveEnemy enemy;
@@ -87,5 +90,10 @@ public class X3ShootEnemy extends EnemyDecorator {
         }
 
         return new VelocityImpl(velX, velY);
+    }
+
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.X3_SHOOT_ENEMY);
     }
 }

@@ -9,6 +9,9 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.BulletType;
 import model.entities.Enemy;
+import model.entities.EntityType;
+import model.entities.ViewEntity;
+import model.entities.ViewEntityImpl;
 import model.entities.properties.IsoscelesTriangle;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
@@ -18,7 +21,7 @@ import model.entities.properties.VelocityImpl;
  * Decorator for enemies that shoot a certain number of bullets at time equidistant from each other.
  *
  */
-public class StarShootEnemy extends EnemyDecorator {
+public final class StarShootEnemy extends EnemyDecorator {
 
     private static final int SHOOTS_NUMBER = 16;
     private final ActiveEnemy enemy;
@@ -56,5 +59,10 @@ public class StarShootEnemy extends EnemyDecorator {
         }
 
         return bullets;
+    }
+
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.STAR_SHOOT_ENEMY);
     }
 }

@@ -45,7 +45,7 @@ public class PowerUpTest {
     public void testUnmodifiable() {
         final PowerUpFactory factory = new PowerUpFactoryImpl();
         final PowerUp pu = factory.createRandomPowerUpWithSpecifiedPosition(POSITION);
-        final ViewEntity e = pu.powerUpForView();
+        final ViewEntity e = pu.getEntityForView();
         assertEquals(e.getShape(), pu.getShape());
         assertEquals(e.getPosition(), pu.getPosition());
         pu.update(1000);

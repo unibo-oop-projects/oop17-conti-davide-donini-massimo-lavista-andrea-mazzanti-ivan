@@ -1,7 +1,10 @@
 package model.decorator;
 
 import model.entities.Enemy;
+import model.entities.EntityType;
 import model.entities.Spaceship;
+import model.entities.ViewEntity;
+import model.entities.ViewEntityImpl;
 import model.entities.properties.VelocityImpl;
 
 /**
@@ -9,7 +12,7 @@ import model.entities.properties.VelocityImpl;
  * A passive enemy who will try to collide with the spaceship.
  *
  */
-public class KamikazeEnemy extends EnemyDecorator {
+public final class KamikazeEnemy extends EnemyDecorator {
 
     private static final int TIME_BEFORE_STOP = 500;
     private static final int TIME_BEFORE_KAMIKAZE = 500;
@@ -51,5 +54,10 @@ public class KamikazeEnemy extends EnemyDecorator {
                 super.setVelocity(this.spaceship.getPosition().sub(super.getPosition()));
             }
         }
+    }
+
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.KAMIKAZE);
     }
 }

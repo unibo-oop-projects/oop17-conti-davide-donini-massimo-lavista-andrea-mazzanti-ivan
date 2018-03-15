@@ -7,9 +7,9 @@ import model.entities.properties.Velocity;
 /**
  * Represent the bullet of the entity shoot.
  */
-public class BulletImpl extends AbstractEntity implements Bullet {
+public final class BulletImpl extends AbstractEntity implements Bullet {
 
-    private double damage;
+    private final double damage;
     private final BulletType bulletType;
 
     /**
@@ -43,6 +43,9 @@ public class BulletImpl extends AbstractEntity implements Bullet {
         return this.bulletType;
     }
 
-
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.BULLET);
+    }
 
 }

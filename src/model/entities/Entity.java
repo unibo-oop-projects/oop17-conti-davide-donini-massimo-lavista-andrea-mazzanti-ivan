@@ -54,4 +54,10 @@ public interface Entity {
      *            time elapsed from last update
      */
     void update(int time);
+
+    /**
+     * 
+     * @return only data necessary to draw the entity in the view.
+     */
+    ViewEntity getEntityForView();
 }

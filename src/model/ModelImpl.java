@@ -69,7 +69,7 @@ public class ModelImpl implements Model {
     @Override
     public final List<ViewEntity> getEntities() {
         return Collections
-                .unmodifiableList(this.powerUp.stream().map(PowerUp::powerUpForView).collect(Collectors.toList()));
+                .unmodifiableList(this.powerUp.stream().map(PowerUp::getEntityForView).collect(Collectors.toList()));
     }
 
     @Override

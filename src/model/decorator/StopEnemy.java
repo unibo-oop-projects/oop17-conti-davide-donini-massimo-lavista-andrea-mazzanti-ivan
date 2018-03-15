@@ -8,7 +8,7 @@ import model.entities.properties.VelocityImpl;
  * Decoration that made an enemy stop after a certain number of milliseconds.
  *
  */
-public class StopEnemy extends EnemyDecorator {
+public final class StopEnemy extends EnemyDecorator {
 
     private int timeBeforeStop;
 

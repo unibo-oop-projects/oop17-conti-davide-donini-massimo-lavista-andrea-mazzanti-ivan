@@ -85,4 +85,9 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
     public Optional<PowerUpType> getPowerUp() {
         return this.powerUp;
     }
+
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.PASSIVE_ENEMY);
+    }
 }
