@@ -19,6 +19,8 @@ import model.entities.PowerUp;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
 import model.entities.properties.VelocityImpl;
+import model.spawner.EnemySpawnerState;
+import model.spawner.Spawner;
 import model.entities.ViewEntity;
 
 /**
@@ -42,6 +44,7 @@ public class ModelImpl implements Model {
     private final List<PowerUp> powerUp;
     private GameData gameData;
     private final GlobalData globalData;
+    private final Spawner enemySpawner;
 
     /**
      * 
@@ -60,6 +63,7 @@ public class ModelImpl implements Model {
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
+        this.enemySpawner = new EnemySpawnerState(0, 0, this.spaceship);
     }
 
     @Override
@@ -85,6 +89,11 @@ public class ModelImpl implements Model {
 
     @Override
     public final void update(final int timeElapsed) {
+        this.enemySpawner.update(timeElapsed);
+        if (this.enemySpawner.canSpawn()) {
+            this.enemies.addAll(this.enemySpawner.spawn());
+        }
+
         this.powerUp.forEach(p -> p.updatePosition(timeElapsed));
         this.spaceship.updatePosition(timeElapsed);
         this.enemies.forEach(e -> {

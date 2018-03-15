@@ -7,7 +7,6 @@ import java.util.concurrent.Semaphore;
 import controller.input.Command;
 import model.Model;
 import model.ModelImpl;
-import model.entities.ViewEntity;
 import utility.StaticUtilities;
 import view.render.ViewRender;
 

@@ -85,7 +85,7 @@ public class ViewRenderImpl implements ViewRender {
                 this.gamecanvas.drawImage(image, 150, 300, 50, 50);
 
                 this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
-                this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 350, 350, 300, 300);
+                this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 250, 300, 300, 300);
             });
 
             StaticUtilities.waitForNextFrame(PERIOD, current);
