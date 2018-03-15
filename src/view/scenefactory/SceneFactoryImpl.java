@@ -24,9 +24,15 @@ public final class SceneFactoryImpl implements SceneFactory {
     public static SceneFactoryImpl getClasse() {
         return SINGLETON;
     }
+
     @Override
     public void setStage(final Stage stage) {
         this.stage = stage;
+    }
+
+    @Override
+    public Stage getStage() {
+        return this.stage;
     }
 
     @Override

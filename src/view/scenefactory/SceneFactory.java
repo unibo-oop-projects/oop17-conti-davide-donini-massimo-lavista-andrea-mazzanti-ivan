@@ -17,6 +17,13 @@ public interface SceneFactory {
     void setStage(Stage stage);
 
     /**
+     * Gets the current stage.
+     * 
+     * @return the current game stage.
+     */
+    Stage getStage();
+
+    /**
      * Opens the main menu scene.
      */
     void openMenuScene();
