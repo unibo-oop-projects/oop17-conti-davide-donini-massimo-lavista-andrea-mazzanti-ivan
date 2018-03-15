@@ -27,14 +27,14 @@ public class StopEnemy extends EnemyDecorator {
     }
 
     @Override
-    public void updatePosition(final int time) {
+    public void update(final int time) {
         if (this.timeBeforeStop > 0) {
             this.timeBeforeStop -= time;
             if (this.timeBeforeStop <= 0) {
                 this.setVelocity(new VelocityImpl(0, 0));
             }
         }
-        super.updatePosition(time);
+        super.update(time);
     }
 
 }

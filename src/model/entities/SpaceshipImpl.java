@@ -86,8 +86,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public final void updatePosition(final int time) {
-        super.updatePosition(time);
+    public final void update(final int time) {
+        super.update(time);
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }

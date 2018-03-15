@@ -94,10 +94,10 @@ public class ModelImpl implements Model {
             this.enemies.addAll(this.enemySpawner.spawn());
         }
 
-        this.powerUp.forEach(p -> p.updatePosition(timeElapsed));
-        this.spaceship.updatePosition(timeElapsed);
+        this.powerUp.forEach(p -> p.update(timeElapsed));
+        this.spaceship.update(timeElapsed);
         this.enemies.forEach(e -> {
-            e.updatePosition(timeElapsed);
+            e.update(timeElapsed);
             if (e instanceof ActiveEnemy) {
                 final ActiveEnemy activeEnemy = (ActiveEnemy) e;
                 if (activeEnemy.canShoot()) {
@@ -106,7 +106,7 @@ public class ModelImpl implements Model {
             }
         });
         this.bullets.forEach(b -> {
-            b.updatePosition(timeElapsed);
+            b.update(timeElapsed);
         });
     }
 

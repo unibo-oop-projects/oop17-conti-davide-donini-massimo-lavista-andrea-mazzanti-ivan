@@ -48,7 +48,7 @@ public class PowerUpTest {
         final ViewEntity e = pu.powerUpForView();
         assertEquals(e.getShape(), pu.getShape());
         assertEquals(e.getPosition(), pu.getPosition());
-        pu.updatePosition(1000);
+        pu.update(1000);
         assertNotEquals(e.getPosition(), pu.getPosition());
     }
 }

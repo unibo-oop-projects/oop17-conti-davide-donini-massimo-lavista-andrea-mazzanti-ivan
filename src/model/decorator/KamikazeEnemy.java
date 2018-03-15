@@ -37,8 +37,8 @@ public class KamikazeEnemy extends EnemyDecorator {
     }
 
     @Override
-    public void updatePosition(final int elapsed) {
-        super.updatePosition(elapsed);
+    public void update(final int elapsed) {
+        super.update(elapsed);
 
         if (!this.kamikazed) {
             this.time += elapsed;

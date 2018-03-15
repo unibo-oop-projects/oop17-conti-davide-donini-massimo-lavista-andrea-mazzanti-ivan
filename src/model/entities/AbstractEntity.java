@@ -65,7 +65,7 @@ public abstract class AbstractEntity implements Entity {
      * Update the entity's position according to velocity and position.
      */
     @Override
-    public void updatePosition(final int time) {
+    public void update(final int time) {
         this.setPosition(
                 this.getPosition().sum(this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time)));
     }

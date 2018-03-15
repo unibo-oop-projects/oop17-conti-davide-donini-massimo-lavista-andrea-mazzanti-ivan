@@ -94,8 +94,8 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     @Override
-    public void updatePosition(final int time) {
-        this.enemy.updatePosition(time);
+    public void update(final int time) {
+        this.enemy.update(time);
     }
 
     @Override

@@ -111,7 +111,7 @@ public class SpaceshipTest {
      */
     @Test
     public void testPosition() {
-        this.spacehip.updatePosition(ELAPSED1);
+        this.spacehip.update(ELAPSED1);
         this.checkPosition(INITIAL_POSITION_AXIS_X, INITIAL_POSITION_AXIS_Y);
         this.modifyPosition(new VelocityImpl(1.0, 0.0));
         this.checkPosition(POSITION_AXIS_X, INITIAL_POSITION_AXIS_Y);
@@ -130,7 +130,7 @@ public class SpaceshipTest {
 
     private void modifyPosition(final Velocity velocity) {
         this.spacehip.setVelocity(velocity);
-        this.spacehip.updatePosition(ELAPSED1);
+        this.spacehip.update(ELAPSED1);
     }
 
     /**
@@ -200,7 +200,7 @@ public class SpaceshipTest {
         this.spacehip.pickUpPowerUp(PowerUpType.DEFENCE);
         this.spacehip.decreaseLife(1.0);
         assertEquals(this.spacehip.getLife(), INITIAL_LIFE, MARGIN_0F_ERROR2);
-        this.spacehip.updatePosition(ELAPSED3);
+        this.spacehip.update(ELAPSED3);
         this.spacehip.decreaseLife(1.0);
         assertEquals(this.spacehip.getLife(), 2.0, MARGIN_0F_ERROR2);
     }

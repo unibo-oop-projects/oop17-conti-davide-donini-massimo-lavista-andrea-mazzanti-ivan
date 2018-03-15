@@ -91,8 +91,8 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     }
 
     @Override
-    public void updatePosition(final int time) {
-        super.updatePosition(time);
+    public void update(final int time) {
+        super.update(time);
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }
