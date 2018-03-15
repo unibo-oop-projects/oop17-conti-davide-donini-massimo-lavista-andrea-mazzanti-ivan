@@ -50,6 +50,7 @@ public class ViewRenderImpl implements ViewRender {
         this.gamecanvas = this.canvas.getGraphicsContext2D();
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
         this.controller = new GameLoop(this);
+        this.running = true;
         //prova
         this.render();
     }
