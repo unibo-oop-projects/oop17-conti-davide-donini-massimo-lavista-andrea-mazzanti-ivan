@@ -13,31 +13,31 @@ public class MenuControllerImpl implements MenuController {
     @Override
     @FXML
     public void newGame() {
-        SceneFactoryImpl.getClasse().openSelectModeScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openSelectModeScene();
     }
 
     @Override
     @FXML
     public void openSettings() {
-        SceneFactoryImpl.getClasse().openSettingsScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openSettingsScene();
     }
 
     @Override
     @FXML
     public void openAchievements() {
-        SceneFactoryImpl.getClasse().openAchievementsScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openAchievementsScene();
     }
 
     @Override
     @FXML
     public void openHighScores() {
-        SceneFactoryImpl.getClasse().openHighScoresScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openHighScoresScene();
     }
 
     @Override
     @FXML
     public void openManual() {
-        SceneFactoryImpl.getClasse().openManualScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openManualScene();
     }
 
     @Override

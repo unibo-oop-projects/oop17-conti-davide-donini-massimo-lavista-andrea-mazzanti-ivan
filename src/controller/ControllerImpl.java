@@ -15,7 +15,7 @@ import view.render.ViewRender;
  * This class represents the controller.
  * 
  */
-public class GameLoop extends Thread implements Controller {
+public final class ControllerImpl extends Thread implements Controller {
 
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
@@ -29,35 +29,37 @@ public class GameLoop extends Thread implements Controller {
     /**
      * The constructor of the class GameLoop.
      */
-    public GameLoop() {
+    public ControllerImpl() {
         super();
         this.model = new ModelImpl(Optional.empty());
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
+
+        this.openMenu();
     }
 
     @Override
-    public final void run() {
+    public void run() {
         long lastTime = System.currentTimeMillis();
         while (this.running) {
-                final long current = System.currentTimeMillis();
-                final int elapsed = (int) (current - lastTime);
-                this.processInput();
-                this.model.update(elapsed);
-                this.view.setStateModel(this.model.getEntities());
-                StaticUtilities.waitForNextFrame(PERIOD, current);
-                lastTime = current;
+            final long current = System.currentTimeMillis();
+            final int elapsed = (int) (current - lastTime);
+            this.processInput();
+            this.model.update(elapsed);
+            this.view.setStateModel(this.model.getEntities());
+            StaticUtilities.waitForNextFrame(PERIOD, current);
+            lastTime = current;
         }
     }
 
     @Override
-    public final synchronized void stopGameLoop() {
+    public synchronized void stopGameLoop() {
         this.running = false;
         this.view.setRunning(false);
     }
 
     @Override
-    public final synchronized void resumeGameLoop() {
+    public synchronized void resumeGameLoop() {
         if (!this.running && !this.view.isRunning()) {
             this.running = true;
             this.view.setRunning(true);
@@ -69,14 +71,12 @@ public class GameLoop extends Thread implements Controller {
     @Override
     public void notifyCommand() {
         // TODO Auto-generated method stub
-        //Sincronizzare con il semaforo 'inputMutex'
+        // Sincronizzare con il semaforo 'inputMutex'
         /*
-         * Verifico che comando è(moveUp,MoveDown, ecc..)
-         * inputMutex.aquire();
-         * this.commandList.add(cmd);
-         * inputMutex.release();
+         * Verifico che comando è(moveUp,MoveDown, ecc..) inputMutex.aquire();
+         * this.commandList.add(cmd); inputMutex.release();
          * 
-         * */
+         */
 
     }
 
@@ -93,10 +93,8 @@ public class GameLoop extends Thread implements Controller {
     }
 
     @Override
-    public void initGame() {
-        /* TODO IVANZ
-         * this.view = new ViewRenderImpl();
-         */
+    public void openMenu() {
+        new ViewInitImpl().viewLauncher();
     }
 
 }

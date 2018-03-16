@@ -14,8 +14,8 @@ public final class ViewInitImpl extends Application implements ViewInit {
     @Override
     public void start(final Stage stage) throws Exception {
 
-        SceneFactoryImpl.getClasse().setStage(stage);
-        SceneFactoryImpl.getClasse().openMenuScene();
+        SceneFactoryImpl.getSceneFactoryImpl().setStage(stage);
+        SceneFactoryImpl.getSceneFactoryImpl().openMenuScene();
 
     }
 

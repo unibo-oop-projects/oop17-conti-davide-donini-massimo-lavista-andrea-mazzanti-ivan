@@ -49,7 +49,7 @@ public class SettingsController extends AbstractSecondarySceneController {
     @FXML
     private void applyChanges() {
         this.observers.forEach(observer -> observer.update());
-        SceneFactoryImpl.getClasse().openSettingsScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openSettingsScene();
     }
 
 }

@@ -7,16 +7,15 @@ import view.scenefactory.SceneFactoryImpl;
  * Implements the methods to launch the game in different modes.
  *
  */
-public class SelectModeControllerImpl extends AbstractSecondarySceneController implements SelectModeController {
+public final class SelectModeControllerImpl extends AbstractSecondarySceneController implements SelectModeController {
 
     @Override
     public void storyMode() {
-        SceneFactoryImpl.getClasse().openGameScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openGameScene();
     }
 
     @Override
     public void survivalMode() {
-        SceneFactoryImpl.getClasse().openGameScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openGameScene();
     }
-
 }

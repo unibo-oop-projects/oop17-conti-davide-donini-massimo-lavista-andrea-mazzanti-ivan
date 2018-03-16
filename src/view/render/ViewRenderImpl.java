@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.concurrent.Semaphore;
 
 import controller.Controller;
-import controller.GameLoop;
+import controller.ControllerImpl;
 
 /**
  * 

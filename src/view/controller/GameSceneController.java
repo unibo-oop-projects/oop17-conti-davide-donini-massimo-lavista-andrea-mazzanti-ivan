@@ -7,8 +7,4 @@ package view.controller;
  */
 public interface GameSceneController {
 
-    /**
-     * Starts GameLoop.
-     */
-    void startGameLoop();
 }

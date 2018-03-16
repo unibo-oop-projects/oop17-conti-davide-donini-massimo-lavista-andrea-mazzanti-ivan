@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import view.render.ViewRenderImpl;
+import view.render.RenderNodesImpl;
 
 /**
  * 
@@ -22,21 +22,16 @@ public class GameSceneControllerImpl implements GameSceneController {
     @FXML
     private GridPane gridpane;
 
-    private final Map<String, Label> labelmap = new HashMap<>();
+    private final Map<String, Label> gamedatalabelmap = new HashMap<>();
 
     @FXML
     private void initialize() {
 
-        this.gridpane.getChildren().stream()
-        .filter(node -> node instanceof Label)
-        .filter(node -> node.getId() != null)
-        .forEach(node -> this.labelmap.put(node.getId(), (Label) node));
+        this.gridpane.getChildren().stream().filter(node -> node instanceof Label).filter(node -> node.getId() != null)
+                .forEach(node -> this.gamedatalabelmap.put(node.getId(), (Label) node));
 
-        new ViewRenderImpl(canvas, labelmap);
+        RenderNodesImpl.getRenderNodesImpl().setCanvas(this.canvas);
+        RenderNodesImpl.getRenderNodesImpl().setLabels(this.gamedatalabelmap);
     }
 
-    @Override
-    public void startGameLoop() {
-        // TODO Auto-generated method stub
-    }
 }

@@ -13,7 +13,7 @@ public class AbstractSecondarySceneController implements SecondarySceneControlle
     @Override
     @FXML
     public void backtoMenu() {
-        SceneFactoryImpl.getClasse().openMenuScene();
+        SceneFactoryImpl.getSceneFactoryImpl().openMenuScene();
     }
 
 }

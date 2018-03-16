@@ -22,8 +22,8 @@ public interface Controller {
     void notifyCommand();
 
     /**
-     * Initializing the model e the view.
+     * Opens the main menu of the game.
      */
-    void initGame();
+    void openMenu();
 
 }

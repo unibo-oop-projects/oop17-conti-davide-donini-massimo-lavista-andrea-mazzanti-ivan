@@ -21,7 +21,7 @@ public final class SceneFactoryImpl implements SceneFactory {
      * 
      * @return a StateFactoryImpl Object.
      */
-    public static SceneFactoryImpl getClasse() {
+    public static SceneFactoryImpl getSceneFactoryImpl() {
         return SINGLETON;
     }
 
