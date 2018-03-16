@@ -31,6 +31,7 @@ public class GameLoop extends Thread implements Controller {
      */
     public GameLoop() {
         super();
+        this.model = new ModelImpl(Optional.empty());
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
     }
@@ -93,9 +94,6 @@ public class GameLoop extends Thread implements Controller {
 
     @Override
     public void initGame() {
-        this.model = new ModelImpl(Optional.empty());
-        this.running = true;
-        super.start();
         /* TODO IVANZ
          * this.view = new ViewRenderImpl();
          */
