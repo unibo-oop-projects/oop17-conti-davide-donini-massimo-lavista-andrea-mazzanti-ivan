@@ -93,12 +93,12 @@ public class GameLoop extends Thread implements Controller {
 
     @Override
     public void initGame() {
-        /* TODO IVANZ
-         * this.view = new ViewRenderImpl();
-         */
         this.model = new ModelImpl(Optional.empty());
         this.running = true;
         super.start();
+        /* TODO IVANZ
+         * this.view = new ViewRenderImpl();
+         */
     }
 
 }
