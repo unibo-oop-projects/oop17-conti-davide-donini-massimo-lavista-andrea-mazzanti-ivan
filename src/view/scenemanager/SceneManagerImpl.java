@@ -2,14 +2,14 @@ package view.scenemanager;
 
 import java.io.IOException;
 
-
 import javafx.fxml.FXMLLoader;
 
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import settings.defaultsettings.StaticSettings;
-
 import view.utilities.Screens;
 
 /**
@@ -56,7 +56,19 @@ public class SceneManagerImpl implements SceneManager {
             this.stage.setResizable(false);
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
-            //this.stage.setFullScreen(true);
+            // this.stage.setFullScreen(true);
+
+            /*
+             * Required to make sure that no buttons event is called, when space bar is
+             * pressed.
+             * 
+             */
+            this.stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+                if (e.getCode() == KeyCode.SPACE) {
+                    e.consume();
+                }
+            });
+
             this.stage.show();
 
         } catch (IOException e) {

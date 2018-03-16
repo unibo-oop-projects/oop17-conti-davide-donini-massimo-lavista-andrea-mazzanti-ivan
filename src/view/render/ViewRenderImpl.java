@@ -5,11 +5,14 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.StageStyle;
 import model.entities.ViewEntity;
 import settings.defaultsettings.StaticSettings;
 import utility.StaticUtilities;
+import view.scenefactory.SceneFactoryImpl;
 
 import java.util.List;
 import java.util.Map;
@@ -53,6 +56,18 @@ public class ViewRenderImpl extends Thread implements ViewRender {
         this.gamecanvas = this.canvas.getGraphicsContext2D();
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
         this.controller = controller;
+
+        SceneFactoryImpl.getSceneFactoryImpl().getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == KeyCode.UP) {
+                System.out.println("UP UP");
+            }
+        });
+
+        SceneFactoryImpl.getSceneFactoryImpl().getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
+            if (e.getCode() == KeyCode.UP) {
+                System.out.println("UP DOWN");
+            }
+        });
     }
 
     @Override
@@ -62,40 +77,40 @@ public class ViewRenderImpl extends Thread implements ViewRender {
 
     @Override
     public final void run() {
-    //    while (this.running) {
-            final long current = System.currentTimeMillis();
-            try {
-                this.stateModelMutex.acquire();
-                this.currentStateModel = this.nextStateModel;
-                this.stateModelMutex.release();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            // TODO: draw example...remove it.
-            //rendering the currentStateModel.
-            Platform.runLater(() -> {
-                this.gamecanvas.setFill(Color.RED);
-                this.gamecanvas.setStroke(Color.YELLOW);
-                this.gamecanvas.setLineWidth(2.0);
-                this.gamecanvas.fillOval(70, 80, 25, 25);
-                this.gamecanvas.strokeOval(70, 80, 25, 25);
+        // while (this.running) {
+        final long current = System.currentTimeMillis();
+        try {
+            this.stateModelMutex.acquire();
+            this.currentStateModel = this.nextStateModel;
+            this.stateModelMutex.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        // TODO: draw example...remove it.
+        // rendering the currentStateModel.
+        Platform.runLater(() -> {
+            this.gamecanvas.setFill(Color.RED);
+            this.gamecanvas.setStroke(Color.YELLOW);
+            this.gamecanvas.setLineWidth(2.0);
+            this.gamecanvas.fillOval(70, 80, 25, 25);
+            this.gamecanvas.strokeOval(70, 80, 25, 25);
 
-                this.gamecanvas.fillRect(20, 40, 40, 20);
-                this.gamecanvas.strokeRect(20, 40, 40, 20);
+            this.gamecanvas.fillRect(20, 40, 40, 20);
+            this.gamecanvas.strokeRect(20, 40, 40, 20);
 
-                this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
+            this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
+            this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
 
+            final Image image = new Image(
+                    "http://icons.iconarchive.com/icons/jozef89/origami-birds/72/bird-blue-icon.png");
+            this.gamecanvas.drawImage(image, 150, 300, 50, 50);
 
-                final Image image = new Image("http://icons.iconarchive.com/icons/jozef89/origami-birds/72/bird-blue-icon.png");
-                this.gamecanvas.drawImage(image, 150, 300, 50, 50);
+            this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
+            this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 250, 300, 300, 300);
+        });
 
-                this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
-                this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 250, 300, 300, 300);
-            });
-
-            StaticUtilities.waitForNextFrame(PERIOD, current);
-      //  }
+        StaticUtilities.waitForNextFrame(PERIOD, current);
+        // }
     }
 
     @Override
