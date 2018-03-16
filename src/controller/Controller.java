@@ -21,4 +21,9 @@ public interface Controller {
      */
     void notifyCommand();
 
+    /**
+     * Initializing the model e the view.
+     */
+    void initGame();
+
 }

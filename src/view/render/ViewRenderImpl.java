@@ -23,7 +23,7 @@ import controller.GameLoop;
  * Implements the necessaries methods for rendering.
  *
  */
-public class ViewRenderImpl implements ViewRender {
+public class ViewRenderImpl extends Thread implements ViewRender {
 
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
@@ -43,20 +43,27 @@ public class ViewRenderImpl implements ViewRender {
      *            the game canvas object.
      * @param labels
      *            the labels that display the game data.
+     * @param controller
+     *            the controller of the application.
      */
-    public ViewRenderImpl(final Canvas canvas, final Map<String, Label> labels) {
+    public ViewRenderImpl(final Canvas canvas, final Map<String, Label> labels, final Controller controller) {
+        super();
         this.canvas = canvas;
         this.labels = labels;
         this.gamecanvas = this.canvas.getGraphicsContext2D();
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
-        this.controller = new GameLoop(this);
+        this.controller = controller;
         this.running = true;
-        //prova
         this.render();
     }
 
     @Override
     public final void render() {
+        super.start();
+    }
+
+    @Override
+    public final void run() {
     //    while (this.running) {
             final long current = System.currentTimeMillis();
             try {

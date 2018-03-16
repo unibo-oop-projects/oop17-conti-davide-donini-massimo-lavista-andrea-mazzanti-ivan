@@ -20,26 +20,19 @@ public class GameLoop extends Thread implements Controller {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
 
-    private final ViewRender view;
-    private final Model model;
+    private ViewRender view;
+    private Model model;
     private final Semaphore inputMutex;
     private volatile boolean running;
     private final LinkedList<Command> commandList;
 
     /**
      * The constructor of the class GameLoop.
-     * 
-     * @param view
-     *          the view of the application.
      */
-    public GameLoop(final ViewRender view) {
+    public GameLoop() {
         super();
-        this.view = view;
-        this.model = new ModelImpl(Optional.empty());
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
-        this.running = true;
-        super.start();
     }
 
     @Override
@@ -96,6 +89,16 @@ public class GameLoop extends Thread implements Controller {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public void initGame() {
+        /* TODO IVANZ
+         * this.view = new ViewRenderImpl();
+         */
+        this.model = new ModelImpl(Optional.empty());
+        this.running = true;
+        super.start();
     }
 
 }
