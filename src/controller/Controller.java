@@ -14,7 +14,7 @@ public interface Controller {
     /**
      * Resume the gameLoop.
      */
-    void resumeGameLoop();
+    void startGameLoop();
 
     /**
      * Add the command at the commandList.

@@ -59,7 +59,7 @@ public final class ControllerImpl extends Thread implements Controller {
     }
 
     @Override
-    public synchronized void resumeGameLoop() {
+    public synchronized void startGameLoop() {
         if (!this.running && !this.view.isRunning()) {
             this.running = true;
             this.view.setRunning(true);

@@ -7,7 +7,7 @@ import javafx.scene.control.Label;
 
 /**
  * 
- * Represents container for nodes that are necessaries for the rendering.
+ * Represents a container for nodes that are necessaries for the rendering.
  *
  */
 public interface RenderNodes {

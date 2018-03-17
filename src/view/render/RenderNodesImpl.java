@@ -20,9 +20,9 @@ public final class RenderNodesImpl implements RenderNodes {
     }
 
     /**
-     * Gets the singleton of this class.
+     * Gets the singleton of this Class.
      * 
-     * @return a RenderNodesImpl Object.
+     * @return the RenderNodesImpl instance.
      */
     public static RenderNodesImpl getRenderNodesImpl() {
         return SINGLETON;
