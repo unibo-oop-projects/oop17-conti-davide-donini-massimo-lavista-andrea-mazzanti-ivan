@@ -31,7 +31,6 @@ public class ViewRenderImpl extends Thread implements ViewRender {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
 
-    private final Controller controller;
     private final Canvas canvas;
     private volatile boolean running;
     private final Map<String, Label> labels;
@@ -46,16 +45,14 @@ public class ViewRenderImpl extends Thread implements ViewRender {
      *            the game canvas object.
      * @param labels
      *            the labels that display the game data.
-     * @param controller
-     *            the controller of the application.
+     * 
      */
-    public ViewRenderImpl(final Canvas canvas, final Map<String, Label> labels, final Controller controller) {
+    public ViewRenderImpl(final Canvas canvas, final Map<String, Label> labels) {
         super();
         this.canvas = canvas;
         this.labels = labels;
         this.gamecanvas = this.canvas.getGraphicsContext2D();
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
-        this.controller = controller;
 
         SceneFactoryImpl.getSceneFactoryImpl().getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
             if (e.getCode() == KeyCode.UP) {

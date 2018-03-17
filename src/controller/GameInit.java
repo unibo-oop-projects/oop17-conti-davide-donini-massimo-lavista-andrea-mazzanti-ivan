@@ -1,5 +1,7 @@
 package controller;
 
+import controller.container.ControllersContainerImpl;
+
 /**
  * 
  * Provides methods to initialize the Game.
@@ -18,7 +20,7 @@ public final class GameInit {
      *            arguments.
      */
     public static void main(final String[] args) {
-        new ControllerImpl();
+        ControllersContainerImpl.getControllersContainerImpl().setController(new ControllerImpl());
     }
 
 }

@@ -8,7 +8,9 @@ import controller.input.Command;
 import model.Model;
 import model.ModelImpl;
 import utility.StaticUtilities;
+import view.render.RenderNodesImpl;
 import view.render.ViewRender;
+import view.render.ViewRenderImpl;
 
 /**
  * 
@@ -95,6 +97,12 @@ public final class ControllerImpl extends Thread implements Controller {
     @Override
     public void openMenu() {
         new ViewInitImpl().viewLauncher();
+    }
+
+    @Override
+    public void initRender() {
+        new ViewRenderImpl(RenderNodesImpl.getRenderNodesImpl().getCanvas(),
+                RenderNodesImpl.getRenderNodesImpl().getGameDataLabels());
     }
 
 }

@@ -1,8 +1,8 @@
 package controller;
 
 /**
- * Allows the game to run such as starting and stopping the game loop, initializing model,
- * handling inputs and closing the application.
+ * Allows the game to run such as starting and stopping the game loop,
+ * initializing model, handling inputs and closing the application.
  */
 public interface Controller {
 
@@ -25,5 +25,10 @@ public interface Controller {
      * Opens the main menu of the game.
      */
     void openMenu();
+
+    /**
+     * Initializes the Class for Rendering.
+     */
+    void initRender();
 
 }
