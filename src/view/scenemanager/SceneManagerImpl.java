@@ -38,10 +38,16 @@ public class SceneManagerImpl implements SceneManager {
     @Override
     public final void loadScene() {
         final Region root;
+        final FXMLLoader loader = new FXMLLoader();
 
         try {
+            loader.setLocation(getClass().getResource(this.screens.toString()));
 
-            root = FXMLLoader.load(getClass().getResource(this.screens.toString()));
+            root = loader.load();
+            /*
+             * TODO: Andrea per prendere il controller della schermata attuale
+             */
+            loader.getController();
 
             root.setPrefSize(StaticSettings.gestSelectedResolutionX(), StaticSettings.gestSelectedResolutionY());
 
