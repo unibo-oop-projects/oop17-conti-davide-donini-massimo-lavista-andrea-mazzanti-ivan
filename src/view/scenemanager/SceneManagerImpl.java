@@ -44,12 +44,17 @@ public class SceneManagerImpl implements SceneManager {
             loader.setLocation(getClass().getResource(this.screens.toString()));
 
             root = loader.load();
+            
+            
             /*
              * TODO: Andrea per prendere il controller della schermata attuale
              */
             loader.getController();
 
             root.setPrefSize(StaticSettings.gestSelectedResolutionX(), StaticSettings.gestSelectedResolutionY());
+            
+            root.setPrefWidth(1067);
+            root.setPrefHeight(600);
 
             root.getChildrenUnmodifiable().stream().forEach(e -> {
                 e.setScaleX(StaticSettings.getScaleFactorX());
@@ -59,7 +64,7 @@ public class SceneManagerImpl implements SceneManager {
             this.stage.setScene(new Scene(root));
             this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
             this.stage.setTitle("MAGNUM CHAOS");
-            this.stage.setResizable(false);
+            //this.stage.setResizable(false);
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
             // this.stage.setFullScreen(true);
