@@ -12,7 +12,6 @@ import settings.defaultsettings.StaticSettings;
 import settings.observers.FpsObserver;
 import settings.observers.Observer;
 import settings.observers.ResolutionObserver;
-import view.scenefactory.SceneFactoryImpl;
 
 /**
  * 
@@ -49,7 +48,7 @@ public class SettingsController extends AbstractSecondarySceneController {
     @FXML
     private void applyChanges() {
         this.observers.forEach(observer -> observer.update());
-        SceneFactoryImpl.getSceneFactoryImpl().openSettingsScene();
+        this.getView().getSceneFactory().openSettingsScene();
     }
 
 }

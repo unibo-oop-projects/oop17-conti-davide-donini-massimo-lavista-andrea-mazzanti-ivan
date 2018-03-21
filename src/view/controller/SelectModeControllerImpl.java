@@ -1,7 +1,6 @@
 package view.controller;
 
 import controller.container.ControllersContainerImpl;
-import view.scenefactory.SceneFactoryImpl;
 
 /**
  * 
@@ -12,13 +11,13 @@ public final class SelectModeControllerImpl extends AbstractSecondarySceneContro
 
     @Override
     public void storyMode() {
-        SceneFactoryImpl.getSceneFactoryImpl().openGameScene();
+        this.getView().getSceneFactory().openGameScene();
         this.startGameLoop();
     }
 
     @Override
     public void survivalMode() {
-        SceneFactoryImpl.getSceneFactoryImpl().openGameScene();
+        this.getView().getSceneFactory().openGameScene();
         this.startGameLoop();
     }
 

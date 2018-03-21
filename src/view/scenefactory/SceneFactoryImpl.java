@@ -1,6 +1,7 @@
 package view.scenefactory;
 
 import javafx.stage.Stage;
+import view.View;
 import view.scenemanager.SceneManagerImpl;
 import view.utilities.Screens;
 
@@ -10,19 +11,17 @@ import view.utilities.Screens;
  *
  */
 public final class SceneFactoryImpl implements SceneFactory {
-    private static final SceneFactoryImpl SINGLETON = new SceneFactoryImpl();
-    private Stage stage;
 
-    private SceneFactoryImpl() {
-    }
+    private Stage stage;
+    private final View view;
 
     /**
-     * Gets the singleton of this class.
      * 
-     * @return a StateFactoryImpl Object.
+     * @param view
+     *            reference to the object that contains the entire view
      */
-    public static SceneFactoryImpl getSceneFactoryImpl() {
-        return SINGLETON;
+    public SceneFactoryImpl(final View view) {
+        this.view = view;
     }
 
     @Override
@@ -37,42 +36,46 @@ public final class SceneFactoryImpl implements SceneFactory {
 
     @Override
     public void openMenuScene() {
-        new SceneManagerImpl(this.stage, Screens.MENU);
+        openNewPage(Screens.MENU);
     }
 
     @Override
     public void openSettingsScene() {
-        new SceneManagerImpl(this.stage, Screens.SETTINGS);
+        openNewPage(Screens.SETTINGS);
     }
 
     @Override
     public void openAchievementsScene() {
-        new SceneManagerImpl(this.stage, Screens.ACHIEVEMENTS);
+        openNewPage(Screens.ACHIEVEMENTS);
     }
 
     @Override
     public void openHighScoresScene() {
-        new SceneManagerImpl(this.stage, Screens.HIGH_SCORES);
+        openNewPage(Screens.HIGH_SCORES);
     }
 
     @Override
     public void openManualScene() {
-        new SceneManagerImpl(this.stage, Screens.MANUAL);
+        openNewPage(Screens.MANUAL);
     }
 
     @Override
     public void openPauseScene() {
-        new SceneManagerImpl(this.stage, Screens.PAUSE);
+        openNewPage(Screens.PAUSE);
     }
 
     @Override
     public void openGameScene() {
-        new SceneManagerImpl(this.stage, Screens.GAME);
+        openNewPage(Screens.GAME);
     }
 
     @Override
     public void openSelectModeScene() {
-        new SceneManagerImpl(this.stage, Screens.SELECTMODE);
+        openNewPage(Screens.SELECTMODE);
+    }
+
+    private void openNewPage(final Screens screen) {
+        new SceneManagerImpl(view, this.stage, screen);
     }
 
 }

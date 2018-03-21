@@ -8,9 +8,10 @@ import controller.input.Command;
 import model.Model;
 import model.ModelImpl;
 import utility.StaticUtilities;
-import view.render.RenderNodesImpl;
-import view.render.ViewRender;
-import view.render.ViewRenderImpl;
+import view.RenderNodesImpl;
+import view.ViewImpl;
+import view.ViewRender;
+import view.ViewRenderImpl;
 
 /**
  * 
@@ -96,7 +97,7 @@ public final class ControllerImpl extends Thread implements Controller {
 
     @Override
     public void openMenu() {
-        new ViewInitImpl().viewLauncher();
+        new ViewImpl().viewLauncher();
     }
 
     @Override

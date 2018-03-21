@@ -7,14 +7,14 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import view.render.RenderNodesImpl;
+import view.RenderNodesImpl;
 
 /**
  * 
  * Implements the game scene.
  *
  */
-public class GameSceneControllerImpl implements GameSceneController {
+public class GameSceneControllerImpl extends AbstractSceneController implements GameSceneController {
 
     @FXML
     private Canvas canvas;

@@ -8,41 +8,41 @@ import view.scenefactory.SceneFactoryImpl;
  * Implements the main menu of the game.
  *
  */
-public class MenuControllerImpl implements MenuController {
+public class MenuControllerImpl extends AbstractSceneController implements MenuController {
 
     @Override
     @FXML
-    public void newGame() {
-        SceneFactoryImpl.getSceneFactoryImpl().openSelectModeScene();
+    public final void newGame() {
+        this.getView().getSceneFactory().openSelectModeScene();
     }
 
     @Override
     @FXML
-    public void openSettings() {
-        SceneFactoryImpl.getSceneFactoryImpl().openSettingsScene();
+    public final void openSettings() {
+        this.getView().getSceneFactory().openSettingsScene();
     }
 
     @Override
     @FXML
-    public void openAchievements() {
-        SceneFactoryImpl.getSceneFactoryImpl().openAchievementsScene();
+    public final void openAchievements() {
+        this.getView().getSceneFactory().openAchievementsScene();
     }
 
     @Override
     @FXML
-    public void openHighScores() {
-        SceneFactoryImpl.getSceneFactoryImpl().openHighScoresScene();
+    public final void openHighScores() {
+        this.getView().getSceneFactory().openHighScoresScene();
     }
 
     @Override
     @FXML
-    public void openManual() {
-        SceneFactoryImpl.getSceneFactoryImpl().openManualScene();
+    public final void openManual() {
+        this.getView().getSceneFactory().openManualScene();
     }
 
     @Override
     @FXML
-    public void quitGame() {
+    public final void quitGame() {
         Runtime.getRuntime().exit(0);
     }
 

@@ -1,6 +1,5 @@
 package view.controller;
 
-import view.scenefactory.SceneFactoryImpl;
 
 /**
  * 
@@ -11,7 +10,7 @@ public final class PauseControllerImpl extends AbstractSecondarySceneController 
 
     @Override
     public void resumeGame() {
-        SceneFactoryImpl.getSceneFactoryImpl().openGameScene();
+        this.getView().getSceneFactory().openGameScene();
     }
 
 }

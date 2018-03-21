@@ -1,4 +1,4 @@
-package view.render;
+package view;
 
 import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;

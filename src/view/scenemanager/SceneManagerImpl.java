@@ -10,6 +10,8 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import settings.defaultsettings.StaticSettings;
+import view.View;
+import view.controller.SceneController;
 import view.utilities.Screens;
 
 /**
@@ -18,6 +20,8 @@ import view.utilities.Screens;
  *
  */
 public class SceneManagerImpl implements SceneManager {
+
+    private final View view;
     private final Stage stage;
     private final Screens screens;
 
@@ -28,8 +32,12 @@ public class SceneManagerImpl implements SceneManager {
      * 
      * @param screens
      *            the required scene name.
+     * 
+     * @param view
+     *            reference to the object that contains the entire view.
      */
-    public SceneManagerImpl(final Stage stage, final Screens screens) {
+    public SceneManagerImpl(final View view, final Stage stage, final Screens screens) {
+        this.view = view;
         this.stage = stage;
         this.screens = screens;
         this.loadScene();
@@ -44,9 +52,15 @@ public class SceneManagerImpl implements SceneManager {
             loader.setLocation(getClass().getResource(this.screens.toString()));
 
             root = loader.load();
+
+            // get controller and give view's reference
+            final SceneController controller = loader.getController();
+            controller.initView(this.view);
+
             /*
-             * TODO: Andrea per prendere il controller della schermata attuale
+             * DONE
              */
+
             loader.getController();
 
             root.setPrefSize(StaticSettings.gestSelectedResolutionX(), StaticSettings.gestSelectedResolutionY());
@@ -62,7 +76,7 @@ public class SceneManagerImpl implements SceneManager {
             this.stage.setResizable(false);
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
-            // this.stage.setFullScreen(true);
+            //this.stage.setFullScreen(true);
 
             /*
              * Required to make sure that no buttons event is called, when space bar is
