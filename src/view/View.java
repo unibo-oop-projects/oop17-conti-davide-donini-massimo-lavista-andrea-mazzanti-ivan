@@ -1,5 +1,8 @@
 package view;
 
+import java.util.List;
+
+import model.entities.ViewEntity;
 import view.scenefactory.SceneFactory;
 
 /**
@@ -13,6 +16,23 @@ public interface View {
      * Launches the game view.
      */
     void viewLauncher();
+
+    /**
+     * Start thread that renders view.
+     */
+    void startViewRender();
+
+    /**
+     * Stop thread that renders view.
+     */
+    void stopViewRender();
+
+    /**
+     * 
+     * @param stateModel
+     *            to set.
+     */
+    void setStateModel(List<ViewEntity> stateModel);
 
     /**
      * 

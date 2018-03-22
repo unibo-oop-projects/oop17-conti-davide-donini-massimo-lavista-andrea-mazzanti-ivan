@@ -7,28 +7,18 @@ package controller;
 public interface Controller {
 
     /**
-     * Stop the gameLoop.
+     * Start or resume the game.
      */
-    void stopGameLoop();
+    void startGame();
 
     /**
-     * Resume the gameLoop.
+     * Stop the game.
      */
-    void startGameLoop();
+    void stopGame();
 
     /**
      * Add the command at the commandList.
      */
     void notifyCommand();
-
-    /**
-     * Opens the main menu of the game.
-     */
-    void openMenu();
-
-    /**
-     * Initializes the Class for Rendering.
-     */
-    void initRender();
 
 }

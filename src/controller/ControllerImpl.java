@@ -8,10 +8,8 @@ import controller.input.Command;
 import model.Model;
 import model.ModelImpl;
 import utility.StaticUtilities;
-import view.RenderNodesImpl;
+import view.View;
 import view.ViewImpl;
-import view.ViewRender;
-import view.ViewRenderImpl;
 
 /**
  * 
@@ -23,10 +21,10 @@ public final class ControllerImpl extends Thread implements Controller {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
 
-    private ViewRender view;
-    private Model model;
+    private final GameLoop gameLoop = new GameLoop();
+    private final Model model;
+    private final View view;
     private final Semaphore inputMutex;
-    private volatile boolean running;
     private final LinkedList<Command> commandList;
 
     /**
@@ -35,40 +33,22 @@ public final class ControllerImpl extends Thread implements Controller {
     public ControllerImpl() {
         super();
         this.model = new ModelImpl(Optional.empty());
+        this.view = new ViewImpl();
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
-
-        this.openMenu();
+        this.startApplication();
     }
 
     @Override
-    public void run() {
-        long lastTime = System.currentTimeMillis();
-        while (this.running) {
-            final long current = System.currentTimeMillis();
-            final int elapsed = (int) (current - lastTime);
-            this.processInput();
-            this.model.update(elapsed);
-            this.view.setStateModel(this.model.getEntities());
-            StaticUtilities.waitForNextFrame(PERIOD, current);
-            lastTime = current;
-        }
+    public synchronized void stopGame() {
+        this.gameLoop.stopGameLoop();
+        this.view.stopViewRender();
     }
 
     @Override
-    public synchronized void stopGameLoop() {
-        this.running = false;
-        this.view.setRunning(false);
-    }
-
-    @Override
-    public synchronized void startGameLoop() {
-        if (!this.running && !this.view.isRunning()) {
-            this.running = true;
-            this.view.setRunning(true);
-            super.start();
-            this.view.render();
-        }
+    public synchronized void startGame() {
+        this.gameLoop.start();
+        this.view.startViewRender();
     }
 
     @Override
@@ -95,15 +75,40 @@ public final class ControllerImpl extends Thread implements Controller {
         }
     }
 
-    @Override
-    public void openMenu() {
-        new ViewImpl().viewLauncher();
+    private void startApplication() {
+        this.view.viewLauncher();
     }
 
-    @Override
-    public void initRender() {
-        new ViewRenderImpl(RenderNodesImpl.getRenderNodesImpl().getCanvas(),
-                RenderNodesImpl.getRenderNodesImpl().getGameDataLabels());
+    private class GameLoop extends Thread {
+        private volatile boolean running;
+
+        GameLoop() {
+            this.running = true;
+        }
+
+        public void run() {
+            long lastTime = System.currentTimeMillis();
+            while (this.running) {
+                final long current = System.currentTimeMillis();
+                final int elapsed = (int) (current - lastTime);
+                processInput();
+                model.update(elapsed);
+                view.setStateModel(model.getEntities());
+                StaticUtilities.waitForNextFrame(PERIOD, current);
+                lastTime = current;
+            }
+        }
+
+        public void stopGameLoop() {
+            this.running = false;
+        }
+
+        @Override
+        public void start() {
+            this.running = true;
+            super.start();
+        }
+
     }
 
 }
