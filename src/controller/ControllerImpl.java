@@ -16,7 +16,7 @@ import view.ViewImpl;
  * This class represents the controller.
  * 
  */
-public final class ControllerImpl extends Thread implements Controller {
+public final class ControllerImpl implements Controller {
 
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
@@ -34,19 +34,22 @@ public final class ControllerImpl extends Thread implements Controller {
         super();
         this.model = new ModelImpl(Optional.empty());
         this.view = new ViewImpl();
+        System.out.println("controller contructor: " + this);
+        this.view.setController(this);
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
         this.startApplication();
     }
 
     @Override
-    public synchronized void stopGame() {
+    public void stopGame() {
         this.gameLoop.stopGameLoop();
         this.view.stopViewRender();
     }
 
     @Override
-    public synchronized void startGame() {
+    public void startGame() {
+        this.model.init();
         this.gameLoop.start();
         this.view.startViewRender();
     }

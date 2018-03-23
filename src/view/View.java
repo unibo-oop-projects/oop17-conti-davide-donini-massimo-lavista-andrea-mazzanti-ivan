@@ -1,8 +1,13 @@
 package view;
 
 import java.util.List;
+import java.util.Map;
 
+import controller.Controller;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Label;
 import model.entities.ViewEntity;
+import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
 
 /**
@@ -11,6 +16,12 @@ import view.scenefactory.SceneFactory;
  *
  */
 public interface View {
+
+    /**
+     * @param controller
+     *            app's controller
+     */
+    void setController(Controller controller);
 
     /**
      * Launches the game view.
@@ -26,6 +37,13 @@ public interface View {
      * Stop thread that renders view.
      */
     void stopViewRender();
+
+    /**
+     * 
+     * @param gameSceneController
+     *            javaFX controller of game scene
+     */
+    void startGame(GameSceneController gameSceneController);
 
     /**
      * 

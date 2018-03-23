@@ -12,7 +12,7 @@ public class AbstractSecondarySceneController extends AbstractSceneController im
     @Override
     @FXML
     public final void backtoMenu() {
-        super.getView().getSceneFactory().openMenuScene();
+        super.getSceneFactory().openMenuScene();
     }
 
 }

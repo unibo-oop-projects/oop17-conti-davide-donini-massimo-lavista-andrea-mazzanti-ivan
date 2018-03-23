@@ -10,7 +10,7 @@ public final class PauseControllerImpl extends AbstractSecondarySceneController 
 
     @Override
     public void resumeGame() {
-        this.getView().getSceneFactory().openGameScene();
+        this.getSceneFactory().openGameScene();
     }
 
 }

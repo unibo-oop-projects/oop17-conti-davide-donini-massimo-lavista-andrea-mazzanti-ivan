@@ -13,31 +13,31 @@ public class MenuControllerImpl extends AbstractSceneController implements MenuC
     @Override
     @FXML
     public final void newGame() {
-        this.getView().getSceneFactory().openSelectModeScene();
+        this.getSceneFactory().openSelectModeScene();
     }
 
     @Override
     @FXML
     public final void openSettings() {
-        this.getView().getSceneFactory().openSettingsScene();
+        this.getSceneFactory().openSettingsScene();
     }
 
     @Override
     @FXML
     public final void openAchievements() {
-        this.getView().getSceneFactory().openAchievementsScene();
+        this.getSceneFactory().openAchievementsScene();
     }
 
     @Override
     @FXML
     public final void openHighScores() {
-        this.getView().getSceneFactory().openHighScoresScene();
+        this.getSceneFactory().openHighScoresScene();
     }
 
     @Override
     @FXML
     public final void openManual() {
-        this.getView().getSceneFactory().openManualScene();
+        this.getSceneFactory().openManualScene();
     }
 
     @Override

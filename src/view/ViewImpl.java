@@ -1,14 +1,12 @@
 package view;
 
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.Semaphore;
 
+import controller.Controller;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -17,6 +15,7 @@ import javafx.stage.Stage;
 import model.entities.ViewEntity;
 import settings.defaultsettings.StaticSettings;
 import utility.StaticUtilities;
+import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
 import view.scenefactory.SceneFactoryImpl;
 
@@ -30,7 +29,8 @@ public final class ViewImpl extends Application implements View {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
 
-    private final ViewRender viewRender;
+    private Controller controller;
+    private ViewRender viewRender;
     private List<ViewEntity> currentStateModel;
     private List<ViewEntity> nextStateModel;
     private final Semaphore stateModelMutex;
@@ -41,17 +41,26 @@ public final class ViewImpl extends Application implements View {
      */
     public ViewImpl() {
         super();
-        this.viewRender = new ViewRender(RenderNodesImpl.getRenderNodesImpl().getCanvas(),
-                RenderNodesImpl.getRenderNodesImpl().getGameDataLabels());
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
         this.sceneFactory = new SceneFactoryImpl(this);
     }
 
     @Override
+    public void setController(final Controller controller) {
+        System.out.println("view-pre: " + this.controller + " " + controller);
+        this.controller = controller;
+        System.out.println("view-post: " + this.controller);
+    }
+
+    @Override
     public void start(final Stage stage) throws Exception {
+
+        System.out.println("view-pre start: " + this.controller);
 
         this.sceneFactory.setStage(stage);
         this.sceneFactory.openMenuScene();
+
+        System.out.println("view-post start: " + this.controller);
 
     }
 
@@ -68,6 +77,13 @@ public final class ViewImpl extends Application implements View {
     @Override
     public void stopViewRender() {
         this.viewRender.stopRender();
+    }
+
+    @Override
+    public void startGame(final GameSceneController gameSceneController) {
+        this.viewRender = new ViewRender(gameSceneController);
+        System.out.println("startGame: " + this.controller);
+        // this.controller.startGame();
     }
 
     @Override
@@ -92,8 +108,7 @@ public final class ViewImpl extends Application implements View {
     private class ViewRender extends Thread {
 
         private volatile boolean running;
-        private final Canvas canvas;
-        private final Map<String, Label> labels;
+        private final GameSceneController gameSceneController;
         private final GraphicsContext gamecanvas;
 
         /**
@@ -104,12 +119,11 @@ public final class ViewImpl extends Application implements View {
          *            the labels that display the game data.
          * 
          */
-        ViewRender(final Canvas canvas, final Map<String, Label> labels) {
+        ViewRender(final GameSceneController gameSceneController) {
             super();
+            this.gameSceneController = gameSceneController;
             this.running = true;
-            this.canvas = canvas;
-            this.labels = labels;
-            this.gamecanvas = this.canvas.getGraphicsContext2D();
+            this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
 
             sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 if (e.getCode() == KeyCode.UP) {

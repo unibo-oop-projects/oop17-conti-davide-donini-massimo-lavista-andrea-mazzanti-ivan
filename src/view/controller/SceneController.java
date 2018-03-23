@@ -1,6 +1,7 @@
 package view.controller;
 
 import view.View;
+import view.scenefactory.SceneFactory;
 
 /**
  * Represents a simple scenes.
@@ -9,9 +10,15 @@ public interface SceneController {
 
     /**
      * 
-     * @param view
-     *            reference to view's object.
+     * @param sceneFactory
+     *            reference to scene factory.
      */
-    void initView(View view);
+    void setSceneFactory(SceneFactory sceneFactory);
+
+    /**
+     * 
+     * @return factory used to change scene
+     */
+    SceneFactory getSceneFactory();
 
 }

@@ -11,6 +11,7 @@ import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import settings.defaultsettings.StaticSettings;
 import view.View;
+import view.controller.GameSceneController;
 import view.controller.SceneController;
 import view.utilities.Screens;
 
@@ -55,7 +56,11 @@ public class SceneManagerImpl implements SceneManager {
 
             // get controller and give view's reference
             final SceneController controller = loader.getController();
-            controller.initView(this.view);
+            controller.setSceneFactory(this.view.getSceneFactory());
+
+            if (screens == Screens.GAME) {
+                this.view.startGame((GameSceneController) controller);
+            }
 
             /*
              * DONE
@@ -76,7 +81,7 @@ public class SceneManagerImpl implements SceneManager {
             this.stage.setResizable(false);
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
-            //this.stage.setFullScreen(true);
+            // this.stage.setFullScreen(true);
 
             /*
              * Required to make sure that no buttons event is called, when space bar is
