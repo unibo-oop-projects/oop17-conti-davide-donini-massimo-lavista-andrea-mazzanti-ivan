@@ -1,11 +1,7 @@
 package view.controller;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import model.data.GameData;
 

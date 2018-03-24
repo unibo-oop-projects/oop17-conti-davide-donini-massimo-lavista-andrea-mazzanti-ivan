@@ -1,11 +1,9 @@
 package view;
 
 import java.util.List;
-import java.util.Map;
 
-import controller.Controller;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Label;
+import model.data.GameData;
+import model.data.GlobalData;
 import model.entities.ViewEntity;
 import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
@@ -18,20 +16,20 @@ import view.scenefactory.SceneFactory;
 public interface View {
 
     /**
-     * @param controller
-     *            app's controller
-     */
-    void setController(Controller controller);
-
-    /**
      * Launches the game view.
      */
     void viewLauncher();
 
     /**
      * Start thread that renders view.
+     * 
+     * @param gameEntities
+     *            games entities
+     * 
+     * @param gameData
+     *            game data
      */
-    void startViewRender();
+    void startViewRender(List<ViewEntity> gameEntities, GameData gameData);
 
     /**
      * Stop thread that renders view.
@@ -47,15 +45,31 @@ public interface View {
 
     /**
      * 
-     * @param stateModel
-     *            to set.
+     * @param gameEntities
+     *            games entities
+     * 
+     * @param gameData
+     *            game data
      */
-    void setStateModel(List<ViewEntity> stateModel);
+    void setStateGame(List<ViewEntity> gameEntities, GameData gameData);
+
+    /**
+     * 
+     * @param globalData
+     *            globalData to set
+     */
+    void setGlobalData(GlobalData globalData);
 
     /**
      * 
      * @return the factory used to change page into view
      */
     SceneFactory getSceneFactory();
+
+    /**
+     * 
+     * @return the global data (statistics, achievements, high scores)
+     */
+    GlobalData getGlobalData();
 
 }

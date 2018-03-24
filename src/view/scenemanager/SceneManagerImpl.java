@@ -11,7 +11,9 @@ import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import settings.defaultsettings.StaticSettings;
 import view.View;
+import view.controller.AchievementsSceneController;
 import view.controller.GameSceneController;
+import view.controller.HighScoresSceneController;
 import view.controller.SceneController;
 import view.utilities.Screens;
 
@@ -58,13 +60,19 @@ public class SceneManagerImpl implements SceneManager {
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 
-            if (screens == Screens.GAME) {
-                this.view.startGame((GameSceneController) controller);
+            switch (screens) {
+                case GAME:
+                    this.view.startGame((GameSceneController) controller);
+                    break;
+                case HIGH_SCORES:
+                    final HighScoresSceneController hsController = (HighScoresSceneController) controller;
+                    //TODO set highscores
+                    break;
+                case ACHIEVEMENTS:
+                    final AchievementsSceneController aController = (AchievementsSceneController) controller;
+                    //TODO set achievements
+                    break;
             }
-
-            /*
-             * DONE
-             */
 
             loader.getController();
 

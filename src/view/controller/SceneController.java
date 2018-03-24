@@ -1,6 +1,5 @@
 package view.controller;
 
-import view.View;
 import view.scenefactory.SceneFactory;
 
 /**

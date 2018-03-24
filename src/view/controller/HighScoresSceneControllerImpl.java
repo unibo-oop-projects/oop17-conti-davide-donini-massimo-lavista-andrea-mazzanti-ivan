@@ -1,14 +1,16 @@
 package view.controller;
 
+import java.util.List;
 
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import model.utility.Pair;
 
 /**
- * Represent the high scores page of the menu.
+ * Implements the scene for high scores.
  */
-public class HighScoresControllerImpl extends AbstractSecondarySceneController implements HighScoresController {
+public class HighScoresSceneControllerImpl extends AbstractSecondarySceneController implements HighScoresSceneController {
 
     @FXML
     private final Label names = new Label();
@@ -21,5 +23,10 @@ public class HighScoresControllerImpl extends AbstractSecondarySceneController i
     public void initialize() {
         names.textProperty().bind(Bindings.format("pluto"));
         scores.textProperty().bind(Bindings.format("1000"));
+    }
+
+    @Override
+    public void setHighScores(final List<Pair<String, Integer>> highScores) {
+        // TODO Auto-generated method stub
     }
 }

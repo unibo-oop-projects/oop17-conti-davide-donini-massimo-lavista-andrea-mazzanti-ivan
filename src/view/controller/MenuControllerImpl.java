@@ -1,7 +1,6 @@
 package view.controller;
 
 import javafx.fxml.FXML;
-import view.scenefactory.SceneFactoryImpl;
 
 /**
  * 

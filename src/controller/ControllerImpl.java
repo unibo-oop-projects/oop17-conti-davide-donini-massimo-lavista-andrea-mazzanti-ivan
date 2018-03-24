@@ -9,7 +9,6 @@ import model.Model;
 import model.ModelImpl;
 import utility.StaticUtilities;
 import view.View;
-import view.ViewImpl;
 
 /**
  * 
@@ -29,16 +28,16 @@ public final class ControllerImpl implements Controller {
 
     /**
      * The constructor of the class GameLoop.
+     * 
+     * @param view
+     *            game's view
      */
-    public ControllerImpl() {
+    public ControllerImpl(final View view) {
         super();
         this.model = new ModelImpl(Optional.empty());
-        this.view = new ViewImpl();
-        System.out.println("controller contructor: " + this);
-        this.view.setController(this);
+        this.view = view;
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
-        this.startApplication();
     }
 
     @Override
@@ -51,7 +50,7 @@ public final class ControllerImpl implements Controller {
     public void startGame() {
         this.model.init();
         this.gameLoop.start();
-        this.view.startViewRender();
+        this.view.startViewRender(this.model.getEntities(), this.model.getGameData());
     }
 
     @Override
@@ -78,14 +77,11 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    private void startApplication() {
-        this.view.viewLauncher();
-    }
-
     private class GameLoop extends Thread {
         private volatile boolean running;
 
         GameLoop() {
+            super();
             this.running = true;
         }
 
@@ -96,7 +92,7 @@ public final class ControllerImpl implements Controller {
                 final int elapsed = (int) (current - lastTime);
                 processInput();
                 model.update(elapsed);
-                view.setStateModel(model.getEntities());
+                view.setStateGame(model.getEntities(), model.getGameData());
                 StaticUtilities.waitForNextFrame(PERIOD, current);
                 lastTime = current;
             }

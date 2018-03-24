@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.concurrent.Semaphore;
 
 import controller.Controller;
+import controller.ControllerImpl;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
@@ -12,6 +13,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import model.data.GameData;
+import model.data.GlobalData;
 import model.entities.ViewEntity;
 import settings.defaultsettings.StaticSettings;
 import utility.StaticUtilities;
@@ -29,10 +32,11 @@ public final class ViewImpl extends Application implements View {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
 
-    private Controller controller;
+    private final Controller controller;
     private ViewRender viewRender;
-    private List<ViewEntity> currentStateModel;
-    private List<ViewEntity> nextStateModel;
+    private List<ViewEntity> currentStateEntities, nextStateEntities;
+    private GameData currentStateGameData, nextStateGameData;
+    private GlobalData globalData;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
 
@@ -41,26 +45,16 @@ public final class ViewImpl extends Application implements View {
      */
     public ViewImpl() {
         super();
+        this.controller = new ControllerImpl(this);
         this.stateModelMutex = new Semaphore(GREEN_SEMAPHORE);
         this.sceneFactory = new SceneFactoryImpl(this);
     }
 
     @Override
-    public void setController(final Controller controller) {
-        System.out.println("view-pre: " + this.controller + " " + controller);
-        this.controller = controller;
-        System.out.println("view-post: " + this.controller);
-    }
-
-    @Override
     public void start(final Stage stage) throws Exception {
-
-        System.out.println("view-pre start: " + this.controller);
 
         this.sceneFactory.setStage(stage);
         this.sceneFactory.openMenuScene();
-
-        System.out.println("view-post start: " + this.controller);
 
     }
 
@@ -70,7 +64,9 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void startViewRender() {
+    public void startViewRender(final List<ViewEntity> gameEntities, final GameData gameData) {
+        this.currentStateEntities = gameEntities;
+        this.currentStateGameData = gameData;
         this.viewRender.start();
     }
 
@@ -82,8 +78,24 @@ public final class ViewImpl extends Application implements View {
     @Override
     public void startGame(final GameSceneController gameSceneController) {
         this.viewRender = new ViewRender(gameSceneController);
-        System.out.println("startGame: " + this.controller);
-        // this.controller.startGame();
+        this.controller.startGame();
+    }
+
+    @Override
+    public void setStateGame(final List<ViewEntity> gameEntities, final GameData gameData) {
+        try {
+            this.stateModelMutex.acquire();
+            this.nextStateEntities = gameEntities;
+            this.nextStateGameData = gameData;
+            this.stateModelMutex.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void setGlobalData(final GlobalData globalData) {
+        this.globalData = globalData;
     }
 
     @Override
@@ -92,14 +104,8 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void setStateModel(final List<ViewEntity> stateModel) {
-        try {
-            this.stateModelMutex.acquire();
-            this.nextStateModel = stateModel;
-            this.stateModelMutex.release();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+    public GlobalData getGlobalData() {
+        return this.globalData;
     }
 
     /**
@@ -122,8 +128,8 @@ public final class ViewImpl extends Application implements View {
         ViewRender(final GameSceneController gameSceneController) {
             super();
             this.gameSceneController = gameSceneController;
-            this.running = true;
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
+            this.running = true;
 
             sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 if (e.getCode() == KeyCode.UP) {
@@ -142,13 +148,6 @@ public final class ViewImpl extends Application implements View {
         public final void run() {
             while (this.running) {
                 final long current = System.currentTimeMillis();
-                try {
-                    stateModelMutex.acquire();
-                    currentStateModel = nextStateModel;
-                    stateModelMutex.release();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
                 // TODO: draw example...remove it.
                 // rendering the currentStateModel.
                 Platform.runLater(() -> {
@@ -171,6 +170,15 @@ public final class ViewImpl extends Application implements View {
                     this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
                     this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 250, 300, 300, 300);
                 });
+
+                try {
+                    stateModelMutex.acquire();
+                    currentStateEntities = nextStateEntities;
+                    currentStateGameData = nextStateGameData;
+                    stateModelMutex.release();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);
             }

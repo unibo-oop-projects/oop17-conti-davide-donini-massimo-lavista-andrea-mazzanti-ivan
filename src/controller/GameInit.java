@@ -1,5 +1,8 @@
 package controller;
 
+import javafx.application.Application;
+import view.ViewImpl;
+
 /**
  * 
  * Provides methods to initialize the Game.
@@ -18,7 +21,7 @@ public final class GameInit {
      *            arguments.
      */
     public static void main(final String[] args) {
-        new ControllerImpl();
+        Application.launch(ViewImpl.class);
     }
 
 }
