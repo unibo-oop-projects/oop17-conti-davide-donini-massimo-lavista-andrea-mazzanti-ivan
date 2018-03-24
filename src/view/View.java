@@ -21,27 +21,21 @@ public interface View {
     void viewLauncher();
 
     /**
-     * Start thread that renders view.
-     * 
-     * @param gameEntities
-     *            games entities
-     * 
-     * @param gameData
-     *            game data
-     */
-    void startViewRender(List<ViewEntity> gameEntities, GameData gameData);
-
-    /**
-     * Stop thread that renders view.
-     */
-    void stopViewRender();
-
-    /**
      * 
      * @param gameSceneController
      *            javaFX controller of game scene
      */
     void startGame(GameSceneController gameSceneController);
+
+    /**
+     * Start thread that renders view.
+     */
+    void startViewRender();
+
+    /**
+     * Stop thread that renders view.
+     */
+    void stopViewRender();
 
     /**
      * 

@@ -64,21 +64,19 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void startViewRender(final List<ViewEntity> gameEntities, final GameData gameData) {
-        this.currentStateEntities = gameEntities;
-        this.currentStateGameData = gameData;
+    public void startGame(final GameSceneController gameSceneController) {
+        this.viewRender = new ViewRender(gameSceneController);
+        this.controller.startGame();
+    }
+
+    @Override
+    public void startViewRender() {
         this.viewRender.start();
     }
 
     @Override
     public void stopViewRender() {
         this.viewRender.stopRender();
-    }
-
-    @Override
-    public void startGame(final GameSceneController gameSceneController) {
-        this.viewRender = new ViewRender(gameSceneController);
-        this.controller.startGame();
     }
 
     @Override
@@ -148,6 +146,14 @@ public final class ViewImpl extends Application implements View {
         public final void run() {
             while (this.running) {
                 final long current = System.currentTimeMillis();
+                try {
+                    stateModelMutex.acquire();
+                    currentStateEntities = nextStateEntities;
+                    currentStateGameData = nextStateGameData;
+                    stateModelMutex.release();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
                 // TODO: draw example...remove it.
                 // rendering the currentStateModel.
                 Platform.runLater(() -> {
@@ -170,15 +176,6 @@ public final class ViewImpl extends Application implements View {
                     this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
                     this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 250, 300, 300, 300);
                 });
-
-                try {
-                    stateModelMutex.acquire();
-                    currentStateEntities = nextStateEntities;
-                    currentStateGameData = nextStateGameData;
-                    stateModelMutex.release();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);
             }
