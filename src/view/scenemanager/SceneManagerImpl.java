@@ -60,7 +60,7 @@ public class SceneManagerImpl implements SceneManager {
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 
-            switch (screens) {
+            switch (this.screens) {
                 case GAME:
                     this.view.startGame((GameSceneController) controller);
                     break;
@@ -72,15 +72,16 @@ public class SceneManagerImpl implements SceneManager {
                     final AchievementsSceneController aController = (AchievementsSceneController) controller;
                     //TODO set achievements
                     break;
+                default:
+                    break;
             }
-
             loader.getController();
 
-            root.setPrefSize(StaticSettings.gestSelectedResolutionX(), StaticSettings.gestSelectedResolutionY());
+            root.setPrefSize(StaticSettings.getSelectedResolutionX(), StaticSettings.getSelectedResolutionY());
 
             root.getChildrenUnmodifiable().stream().forEach(e -> {
-                e.setScaleX(StaticSettings.getScaleFactorX());
-                e.setScaleY(StaticSettings.getScaleFactorY());
+                e.setScaleX(StaticSettings.getScaleFactor());
+                e.setScaleY(StaticSettings.getScaleFactor());
             });
 
             this.stage.setScene(new Scene(root));

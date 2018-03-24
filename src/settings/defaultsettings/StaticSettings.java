@@ -1,13 +1,8 @@
 package settings.defaultsettings;
 
-import java.awt.Dimension;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -25,7 +20,11 @@ public final class StaticSettings {
     private static final int DEFAULT_Y_RESOLUTION = 600;
     private static final Pair<Integer, Integer> DEFAULT_RESOLUTION = new Pair<>(DEFAULT_X_RESOLUTION,
             DEFAULT_Y_RESOLUTION);
-    private static Pair<Integer, Integer> selectedresolution = DEFAULT_RESOLUTION;
+
+    private static Pair<Integer, Integer> selectedresolution = new Pair<>(
+            (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 4 * 3,
+            (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 4 * 3);
+
     private static List<Pair<Integer, Integer>> supportedresolutionslist = new ArrayList<>();
 
     private static final List<Integer> FPS_LIST = new ArrayList<Integer>(Arrays.asList(10, 20, 30, 50, 60));
@@ -57,7 +56,7 @@ public final class StaticSettings {
      * 
      * @return the current resolution width.
      */
-    public static int gestSelectedResolutionX() {
+    public static int getSelectedResolutionX() {
         return selectedresolution.getKey();
     }
 
@@ -65,7 +64,7 @@ public final class StaticSettings {
      * 
      * @return the current resolution height.
      */
-    public static int gestSelectedResolutionY() {
+    public static int getSelectedResolutionY() {
         return selectedresolution.getValue();
     }
 
@@ -88,28 +87,12 @@ public final class StaticSettings {
 
     /**
      * Provides the factor by which coordinates are scaled about the center of the
-     * object along the X axis of a Node.
+     * object.
      * 
-     * @return the X scale factor.
+     * @return the scale factor.
      */
-    public static double getScaleFactorX() {
-        final double width = selectedresolution.getKey();
-        final double defaultwidth = DEFAULT_RESOLUTION.getKey();
-
-        return width / defaultwidth;
-    }
-
-    /**
-     * Provides the factor by which coordinates are scaled about the center of the
-     * object along the Y axis of a Node.
-     * 
-     * @return the Y scale factor.
-     */
-    public static double getScaleFactorY() {
-        final double height = selectedresolution.getValue();
-        final double defaultheight = DEFAULT_RESOLUTION.getValue();
-
-        return height / defaultheight;
+    public static double getScaleFactor() {
+        return (double) selectedresolution.getValue() / DEFAULT_RESOLUTION.getValue();
     }
 
     /**
@@ -124,33 +107,10 @@ public final class StaticSettings {
     /**
      * Provides the resolutions supported by this screen.
      */
-    private static void getScreenResolutions() {
-        final Dimension screensize = Toolkit.getDefaultToolkit().getScreenSize();
-
-        final List<GraphicsDevice> devices = new ArrayList<>(
-                Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()));
-
-        supportedresolutionslist = devices.stream().flatMap(device -> Arrays.asList(device.getDisplayModes()).stream())
-                /*
-                 * Required when the resolution of this screen is lower than its maximum
-                 * resolution.
-                 */
-                .filter(mode -> (mode.getWidth() <= screensize.getWidth()))
-                .filter(mode -> (mode.getHeight() <= screensize.getHeight()))
-                .map(res -> new Pair<>(res.getWidth(), res.getHeight())).collect(Collectors.toList());
-    }
-
-    /**
-     * Sorts the provided resolutions supported by this screen.
-     */
-    private static void sortScreenResolutions() {
-        Collections.sort(supportedresolutionslist, new Comparator<Pair<Integer, Integer>>() {
-
-            @Override
-            public int compare(final Pair<Integer, Integer> resolution1, final Pair<Integer, Integer> resolution2) {
-                return resolution1.getKey() - resolution2.getKey();
-            }
-        });
+    private static void setScreenResolutions() {
+        for (int i = 3; i <= 8; i++) {
+            supportedresolutionslist.add(new Pair<>((int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * i / 8, (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * i / 8)); 
+        }
     }
 
     /**
@@ -159,8 +119,7 @@ public final class StaticSettings {
      * @return a String List of the resolutions supported by the current screen.
      */
     public static List<String> getSupportedResolutionsList() {
-        StaticSettings.getScreenResolutions();
-        StaticSettings.sortScreenResolutions();
+        StaticSettings.setScreenResolutions();
 
         return supportedresolutionslist.stream().distinct()
                 .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList());
