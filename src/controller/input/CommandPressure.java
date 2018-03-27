@@ -8,5 +8,5 @@ public enum CommandPressure {
     /**
      * All types of pressure.
      */
-    UP, DOWN, NEUTRAL;
+    UP, DOWN;
 }
