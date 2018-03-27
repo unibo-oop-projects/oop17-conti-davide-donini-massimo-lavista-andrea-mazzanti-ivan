@@ -52,11 +52,13 @@ public class SceneManagerImpl implements SceneManager {
         final FXMLLoader loader = new FXMLLoader();
 
         try {
-            loader.setLocation(getClass().getResource(this.screens.toString()));
 
+            loader.setLocation(getClass().getResource(this.screens.toString()));
             root = loader.load();
 
-            loader.getController();
+            // get controller and give view's reference
+            final SceneController controller = loader.getController();
+            controller.setSceneFactory(this.view.getSceneFactory());
 
             root.setPrefSize(StaticSettings.getSelectedResolutionX(), StaticSettings.getSelectedResolutionY());
 
@@ -66,43 +68,42 @@ public class SceneManagerImpl implements SceneManager {
             });
 
             this.stage.setScene(new Scene(root));
-            this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
-            this.stage.setTitle("MAGNUM CHAOS");
-            this.stage.setResizable(false);
-            this.stage.sizeToScene();
-            this.stage.centerOnScreen();
-            // this.stage.setFullScreen(true);
 
             /*
              * Required to make sure that no buttons event is called, when space bar is
              * pressed.
              * 
              */
-            this.stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
-                if (e.getCode() == KeyCode.SPACE) {
-                    e.consume();
-                }
-            });
-
-            // get controller and give view's reference
-            final SceneController controller = loader.getController();
-            controller.setSceneFactory(this.view.getSceneFactory());
+            if (this.screens != Screens.GAME) {
+                this.stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+                    if (e.getCode() == KeyCode.SPACE) {
+                        e.consume();
+                    }
+                });
+            }
 
             switch (this.screens) {
-                case GAME:
-                    this.view.startGame((GameSceneController) controller);
-                    break;
-                case HIGH_SCORES:
-                    final HighScoresSceneController hsController = (HighScoresSceneController) controller;
-                    hsController.setHighScores(this.view.getGlobalData().getHighScores());
-                    break;
-                case ACHIEVEMENTS:
-                    final AchievementsSceneController aController = (AchievementsSceneController) controller;
-                    aController.setGlobalData(this.view.getGlobalData());
-                    break;
-                default:
-                    break;
+            case GAME:
+                this.view.startGame((GameSceneController) controller);
+                break;
+            case HIGH_SCORES:
+                final HighScoresSceneController hsController = (HighScoresSceneController) controller;
+                // TODO set highscores
+                break;
+            case ACHIEVEMENTS:
+                final AchievementsSceneController aController = (AchievementsSceneController) controller;
+                // TODO set achievements
+                break;
+            default:
+                break;
             }
+
+            this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
+            this.stage.setTitle("MAGNUM CHAOS");
+            this.stage.setResizable(false);
+            this.stage.sizeToScene();
+            this.stage.centerOnScreen();
+            // this.stage.setFullScreen(true);
 
             this.stage.show();
 

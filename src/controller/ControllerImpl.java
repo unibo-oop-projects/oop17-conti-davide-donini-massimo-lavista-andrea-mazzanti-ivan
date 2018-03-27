@@ -5,6 +5,14 @@ import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
 import controller.input.Command;
+import controller.input.CommandPressure;
+import controller.input.CommandType;
+import controller.input.MoveDown;
+import controller.input.MoveLeft;
+import controller.input.MoveRight;
+import controller.input.MoveUp;
+import controller.input.Shoot;
+import controller.input.StopMovement;
 import model.Model;
 import model.ModelImpl;
 import utility.StaticUtilities;
@@ -56,15 +64,32 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void notifyCommand() {
-        // TODO Auto-generated method stub
-        // Sincronizzare con il semaforo 'inputMutex'
-        /*
-         * Verifico che comando è(moveUp,MoveDown, ecc..) inputMutex.aquire();
-         * this.commandList.add(cmd); inputMutex.release();
-         * 
-         */
-
+    public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
+        Optional<Command> command = Optional.empty();
+        if (pressure == CommandPressure.NEUTRAL) {
+            command = Optional.of(new Shoot());
+        } else if (pressure == CommandPressure.DOWN) {
+            command = Optional.of(new StopMovement());
+        } else if (pressure == CommandPressure.UP) {
+            if (commandType == CommandType.DOWN) {
+                command = Optional.of(new MoveDown());
+            } else if (commandType == CommandType.UP) {
+                command = Optional.of(new MoveUp());
+            } else if (commandType == CommandType.RIGHT) {
+                command = Optional.of(new MoveRight());
+            } else if (commandType == CommandType.LEFT) {
+                command = Optional.of(new MoveLeft());
+            }
+        }
+        command.ifPresent(c -> {
+            try {
+                this.inputMutex.acquire();
+                this.commandList.add(c);
+                this.inputMutex.release();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
     }
 
     private void processInput() {
