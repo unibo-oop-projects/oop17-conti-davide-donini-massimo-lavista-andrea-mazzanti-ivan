@@ -71,13 +71,13 @@ public final class ControllerImpl implements Controller {
         } else if (pressure == CommandPressure.DOWN) {
             command = Optional.of(new StopMovement());
         } else if (pressure == CommandPressure.UP) {
-            if (commandType == CommandType.MOVE_DOWN) {
+            if (commandType == CommandType.DOWN) {
                 command = Optional.of(new MoveDown());
-            } else if (commandType == CommandType.MOVE_UP) {
+            } else if (commandType == CommandType.UP) {
                 command = Optional.of(new MoveUp());
-            } else if (commandType == CommandType.MOVE_RIGHT) {
+            } else if (commandType == CommandType.RIGHT) {
                 command = Optional.of(new MoveRight());
-            } else if (commandType == CommandType.MOVE_LEFT) {
+            } else if (commandType == CommandType.LEFT) {
                 command = Optional.of(new MoveLeft());
             }
         }
