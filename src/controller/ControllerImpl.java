@@ -66,12 +66,12 @@ public final class ControllerImpl implements Controller {
     @Override
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         Optional<Command> command = Optional.empty();
-        if (pressure == CommandPressure.NEUTRAL) {
-            command = Optional.of(new Shoot());
-        } else if (pressure == CommandPressure.DOWN) {
+        if (pressure == CommandPressure.DOWN) {
             command = Optional.of(new StopMovement());
         } else if (pressure == CommandPressure.UP) {
-            if (commandType == CommandType.DOWN) {
+            if (commandType == CommandType.SHOOT) {
+                command = Optional.of(new Shoot());
+            } else if (commandType == CommandType.DOWN) {
                 command = Optional.of(new MoveDown());
             } else if (commandType == CommandType.UP) {
                 command = Optional.of(new MoveUp());
