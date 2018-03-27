@@ -7,7 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
-import model.utility.Pair;
+import model.utilities.Pair;
 
 /**
  * Class that implements the global data.

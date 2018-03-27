@@ -1,11 +1,11 @@
 package view.controller;
 
-import java.util.List;
+import java.util.Collection;
 
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import model.utility.Pair;
+import model.utilities.Pair;
 
 /**
  * Implements the scene for high scores.
@@ -26,7 +26,10 @@ public class HighScoresSceneControllerImpl extends AbstractSecondarySceneControl
     }
 
     @Override
-    public void setHighScores(final List<Pair<String, Integer>> highScores) {
+    public void setHighScores(final Collection<Pair<String, Integer>> highScores) {
         // TODO Auto-generated method stub
+        highScores.stream()
+        .sorted((a, b) -> Integer.compare(b.getY(), a.getY()))
+        .forEach(e -> System.out.println(e));
     }
 }

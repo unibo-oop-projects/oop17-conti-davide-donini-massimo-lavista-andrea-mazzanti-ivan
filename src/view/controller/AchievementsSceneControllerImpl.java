@@ -11,6 +11,8 @@ public class AchievementsSceneControllerImpl extends AbstractSecondarySceneContr
     @Override
     public void setGlobalData(final GlobalData globalData) {
         // TODO Auto-generated method stub
+        System.out.println(globalData.getTimePlayed());
+        System.out.println(globalData.getDeadEnemies());
     }
 
 }

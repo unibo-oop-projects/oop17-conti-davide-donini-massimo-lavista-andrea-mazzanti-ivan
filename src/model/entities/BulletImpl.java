@@ -3,6 +3,7 @@ package model.entities;
 import model.entities.properties.Position;
 import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
+import view.utilities.EntityType;
 
 /**
  * Represent the bullet of the entity shoot.

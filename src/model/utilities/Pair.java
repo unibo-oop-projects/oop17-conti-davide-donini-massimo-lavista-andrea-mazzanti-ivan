@@ -1,4 +1,4 @@
-package model.utility;
+package model.utilities;
 
 /**
  * 
@@ -80,6 +80,11 @@ public final class Pair<X, Y> {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public String toString() {
+        return "[" + x + ", " + y + "]";
     }
 
 }

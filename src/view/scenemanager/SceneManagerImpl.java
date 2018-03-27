@@ -56,25 +56,6 @@ public class SceneManagerImpl implements SceneManager {
 
             root = loader.load();
 
-            // get controller and give view's reference
-            final SceneController controller = loader.getController();
-            controller.setSceneFactory(this.view.getSceneFactory());
-
-            switch (this.screens) {
-                case GAME:
-                    this.view.startGame((GameSceneController) controller);
-                    break;
-                case HIGH_SCORES:
-                    final HighScoresSceneController hsController = (HighScoresSceneController) controller;
-                    //TODO set highscores
-                    break;
-                case ACHIEVEMENTS:
-                    final AchievementsSceneController aController = (AchievementsSceneController) controller;
-                    //TODO set achievements
-                    break;
-                default:
-                    break;
-            }
             loader.getController();
 
             root.setPrefSize(StaticSettings.getSelectedResolutionX(), StaticSettings.getSelectedResolutionY());
@@ -102,6 +83,26 @@ public class SceneManagerImpl implements SceneManager {
                     e.consume();
                 }
             });
+
+            // get controller and give view's reference
+            final SceneController controller = loader.getController();
+            controller.setSceneFactory(this.view.getSceneFactory());
+
+            switch (this.screens) {
+                case GAME:
+                    this.view.startGame((GameSceneController) controller);
+                    break;
+                case HIGH_SCORES:
+                    final HighScoresSceneController hsController = (HighScoresSceneController) controller;
+                    hsController.setHighScores(this.view.getGlobalData().getHighScores());
+                    break;
+                case ACHIEVEMENTS:
+                    final AchievementsSceneController aController = (AchievementsSceneController) controller;
+                    aController.setGlobalData(this.view.getGlobalData());
+                    break;
+                default:
+                    break;
+            }
 
             this.stage.show();
 

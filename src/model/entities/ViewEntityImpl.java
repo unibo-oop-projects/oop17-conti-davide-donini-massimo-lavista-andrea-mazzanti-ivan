@@ -3,6 +3,7 @@ package model.entities;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Shape;
+import view.utilities.EntityType;
 
 /**
  * Class used by view to get information about entities.

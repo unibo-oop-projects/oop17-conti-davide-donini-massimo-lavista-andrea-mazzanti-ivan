@@ -34,8 +34,8 @@ public final class ViewImpl extends Application implements View {
 
     private final Controller controller;
     private ViewRender viewRender;
-    private List<ViewEntity> currentStateEntities, nextStateEntities;
-    private GameData currentStateGameData, nextStateGameData;
+    private List<ViewEntity> stateEntities;
+    private GameData stateGameData;
     private GlobalData globalData;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
@@ -83,8 +83,8 @@ public final class ViewImpl extends Application implements View {
     public void setStateGame(final List<ViewEntity> gameEntities, final GameData gameData) {
         try {
             this.stateModelMutex.acquire();
-            this.nextStateEntities = gameEntities;
-            this.nextStateGameData = gameData;
+            this.stateEntities = gameEntities;
+            this.stateGameData = gameData;
             this.stateModelMutex.release();
         } catch (InterruptedException e) {
             e.printStackTrace();
@@ -112,6 +112,8 @@ public final class ViewImpl extends Application implements View {
     private class ViewRender extends Thread {
 
         private volatile boolean running;
+        private List<ViewEntity> currentStateEntities;
+        private GameData currentStateGameData;
         private final GameSceneController gameSceneController;
         private final GraphicsContext gamecanvas;
 
@@ -148,8 +150,8 @@ public final class ViewImpl extends Application implements View {
                 final long current = System.currentTimeMillis();
                 try {
                     stateModelMutex.acquire();
-                    currentStateEntities = nextStateEntities;
-                    currentStateGameData = nextStateGameData;
+                    currentStateEntities = stateEntities;
+                    currentStateGameData = stateGameData;
                     stateModelMutex.release();
                 } catch (InterruptedException e) {
                     e.printStackTrace();
