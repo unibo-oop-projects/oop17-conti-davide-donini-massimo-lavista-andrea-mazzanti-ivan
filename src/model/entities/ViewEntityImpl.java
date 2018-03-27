@@ -1,5 +1,6 @@
 package model.entities;
 
+import javafx.scene.image.Image;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Shape;
@@ -40,8 +41,8 @@ public class ViewEntityImpl implements ViewEntity {
     }
 
     @Override
-    public final EntityType getType() {
-        return this.type;
+    public final Image getPicture() {
+        return this.type.getPicture();
     }
 
 }

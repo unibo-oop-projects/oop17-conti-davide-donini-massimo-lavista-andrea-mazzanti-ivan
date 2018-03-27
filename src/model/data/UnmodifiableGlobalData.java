@@ -77,4 +77,9 @@ public class UnmodifiableGlobalData implements GlobalData {
         return this;
     }
 
+    @Override
+    public final String toString() {
+        return "UnmodifiableGlobalData [globalData=" + globalData + "]";
+    }
+
 }

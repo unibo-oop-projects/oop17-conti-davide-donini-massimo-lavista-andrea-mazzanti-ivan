@@ -159,6 +159,7 @@ public final class ViewImpl extends Application implements View {
                 // TODO: draw example...remove it.
                 // rendering the currentStateModel.
                 Platform.runLater(() -> {
+                    this.gameSceneController.setGameData(currentStateGameData);
                     this.gamecanvas.setFill(Color.RED);
                     this.gamecanvas.setStroke(Color.YELLOW);
                     this.gamecanvas.setLineWidth(2.0);
@@ -171,12 +172,11 @@ public final class ViewImpl extends Application implements View {
                     this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
                     this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
 
-                    final Image image = new Image(
-                            "http://icons.iconarchive.com/icons/jozef89/origami-birds/72/bird-blue-icon.png");
-                    this.gamecanvas.drawImage(image, 150, 300, 50, 50);
-
-                    this.gamecanvas.drawImage(new Image("file:res/view/images/flower.jpg"), 300, 300, 50, 50);
-                    this.gamecanvas.drawImage(new Image("file:res/view/images/flower.png"), 250, 300, 300, 300);
+                    //Draw all objects
+                    this.currentStateEntities.stream().forEach(e -> {
+                        final ViewEntity obj = this.currentStateEntities.stream().findAny().get();
+                        this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(), obj.getPosition().getY(), 20, 20);
+                    }); 
                 });
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);

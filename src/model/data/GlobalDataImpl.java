@@ -15,7 +15,8 @@ import model.utilities.Pair;
 public class GlobalDataImpl implements GlobalData {
 
     private static final int NUM_HIGHSCORES = 5;
-    private static final Comparator<Pair<String, Integer>> HIGH_SCORES_COMPARATOR = (a, b) -> a.getY().compareTo(b.getY());
+    private static final Comparator<Pair<String, Integer>> HIGH_SCORES_COMPARATOR = (a, b) -> a.getY()
+            .compareTo(b.getY());
 
     private int gamePlayed;
     private int numDeadEnemies;
@@ -142,6 +143,14 @@ public class GlobalDataImpl implements GlobalData {
     @Override
     public final GlobalData unmodifiableGlobalData() {
         return new UnmodifiableGlobalData(new GlobalDataImpl(this));
+    }
+
+    @Override
+    public final String toString() {
+        return "GlobalDataImpl [gamePlayed=" + gamePlayed + ", numDeadEnemies=" + numDeadEnemies + ", numLifePowerUp="
+                + numLifePowerUp + ", numAttackPowerUp=" + numAttackPowerUp + ", numRateOfFirePowerUp="
+                + numRateOfFirePowerUp + ", numDefensePowerUp=" + numDefensePowerUp + ", timePlayed=" + timePlayed
+                + ", highScores=" + highScores + "]";
     }
 
 }

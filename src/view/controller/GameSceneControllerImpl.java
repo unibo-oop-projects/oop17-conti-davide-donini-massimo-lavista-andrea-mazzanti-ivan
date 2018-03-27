@@ -25,6 +25,8 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
 
     @Override
     public void setGameData(final GameData gameData) {
+     // TODO Auto-generated method stub
+        System.out.println(gameData);
     }
 
 }

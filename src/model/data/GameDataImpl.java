@@ -149,4 +149,12 @@ public class GameDataImpl implements GameData {
         return new UnmodifiableGameData(new GameDataImpl(this));
     }
 
+    @Override
+    public final String toString() {
+        return "GameDataImpl [lives=" + lives + ", numLifePowerUp=" + numLifePowerUp + ", score=" + score
+                + ", numEnemiesDied=" + numEnemiesDied + ", timer=" + timer + ", numAttackPowerUp=" + numAttackPowerUp
+                + ", numRateOfFirePowerUp=" + numRateOfFirePowerUp + ", numDefensePowerUp=" + numDefensePowerUp
+                + ", defensePowerUpActive=" + defensePowerUpActive + "]";
+    }
+
 }

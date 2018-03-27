@@ -1,5 +1,7 @@
 package view.utilities;
 
+import javafx.scene.image.Image;
+
 /**
  * Enumeration used to classify game's entities.
  */
@@ -7,5 +9,72 @@ public enum EntityType {
     /**
      * All types of entities.
      */
-    SPACESHIP, ACTIVE_ENEMY, PASSIVE_ENEMY, KAMIKAZE, X3_SHOOT_ENEMY, STAR_SHOOT_ENEMY, LIFE_POWER_UP, ATTACK_POWER_UP, RATE_OF_FIRE_POWER_UP, DEFENSE_POWER_UP, BULLET;
+    /**
+     * spaceship.
+     */
+    SPACESHIP("spaceship.png"),
+    /**
+     * activeEnemy.
+     */
+    ACTIVE_ENEMY("activeEnemy.png"),
+    /**
+     * passiveEnemy.
+     */
+    PASSIVE_ENEMY("passiveEnemy.png"),
+    /**
+     * kamikaze.
+     */
+    KAMIKAZE("kamikaze.png"),
+    /**
+     * x3ShootEnemy.
+     */
+    X3_SHOOT_ENEMY("x3ShootEnemy.png"),
+    /**
+     * starShootEnemy.
+     */
+    STAR_SHOOT_ENEMY("starShootEnemy.png"),
+    /**
+     * lifePowerUp.
+     */
+    LIFE_POWER_UP("lifePowerUp.png"),
+    /**
+     * attackPowerUp.
+     */
+    ATTACK_POWER_UP("attackPowerUp.png"),
+    /**
+     * rateOfFirePowerUp.
+     */
+    RATE_OF_FIRE_POWER_UP("rateOfFirePowerUp.png"),
+    /**
+     * defensePowerUp.
+     */
+    DEFENSE_POWER_UP("defensePowerUp.png"),
+    /**
+     * bullet.
+     */
+    BULLET("bullet.png");
+
+    private static final String PATH = "file:res/view/images/";
+    private static final String EXAMPLE = "img.png";
+
+    private Image picture;
+
+    /**
+     * 
+     * @param imageName,
+     *            name of the image stored in the file system
+     */
+    EntityType(final String imageName) {
+        //this.picture = new Image(imageName);
+        this.picture = new Image(PATH + EXAMPLE);
+    }
+
+    /**
+     * 
+     * @return the entity's picture
+     */
+    public Image getPicture() {
+        return this.picture;
+    }
+
 }

@@ -139,4 +139,9 @@ public class UnmodifiableGameData implements GameData {
         return this;
     }
 
+    @Override
+    public final String toString() {
+        return "UnmodifiableGameData [gameData=" + gameData + "]";
+    }
+
 }
