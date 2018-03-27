@@ -11,9 +11,7 @@ import model.data.GlobalData;
 import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
-import model.entities.properties.Circle;
 import model.entities.Enemy;
-import model.entities.properties.PositionImpl;
 import model.entities.PowerUp;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
@@ -27,15 +25,6 @@ import model.entities.ViewEntity;
  * updates them.
  */
 public class ModelImpl implements Model {
-
-    private static final double INIT_POSITION_AXIS_X_SPACESHIP = 2.0;
-    private static final double INIT_POSITION_AXIS_Y_SPACESHIP = 2.0;
-    private static final double INIT_VELOCITY_AXIS_X_SPACESHIP = 0.0;
-    private static final double INIT_VELOCITY_AXIS_Y_SPACESHIP = 0.0;
-    private static final double RADIUS_SPACESHIP_SHAPE = 2.0;
-    private static final double INIT_LIFE_SPACESHIP = 3.0;
-    private static final double MAX_LIFE_SPACESHIP = 3.0;
-    private static final double DAMAGE_COLLISION_DAMAGE_SPACESHIP = 100.0;
 
     private final Spaceship spaceship;
     private final List<Enemy> enemies;
@@ -53,11 +42,7 @@ public class ModelImpl implements Model {
      *            restore saves.
      */
     public ModelImpl(final Optional<GlobalData> globalData) {
-        this.spaceship = new SpaceshipImpl(
-                new PositionImpl(INIT_POSITION_AXIS_X_SPACESHIP, INIT_POSITION_AXIS_Y_SPACESHIP),
-                new VelocityImpl(INIT_VELOCITY_AXIS_X_SPACESHIP, INIT_VELOCITY_AXIS_Y_SPACESHIP),
-                new Circle(RADIUS_SPACESHIP_SHAPE), INIT_LIFE_SPACESHIP, MAX_LIFE_SPACESHIP,
-                DAMAGE_COLLISION_DAMAGE_SPACESHIP);
+        this.spaceship = new SpaceshipImpl();
         this.enemies = new ArrayList<>();
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();

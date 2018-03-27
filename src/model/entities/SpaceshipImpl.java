@@ -22,6 +22,14 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double LIFE_POWER_UP = 1.0;
     private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
     private static final int DURATION_SHIELD = 1000;
+    private static final double INIT_POSITION_AXIS_X = 2.0;
+    private static final double INIT_POSITION_AXIS_Y = 2.0;
+    private static final double INIT_VELOCITY_AXIS_X = 0.0;
+    private static final double INIT_VELOCITY_AXIS_Y = 0.0;
+    private static final double RADIUS_SHAPE = 2.0;
+    private static final double INIT_LIFE = 3.0;
+    private static final double MAX_LIFE = 3.0;
+    private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
 
     private double bulletDamage;
     private int fireRate;
@@ -51,6 +59,15 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.fireRate = INITIAL_FIRE_RATE;
         this.shield = false;
         this.shieldCounterElapsed = 0;
+    }
+
+    /**
+     * The constructor of the class SpaceshipImpl does not take parameters . 
+    */
+    public SpaceshipImpl() {
+        this(new PositionImpl(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y),
+                new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y),
+                new Circle(RADIUS_SHAPE), INIT_LIFE, MAX_LIFE, DAMAGE_COLLISION_DAMAGE);
     }
 
     @Override
