@@ -137,23 +137,23 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                case SPACE:
-                    commandType = Optional.of(CommandType.SHOOT);
-                    break;
-                case UP:
-                    commandType = Optional.of(CommandType.UP);
-                    break;
-                case DOWN:
-                    commandType = Optional.of(CommandType.DOWN);
-                    break;
-                case RIGHT:
-                    commandType = Optional.of(CommandType.RIGHT);
-                    break;
-                case LEFT:
-                    commandType = Optional.of(CommandType.LEFT);
-                    break;
-                default:
-                    break;
+                    case SPACE:
+                        commandType = Optional.of(CommandType.SHOOT);
+                        break;
+                    case UP:
+                        commandType = Optional.of(CommandType.UP);
+                        break;
+                    case DOWN:
+                        commandType = Optional.of(CommandType.DOWN);
+                        break;
+                    case RIGHT:
+                        commandType = Optional.of(CommandType.RIGHT);
+                        break;
+                    case LEFT:
+                        commandType = Optional.of(CommandType.LEFT);
+                        break;
+                    default:
+                        break;
             }
             commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.UP));
             });
