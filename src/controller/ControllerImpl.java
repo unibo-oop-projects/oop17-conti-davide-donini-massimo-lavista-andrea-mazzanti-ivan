@@ -66,20 +66,32 @@ public final class ControllerImpl implements Controller {
     @Override
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         Optional<Command> command = Optional.empty();
-        if (pressure == CommandPressure.DOWN) {
-            command = Optional.of(new StopMovement());
-        } else if (pressure == CommandPressure.UP) {
-            if (commandType == CommandType.SHOOT) {
-                command = Optional.of(new Shoot());
-            } else if (commandType == CommandType.DOWN) {
-                command = Optional.of(new MoveDown());
-            } else if (commandType == CommandType.UP) {
-                command = Optional.of(new MoveUp());
-            } else if (commandType == CommandType.RIGHT) {
-                command = Optional.of(new MoveRight());
-            } else if (commandType == CommandType.LEFT) {
-                command = Optional.of(new MoveLeft());
-            }
+        switch (pressure) {
+            case DOWN:
+                command = Optional.of(new StopMovement());
+                break;
+            case UP:
+                switch (commandType) {
+                    case SHOOT:
+                        command = Optional.of(new Shoot());
+                        break;
+                    case DOWN:
+                        command = Optional.of(new MoveDown());
+                        break;
+                    case UP:
+                        command = Optional.of(new MoveUp());
+                        break;
+                    case RIGHT:
+                        command = Optional.of(new MoveRight());
+                        break;
+                    case LEFT:
+                        command = Optional.of(new MoveLeft());
+                        break;
+                    default:
+                        break;
+                }
+            default:
+                break;
         }
         command.ifPresent(c -> {
             try {
