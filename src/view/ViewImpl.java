@@ -1,10 +1,13 @@
 package view;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
 import controller.Controller;
 import controller.ControllerImpl;
+import controller.input.CommandPressure;
+import controller.input.CommandType;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
@@ -131,15 +134,26 @@ public final class ViewImpl extends Application implements View {
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
             this.running = true;
 
-            sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
-                if (e.getCode() == KeyCode.UP) {
-                    System.out.println("UP UP");
+            ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
+                Optional<CommandType> commandType = Optional.empty();
+                if (e.getCode() == KeyCode.SPACE) {
+                    commandType = Optional.of(CommandType.SHOOT);
+                } else if (e.getCode() == KeyCode.UP) {
+                    commandType = Optional.of(CommandType.UP);
+                } else if (e.getCode() == KeyCode.DOWN) {
+                    commandType = Optional.of(CommandType.DOWN);
+                } else if (e.getCode() == KeyCode.RIGHT) {
+                    commandType = Optional.of(CommandType.RIGHT);
+                } else if (e.getCode() == KeyCode.LEFT) {
+                    commandType = Optional.of(CommandType.LEFT);
                 }
+                commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.UP));
             });
 
-            sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
-                if (e.getCode() == KeyCode.UP) {
-                    System.out.println("UP DOWN");
+            ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
+                if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.RIGHT
+                        || e.getCode() == KeyCode.LEFT) {
+                    controller.notifyCommand(CommandType.STOP_MOVEMENT, CommandPressure.DOWN);
                 }
             });
         }
