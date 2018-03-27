@@ -1,4 +1,4 @@
-package model.entities;
+package view.utilities;
 
 /**
  * Enumeration used to classify game's entities.

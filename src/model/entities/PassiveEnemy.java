@@ -6,6 +6,7 @@ import java.util.Random;
 import model.entities.properties.Position;
 import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
+import view.utilities.EntityType;
 
 /**
  * This abstract class factories the common methods between different types of enemies.

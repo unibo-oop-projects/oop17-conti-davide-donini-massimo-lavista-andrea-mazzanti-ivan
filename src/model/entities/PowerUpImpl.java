@@ -3,6 +3,7 @@ package model.entities;
 import model.entities.properties.Position;
 import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
+import view.utilities.EntityType;
 
 /**
  * Implementation of power up, an entity of the game that is generate sometimes

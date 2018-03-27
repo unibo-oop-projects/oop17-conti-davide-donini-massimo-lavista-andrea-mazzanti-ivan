@@ -36,6 +36,7 @@ public final class ControllerImpl implements Controller {
         super();
         this.model = new ModelImpl(Optional.empty());
         this.view = view;
+        this.view.setGlobalData(this.model.getGlobalData());
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
     }

@@ -1,8 +1,8 @@
 package view.controller;
 
-import java.util.List;
+import java.util.Collection;
 
-import model.utility.Pair;
+import model.utilities.Pair;
 
 /**
  * 
@@ -16,6 +16,6 @@ public interface HighScoresSceneController extends SecondarySceneController {
      * @param highScores
      *            high scores to print.
      */
-    void setHighScores(List<Pair<String, Integer>> highScores);
+    void setHighScores(Collection<Pair<String, Integer>> highScores);
 
 }

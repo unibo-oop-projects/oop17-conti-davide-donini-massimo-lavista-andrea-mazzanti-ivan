@@ -3,7 +3,7 @@ package model.data;
 import java.util.Collection;
 import java.util.Optional;
 
-import model.utility.Pair;
+import model.utilities.Pair;
 
 /**
  * This class is a wrapper of a global data. Global data can be read, but not

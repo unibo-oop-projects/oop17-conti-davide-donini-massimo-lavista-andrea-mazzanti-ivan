@@ -9,13 +9,13 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.BulletType;
 import model.entities.Enemy;
-import model.entities.EntityType;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
 import model.entities.properties.IsoscelesTriangle;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import view.utilities.EntityType;
 
 /**
  * 

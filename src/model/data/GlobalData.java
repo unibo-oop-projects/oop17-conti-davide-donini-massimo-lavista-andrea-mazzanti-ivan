@@ -3,7 +3,7 @@ package model.data;
 import java.util.Collection;
 import java.util.Optional;
 
-import model.utility.Pair;
+import model.utilities.Pair;
 
 /**
  * Represent the information of all games played, including high scores.

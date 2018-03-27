@@ -1,11 +1,11 @@
 package model.decorator;
 
 import model.entities.Enemy;
-import model.entities.EntityType;
 import model.entities.Spaceship;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
 import model.entities.properties.VelocityImpl;
+import view.utilities.EntityType;
 
 /**
  * 

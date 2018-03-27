@@ -13,7 +13,7 @@ import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
-import model.utility.Pair;
+import model.utilities.Pair;
 
 /**
  * Test for global data.

@@ -9,6 +9,7 @@ import model.entities.properties.PositionImpl;
 import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import view.utilities.EntityType;
 
 /**
  * Represent the player.
