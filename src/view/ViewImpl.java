@@ -155,13 +155,13 @@ public final class ViewImpl extends Application implements View {
                     default:
                         break;
             }
-            commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.UP));
+            commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
                 if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.RIGHT
                         || e.getCode() == KeyCode.LEFT) {
-                    controller.notifyCommand(CommandType.STOP_MOVEMENT, CommandPressure.DOWN);
+                    controller.notifyCommand(CommandType.STOP_MOVEMENT, CommandPressure.RELEASE);
                 }
             });
         }
