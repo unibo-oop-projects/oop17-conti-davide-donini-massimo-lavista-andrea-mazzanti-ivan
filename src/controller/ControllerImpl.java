@@ -67,9 +67,6 @@ public final class ControllerImpl implements Controller {
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         Optional<Command> command = Optional.empty();
         switch (pressure) {
-            case RELEASE:
-                command = Optional.of(new StopMovement());
-                break;
             case PRESS:
                 switch (commandType) {
                     case SHOOT:
@@ -90,6 +87,9 @@ public final class ControllerImpl implements Controller {
                     default:
                         break;
                 }
+            case RELEASE:
+                command = Optional.of(new StopMovement());
+                break;
             default:
                 break;
         }
