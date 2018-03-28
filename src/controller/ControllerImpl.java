@@ -104,17 +104,6 @@ public final class ControllerImpl implements Controller {
         });
     }
 
-    private void processInput() {
-        try {
-            this.inputMutex.acquire();
-            if (!this.commandList.isEmpty()) {
-                this.commandList.pop().execute(this.model);
-            }
-            this.inputMutex.release();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    }
 
     private class GameLoop extends Thread {
         private volatile boolean running;
@@ -134,6 +123,18 @@ public final class ControllerImpl implements Controller {
                 view.setStateGame(model.getEntities(), model.getGameData());
                 StaticUtilities.waitForNextFrame(PERIOD, current);
                 lastTime = current;
+            }
+        }
+
+        private void processInput() {
+            try {
+                ControllerImpl.this.inputMutex.acquire();
+                if (!ControllerImpl.this.commandList.isEmpty()) {
+                    ControllerImpl.this.commandList.pop().execute(ControllerImpl.this.model);
+                }
+                ControllerImpl.this.inputMutex.release();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
         }
 
