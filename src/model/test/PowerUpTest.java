@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.Test;
 
-import model.entities.properties.Circle;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import model.entities.PowerUp;
-import model.entities.properties.Shape;
+import javafx.scene.shape.Shape;
+import javafx.scene.shape.Circle;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.entities.ViewEntity;
@@ -36,7 +36,7 @@ public class PowerUpTest {
     /**
      * Example shape.
      */
-    public static final Shape SHAPE = new Circle(1.0);
+    public static final Shape SHAPE = new Circle(POSITION.getX(), POSITION.getY(), 1.0);
 
     /**
      * Test for unmodifiable power up.

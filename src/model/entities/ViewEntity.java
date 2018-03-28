@@ -2,7 +2,7 @@ package model.entities;
 
 import javafx.scene.image.Image;
 import model.entities.properties.Position;
-import model.entities.properties.Shape;
+import javafx.scene.shape.Shape;
 
 /**
  * Represent the entity's information necessary to draw it in the view.

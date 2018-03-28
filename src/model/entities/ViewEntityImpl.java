@@ -3,7 +3,7 @@ package model.entities;
 import javafx.scene.image.Image;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import model.entities.properties.Shape;
+import javafx.scene.shape.Shape;
 import view.utilities.EntityType;
 
 /**
@@ -26,7 +26,7 @@ public class ViewEntityImpl implements ViewEntity {
      */
     public ViewEntityImpl(final Position position, final Shape shape, final EntityType type) {
         this.position = new PositionImpl(position);
-        this.shape = shape.copy();
+        this.shape = shape;
         this.type = type;
     }
 
