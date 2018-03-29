@@ -101,7 +101,7 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
-        
+
         this.checkEntitiesCollisions();
     }
 
