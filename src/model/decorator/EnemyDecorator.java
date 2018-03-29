@@ -2,12 +2,12 @@ package model.decorator;
 
 import java.util.List;
 
+import javafx.scene.shape.Shape;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.properties.Position;
-import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
 
 /**
