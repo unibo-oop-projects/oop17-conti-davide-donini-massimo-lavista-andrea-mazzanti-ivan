@@ -55,11 +55,17 @@ public interface Model {
 
     /**
      * set the velocity of the spaceship.
+     * 
      * @param x
-     *          velocity axis X
+     *            velocity axis X
      * @param y
-     *          velocity axis Y
+     *            velocity axis Y
      */
     void setSpaceshipVelocity(double x, double y);
+
+    /**
+     * Checks collisions between entities.
+     */
+    void checkEntitiesCollisions();
 
 }

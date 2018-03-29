@@ -5,13 +5,16 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import model.collisions.Collisions;
 import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
+import model.entities.BulletType;
 import model.entities.Enemy;
+import model.entities.Entity;
 import model.entities.PowerUp;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
@@ -98,6 +101,8 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
+        
+        this.checkEntitiesCollisions();
     }
 
     @Override
@@ -117,6 +122,20 @@ public class ModelImpl implements Model {
         if (this.spaceship.getVelocity().getX() != x && spaceship.getVelocity().getY() != y) {
             spaceship.setVelocity(new VelocityImpl(x, y));
         }
+    }
+
+    @Override
+    public final void checkEntitiesCollisions() {
+        final List<Entity> entities = this.bullets.stream()
+                .filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY)).collect(Collectors.toList());
+        entities.addAll(this.enemies);
+        entities.addAll(this.powerUp);
+
+        final List<Bullet> shoots = this.bullets.stream()
+                .filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY)).collect(Collectors.toList());
+
+        Collisions.checkCollisions(this.spaceship, shoots, entities);
+
     }
 
 }
