@@ -1,19 +1,12 @@
 package model.entities;
 
 import javafx.scene.image.Image;
-import model.entities.properties.Position;
 import javafx.scene.shape.Shape;
 
 /**
  * Represent the entity's information necessary to draw it in the view.
  */
 public interface ViewEntity {
-
-    /**
-     * 
-     * @return the entity's position
-     */
-    Position getPosition();
 
     /**
      * 

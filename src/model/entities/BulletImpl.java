@@ -1,6 +1,5 @@
 package model.entities;
 
-import model.entities.properties.Position;
 import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
 import view.utilities.EntityType;
@@ -16,8 +15,6 @@ public final class BulletImpl extends AbstractEntity implements Bullet {
     /**
      * The constructor of the class BulletImpl.
      * 
-     * @param position
-     *            initial entity's position.
      * @param velocity
      *            initial entity's velocity.
      * @param shape
@@ -27,9 +24,9 @@ public final class BulletImpl extends AbstractEntity implements Bullet {
      * @param bulletType
      *          the type of the bullet.
      */
-    public BulletImpl(final Position position, final Velocity velocity, final Shape shape, final double damage, 
+    public BulletImpl(final Shape shape, final Velocity velocity, final double damage, 
             final BulletType bulletType) {
-        super(position, velocity, shape);
+        super(shape, velocity);
         this.damage = damage;
         this.bulletType = bulletType;
     }
@@ -46,7 +43,7 @@ public final class BulletImpl extends AbstractEntity implements Bullet {
 
     @Override
     public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.BULLET);
+        return new ViewEntityImpl(this.getShape(), EntityType.BULLET);
     }
 
 }
