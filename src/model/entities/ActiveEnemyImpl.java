@@ -3,10 +3,10 @@ package model.entities;
 import java.util.Arrays;
 import java.util.List;
 
-import model.entities.properties.IsoscelesTriangle;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Shape;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 
@@ -22,13 +22,9 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
      */
     public static final int DAMAGE = 1;
     /**
-     * Enemy's bullet height.
+     * Enemy's bullet radius.
      */
-    public static final double BULLET_HEIGHT = 1;
-    /**
-     * Enemy's bullet base.
-     */
-    public static final int BULLET_BASE = 1;
+    public static final double RADIUS = 20.0;
     private final int fireRate;
 
     /**
@@ -75,9 +71,10 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     @Override
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
-        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), this.getBulletVelocity(), 
-                new IsoscelesTriangle(BULLET_HEIGHT, BULLET_BASE), DAMAGE, BulletType.ENEMY));
+        return Arrays.asList(new BulletImpl(
+                new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
+                this.getBulletVelocity(), new Circle(super.getPosition().getX(), super.getPosition().getY(), RADIUS), 
+                DAMAGE, BulletType.ENEMY));
     }
 
     @Override

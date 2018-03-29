@@ -5,8 +5,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import javafx.scene.shape.Rectangle;
 import model.entities.Enemy;
-import model.entities.properties.IsoscelesTriangle;
 import model.entities.properties.PositionImpl;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -40,7 +40,8 @@ public class FiveKamikazeState extends AbstractState {
         for (int i = 1; i <= KAMIKAZE_NUMBER; i++) {
             enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
                     new PositionImpl(super.getGameWidth() * PROPORTION * i, super.getGameHeight()), new VelocityImpl(0, -1), 
-                    new IsoscelesTriangle(2, 2), ENEMY_LIFE), super.getSpaceship()));
+                    new Rectangle(super.getGameWidth() * PROPORTION * i, super.getGameHeight(), 2, 2), 
+                    ENEMY_LIFE), super.getSpaceship()));
         }
 
         return enemies;
@@ -53,7 +54,8 @@ public class FiveKamikazeState extends AbstractState {
 
     @Override
     public final Optional<State> getNextState() {
-        return Optional.empty();
+        //todo
+        return Optional.of(new FiveKamikazeState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
     }
 
     @Override
