@@ -3,6 +3,7 @@ package model.decorator;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.scene.shape.Circle;
 import model.entities.ActiveEnemyImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
@@ -11,7 +12,6 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
-import model.entities.properties.IsoscelesTriangle;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
 import view.utilities.EntityType;
@@ -55,7 +55,7 @@ public final class StarShootEnemy extends EnemyDecorator {
         for (int i = 0; i < SHOOTS_NUMBER; i++) {
             bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
                     new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed, Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed), 
-                    new IsoscelesTriangle(ActiveEnemyImpl.BULLET_HEIGHT, ActiveEnemyImpl.BULLET_BASE), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                    new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
         }
 
         return bullets;

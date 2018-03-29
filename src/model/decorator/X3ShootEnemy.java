@@ -3,6 +3,7 @@ package model.decorator;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.scene.shape.Circle;
 import model.entities.ActiveEnemy;
 import model.entities.ActiveEnemyImpl;
 import model.entities.Bullet;
@@ -11,7 +12,6 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
-import model.entities.properties.IsoscelesTriangle;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
@@ -46,20 +46,20 @@ public final class X3ShootEnemy extends EnemyDecorator {
         super.setCounterElapsed(0);
 
         final List<Bullet> bullets = new ArrayList<>();
-        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), this.enemy.getBulletVelocity(), 
-                new IsoscelesTriangle(ActiveEnemyImpl.BULLET_HEIGHT, ActiveEnemyImpl.BULLET_BASE), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
+                this.enemy.getBulletVelocity(), new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), 
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         final Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
         final Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
-        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), lower, 
-                new IsoscelesTriangle(ActiveEnemyImpl.BULLET_HEIGHT, ActiveEnemyImpl.BULLET_BASE), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), lower, 
+                new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), 
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
-        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), upper, 
-                new IsoscelesTriangle(ActiveEnemyImpl.BULLET_HEIGHT, ActiveEnemyImpl.BULLET_BASE), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), upper, 
+                new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), 
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         return bullets;
     }

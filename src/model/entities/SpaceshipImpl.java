@@ -3,12 +3,12 @@ package model.entities;
 import java.util.Arrays;
 import java.util.List;
 
-import model.entities.properties.Circle;
+import javafx.scene.shape.Shape;
+import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
-import model.entities.properties.PositionImpl;
-import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import model.utilities.Pair;
 import view.utilities.EntityType;
 
 /**
@@ -38,13 +38,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     /**
      * The constructor of the class SpaceshipImpl.
-     *
-     * @param position
-     *            initial entity's position.
-     * @param velocity
-     *            initial entity's velocity.
+     * 
      * @param shape
      *            initial entity's shape.
+     * @param velocity
+     *            initial entity's velocity.
      * @param life
      *            initial entity's life.
      * @param maxLife
@@ -52,9 +50,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      */
-    public SpaceshipImpl(final Position position, final Velocity velocity, final Shape shape, 
+    public SpaceshipImpl(final Shape shape, final Velocity velocity,
             final double life, final double maxLife, final double collisionDamage) {
-        super(position, velocity, shape, life, maxLife, collisionDamage);
+        super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
         this.shield = false;
@@ -65,17 +63,17 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
      * The constructor of the class SpaceshipImpl does not take parameters . 
     */
     public SpaceshipImpl() {
-        this(new PositionImpl(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y),
-                new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y),
-                new Circle(RADIUS_SHAPE), INIT_LIFE, MAX_LIFE, DAMAGE_COLLISION_DAMAGE);
+        this(new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE), 
+                new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y), INIT_LIFE, MAX_LIFE, 
+                DAMAGE_COLLISION_DAMAGE);
     }
 
     @Override
     public final List<Bullet> shoot() {
         super.setCounterElapsed(0);
-        return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
-                this.bulletDamage, BulletType.FRIENDLY));
+        final Position spaceshipPosition = super.getPosition();
+        return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
+                RADIUS_BULLET_SHAPE), new VelocityImpl(0, 1), this.bulletDamage, BulletType.FRIENDLY));
     }
 
     @Override
@@ -126,7 +124,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.SPACESHIP);
+        return new ViewEntityImpl(this.getShape(), EntityType.SPACESHIP);
     }
 
 }

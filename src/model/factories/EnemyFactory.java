@@ -1,5 +1,6 @@
 package model.factories;
 
+import javafx.scene.shape.Shape;
 import model.decorator.KamikazeEnemy;
 import model.decorator.StarShootEnemy;
 import model.decorator.StopEnemy;
@@ -9,7 +10,6 @@ import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
 import model.entities.properties.Position;
-import model.entities.properties.Shape;
 import model.entities.Spaceship;
 import model.entities.properties.Velocity;
 
