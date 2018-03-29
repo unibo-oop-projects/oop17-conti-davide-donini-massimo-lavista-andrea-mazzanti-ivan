@@ -25,7 +25,7 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
      *            power up's shape
      */
     public PowerUpImpl(final PowerUpType type, final Position position, final Velocity velocity, final Shape shape) {
-        super(position, velocity, shape);
+        super(shape, velocity);
         this.type = type;
     }
 
@@ -51,6 +51,6 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
                 type = EntityType.ATTACK_POWER_UP;
                 break;
         }
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), type);
+        return new ViewEntityImpl(this.getShape(), type);
     }
 }
