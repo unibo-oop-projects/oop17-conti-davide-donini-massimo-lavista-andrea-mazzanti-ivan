@@ -50,7 +50,7 @@ public abstract class AbstractEntity implements Entity {
             final Circle circle = (Circle) this.getShape();
             position = Optional.of(new Pair<Double, Double>(circle.getCenterX(), circle.getCenterY()));
         }
-        return position.get();
+        return position.orElseThrow(() -> new IllegalStateException());
     }
 
     @Override
