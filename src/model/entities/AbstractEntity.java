@@ -2,8 +2,12 @@ package model.entities;
 
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Rectangle;
+
+import java.util.Optional;
+
 import javafx.scene.shape.Circle;
 import model.entities.properties.Velocity;
+import model.utilities.Pair;
 
 /**
  * AbstractEntity contains the common data of all the entities: shape and velocity.
@@ -34,6 +38,19 @@ public abstract class AbstractEntity implements Entity {
     @Override
     public final Shape getShape() {
         return this.shape;
+    }
+
+    @Override
+    public final Pair<Double, Double> getPosition() {
+        Optional<Pair<Double, Double>> position = Optional.empty();
+        if (this.shape instanceof Rectangle) {
+            final Rectangle rectange = (Rectangle) this.shape;
+            position = Optional.of(new Pair<Double, Double>(rectange.getX(), rectange.getY()));
+        } else if (this.shape instanceof Circle) {
+            final Circle circle = (Circle) this.getShape();
+            position = Optional.of(new Pair<Double, Double>(circle.getCenterX(), circle.getCenterY()));
+        }
+        return position.get();
     }
 
     @Override
