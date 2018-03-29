@@ -17,10 +17,8 @@ import model.entities.BulletType;
 import model.entities.PowerUpType;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
-import model.entities.properties.Circle;
-import model.entities.properties.Position;
-import model.entities.properties.PositionImpl;
-import model.entities.properties.Shape;
+import javafx.scene.shape.Shape;
+import javafx.scene.shape.Circle;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 
@@ -47,11 +45,7 @@ public class SpaceshipTest {
     private static final int ELAPSED3 = 1100;
     private static final double MARGIN_0F_ERROR1 = 0.0;
     private static final double MARGIN_0F_ERROR2 = 0.1;
-    /**
-     * Example position.
-     */
-    private static final Position INITIAL_POSITION = new PositionImpl(INITIAL_POSITION_AXIS_X, 
-            INITIAL_POSITION_AXIS_Y);
+
     /**
      * Example velocity.
      */
@@ -60,7 +54,7 @@ public class SpaceshipTest {
     /**
      * Example shape.
      */
-    private static final Shape SHAPE = new Circle(RADIUS);
+    private static final Shape SHAPE = new Circle(INITIAL_POSITION_AXIS_X, INITIAL_POSITION_AXIS_Y, RADIUS);
     /**
      * Example life.
      */
@@ -81,7 +75,7 @@ public class SpaceshipTest {
      */
     @Before
     public void initialise() {
-        this.spacehip = new SpaceshipImpl(INITIAL_POSITION, INITIAL_VELOCITY, SHAPE, INITIAL_LIFE, MAX_LIFE, 
+        this.spacehip = new SpaceshipImpl(SHAPE, INITIAL_VELOCITY, INITIAL_LIFE, MAX_LIFE, 
                 COLLISION_DAMAGE);
     }
 
@@ -124,8 +118,9 @@ public class SpaceshipTest {
     }
 
     private void checkPosition(final double x, final double y) {
-        assertEquals(this.spacehip.getPosition().getX(), x, MARGIN_0F_ERROR1);
-        assertEquals(this.spacehip.getPosition().getY(), y, MARGIN_0F_ERROR1);
+        final Circle spaceshipShape = (Circle) this.spacehip.getShape();
+        assertEquals(spaceshipShape.getCenterX(), x, MARGIN_0F_ERROR1);
+        assertEquals(spaceshipShape.getCenterY(), y, MARGIN_0F_ERROR1);
     }
 
     private void modifyPosition(final Velocity velocity) {
