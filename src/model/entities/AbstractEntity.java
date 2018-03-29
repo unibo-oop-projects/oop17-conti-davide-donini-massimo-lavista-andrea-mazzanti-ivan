@@ -12,8 +12,8 @@ public abstract class AbstractEntity implements Entity {
 
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
 
-    private Velocity velocity;
     private Shape shape;
+    private Velocity velocity;
 
     /**
      * @param shape
