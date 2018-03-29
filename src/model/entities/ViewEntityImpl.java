@@ -3,6 +3,7 @@ package model.entities;
 import javafx.scene.image.Image;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
+import model.entities.properties.Shapes;
 import javafx.scene.shape.Shape;
 import view.utilities.EntityType;
 
@@ -24,6 +25,11 @@ public class ViewEntityImpl implements ViewEntity {
     public ViewEntityImpl(final Shape shape, final EntityType type) {
         this.shape = shape;
         this.type = type;
+    }
+
+    @Override
+    public final Position getPosition() {
+        return Shapes.getPositionbyShape(this.shape);
     }
 
     @Override

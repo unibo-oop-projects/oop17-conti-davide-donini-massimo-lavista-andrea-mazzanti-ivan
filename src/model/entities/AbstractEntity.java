@@ -6,6 +6,9 @@ import javafx.scene.shape.Rectangle;
 import java.util.Optional;
 
 import javafx.scene.shape.Circle;
+import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
+import model.entities.properties.Shapes;
 import model.entities.properties.Velocity;
 import model.utilities.Pair;
 
@@ -41,16 +44,8 @@ public abstract class AbstractEntity implements Entity {
     }
 
     @Override
-    public final Pair<Double, Double> getPosition() {
-        Optional<Pair<Double, Double>> position = Optional.empty();
-        if (this.shape instanceof Rectangle) {
-            final Rectangle rectange = (Rectangle) this.shape;
-            position = Optional.of(new Pair<Double, Double>(rectange.getX(), rectange.getY()));
-        } else if (this.shape instanceof Circle) {
-            final Circle circle = (Circle) this.getShape();
-            position = Optional.of(new Pair<Double, Double>(circle.getCenterX(), circle.getCenterY()));
-        }
-        return position.orElseThrow(() -> new IllegalStateException());
+    public final Position getPosition() {
+        return Shapes.getPositionbyShape(this.shape);
     }
 
     @Override

@@ -5,6 +5,7 @@ import java.util.List;
 
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
+import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.utilities.Pair;
@@ -70,7 +71,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     @Override
     public final List<Bullet> shoot() {
         super.setCounterElapsed(0);
-        final Pair<Double, Double> spaceshipPosition = super.getPosition();
+        final Position spaceshipPosition = super.getPosition();
         return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
                 RADIUS_BULLET_SHAPE), new VelocityImpl(0, 1), this.bulletDamage, BulletType.FRIENDLY));
     }

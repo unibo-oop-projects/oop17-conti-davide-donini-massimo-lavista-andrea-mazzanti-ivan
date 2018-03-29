@@ -1,6 +1,7 @@
 package model.entities;
 
 import javafx.scene.shape.Shape;
+import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.utilities.Pair;
 
@@ -14,7 +15,7 @@ public interface Entity {
      * 
      * @return entity's position
      */
-    Pair<Double, Double> getPosition();
+    Position getPosition();
 
     /**
      * 
