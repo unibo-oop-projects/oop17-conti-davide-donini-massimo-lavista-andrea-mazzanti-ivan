@@ -21,6 +21,7 @@ import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import model.utilities.Pair;
 
 /**
  * Test for spaceship.
@@ -118,9 +119,9 @@ public class SpaceshipTest {
     }
 
     private void checkPosition(final double x, final double y) {
-        final Circle spaceshipShape = (Circle) this.spacehip.getShape();
-        assertEquals(spaceshipShape.getCenterX(), x, MARGIN_0F_ERROR1);
-        assertEquals(spaceshipShape.getCenterY(), y, MARGIN_0F_ERROR1);
+        final Pair<Double, Double> spaceshipPosition = this.spacehip.getPosition();
+        assertEquals(spaceshipPosition.getX(), x, MARGIN_0F_ERROR1);
+        assertEquals(spaceshipPosition.getY(), y, MARGIN_0F_ERROR1);
     }
 
     private void modifyPosition(final Velocity velocity) {
