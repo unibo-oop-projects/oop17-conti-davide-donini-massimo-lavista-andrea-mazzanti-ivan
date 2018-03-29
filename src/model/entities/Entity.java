@@ -1,6 +1,5 @@
 package model.entities;
 
-import model.entities.properties.Position;
 import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
 
@@ -8,11 +7,6 @@ import model.entities.properties.Velocity;
  * An entity is a component of the game.
  */
 public interface Entity {
-    /**
-     * 
-     * @return entity's position
-     */
-    Position getPosition();
 
     /**
      * 
@@ -25,13 +19,6 @@ public interface Entity {
      * @return entity's shape
      */
     Shape getShape();
-
-    /**
-     * 
-     * @param position
-     *            to set
-     */
-    void setPosition(Position position);
 
     /**
      * 

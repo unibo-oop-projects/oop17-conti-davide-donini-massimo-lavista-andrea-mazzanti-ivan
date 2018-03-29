@@ -1,7 +1,6 @@
 package model.entities;
 
 import javafx.scene.shape.Shape;
-import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 
 /**
@@ -18,13 +17,10 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     private int counterElapsed;
 
     /**
-     * 
-     * @param position
-     *            initial entity's position.
-     * @param velocity
-     *            initial entity's velocity.
      * @param shape
      *            initial entity's shape.
+     * @param velocity
+     *            initial entity's velocity.
      * @param life
      *            initial entity's life.
      * @param maxLife
@@ -32,9 +28,9 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      */
-    public AbstractCharacter(final Position position, final Velocity velocity, final Shape shape, 
+    public AbstractCharacter(final Shape shape, final Velocity velocity, 
             final double life, final double maxLife, final double collisionDamage) {
-        super(position, velocity, shape);
+        super(shape, velocity);
         this.life = life;
         this.maxLife = maxLife;
         this.colissionDamage = collisionDamage;
