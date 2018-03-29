@@ -3,10 +3,10 @@ package model.entities;
 import java.util.Arrays;
 import java.util.List;
 
-import model.entities.properties.Circle;
+import javafx.scene.shape.Shape;
+import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import model.entities.properties.Shape;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import view.utilities.EntityType;
@@ -67,14 +67,19 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public SpaceshipImpl() {
         this(new PositionImpl(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y),
                 new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y),
-                new Circle(RADIUS_SHAPE), INIT_LIFE, MAX_LIFE, DAMAGE_COLLISION_DAMAGE);
+                new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE), INIT_LIFE, MAX_LIFE, 
+                DAMAGE_COLLISION_DAMAGE);
     }
 
     @Override
     public final List<Bullet> shoot() {
         super.setCounterElapsed(0);
+        final Circle spaceshipShape = (Circle) super.getShape();
+        final double currentPosXSpaceship = spaceshipShape.getCenterX();
+        final double currentPosYSpaceship = spaceshipShape.getCenterY();
         return Arrays.asList(new BulletImpl(new PositionImpl(super.getPosition().getX(), 
-                super.getPosition().getY()), new VelocityImpl(0, 1), new Circle(RADIUS_BULLET_SHAPE), 
+                super.getPosition().getY()), new VelocityImpl(0, 1), 
+                new Circle(currentPosXSpaceship, currentPosYSpaceship, RADIUS_BULLET_SHAPE), 
                 this.bulletDamage, BulletType.FRIENDLY));
     }
 
