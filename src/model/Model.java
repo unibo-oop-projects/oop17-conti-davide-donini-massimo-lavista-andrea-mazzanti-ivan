@@ -63,9 +63,4 @@ public interface Model {
      */
     void setSpaceshipVelocity(double x, double y);
 
-    /**
-     * Checks collisions between entities.
-     */
-    void checkEntitiesCollisions();
-
 }

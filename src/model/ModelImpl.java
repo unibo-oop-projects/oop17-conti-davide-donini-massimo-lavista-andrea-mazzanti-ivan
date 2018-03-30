@@ -12,10 +12,10 @@ import model.data.GlobalData;
 import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
-import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.Entity;
 import model.entities.PowerUp;
+
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
 import model.entities.properties.VelocityImpl;
@@ -124,18 +124,17 @@ public class ModelImpl implements Model {
         }
     }
 
-    @Override
-    public final void checkEntitiesCollisions() {
-        final List<Entity> entities = this.bullets.stream()
-                .filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY)).collect(Collectors.toList());
+    /**
+     * Checks the collisions between Game Entities.
+     */
+    private void checkEntitiesCollisions() {
+        final List<Entity> entities = new ArrayList<>();
+        entities.add(this.spaceship);
         entities.addAll(this.enemies);
         entities.addAll(this.powerUp);
+        entities.addAll(this.bullets);
 
-        final List<Bullet> shoots = this.bullets.stream()
-                .filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY)).collect(Collectors.toList());
-
-        Collisions.checkCollisions(this.spaceship, shoots, entities);
-
+        Collisions.checkCollisions(entities);
     }
 
 }
