@@ -40,7 +40,7 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     public PassiveEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
             final double collisionDamage) {
-        super(position, velocity, shape, life, maxLife, collisionDamage);
+        super(shape, velocity, life, maxLife, collisionDamage);
         this.createRandomPowerUp();
     }
 
@@ -89,6 +89,6 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     @Override
     public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.PASSIVE_ENEMY);
+        return new ViewEntityImpl(this.getShape(), EntityType.PASSIVE_ENEMY);
     }
 }

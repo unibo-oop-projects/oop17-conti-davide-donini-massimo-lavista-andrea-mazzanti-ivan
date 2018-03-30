@@ -12,7 +12,6 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
-import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import view.utilities.EntityType;
@@ -46,20 +45,17 @@ public final class X3ShootEnemy extends EnemyDecorator {
         super.setCounterElapsed(0);
 
         final List<Bullet> bullets = new ArrayList<>();
-        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
-                this.enemy.getBulletVelocity(), new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), 
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+                this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         final Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
         final Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
-        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), lower, 
-                new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), 
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+                lower, ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
-        bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), upper, 
-                new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), 
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+                upper, ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         return bullets;
     }
@@ -94,6 +90,6 @@ public final class X3ShootEnemy extends EnemyDecorator {
 
     @Override
     public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.X3_SHOOT_ENEMY);
+        return new ViewEntityImpl(this.getShape(), EntityType.X3_SHOOT_ENEMY);
     }
 }

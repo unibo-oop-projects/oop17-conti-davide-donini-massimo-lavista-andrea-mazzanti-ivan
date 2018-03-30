@@ -12,7 +12,6 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
-import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
 import view.utilities.EntityType;
 
@@ -53,9 +52,9 @@ public final class StarShootEnemy extends EnemyDecorator {
         final List<Bullet> bullets = new ArrayList<>();
 
         for (int i = 0; i < SHOOTS_NUMBER; i++) {
-            bullets.add(new BulletImpl(new PositionImpl(super.getPosition().getX(), super.getPosition().getY()), 
+            bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
                     new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed, Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed), 
-                    new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                     ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
         }
 
         return bullets;
@@ -63,6 +62,6 @@ public final class StarShootEnemy extends EnemyDecorator {
 
     @Override
     public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.STAR_SHOOT_ENEMY);
+        return new ViewEntityImpl(this.getShape(), EntityType.STAR_SHOOT_ENEMY);
     }
 }

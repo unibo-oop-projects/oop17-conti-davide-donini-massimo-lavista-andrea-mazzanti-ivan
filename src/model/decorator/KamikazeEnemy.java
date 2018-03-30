@@ -58,6 +58,6 @@ public final class KamikazeEnemy extends EnemyDecorator {
 
     @Override
     public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getPosition(), this.getShape(), EntityType.KAMIKAZE);
+        return new ViewEntityImpl(this.getShape(), EntityType.KAMIKAZE);
     }
 }

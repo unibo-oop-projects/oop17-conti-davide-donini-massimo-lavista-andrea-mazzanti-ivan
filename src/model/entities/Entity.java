@@ -3,7 +3,6 @@ package model.entities;
 import javafx.scene.shape.Shape;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
-import model.utilities.Pair;
 
 /**
  * An entity is a component of the game.
