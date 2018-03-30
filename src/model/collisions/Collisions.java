@@ -92,15 +92,15 @@ public final class Collisions {
 
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
-            Collisions.entities.remove(entity);
+            Collisions.removeEntity(entity);
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
-                Collisions.entities.remove(entity);
+                Collisions.removeEntity(entity);
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
-            Collisions.entities.remove(entity);
+            Collisions.removeEntity(entity);
         }
         Collisions.entities.set(Collisions.entities.indexOf(spaceship), spaceship);
     }
@@ -121,19 +121,26 @@ public final class Collisions {
         final Entity entity = collidingEntities.iterator().next();
 
         if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
-            Collisions.entities.remove(entity);
+            Collisions.removeEntity(entity);
+            Collisions.removeEntity(spaceshipBullet);
         } else if (entity instanceof Enemy) {
             ((Enemy) entity).decreaseLife(spaceshipBullet.getDamage());
             if (((Enemy) entity).getLife() <= 0) {
-                Collisions.entities.remove(entity);
+                Collisions.removeEntity(entity);
             }
+            Collisions.removeEntity(spaceshipBullet);
         }
 
-        Collisions.entities.remove(spaceshipBullet);
+    }
 
-        if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.FRIENDLY)) {
-            Collisions.entities.remove(entity);
-        }
+    /**
+     * Removes the entity from the entities list.
+     * 
+     * @param entity
+     *            the entity to remove.
+     */
+    private static void removeEntity(final Entity entity) {
+        Collisions.entities.remove(entity);
     }
 
     /**
