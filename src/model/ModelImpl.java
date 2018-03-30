@@ -135,6 +135,10 @@ public class ModelImpl implements Model {
         entities.addAll(this.bullets);
 
         Collisions.checkCollisions(entities);
+
+        this.enemies.retainAll(entities);
+        this.powerUp.retainAll(entities);
+        this.bullets.retainAll(entities);
     }
 
 }

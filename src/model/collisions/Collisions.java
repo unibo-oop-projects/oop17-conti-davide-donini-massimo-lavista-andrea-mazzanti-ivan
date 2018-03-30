@@ -22,7 +22,7 @@ import model.utilities.Pair;
  *
  */
 public final class Collisions {
-    private static List<Entity> entities = new ArrayList<>();
+    private static List<Entity> entities;
     private static List<Pair<Entity, Entity>> detectedCollisions = new ArrayList<>();
 
     private Collisions() {
@@ -143,11 +143,4 @@ public final class Collisions {
         Collisions.entities.remove(entity);
     }
 
-    /**
-     * 
-     * @return the list of all remaining game entities.
-     */
-    public static List<Entity> getEntities() {
-        return Collisions.entities;
-    }
 }
