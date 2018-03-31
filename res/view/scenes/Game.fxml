@@ -59,13 +59,13 @@
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label id="lifelabel" style="-fx-text-fill: lime;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
-                  <Label id="damagelabel" style="-fx-text-fill: red;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
-                  <Label id="ratelabel" style="-fx-text-fill: ce9361;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
-                  <Label id="shieldlabel" style="-fx-text-fill: #41dcfd;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
-                  <Label id="killslabel" style="-fx-text-fill: orange;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5" />
-                  <Label id="scorelabel" style="-fx-text-fill: yellow;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="6" />
-                  <Label id="timelabel" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="7" />
+                  <Label fx:id="life" id="lifelabel" style="-fx-text-fill: lime;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
+                  <Label fx:id="attack" id="damagelabel" style="-fx-text-fill: red;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
+                  <Label fx:id="rateOfFire" id="ratelabel" style="-fx-text-fill: ce9361;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                  <Label fx:id="shield" id="shieldlabel" style="-fx-text-fill: #41dcfd;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
+                  <Label fx:id="kills" id="killslabel" style="-fx-text-fill: orange;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5" />
+                  <Label fx:id="score" id="scorelabel" style="-fx-text-fill: yellow;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="6" />
+                  <Label fx:id="time" id="timelabel" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="7" />
                </children>
             </GridPane>
          </children>

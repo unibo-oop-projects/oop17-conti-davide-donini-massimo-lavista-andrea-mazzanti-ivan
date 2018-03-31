@@ -82,6 +82,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final void update(final int timeElapsed) {
+        this.gameData.addTime(timeElapsed);
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
             this.enemies.addAll(this.enemySpawner.spawn());

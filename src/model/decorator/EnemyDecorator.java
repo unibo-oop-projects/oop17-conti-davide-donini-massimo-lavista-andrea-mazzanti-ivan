@@ -78,12 +78,12 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     public Shape getShape() {
         return this.enemy.getShape();
     }
-
+/*
     @Override
     public void setPosition(final Position position) {
         this.enemy.setPosition(position);
     }
-
+*/
     @Override
     public void setVelocity(final Velocity velocity) {
         this.enemy.setVelocity(velocity);
