@@ -22,8 +22,12 @@ import model.utilities.Pair;
  *
  */
 public final class Collisions {
-    private static List<Entity> entities;
-    private static List<Pair<Entity, Entity>> detectedCollisions = new ArrayList<>();
+
+    private static Spaceship spaceship;
+    private static List<Enemy> enemies;
+    private static List<PowerUp> powerup;
+    private static List<Bullet> bullets;
+    private static List<Pair<Entity, Entity>> detectedCollisions;
 
     private Collisions() {
 
@@ -31,30 +35,82 @@ public final class Collisions {
 
     /**
      * 
-     * @param entities
-     *            the list of all game entities.
+     * @param spaceship
+     *            the Spaceship controlled by the Player.
+     * @param bullets
+     *            the list of every bullet.
+     * @param enemies
+     *            the list of the enemies.
+     * @param powerup
+     *            the list of the power up.
      */
-    public static void checkCollisions(final List<Entity> entities) {
-        Collisions.entities = entities;
-        Collisions.detectCollisions();
+    public static void checkCollisions(final Spaceship spaceship, final List<Bullet> bullets, final List<Enemy> enemies,
+            final List<PowerUp> powerup) {
+
+        Collisions.detectedCollisions = new ArrayList<>();
+        Collisions.spaceship = spaceship;
+        Collisions.enemies = enemies;
+        Collisions.powerup = powerup;
+        Collisions.bullets = bullets;
+
+        Collisions.detectSpaceshipCollisions();
+        Collisions.detectSpaceshipBuletsCollisions();
         Collisions.manageCollisions();
     }
 
     /**
-     * Detects the collisions between entities.
+     * Detects the collisions between the Spaceship and the others game entities.
      */
-    private static void detectCollisions() {
+    private static void detectSpaceshipCollisions() {
 
-        for (int i = 0; i < Collisions.entities.size(); i++) {
-            for (int j = i + 1; j < Collisions.entities.size(); j++) {
-
-                if (Shape.intersect(Collisions.entities.get(j).getShape(), Collisions.entities.get(i).getShape())
-                        .getBoundsInLocal().getWidth() != -1) {
-                    Collisions.detectedCollisions
-                            .add(new Pair<Entity, Entity>(Collisions.entities.get(j), Collisions.entities.get(i)));
-                }
+        Collisions.powerup.stream().forEach(powerup -> {
+            if (Shape.intersect(powerup.getShape(), Collisions.spaceship.getShape()).getBoundsInLocal()
+                    .getWidth() != -1) {
+                Collisions.detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, powerup));
             }
-        }
+        });
+
+        Collisions.enemies.stream().forEach(enemy -> {
+            if (Shape.intersect(enemy.getShape(), Collisions.spaceship.getShape()).getBoundsInLocal()
+                    .getWidth() != -1) {
+                Collisions.detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, enemy));
+            }
+        });
+
+        Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY))
+                .forEach(bullet -> {
+                    if (Shape.intersect(bullet.getShape(), Collisions.spaceship.getShape()).getBoundsInLocal()
+                            .getWidth() != -1) {
+                        Collisions.detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, bullet));
+                    }
+                });
+
+    }
+
+    /**
+     * Detects collisions between the bullets fired by the Spaceship and the enemy
+     * entities.
+     */
+    private static void detectSpaceshipBuletsCollisions() {
+        Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY))
+                .forEach(bullet -> {
+                    Collisions.enemies.stream().forEach(enemy -> {
+                        if (Shape.intersect(bullet.getShape(), enemy.getShape()).getBoundsInLocal().getWidth() != -1) {
+                            Collisions.detectedCollisions.add(new Pair<Entity, Entity>(bullet, enemy));
+                        }
+                    });
+                });
+
+        Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY))
+                .forEach(bullet -> {
+                    Collisions.bullets.stream().filter(bullete -> bullete.getBulletType().equals(BulletType.ENEMY))
+                            .forEach(bullete -> {
+                                if (Shape.intersect(bullet.getShape(), bullete.getShape()).getBoundsInLocal()
+                                        .getWidth() != -1) {
+                                    Collisions.detectedCollisions.add(new Pair<Entity, Entity>(bullet, bullete));
+                                }
+                            });
+                });
     }
 
     /**
@@ -92,17 +148,18 @@ public final class Collisions {
 
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
-            Collisions.removeEntity(entity);
+            Collisions.powerup.remove(entity);
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
+            ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
-                Collisions.removeEntity(entity);
+                Collisions.enemies.remove(entity);
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
-            Collisions.removeEntity(entity);
+            Collisions.bullets.remove(entity);
         }
-        Collisions.entities.set(Collisions.entities.indexOf(spaceship), spaceship);
+
     }
 
     /**
@@ -121,26 +178,16 @@ public final class Collisions {
         final Entity entity = collidingEntities.iterator().next();
 
         if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
-            Collisions.removeEntity(entity);
-            Collisions.removeEntity(spaceshipBullet);
+            Collisions.bullets.remove(entity);
+            Collisions.bullets.remove(spaceshipBullet);
         } else if (entity instanceof Enemy) {
             ((Enemy) entity).decreaseLife(spaceshipBullet.getDamage());
             if (((Enemy) entity).getLife() <= 0) {
-                Collisions.removeEntity(entity);
+                Collisions.enemies.remove(entity);
             }
-            Collisions.removeEntity(spaceshipBullet);
+            Collisions.bullets.remove(spaceshipBullet);
         }
 
-    }
-
-    /**
-     * Removes the entity from the entities list.
-     * 
-     * @param entity
-     *            the entity to remove.
-     */
-    private static void removeEntity(final Entity entity) {
-        Collisions.entities.remove(entity);
     }
 
 }

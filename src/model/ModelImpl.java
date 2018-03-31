@@ -13,7 +13,6 @@ import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
-import model.entities.Entity;
 import model.entities.PowerUp;
 
 import model.entities.Spaceship;
@@ -129,17 +128,7 @@ public class ModelImpl implements Model {
      * Checks the collisions between Game Entities.
      */
     private void checkEntitiesCollisions() {
-        final List<Entity> entities = new ArrayList<>();
-        entities.add(this.spaceship);
-        entities.addAll(this.enemies);
-        entities.addAll(this.powerUp);
-        entities.addAll(this.bullets);
-
-        Collisions.checkCollisions(entities);
-
-        this.enemies.retainAll(entities);
-        this.powerUp.retainAll(entities);
-        this.bullets.retainAll(entities);
+        Collisions.checkCollisions(this.spaceship, this.bullets, this.enemies, this.powerUp);
     }
 
 }
