@@ -137,25 +137,25 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                    case SPACE:
-                        commandType = Optional.of(CommandType.SHOOT);
-                        break;
-                    case UP:
-                        commandType = Optional.of(CommandType.UP);
-                        break;
-                    case DOWN:
-                        commandType = Optional.of(CommandType.DOWN);
-                        break;
-                    case RIGHT:
-                        commandType = Optional.of(CommandType.RIGHT);
-                        break;
-                    case LEFT:
-                        commandType = Optional.of(CommandType.LEFT);
-                        break;
-                    default:
-                        break;
-            }
-            commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
+                case SPACE:
+                    commandType = Optional.of(CommandType.SHOOT);
+                    break;
+                case UP:
+                    commandType = Optional.of(CommandType.UP);
+                    break;
+                case DOWN:
+                    commandType = Optional.of(CommandType.DOWN);
+                    break;
+                case RIGHT:
+                    commandType = Optional.of(CommandType.RIGHT);
+                    break;
+                case LEFT:
+                    commandType = Optional.of(CommandType.LEFT);
+                    break;
+                default:
+                    break;
+                }
+                commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
@@ -182,34 +182,32 @@ public final class ViewImpl extends Application implements View {
                 // rendering the currentStateModel.
                 Platform.runLater(() -> {
                     this.gamecanvas.clearRect(0, 0, 600, 700);
-                    /*
                     this.gameSceneController.setGameData(currentStateGameData);
-                    this.gamecanvas.setFill(Color.RED);
-                    this.gamecanvas.setStroke(Color.YELLOW);
-                    this.gamecanvas.setLineWidth(2.0);
-                    this.gamecanvas.fillOval(70, 80, 25, 25);
-                    this.gamecanvas.strokeOval(70, 80, 25, 25);
+                    /*
+                     * 
+                     * this.gamecanvas.setFill(Color.RED); this.gamecanvas.setStroke(Color.YELLOW);
+                     * this.gamecanvas.setLineWidth(2.0); this.gamecanvas.fillOval(70, 80, 25, 25);
+                     * this.gamecanvas.strokeOval(70, 80, 25, 25);
+                     * 
+                     * this.gamecanvas.fillRect(20, 40, 40, 20); this.gamecanvas.strokeRect(20, 40,
+                     * 40, 20);
+                     * 
+                     * this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
+                     * this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
+                     */
 
-                    this.gamecanvas.fillRect(20, 40, 40, 20);
-                    this.gamecanvas.strokeRect(20, 40, 40, 20);
-
-                    this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                    this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                    */
-
-                    
-                    for (ViewEntity ve : stateEntities) {
+                    for (final ViewEntity ve : stateEntities) {
                         this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX(), ve.getPosition().getY(), 50, 50);
                         System.out.println(ve.getPosition());
                     }
-                    
-                    //Draw all objects
+
+                    // Draw all objects
                     /*
-                    this.currentStateEntities.stream().forEach(e -> {
-                        final ViewEntity obj = this.currentStateEntities.stream().findAny().get();
-                        this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(), obj.getPosition().getY(), 20, 20);
-                    }); 
-                    */
+                     * this.currentStateEntities.stream().forEach(e -> { final ViewEntity obj =
+                     * this.currentStateEntities.stream().findAny().get();
+                     * this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(),
+                     * obj.getPosition().getY(), 20, 20); });
+                     */
                 });
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);

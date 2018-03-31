@@ -88,11 +88,11 @@ public class SceneManagerImpl implements SceneManager {
                 break;
             case HIGH_SCORES:
                 final HighScoresSceneController hsController = (HighScoresSceneController) controller;
-                // TODO set highscores
+                hsController.setHighScores(this.view.getGlobalData().getHighScores()); 
                 break;
             case ACHIEVEMENTS:
                 final AchievementsSceneController aController = (AchievementsSceneController) controller;
-                // TODO set achievements
+                aController.setGlobalData(this.view.getGlobalData());
                 break;
             default:
                 break;

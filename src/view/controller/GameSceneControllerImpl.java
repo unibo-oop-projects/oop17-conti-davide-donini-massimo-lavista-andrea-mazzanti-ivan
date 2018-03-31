@@ -1,7 +1,5 @@
 package view.controller;
 
-import java.util.Random;
-
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
@@ -17,7 +15,7 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
 
     private static final int MILLISECONDS_IN_SECOND = 1000;
     private static final int SECOND_IN_MINUTE = 60;
-    
+
     @FXML
     private Canvas canvas;
 
@@ -44,9 +42,7 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
         final int m = timer / (MILLISECONDS_IN_SECOND * SECOND_IN_MINUTE);
         final int s = (timer / MILLISECONDS_IN_SECOND) % SECOND_IN_MINUTE;
         final int ms = timer % MILLISECONDS_IN_SECOND;
-        this.time.setText(String.format("%d", m) 
-                + ":" + String.format("%02d", s) 
-                + ":" + String.format("%03d", ms));
+        this.time.setText(String.format("%d", m) + ":" + String.format("%02d", s) + ":" + String.format("%03d", ms));
     }
 
 }

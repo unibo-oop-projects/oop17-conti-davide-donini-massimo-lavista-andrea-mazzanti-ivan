@@ -9,7 +9,7 @@ public class AchievementsSceneControllerImpl extends AbstractSecondarySceneContr
         implements AchievementsSceneController {
 
     @Override
-    public void setGlobalData(final GlobalData globalData) {
+    public final void setGlobalData(final GlobalData globalData) {
         // TODO Auto-generated method stub
         System.out.println(globalData);
     }

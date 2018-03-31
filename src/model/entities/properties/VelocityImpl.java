@@ -22,27 +22,27 @@ public class VelocityImpl implements Velocity {
     }
 
     @Override
-    public Velocity sum(final Velocity v) {
+    public final Velocity sum(final Velocity v) {
         return new VelocityImpl(x + v.getX(), y + v.getY());
     }
 
     @Override
-    public double module() {
+    public final double module() {
         return (double) Math.sqrt(this.x * this.x + this.y * this.y);
     }
 
     @Override
-    public Velocity mul(final double fact) {
+    public final Velocity mul(final double fact) {
         return new VelocityImpl(this.x * fact, this.y * fact);
     }
 
     @Override
-    public double getX() {
+    public final double getX() {
         return this.x;
     }
 
     @Override
-    public double getY() {
+    public final double getY() {
         return this.y;
     }
 

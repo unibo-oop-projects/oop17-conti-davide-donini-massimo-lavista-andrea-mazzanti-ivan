@@ -10,7 +10,8 @@ import model.utilities.Pair;
 /**
  * Implements the scene for high scores.
  */
-public class HighScoresSceneControllerImpl extends AbstractSecondarySceneController implements HighScoresSceneController {
+public class HighScoresSceneControllerImpl extends AbstractSecondarySceneController
+        implements HighScoresSceneController {
 
     @FXML
     private final Label names = new Label();
@@ -26,10 +27,8 @@ public class HighScoresSceneControllerImpl extends AbstractSecondarySceneControl
     }
 
     @Override
-    public void setHighScores(final Collection<Pair<String, Integer>> highScores) {
+    public final void setHighScores(final Collection<Pair<String, Integer>> highScores) {
         // TODO Auto-generated method stub
-        highScores.stream()
-        .sorted((a, b) -> Integer.compare(b.getY(), a.getY()))
-        .forEach(e -> System.out.println(e));
+        highScores.stream().sorted((a, b) -> Integer.compare(b.getY(), a.getY())).forEach(e -> System.out.println(e));
     }
 }

@@ -8,7 +8,6 @@ import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import model.utilities.Pair;
 import view.utilities.EntityType;
 
 /**
