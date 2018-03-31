@@ -7,7 +7,6 @@ import java.util.Optional;
 
 import javafx.scene.shape.Rectangle;
 import model.entities.Enemy;
-import model.entities.properties.PositionImpl;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
 
@@ -35,11 +34,11 @@ public final class ThreeDebrisState extends AbstractState {
     public Collection<Enemy> spawn() {
         final List<Enemy> enemies = new ArrayList<>();
 
-        enemies.add(super.getEnemyFactory().createBasicPassive(new PositionImpl(super.getGameWidth(), super.getGameHeight()),
+        enemies.add(super.getEnemyFactory().createBasicPassive(
                 new VelocityImpl(-0.5, -1), new Rectangle(super.getGameWidth(), super.getGameHeight(), 2, 2), ENEMY_LIFE));
-        enemies.add(super.getEnemyFactory().createBasicPassive(new PositionImpl(super.getGameWidth() / 2, super.getGameHeight()),
+        enemies.add(super.getEnemyFactory().createBasicPassive(
                 new VelocityImpl(0, -1), new Rectangle(super.getGameWidth() / 2, super.getGameHeight(), 2, 2), ENEMY_LIFE));
-        enemies.add(super.getEnemyFactory().createBasicPassive(new PositionImpl(0, super.getGameHeight()),
+        enemies.add(super.getEnemyFactory().createBasicPassive(
                 new VelocityImpl(0.5, -1), new Rectangle(0, super.getGameHeight(), 2, 2), ENEMY_LIFE));
 
         return enemies;

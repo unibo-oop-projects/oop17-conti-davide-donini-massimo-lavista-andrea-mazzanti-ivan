@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import javafx.scene.shape.Circle;
 import model.entities.Enemy;
-import model.entities.properties.PositionImpl;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
 
@@ -32,7 +31,7 @@ public final class InitialState extends AbstractState {
 
     @Override
     public Collection<Enemy> spawn() {
-        return Arrays.asList(super.getEnemyFactory().createBasicPassive(new PositionImpl(super.getGameWidth() / 2, super.getGameHeight()),
+        return Arrays.asList(super.getEnemyFactory().createBasicPassive(
                 new VelocityImpl(0, -1), new Circle(super.getGameWidth() / 2, super.getGameHeight(), 2.0), ENEMY_LIFE));
     }
 

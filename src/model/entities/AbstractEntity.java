@@ -3,14 +3,10 @@ package model.entities;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Rectangle;
 
-import java.util.Optional;
-
 import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
-import model.entities.properties.PositionImpl;
 import model.entities.properties.Shapes;
 import model.entities.properties.Velocity;
-import model.utilities.Pair;
 
 /**
  * AbstractEntity contains the common data of all the entities: shape and velocity.

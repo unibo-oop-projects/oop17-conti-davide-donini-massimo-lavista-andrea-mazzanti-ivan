@@ -4,7 +4,6 @@ import java.util.Optional;
 import java.util.Random;
 
 import javafx.scene.shape.Shape;
-import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import view.utilities.EntityType;
 
@@ -24,8 +23,6 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     /**
      * 
-     * @param position
-     *            initial enemy's position.
      * @param velocity
      *            initial enemy's velocity.
      * @param shape
@@ -38,7 +35,7 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
      *            damage issued from the collision with other entity.
      */
 
-    public PassiveEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
+    public PassiveEnemy(final Velocity velocity, final Shape shape, final double life, final double maxLife,
             final double collisionDamage) {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.createRandomPowerUp();
@@ -46,8 +43,6 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     /**
      * 
-     * @param position
-     *            initial entity's position.
      * @param velocity
      *            initial entity's velocity.
      * @param shape
@@ -55,9 +50,9 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
      * @param life
      *            initial entity's life.
      */
-    public PassiveEnemy(final Position position, final Velocity velocity, final Shape shape, 
+    public PassiveEnemy(final Velocity velocity, final Shape shape, 
             final double life) {
-        this(position, velocity, shape, life, life, 1);
+        this(velocity, shape, life, life, 1);
     }
 
     /**

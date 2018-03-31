@@ -10,7 +10,6 @@ import model.entities.ActiveEnemyImpl;
 import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
-import model.entities.properties.Position;
 import model.entities.Spaceship;
 import model.entities.properties.Velocity;
 
@@ -22,21 +21,21 @@ import model.entities.properties.Velocity;
 public final class EnemyFactoryImpl implements EnemyFactory {
 
     @Override
-    public PassiveEnemy createBasicPassive(final Position position, final Velocity velocity, 
+    public PassiveEnemy createBasicPassive(final Velocity velocity, 
             final Shape shape, final int life) {
-        return new PassiveEnemy(position, velocity, shape, life);
+        return new PassiveEnemy(velocity, shape, life);
     }
 
     @Override
-    public ActiveEnemy createBasicActive(final Position position, final Velocity velocity, 
+    public ActiveEnemy createBasicActive(final Velocity velocity, 
             final Shape shape, final int life, final int fireRate) {
-        return new ActiveEnemyImpl(position, velocity, shape, life, fireRate);
+        return new ActiveEnemyImpl(velocity, shape, life, fireRate);
     }
 
     @Override
-    public AimEnemy createAimEnemy(final Position position, final Velocity velocity, final Shape shape, 
+    public AimEnemy createAimEnemy(final Velocity velocity, final Shape shape, 
             final int life, final int fireRate, final Spaceship spaceship) {
-        return new AimEnemy(position, velocity, shape, life, fireRate, spaceship);
+        return new AimEnemy(velocity, shape, life, fireRate, spaceship);
     }
 
     @Override

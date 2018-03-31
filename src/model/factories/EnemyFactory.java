@@ -9,7 +9,6 @@ import model.entities.ActiveEnemy;
 import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
-import model.entities.properties.Position;
 import model.entities.Spaceship;
 import model.entities.properties.Velocity;
 
@@ -21,26 +20,23 @@ import model.entities.properties.Velocity;
 public interface EnemyFactory {
 
     /**
-     * @param position of the enemy.
      * @param velocity of the enemy.
      * @param shape of the enemy.
      * @param life of the enemy.
      * @return a passive enemy.
      */
-    PassiveEnemy createBasicPassive(Position position, Velocity velocity, Shape shape, int life);
+    PassiveEnemy createBasicPassive(Velocity velocity, Shape shape, int life);
 
     /**
-     * @param position of the enemy.
      * @param velocity of the enemy.
      * @param shape of the enemy.
      * @param life of the enemy.
      * @param fireRate of the enemy.
      * @return an active enemy.
      */
-    ActiveEnemy createBasicActive(Position position, Velocity velocity, Shape shape, int life, int fireRate);
+    ActiveEnemy createBasicActive(Velocity velocity, Shape shape, int life, int fireRate);
 
     /**
-     * @param position of the enemy.
      * @param velocity of the enemy.
      * @param shape of the enemy.
      * @param life of the enemy.
@@ -48,7 +44,7 @@ public interface EnemyFactory {
      * @param spaceship that the enemy will aim.
      * @return an active enemy that aims at the spaceship.
      */
-    AimEnemy createAimEnemy(Position position, Velocity velocity, Shape shape, int life, int fireRate, Spaceship spaceship);
+    AimEnemy createAimEnemy(Velocity velocity, Shape shape, int life, int fireRate, Spaceship spaceship);
 
     /**
      * @param enemy decorated.

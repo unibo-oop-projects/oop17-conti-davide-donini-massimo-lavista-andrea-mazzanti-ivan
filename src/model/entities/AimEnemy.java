@@ -1,7 +1,6 @@
 package model.entities;
 
 import javafx.scene.shape.Shape;
-import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 
 /**
@@ -15,8 +14,6 @@ public class AimEnemy extends ActiveEnemyImpl {
 
     /**
      * 
-     * @param position
-     *            initial enemy's position.
      * @param velocity
      *            initial enemy's velocity.
      * @param shape
@@ -32,16 +29,14 @@ public class AimEnemy extends ActiveEnemyImpl {
      * @param spaceship
      *            that the enemy will try to destroy.
      */
-    public AimEnemy(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
+    public AimEnemy(final Velocity velocity, final Shape shape, final double life, final double maxLife,
             final double collisionDamage, final int fireRate, final Spaceship spaceship) {
-        super(position, velocity, shape, life, maxLife, collisionDamage, fireRate);
+        super(velocity, shape, life, maxLife, collisionDamage, fireRate);
         this.spaceship = spaceship;
     }
 
     /**
      * 
-     * @param position
-     *            initial entity's position.
      * @param velocity
      *            initial entity's velocity.
      * @param shape
@@ -53,9 +48,9 @@ public class AimEnemy extends ActiveEnemyImpl {
      * @param spaceship
      *            that the enemy will try to destroy.
      */
-    public AimEnemy(final Position position, final Velocity velocity, final Shape shape, 
+    public AimEnemy(final Velocity velocity, final Shape shape, 
             final double life, final int fireRate, final Spaceship spaceship) {
-        this(position, velocity, shape, life, life, 1, fireRate, spaceship);
+        this(velocity, shape, life, life, 1, fireRate, spaceship);
     }
 
     @Override

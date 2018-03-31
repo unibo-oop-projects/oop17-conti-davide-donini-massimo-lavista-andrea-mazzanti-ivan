@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import javafx.scene.shape.Circle;
 import model.entities.Enemy;
-import model.entities.properties.PositionImpl;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
 
@@ -40,10 +39,10 @@ public final class DoubleLineState extends AbstractState {
     public Collection<Enemy> spawn() {
         this.enemiesSpawned++;
         if (this.enemiesSpawned <= ENEMY_LINE) {
-            return Arrays.asList(super.getEnemyFactory().createBasicActive(new PositionImpl(super.getGameWidth(), super.getGameHeight() * PROPORTION_Y), 
+            return Arrays.asList(super.getEnemyFactory().createBasicActive(
                     new VelocityImpl(-1, 0), new Circle(super.getGameWidth(), super.getGameHeight() * PROPORTION_Y, 2.0), ENEMY_LIFE, FIRE_RATE));
         } else {
-            return Arrays.asList(super.getEnemyFactory().createBasicActive(new PositionImpl(0, super.getGameHeight() * PROPORTION_Y), 
+            return Arrays.asList(super.getEnemyFactory().createBasicActive(
                     new VelocityImpl(1, 0), new Circle(0, super.getGameHeight() * PROPORTION_Y, 2.0), ENEMY_LIFE, FIRE_RATE));
         }
     }

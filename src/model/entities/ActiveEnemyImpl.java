@@ -5,7 +5,6 @@ import java.util.List;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
-import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 
@@ -28,8 +27,6 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
 
     /**
      * 
-     * @param position
-     *            initial enemy's position.
      * @param velocity
      *            initial enemy's velocity.
      * @param shape
@@ -43,16 +40,14 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
      * @param fireRate
      *            of the enemy.
      */
-    public ActiveEnemyImpl(final Position position, final Velocity velocity, final Shape shape, final double life, final double maxLife,
+    public ActiveEnemyImpl(final Velocity velocity, final Shape shape, final double life, final double maxLife,
             final double collisionDamage, final int fireRate) {
-        super(position, velocity, shape, life, maxLife, collisionDamage);
+        super(velocity, shape, life, maxLife, collisionDamage);
         this.fireRate = fireRate;
     }
 
     /**
      * 
-     * @param position
-     *            initial entity's position.
      * @param velocity
      *            initial entity's velocity.
      * @param shape
@@ -62,9 +57,9 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
      * @param fireRate
      *            of the enemy.
      */
-    public ActiveEnemyImpl(final Position position, final Velocity velocity, final Shape shape, 
+    public ActiveEnemyImpl(final Velocity velocity, final Shape shape, 
             final double life, final int fireRate) {
-        this(position, velocity, shape, life, life, 1, fireRate);
+        this(velocity, shape, life, life, 1, fireRate);
     }
 
     @Override
