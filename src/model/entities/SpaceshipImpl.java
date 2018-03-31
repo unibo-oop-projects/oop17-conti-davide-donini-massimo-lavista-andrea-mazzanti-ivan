@@ -22,8 +22,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double LIFE_POWER_UP = 1.0;
     private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
     private static final int DURATION_SHIELD = 1000;
-    private static final double INIT_POSITION_AXIS_X = 2.0;
-    private static final double INIT_POSITION_AXIS_Y = 2.0;
+    private static final double INIT_POSITION_AXIS_X = 600.0 * 3 / 7;
+    private static final double INIT_POSITION_AXIS_Y = 500.0;
     private static final double INIT_VELOCITY_AXIS_X = 0.0;
     private static final double INIT_VELOCITY_AXIS_Y = 0.0;
     private static final double RADIUS_SHAPE = 2.0;
@@ -73,7 +73,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super.setCounterElapsed(0);
         final Position spaceshipPosition = super.getPosition();
         return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
-                RADIUS_BULLET_SHAPE), new VelocityImpl(0, 1), this.bulletDamage, BulletType.FRIENDLY));
+                RADIUS_BULLET_SHAPE), new VelocityImpl(0, -1000), this.bulletDamage, BulletType.FRIENDLY));
     }
 
     @Override

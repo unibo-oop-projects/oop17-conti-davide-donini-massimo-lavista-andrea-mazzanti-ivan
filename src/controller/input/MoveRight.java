@@ -7,7 +7,7 @@ import model.Model;
  */
 public class MoveRight implements Command {
 
-    private static final double VELOCITY_AXIS_X = 2.0;
+    private static final double VELOCITY_AXIS_X = 200.0;
     private static final double VELOCITY_AXIS_Y = 0.0;
 
     @Override

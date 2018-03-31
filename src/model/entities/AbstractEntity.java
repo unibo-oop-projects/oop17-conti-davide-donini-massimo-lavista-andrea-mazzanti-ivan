@@ -64,6 +64,7 @@ public abstract class AbstractEntity implements Entity {
             final Rectangle rectange = (Rectangle) this.shape;
             rectange.setX(rectange.getX() + velocity.getX());
             rectange.setY(rectange.getY() + velocity.getY());
+            //rectange.setY(100);
         } else if (this.shape instanceof Circle) {
             final Circle circle = (Circle) this.getShape();
             circle.setCenterX(circle.getCenterX() + velocity.getX());

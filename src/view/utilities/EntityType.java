@@ -65,7 +65,7 @@ public enum EntityType {
      *            name of the image stored in the file system
      */
     EntityType(final String imageName) {
-        //this.picture = new Image(imageName);
+        //this.picture = new Image(PATH + EntityType.this.name());
         this.picture = new Image(PATH + EXAMPLE);
     }
 

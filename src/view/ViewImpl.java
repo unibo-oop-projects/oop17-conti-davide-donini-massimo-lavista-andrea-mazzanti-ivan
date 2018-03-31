@@ -181,6 +181,8 @@ public final class ViewImpl extends Application implements View {
                 // TODO: draw example...remove it.
                 // rendering the currentStateModel.
                 Platform.runLater(() -> {
+                    this.gamecanvas.clearRect(0, 0, 600, 700);
+                    /*
                     this.gameSceneController.setGameData(currentStateGameData);
                     this.gamecanvas.setFill(Color.RED);
                     this.gamecanvas.setStroke(Color.YELLOW);
@@ -193,12 +195,21 @@ public final class ViewImpl extends Application implements View {
 
                     this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
                     this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
+                    */
 
+                    
+                    for (ViewEntity ve : stateEntities) {
+                        this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX(), ve.getPosition().getY(), 50, 50);
+                        System.out.println(ve.getPosition());
+                    }
+                    
                     //Draw all objects
+                    /*
                     this.currentStateEntities.stream().forEach(e -> {
                         final ViewEntity obj = this.currentStateEntities.stream().findAny().get();
                         this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(), obj.getPosition().getY(), 20, 20);
                     }); 
+                    */
                 });
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);

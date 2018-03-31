@@ -8,7 +8,7 @@ import model.entities.properties.Position;
  * Represent the entity's information necessary to draw it in the view.
  */
 public interface ViewEntity {
-    
+
     /**
      * 
      * @return entity's position

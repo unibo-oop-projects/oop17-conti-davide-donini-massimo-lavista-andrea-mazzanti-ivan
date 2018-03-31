@@ -7,6 +7,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import view.utilities.EntityType;
 
 /**
  * 
@@ -93,4 +94,8 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
         return new VelocityImpl(super.getVelocity().getX() / 2, -1);
     }
 
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getShape(), EntityType.ACTIVE_ENEMY);
+    }
 }

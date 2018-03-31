@@ -28,6 +28,9 @@ import model.entities.ViewEntity;
  */
 public class ModelImpl implements Model {
 
+    private static final int GAME_WIDTH = 600 * 6 / 7;
+    private static final int GAME_HEIGHT = 600;
+
     private final Spaceship spaceship;
     private final List<Enemy> enemies;
     private final List<Bullet> bullets;
@@ -49,7 +52,7 @@ public class ModelImpl implements Model {
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
-        this.enemySpawner = new EnemySpawnerState(0, 0, this.spaceship);
+        this.enemySpawner = new EnemySpawnerState(GAME_WIDTH, GAME_HEIGHT, this.spaceship);
     }
 
     @Override
