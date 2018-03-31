@@ -52,11 +52,6 @@ public class GlobalDataImpl implements GlobalData {
         this.numDefensePowerUp = 0;
         this.timePlayed = 0;
         this.highScores = new ArrayList<>();
-        this.highScores.add(new Pair<>("Pippo", 100));
-        this.highScores.add(new Pair<>("Pluto", 104));
-        this.highScores.add(new Pair<>("Paperino", 101));
-        this.highScores.add(new Pair<>("Bugs Bunny", 105));
-        this.highScores.add(new Pair<>("Duffy Duck", 103));
     }
 
     /**

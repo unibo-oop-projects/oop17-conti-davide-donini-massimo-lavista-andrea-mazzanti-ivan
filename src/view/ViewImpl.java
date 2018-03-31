@@ -32,6 +32,9 @@ import view.scenefactory.SceneFactoryImpl;
  */
 public final class ViewImpl extends Application implements View {
 
+    private static final int CANVAS_WIDTH = 514;
+    private static final int CANVAS_HEIGHT = 600;
+    
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
 
@@ -137,25 +140,25 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                    case SPACE:
-                        commandType = Optional.of(CommandType.SHOOT);
-                        break;
-                    case UP:
-                        commandType = Optional.of(CommandType.UP);
-                        break;
-                    case DOWN:
-                        commandType = Optional.of(CommandType.DOWN);
-                        break;
-                    case RIGHT:
-                        commandType = Optional.of(CommandType.RIGHT);
-                        break;
-                    case LEFT:
-                        commandType = Optional.of(CommandType.LEFT);
-                        break;
-                    default:
-                        break;
-            }
-            commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
+                case SPACE:
+                    commandType = Optional.of(CommandType.SHOOT);
+                    break;
+                case UP:
+                    commandType = Optional.of(CommandType.UP);
+                    break;
+                case DOWN:
+                    commandType = Optional.of(CommandType.DOWN);
+                    break;
+                case RIGHT:
+                    commandType = Optional.of(CommandType.RIGHT);
+                    break;
+                case LEFT:
+                    commandType = Optional.of(CommandType.LEFT);
+                    break;
+                default:
+                    break;
+                }
+                commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
@@ -179,7 +182,8 @@ public final class ViewImpl extends Application implements View {
                     e.printStackTrace();
                 }
                 Platform.runLater(() -> {
-                    this.gamecanvas.clearRect(0, 0, 514, 600);
+
+                    this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
                     /*
                     this.gameSceneController.setGameData(currentStateGameData);
                     this.gamecanvas.setFill(Color.RED);
@@ -210,11 +214,11 @@ public final class ViewImpl extends Application implements View {
 
                     //Draw all objects
                     /*
-                    this.currentStateEntities.stream().forEach(e -> {
-                        final ViewEntity obj = this.currentStateEntities.stream().findAny().get();
-                        this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(), obj.getPosition().getY(), 20, 20);
-                    }); 
-                    */
+                     * this.currentStateEntities.stream().forEach(e -> { final ViewEntity obj =
+                     * this.currentStateEntities.stream().findAny().get();
+                     * this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(),
+                     * obj.getPosition().getY(), 20, 20); });
+                     */
                 });
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);
