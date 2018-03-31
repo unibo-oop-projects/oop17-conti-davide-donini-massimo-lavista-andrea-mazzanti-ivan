@@ -87,6 +87,7 @@ public final class ControllerImpl implements Controller {
                     default:
                         break;
                 }
+                break;
             case RELEASE:
                 command = Optional.of(new StopMovement());
                 break;

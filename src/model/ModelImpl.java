@@ -119,7 +119,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final void setSpaceshipVelocity(final double x, final double y) {
-        if (this.spaceship.getVelocity().getX() != x && spaceship.getVelocity().getY() != y) {
+        if (this.spaceship.getVelocity().getX() != x || spaceship.getVelocity().getY() != y) {
             spaceship.setVelocity(new VelocityImpl(x, y));
         }
     }
