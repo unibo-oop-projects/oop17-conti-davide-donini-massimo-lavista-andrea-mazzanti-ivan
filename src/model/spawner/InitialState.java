@@ -16,6 +16,7 @@ import model.entities.properties.VelocityImpl;
  */
 public final class InitialState extends AbstractState {
 
+    private static final double RADIUS = 15.0;
     private static final int SPAWN_DELAY = 2000;
     private static final int ENEMY_LIFE = 26;
 
@@ -32,7 +33,7 @@ public final class InitialState extends AbstractState {
     @Override
     public Collection<Enemy> spawn() {
         return Arrays.asList(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(0, -1), new Circle(super.getGameWidth() / 2, super.getGameHeight(), 2.0), ENEMY_LIFE));
+                new VelocityImpl(0, 100), new Circle(super.getGameWidth() / 2, 0, RADIUS), ENEMY_LIFE));
     }
 
     @Override

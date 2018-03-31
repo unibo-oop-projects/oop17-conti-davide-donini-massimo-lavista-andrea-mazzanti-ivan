@@ -19,8 +19,10 @@ public class FiveKamikazeState extends AbstractState {
 
     private static final int SPAWN_DELAY = 1500;
     private static final int ENEMY_LIFE = 50;
-    private static final double PROPORTION = 1 / 5;
+    private static final double PROPORTION = 1.0 / 6.0;
     private static final int KAMIKAZE_NUMBER = 5;
+    private static final int KAMIKAZE_DIMENSION = 20;
+    private static final int ENEMY_SPEED = 150;
 
     /**
      * 
@@ -38,8 +40,8 @@ public class FiveKamikazeState extends AbstractState {
 
         for (int i = 1; i <= KAMIKAZE_NUMBER; i++) {
             enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
-                    new VelocityImpl(0, -1), 
-                    new Rectangle(super.getGameWidth() * PROPORTION * i, super.getGameHeight(), 2, 2), 
+                    new VelocityImpl(0, ENEMY_SPEED), 
+                    new Rectangle(PROPORTION * i * super.getGameWidth(), 0, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
                     ENEMY_LIFE), super.getSpaceship()));
         }
 
@@ -54,7 +56,7 @@ public class FiveKamikazeState extends AbstractState {
     @Override
     public final Optional<State> getNextState() {
         //todo
-        return Optional.of(new FiveKamikazeState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
+        return Optional.of(new DoubleLineState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
     }
 
     @Override

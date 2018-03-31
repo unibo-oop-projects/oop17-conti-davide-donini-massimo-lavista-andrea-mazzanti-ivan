@@ -8,7 +8,6 @@ import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import model.utilities.Pair;
 import view.utilities.EntityType;
 
 /**
@@ -18,7 +17,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final int INITIAL_FIRE_RATE = 100;
-    private static final double RADIUS_BULLET_SHAPE = 1.0;
+    private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
     private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
     private static final int DURATION_SHIELD = 1000;
@@ -26,10 +25,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double INIT_POSITION_AXIS_Y = 500.0;
     private static final double INIT_VELOCITY_AXIS_X = 0.0;
     private static final double INIT_VELOCITY_AXIS_Y = 0.0;
-    private static final double RADIUS_SHAPE = 2.0;
+    private static final double RADIUS_SHAPE = 5.0;
     private static final double INIT_LIFE = 3.0;
     private static final double MAX_LIFE = 3.0;
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
+    private static final int BULLET_SPEED = -1000;
 
     private double bulletDamage;
     private int fireRate;
@@ -73,7 +73,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super.setCounterElapsed(0);
         final Position spaceshipPosition = super.getPosition();
         return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
-                RADIUS_BULLET_SHAPE), new VelocityImpl(0, -1000), this.bulletDamage, BulletType.FRIENDLY));
+                RADIUS_BULLET_SHAPE), new VelocityImpl(0, BULLET_SPEED), this.bulletDamage, BulletType.FRIENDLY));
     }
 
     @Override

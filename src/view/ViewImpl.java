@@ -11,10 +11,10 @@ import controller.input.CommandType;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import model.data.GameData;
 import model.data.GlobalData;
@@ -178,10 +178,8 @@ public final class ViewImpl extends Application implements View {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                // TODO: draw example...remove it.
-                // rendering the currentStateModel.
                 Platform.runLater(() -> {
-                    this.gamecanvas.clearRect(0, 0, 600, 700);
+                    this.gamecanvas.clearRect(0, 0, 514, 600);
                     /*
                     this.gameSceneController.setGameData(currentStateGameData);
                     this.gamecanvas.setFill(Color.RED);
@@ -197,12 +195,19 @@ public final class ViewImpl extends Application implements View {
                     this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
                     */
 
-                    
-                    for (ViewEntity ve : stateEntities) {
-                        this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX(), ve.getPosition().getY(), 50, 50);
-                        System.out.println(ve.getPosition());
+
+                    for (final ViewEntity ve : stateEntities) {
+                        if (ve.getShape() instanceof Circle) {
+                            final Circle c = (Circle) ve.getShape();
+                            this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - c.getRadius(), 
+                                    ve.getPosition().getY() - c.getRadius(), c.getRadius() * 2, c.getRadius() * 2);
+                        } else if (ve.getShape() instanceof Rectangle) {
+                            final Rectangle r = (Rectangle) ve.getShape();
+                            this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - (r.getWidth() / 2), 
+                                    ve.getPosition().getY() - (r.getHeight() / 2), r.getWidth() / 2, r.getHeight() / 2);
+                        }
                     }
-                    
+
                     //Draw all objects
                     /*
                     this.currentStateEntities.stream().forEach(e -> {

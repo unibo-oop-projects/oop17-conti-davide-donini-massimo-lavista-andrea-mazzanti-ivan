@@ -16,6 +16,7 @@ import view.utilities.EntityType;
  */
 public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
 
+    private static final int ENEMY_BULLET_SPEED = 400;
     /**
      * Enemy's bullet damage.
      */
@@ -91,7 +92,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
 
     @Override
     public Velocity getBulletVelocity() {
-        return new VelocityImpl(super.getVelocity().getX() / 2, -1);
+        return new VelocityImpl(super.getVelocity().getX() / 2, ENEMY_BULLET_SPEED);
     }
 
     @Override

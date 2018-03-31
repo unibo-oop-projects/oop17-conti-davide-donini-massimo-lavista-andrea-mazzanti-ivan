@@ -20,19 +20,19 @@ public enum EntityType {
     /**
      * passiveEnemy.
      */
-    PASSIVE_ENEMY("passiveEnemy.png"),
+    PASSIVE_ENEMY("passiveEnemy.jpg"),
     /**
      * kamikaze.
      */
-    KAMIKAZE("kamikaze.png"),
+    KAMIKAZE("kamikaze.jpg"),
     /**
      * x3ShootEnemy.
      */
-    X3_SHOOT_ENEMY("x3ShootEnemy.png"),
+    X3_SHOOT_ENEMY("x3ShootEnemy.jpg"),
     /**
      * starShootEnemy.
      */
-    STAR_SHOOT_ENEMY("starShootEnemy.png"),
+    STAR_SHOOT_ENEMY("starShootEnemy.jpg"),
     /**
      * lifePowerUp.
      */
@@ -65,8 +65,8 @@ public enum EntityType {
      *            name of the image stored in the file system
      */
     EntityType(final String imageName) {
-        //this.picture = new Image(PATH + EntityType.this.name());
-        this.picture = new Image(PATH + EXAMPLE);
+        this.picture = new Image(PATH + imageName);
+        //this.picture = new Image(PATH + EXAMPLE);
     }
 
     /**
