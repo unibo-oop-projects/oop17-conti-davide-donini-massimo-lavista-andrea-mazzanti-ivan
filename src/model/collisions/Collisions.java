@@ -100,17 +100,6 @@ public final class Collisions {
                         }
                     });
                 });
-
-        Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY))
-                .forEach(bullet -> {
-                    Collisions.bullets.stream().filter(bullete -> bullete.getBulletType().equals(BulletType.ENEMY))
-                            .forEach(bullete -> {
-                                if (Shape.intersect(bullet.getShape(), bullete.getShape()).getBoundsInLocal()
-                                        .getWidth() != -1) {
-                                    Collisions.detectedCollisions.add(new Pair<Entity, Entity>(bullet, bullete));
-                                }
-                            });
-                });
     }
 
     /**
