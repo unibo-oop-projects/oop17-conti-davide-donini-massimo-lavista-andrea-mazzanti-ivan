@@ -10,7 +10,10 @@ import javafx.scene.shape.Shape;
  */
 public final class GarbageCollector {
 
+    private static final int EDGE_WIDTH = 150;
+
     private final Shape world;
+    private final Shape enemiesWorld;
 
     /**
      * Initialize assuming information about world.
@@ -22,6 +25,7 @@ public final class GarbageCollector {
      */
     public GarbageCollector(final int worldWidth, final int worldHeight) {
         world = new Rectangle(0, 0, worldWidth, worldHeight);
+        enemiesWorld = new Rectangle(-EDGE_WIDTH, -EDGE_WIDTH, worldWidth + (EDGE_WIDTH * 2), worldHeight + (EDGE_WIDTH * 2));
     }
 
     /**
@@ -37,6 +41,7 @@ public final class GarbageCollector {
             final List<Bullet> bullets) {
         powerUps.removeIf(p -> this.isEntitiesOutOfTheWorld(p));
         bullets.removeIf(b -> this.isEntitiesOutOfTheWorld(b));
+        enemies.removeIf(e -> this.isEntitiesOutOfTheWorld(e));
     }
 
     /**
@@ -47,7 +52,11 @@ public final class GarbageCollector {
      * @return true if entity is out of the world's boundaries
      */
     private boolean isEntitiesOutOfTheWorld(final Entity entity) {
-        return !entity.getShape().getBoundsInLocal().intersects(this.world.getBoundsInLocal());
+        if (entity instanceof Enemy) {
+            return !entity.getShape().getBoundsInLocal().intersects(this.enemiesWorld.getBoundsInLocal());
+        } else {
+            return !entity.getShape().getBoundsInLocal().intersects(this.world.getBoundsInLocal());
+        }
     }
 
 }
