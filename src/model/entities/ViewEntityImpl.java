@@ -22,7 +22,7 @@ public class ViewEntityImpl implements ViewEntity {
      *            entity's type
      */
     public ViewEntityImpl(final Shape shape, final EntityType type) {
-        this.shape = shape;
+        this.shape = Shapes.getShapeCopy(shape);
         this.type = type;
     }
 

@@ -32,4 +32,21 @@ public final class Shapes {
         return position.orElseThrow(() -> new IllegalStateException());
     }
 
+    /**
+     * 
+     * @param s shape
+     * @return copy of the shape received
+     */
+    public static Shape getShapeCopy(final Shape s) {
+        final Shape copy;
+        if (s instanceof Rectangle) {
+            final Rectangle r = (Rectangle) s;
+            copy = new Rectangle(r.getX(), r.getY(), r.getWidth(), r.getHeight());
+        } else {
+            final Circle c = (Circle) s;
+            copy = new Circle(c.getCenterX(), c.getCenterY(), c.getRadius());
+        }
+        return copy;
+    }
+
 }

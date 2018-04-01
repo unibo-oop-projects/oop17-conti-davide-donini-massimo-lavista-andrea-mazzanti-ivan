@@ -1,8 +1,10 @@
 package view;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
+import java.util.stream.Collectors;
 
 import controller.Controller;
 import controller.ControllerImpl;
@@ -25,6 +27,7 @@ import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
 import view.scenefactory.SceneFactoryImpl;
 
+
 /**
  * 
  * Implements methods to initialize the Game.
@@ -34,7 +37,7 @@ public final class ViewImpl extends Application implements View {
 
     private static final int CANVAS_WIDTH = 514;
     private static final int CANVAS_HEIGHT = 600;
-    
+
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
 
@@ -184,8 +187,8 @@ public final class ViewImpl extends Application implements View {
                 Platform.runLater(() -> {
 
                     this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-                    /*
                     this.gameSceneController.setGameData(currentStateGameData);
+                    /*
                     this.gamecanvas.setFill(Color.RED);
                     this.gamecanvas.setStroke(Color.YELLOW);
                     this.gamecanvas.setLineWidth(2.0);
@@ -198,9 +201,7 @@ public final class ViewImpl extends Application implements View {
                     this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
                     this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
                     */
-
-
-                    for (final ViewEntity ve : stateEntities) {
+                    for (final ViewEntity ve : currentStateEntities) {
                         if (ve.getShape() instanceof Circle) {
                             final Circle c = (Circle) ve.getShape();
                             this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - c.getRadius(), 
