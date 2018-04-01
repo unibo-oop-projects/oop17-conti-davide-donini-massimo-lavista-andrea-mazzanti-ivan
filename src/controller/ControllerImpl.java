@@ -57,7 +57,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void startGame() {
-        this.model.init();
+        this.model.initGame();
         this.gameLoop.start();
         this.view.setStateGame(this.model.getEntities(), this.model.getGameData());
         this.view.startViewRender();

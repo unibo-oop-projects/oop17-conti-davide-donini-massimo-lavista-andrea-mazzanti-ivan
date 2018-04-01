@@ -31,13 +31,13 @@ public class ModelImpl implements Model {
     private static final int GAME_WIDTH = 600 * 6 / 7;
     private static final int GAME_HEIGHT = 600;
 
-    private final Spaceship spaceship;
+    private Spaceship spaceship;
     private final List<Enemy> enemies;
     private final List<Bullet> bullets;
     private final List<PowerUp> powerUp;
     private GameData gameData;
     private final GlobalData globalData;
-    private final Spawner enemySpawner;
+    private Spawner enemySpawner;
 
     /**
      * 
@@ -47,12 +47,10 @@ public class ModelImpl implements Model {
      *            restore saves.
      */
     public ModelImpl(final Optional<GlobalData> globalData) {
-        this.spaceship = new SpaceshipImpl();
         this.enemies = new ArrayList<>();
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
-        this.enemySpawner = new EnemySpawnerState(GAME_WIDTH, GAME_HEIGHT, this.spaceship);
     }
 
     @Override
@@ -63,7 +61,6 @@ public class ModelImpl implements Model {
         entities.addAll(this.enemies.stream().map(Enemy::getEntityForView).collect(Collectors.toList()));
         entities.addAll(this.bullets.stream().map(Bullet::getEntityForView).collect(Collectors.toList()));
         entities.add(this.spaceship.getEntityForView());
-
         return entities;
     }
 
@@ -78,8 +75,10 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final void init() {
+    public final void initGame() {
         this.gameData = new GameDataImpl();
+        this.spaceship = new SpaceshipImpl();
+        this.enemySpawner = new EnemySpawnerState(GAME_WIDTH, GAME_HEIGHT, this.spaceship);
     }
 
     @Override
@@ -104,13 +103,27 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
-
         this.checkEntitiesCollisions();
+        System.out.println("Bullet: " + this.bullets.size() + ", Enemies: " + this.enemies.size() + ", PowerUp: "
+                + this.powerUp.size());
     }
 
     @Override
     public final boolean isGameOver() {
         return false;
+    }
+
+    @Override
+    public final boolean isHighscore() {
+        return this.globalData.isHighscore(this.gameData.getScore());
+    }
+
+    @Override
+    public final void endGame(final Optional<String> name) {
+        this.globalData.addGameData(this.gameData, name);
+        this.enemies.clear();
+        this.powerUp.clear();
+        this.bullets.clear();
     }
 
     @Override

@@ -1,6 +1,7 @@
 package model;
 
 import java.util.List;
+import java.util.Optional;
 
 import model.entities.ViewEntity;
 import model.data.GameData;
@@ -32,7 +33,7 @@ public interface Model {
     /**
      * Initialize state of model to start the game.
      */
-    void init();
+    void initGame();
 
     /**
      * Update the state of the application.
@@ -47,6 +48,20 @@ public interface Model {
      * @return true if game is over
      */
     boolean isGameOver();
+
+    /**
+     * 
+     * @return true if the player's score is a new high scores
+     */
+    boolean isHighscore();
+
+    /**
+     * End the game, update global data and delete entities.
+     * 
+     * @param name
+     *            player's name
+     */
+    void endGame(Optional<String> name);
 
     /**
      * Allow at the spaceship of shoot.
