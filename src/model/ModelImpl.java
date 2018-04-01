@@ -13,6 +13,7 @@ import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
+import model.entities.GarbageCollector;
 import model.entities.PowerUp;
 
 import model.entities.Spaceship;
@@ -38,6 +39,7 @@ public class ModelImpl implements Model {
     private GameData gameData;
     private final GlobalData globalData;
     private Spawner enemySpawner;
+    private final GarbageCollector garbageCollector;
 
     /**
      * 
@@ -51,6 +53,7 @@ public class ModelImpl implements Model {
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
+        this.garbageCollector = new GarbageCollector(GAME_WIDTH, GAME_HEIGHT);
     }
 
     @Override
@@ -83,6 +86,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final void update(final int timeElapsed) {
+        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
         this.gameData.addTime(timeElapsed);
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
