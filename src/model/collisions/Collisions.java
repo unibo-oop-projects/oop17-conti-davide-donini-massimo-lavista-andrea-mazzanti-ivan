@@ -138,14 +138,29 @@ public final class Collisions {
 
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
+            switch (((PowerUp) entity).getType()) {
+            case ATTACK:
+                gameData.increaseNumAttackPowerUp();
+                break;
+            case DEFENCE:
+                gameData.turnOnDefensePowerUp();
+                break;
+            case LIFE:
+                gameData.setLife(spaceship.getLife(), true);
+                break;
+            case RATE_OF_FIRE:
+                gameData.getNumRateOfFirePowerUp();
+                break;
+            default:
+                break;
+            }
             Collisions.powerup.remove(entity);
-            // TODO: Andreazollo
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
             ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
-                //Collisions.gameData.addScore(score);
+                // Collisions.gameData.addScore(score);
                 Collisions.gameData.increaseNumDeadEemies();
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
@@ -175,7 +190,7 @@ public final class Collisions {
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
                 Collisions.gameData.increaseNumDeadEemies();
-                //Collisions.gameData.addScore(score);
+                // Collisions.gameData.addScore(score);
             }
             Collisions.bullets.remove(spaceshipBullet);
         }
