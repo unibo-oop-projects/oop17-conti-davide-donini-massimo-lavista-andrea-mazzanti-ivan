@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import javafx.scene.shape.Shape;
-
+import model.data.GameData;
 import model.entities.Bullet;
 import model.entities.BulletType;
 import model.entities.Enemy;
@@ -27,6 +27,7 @@ public final class Collisions {
     private static List<Enemy> enemies;
     private static List<PowerUp> powerup;
     private static List<Bullet> bullets;
+    private static GameData gameData;
     private static List<Pair<Entity, Entity>> detectedCollisions;
 
     private Collisions() {
@@ -43,15 +44,18 @@ public final class Collisions {
      *            the list of the enemies.
      * @param powerup
      *            the list of the power up.
+     * @param gameData
+     *            the game data.
      */
     public static void checkCollisions(final Spaceship spaceship, final List<Bullet> bullets, final List<Enemy> enemies,
-            final List<PowerUp> powerup) {
+            final List<PowerUp> powerup, final GameData gameData) {
 
         Collisions.detectedCollisions = new ArrayList<>();
         Collisions.spaceship = spaceship;
         Collisions.enemies = enemies;
         Collisions.powerup = powerup;
         Collisions.bullets = bullets;
+        Collisions.gameData = gameData;
 
         Collisions.detectSpaceshipCollisions();
         Collisions.detectSpaceshipBuletsCollisions();
@@ -64,23 +68,20 @@ public final class Collisions {
     private static void detectSpaceshipCollisions() {
 
         Collisions.powerup.stream().forEach(powerup -> {
-            if (Shape.intersect(powerup.getShape(), Collisions.spaceship.getShape()).getBoundsInLocal()
-                    .getWidth() != -1) {
+            if (Collisions.checkEntitiesIntersection(powerup, Collisions.spaceship)) {
                 Collisions.detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, powerup));
             }
         });
 
         Collisions.enemies.stream().forEach(enemy -> {
-            if (Shape.intersect(enemy.getShape(), Collisions.spaceship.getShape()).getBoundsInLocal()
-                    .getWidth() != -1) {
+            if (Collisions.checkEntitiesIntersection(enemy, Collisions.spaceship)) {
                 Collisions.detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, enemy));
             }
         });
 
         Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY))
                 .forEach(bullet -> {
-                    if (Shape.intersect(bullet.getShape(), Collisions.spaceship.getShape()).getBoundsInLocal()
-                            .getWidth() != -1) {
+                    if (Collisions.checkEntitiesIntersection(bullet, Collisions.spaceship)) {
                         Collisions.detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, bullet));
                     }
                 });
@@ -95,7 +96,7 @@ public final class Collisions {
         Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY))
                 .forEach(bullet -> {
                     Collisions.enemies.stream().forEach(enemy -> {
-                        if (Shape.intersect(bullet.getShape(), enemy.getShape()).getBoundsInLocal().getWidth() != -1) {
+                        if (Collisions.checkEntitiesIntersection(bullet, enemy)) {
                             Collisions.detectedCollisions.add(new Pair<Entity, Entity>(bullet, enemy));
                         }
                     });
@@ -138,11 +139,14 @@ public final class Collisions {
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
             Collisions.powerup.remove(entity);
+            // TODO: Andreazollo
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
             ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
+                //Collisions.gameData.addScore(score);
+                Collisions.gameData.increaseNumDeadEemies();
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
@@ -166,16 +170,30 @@ public final class Collisions {
         collidingEntities.remove(spaceshipBullet);
         final Entity entity = collidingEntities.iterator().next();
 
-        if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
-            Collisions.bullets.remove(entity);
-            Collisions.bullets.remove(spaceshipBullet);
-        } else if (entity instanceof Enemy) {
+        if (entity instanceof Enemy) {
             ((Enemy) entity).decreaseLife(spaceshipBullet.getDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
+                Collisions.gameData.increaseNumDeadEemies();
+                //Collisions.gameData.addScore(score);
             }
             Collisions.bullets.remove(spaceshipBullet);
         }
+
+    }
+
+    /**
+     * Check the intersection between two entities.
+     * 
+     * @param entity
+     *            the first entity.
+     * @param entity2
+     *            the second entity.
+     * @return true if there is an intersection between the two entities.
+     */
+    private static boolean checkEntitiesIntersection(final Entity entity, final Entity entity2) {
+
+        return (Shape.intersect(entity.getShape(), entity2.getShape()).getBoundsInLocal().getWidth() != -1);
 
     }
 
