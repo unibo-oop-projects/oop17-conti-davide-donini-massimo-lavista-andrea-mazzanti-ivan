@@ -30,7 +30,7 @@ public final class KamikazeEnemy extends EnemyDecorator {
      */
     public KamikazeEnemy(final Enemy enemy, final Spaceship spaceship) {
         super(enemy);
-        if (enemy instanceof StopEnemy) {
+        if (enemy instanceof StopEnemy || enemy instanceof ComeBackEnemy) {
             throw new UnsupportedOperationException();
         }
         this.kamikazed = false;
