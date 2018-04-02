@@ -9,7 +9,8 @@ import model.entities.properties.Shapes;
 import model.entities.properties.Velocity;
 
 /**
- * AbstractEntity contains the common data of all the entities: shape and velocity.
+ * AbstractEntity contains the common data of all the entities: shape and
+ * velocity.
  */
 public abstract class AbstractEntity implements Entity {
 
@@ -27,6 +28,10 @@ public abstract class AbstractEntity implements Entity {
     public AbstractEntity(final Shape shape, final Velocity velocity) {
         this.velocity = velocity;
         this.shape = shape;
+        if (this.shape instanceof Rectangle) {
+            ((Rectangle) this.shape).setX(((Rectangle) this.shape).getX() - ((Rectangle) this.shape).getWidth() / 2);
+            ((Rectangle) this.shape).setY(((Rectangle) this.shape).getY() - ((Rectangle) this.shape).getHeight() / 2);
+        }
     }
 
     @Override
@@ -64,7 +69,7 @@ public abstract class AbstractEntity implements Entity {
             final Rectangle rectange = (Rectangle) this.shape;
             rectange.setX(rectange.getX() + velocity.getX());
             rectange.setY(rectange.getY() + velocity.getY());
-            //rectange.setY(100);
+            // rectange.setY(100);
         } else if (this.shape instanceof Circle) {
             final Circle circle = (Circle) this.getShape();
             circle.setCenterX(circle.getCenterX() + velocity.getX());

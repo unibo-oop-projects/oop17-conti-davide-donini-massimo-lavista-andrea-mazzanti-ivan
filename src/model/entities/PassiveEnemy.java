@@ -75,9 +75,7 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     }
 
-    /**
-     * @return the power up that may spawn after the enemy death.
-     */
+    @Override
     public Optional<PowerUpType> getPowerUp() {
         return this.powerUp;
     }

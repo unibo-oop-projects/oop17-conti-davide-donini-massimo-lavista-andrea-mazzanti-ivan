@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.data.GameData;
 import model.entities.Bullet;
@@ -13,7 +14,9 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.Entity;
 import model.entities.PowerUp;
+import model.entities.PowerUpImpl;
 import model.entities.Spaceship;
+import model.entities.properties.VelocityImpl;
 import model.utilities.Pair;
 
 /**
@@ -160,7 +163,6 @@ public final class Collisions {
             ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
-                // Collisions.gameData.addScore(score);
                 Collisions.gameData.increaseNumDeadEemies();
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
@@ -188,6 +190,24 @@ public final class Collisions {
         if (entity instanceof Enemy) {
             ((Enemy) entity).decreaseLife(spaceshipBullet.getDamage());
             if (((Enemy) entity).getLife() <= 0) {
+
+                // TODO: Andrea modificare cotruttore Powerup ---> mettere solo tipo_powerup e
+                // posizione come parametri del costruttore.
+                if (((Enemy) entity).getPowerUp().isPresent()) {
+                    if (entity.getShape() instanceof Rectangle) {
+                        Collisions.powerup.add(new PowerUpImpl(((Enemy) entity).getPowerUp().get(),
+                                entity.getPosition(), new VelocityImpl(0, 200),
+                                new Rectangle(
+                                        entity.getPosition().getX() + ((Rectangle) entity.getShape()).getWidth() / 2,
+                                        entity.getPosition().getY(), 15, 15)));
+                    } else {
+                        Collisions.powerup.add(new PowerUpImpl(((Enemy) entity).getPowerUp().get(),
+                                entity.getPosition(), new VelocityImpl(0, 200),
+                                new Rectangle(entity.getPosition().getX(), entity.getPosition().getY(), 15, 15)));
+                    }
+
+                }
+
                 Collisions.enemies.remove(entity);
                 Collisions.gameData.increaseNumDeadEemies();
                 // Collisions.gameData.addScore(score);
