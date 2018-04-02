@@ -1,14 +1,18 @@
-package model.entities;
+package model.manager;
 
 import java.util.List;
 
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
+import model.entities.Bullet;
+import model.entities.Enemy;
+import model.entities.Entity;
+import model.entities.PowerUp;
 
 /**
  * Implement method to delete from model object not necessary.
  */
-public final class GarbageCollector {
+public final class GarbageCollectorImpl implements GarbageCollector {
 
     private static final int EDGE_WIDTH = 150;
 
@@ -23,20 +27,13 @@ public final class GarbageCollector {
      * @param worldHeight
      *            world's height
      */
-    public GarbageCollector(final int worldWidth, final int worldHeight) {
+    public GarbageCollectorImpl(final int worldWidth, final int worldHeight) {
         world = new Rectangle(0, 0, worldWidth, worldHeight);
-        enemiesWorld = new Rectangle(-EDGE_WIDTH, -EDGE_WIDTH, worldWidth + (EDGE_WIDTH * 2), worldHeight + (EDGE_WIDTH * 2));
+        enemiesWorld = new Rectangle(-EDGE_WIDTH, -EDGE_WIDTH, worldWidth + (EDGE_WIDTH * 2),
+                worldHeight + (EDGE_WIDTH * 2));
     }
 
-    /**
-     * 
-     * @param enemies
-     *            game's enemies
-     * @param powerUps
-     *            game's power ups
-     * @param bullets
-     *            game's bullets
-     */
+    @Override
     public void deleteUnnecessaryEntities(final List<Enemy> enemies, final List<PowerUp> powerUps,
             final List<Bullet> bullets) {
         powerUps.removeIf(p -> this.isEntitiesOutOfTheWorld(p));
@@ -44,19 +41,16 @@ public final class GarbageCollector {
         enemies.removeIf(e -> this.isEntitiesOutOfTheWorld(e));
     }
 
-    /**
-     * 
-     * @param entity
-     *            entity to check
-     * 
-     * @return true if entity is out of the world's boundaries
-     */
+    private boolean isEntitiesOutOfTheWorld(final Enemy entity) {
+        return isThereIntersection(entity.getShape(), this.enemiesWorld);
+    }
+
     private boolean isEntitiesOutOfTheWorld(final Entity entity) {
-        if (entity instanceof Enemy) {
-            return !entity.getShape().getBoundsInLocal().intersects(this.enemiesWorld.getBoundsInLocal());
-        } else {
-            return !entity.getShape().getBoundsInLocal().intersects(this.world.getBoundsInLocal());
-        }
+        return isThereIntersection(entity.getShape(), this.world);
+    }
+
+    private boolean isThereIntersection(final Shape s1, final Shape s2) {
+        return !s1.getBoundsInLocal().intersects(s2.getBoundsInLocal());
     }
 
 }

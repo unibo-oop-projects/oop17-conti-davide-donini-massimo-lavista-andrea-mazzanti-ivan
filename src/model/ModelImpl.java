@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import model.collisions.Collisions;
 import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
@@ -14,12 +13,13 @@ import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.Entity;
-import model.entities.GarbageCollector;
 import model.entities.PowerUp;
 
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
 import model.entities.properties.VelocityImpl;
+import model.manager.Collisions;
+import model.manager.GarbageCollector;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
 import model.entities.ViewEntity;
