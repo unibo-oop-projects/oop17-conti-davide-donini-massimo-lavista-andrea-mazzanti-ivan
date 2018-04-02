@@ -20,6 +20,8 @@ import javafx.stage.Stage;
 import model.data.GameData;
 import model.data.GlobalData;
 import model.entities.ViewEntity;
+import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
 import settings.defaultsettings.StaticSettings;
 import utility.StaticUtilities;
 import view.controller.GameSceneController;
@@ -126,6 +128,7 @@ public final class ViewImpl extends Application implements View {
         private GameData currentStateGameData;
         private final GameSceneController gameSceneController;
         private final GraphicsContext gamecanvas;
+        private Position background = new PositionImpl(0, 0);
 
         /**
          * 
@@ -145,7 +148,7 @@ public final class ViewImpl extends Application implements View {
             this.redSpace.setRotate(90);
             this.redSpace.setPreserveRatio(true);
             this.redSpace.setFitWidth(CANVAS_WIDTH);
-
+            
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
@@ -245,7 +248,10 @@ public final class ViewImpl extends Application implements View {
         }
 
         private void updateBackground() {
-            this.gamecanvas.drawImage(this.redSpace.getImage(), -50, -50);
+            this.background = new PositionImpl(this.background.getX(), (this.background.getY()+3)%this.redSpace.getImage().getHeight());
+            this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(), this.background.getY());
+            this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(), this.background.getY()-this.redSpace.getImage().getHeight());
+
         }
     }
 
