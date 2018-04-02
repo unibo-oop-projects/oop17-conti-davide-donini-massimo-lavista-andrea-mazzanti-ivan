@@ -16,15 +16,20 @@ import model.entities.properties.VelocityImpl;
  */
 public class PowerUpFactoryImpl implements PowerUpFactory {
 
-    private static final double POWER_UP_SIDE = 2.0;
-    private static final Velocity POWER_UP_VELOCITY = new VelocityImpl(0.0, -1.0);
+    private static final double POWER_UP_SIDE = 30.0;
+    private static final Velocity POWER_UP_VELOCITY = new VelocityImpl(0.0, 400.0);
 
     @Override
-    public final PowerUp createRandomPowerUpWithSpecifiedPosition(final Position pos) {
+    public final PowerUp createPowerUp(final PowerUpType type, final Position pos) {
         final Shape shape = new Rectangle(pos.getX(), pos.getY(), POWER_UP_SIDE, POWER_UP_SIDE);
+        return new PowerUpImpl(type, POWER_UP_VELOCITY, shape);
+    }
+
+    @Override
+    public final PowerUp createRandomPowerUp(final Position pos) {
         final int random = new Random().nextInt(PowerUpType.values().length);
         final PowerUpType randomType = PowerUpType.values()[random];
-        return new PowerUpImpl(randomType, pos, POWER_UP_VELOCITY, shape);
+        return this.createPowerUp(randomType, pos);
     }
 
 }

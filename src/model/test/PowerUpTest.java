@@ -8,8 +8,7 @@ import org.junit.Test;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import model.entities.PowerUp;
-import javafx.scene.shape.Shape;
-import javafx.scene.shape.Circle;
+import model.entities.PowerUpType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.entities.ViewEntity;
@@ -24,7 +23,7 @@ public class PowerUpTest {
     /**
      * Example position.
      */
-    public static final Position POSITION = new PositionImpl(1.0, 1.0);
+    public static final Position POSITION = new PositionImpl(10.0, 10.0);
     /**
      * Example velocity.
      */
@@ -33,10 +32,6 @@ public class PowerUpTest {
      * Example velocity.
      */
     public static final Velocity VELOCITY_2 = new VelocityImpl(2.0, 2.0);
-    /**
-     * Example shape.
-     */
-    public static final Shape SHAPE = new Circle(POSITION.getX(), POSITION.getY(), 1.0);
 
     /**
      * Test for unmodifiable power up.
@@ -44,11 +39,11 @@ public class PowerUpTest {
     @Test
     public void testUnmodifiable() {
         final PowerUpFactory factory = new PowerUpFactoryImpl();
-        final PowerUp pu = factory.createRandomPowerUpWithSpecifiedPosition(POSITION);
-        final ViewEntity e = pu.getEntityForView();
-        assertEquals(e.getShape(), pu.getShape());
-        assertEquals(e.getPosition(), pu.getPosition());
+        final PowerUp pu = factory.createPowerUp(PowerUpType.LIFE, POSITION);
+        final ViewEntity v = pu.getEntityForView();
+        assertEquals(v.getShape(), pu.getShape());
+        assertEquals(v.getPosition(), pu.getPosition());
         pu.update(1000);
-        assertNotEquals(e.getPosition(), pu.getPosition());
+        assertNotEquals(v.getPosition(), pu.getPosition());
     }
 }

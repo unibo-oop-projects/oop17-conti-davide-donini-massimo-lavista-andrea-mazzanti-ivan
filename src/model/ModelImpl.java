@@ -97,6 +97,7 @@ public class ModelImpl implements Model {
     public final void update(final int timeElapsed) {
         this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
         this.gameData.addTime(timeElapsed);
+        //TODO check shield spaceship
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
             this.enemies.addAll(this.enemySpawner.spawn());
