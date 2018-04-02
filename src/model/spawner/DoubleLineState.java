@@ -16,7 +16,7 @@ import model.entities.properties.VelocityImpl;
  */
 public final class DoubleLineState extends AbstractState {
 
-    private static final double RADIUS = 15.0;
+    private static final double RADIUS = 20.0;
     private static final int FIRE_RATE = 700;
     private static final int NEXT_DELAY = 2000;
     private static final int SPAWN_DELAY = 350;
@@ -42,10 +42,10 @@ public final class DoubleLineState extends AbstractState {
         this.enemiesSpawned++;
         if (this.enemiesSpawned <= ENEMY_LINE) {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(-ENEMY_SPEED, 0), new Circle(super.getGameWidth(), super.getGameHeight() * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+                    new VelocityImpl(-ENEMY_SPEED, 0), new Circle(super.getGameWidth() + RADIUS, super.getGameHeight() * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
         } else {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(0, super.getGameHeight() * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(0 - RADIUS, super.getGameHeight() * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
         }
     }
 

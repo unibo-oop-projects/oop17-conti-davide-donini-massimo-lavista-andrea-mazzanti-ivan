@@ -13,7 +13,7 @@ import model.entities.Spaceship;
  */
 public final class EnemySpawnerState implements Spawner {
 
-    private static final int INITIAL_SPAWN_TIME = 3000;
+    private static final int INITIAL_SPAWN_TIME = 2000;
 
     private int spawnDelay;
     private int enemySpawned;
@@ -68,5 +68,4 @@ public final class EnemySpawnerState implements Spawner {
 
         return enemies;
     }
-
 }

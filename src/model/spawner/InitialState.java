@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Optional;
 
-import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -16,7 +16,7 @@ import model.entities.properties.VelocityImpl;
  */
 public final class InitialState extends AbstractState {
 
-    private static final double RADIUS = 15.0;
+    private static final double SIDE = 30.0;
     private static final int SPAWN_DELAY = 2000;
     private static final int ENEMY_LIFE = 26;
 
@@ -33,7 +33,7 @@ public final class InitialState extends AbstractState {
     @Override
     public Collection<Enemy> spawn() {
         return Arrays.asList(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(0, 100), new Circle(super.getGameWidth() / 2, 0, RADIUS), ENEMY_LIFE));
+                new VelocityImpl(0, 100), new Rectangle(super.getGameWidth() / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
     }
 
     @Override
