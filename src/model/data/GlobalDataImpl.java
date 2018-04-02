@@ -3,9 +3,12 @@ package model.data;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import model.utilities.Pair;
 
@@ -15,8 +18,8 @@ import model.utilities.Pair;
 public class GlobalDataImpl implements GlobalData {
 
     private static final int NUM_HIGHSCORES = 5;
-    private static final Comparator<Pair<String, Integer>> HIGH_SCORES_COMPARATOR = (a, b) -> a.getY()
-            .compareTo(b.getY());
+    private static final Comparator<HighScore> HIGH_SCORES_COMPARATOR = (a, b) -> 
+        Integer.compare(a.getScore(), b.getScore());
 
     private int gamePlayed;
     private int numDeadEnemies;
@@ -25,11 +28,11 @@ public class GlobalDataImpl implements GlobalData {
     private int numRateOfFirePowerUp;
     private int numDefensePowerUp;
     private int timePlayed;
-    private final List<Pair<String, Integer>> highScores;
+    private final List<HighScore> highScores;
 
     static class Achievements {
 
-        public static final Collection<Integer> GAME_PLAYED = Arrays.asList(10, 100, 500);
+        public static final Collection<Integer> GAMES_PLAYED = Arrays.asList(10, 100, 500);
         public static final Collection<Integer> DEAD_ENEMIES = Arrays.asList(250, 2500, 10000);
         public static final Collection<Integer> LIFE_POWER_UP = Arrays.asList(25, 100, 500);
         public static final Collection<Integer> ATTACK_POWER_UP = Arrays.asList(25, 100, 500);
@@ -52,6 +55,8 @@ public class GlobalDataImpl implements GlobalData {
         this.numDefensePowerUp = 0;
         this.timePlayed = 0;
         this.highScores = new ArrayList<>();
+        this.highScores.add(new HighScoreImpl("Andrea", 1000));
+        this.highScores.add(new HighScoreImpl("Ivan", 100));
     }
 
     /**
@@ -73,7 +78,7 @@ public class GlobalDataImpl implements GlobalData {
 
     @Override
     public final Pair<Integer, Collection<Integer>> getGamesPlayed() {
-        return new Pair<>(this.gamePlayed, Achievements.GAME_PLAYED);
+        return new Pair<>(this.gamePlayed, Achievements.GAMES_PLAYED);
     }
 
     @Override
@@ -107,13 +112,13 @@ public class GlobalDataImpl implements GlobalData {
     }
 
     @Override
-    public final Collection<Pair<String, Integer>> getHighScores() {
-        return this.highScores;
+    public final List<HighScore> getHighScores() {
+        return Collections.unmodifiableList(new ArrayList<>(this.highScores));
     }
 
     @Override
     public final boolean isHighscore(final int score) {
-        return score > this.highScores.stream().mapToInt(h -> h.getY()).min().getAsInt();
+        return score > this.highScores.stream().mapToInt(h -> h.getScore()).min().getAsInt();
     }
 
     @Override
@@ -127,7 +132,7 @@ public class GlobalDataImpl implements GlobalData {
         this.numLifePowerUp += gameData.getNumLifePowerUp();
         this.timePlayed += gameData.getTimer();
         if (isHighscore(gameData.getScore())) {
-            this.highScores.add(new Pair<>(name.get(), gameData.getScore()));
+            this.highScores.add(new HighScoreImpl(name.get(), gameData.getScore()));
             /* Store only the first NUM_HIGHSCORES bests scores */
             if (this.highScores.size() > NUM_HIGHSCORES) {
                 this.highScores.remove(this.highScores.stream().min(HIGH_SCORES_COMPARATOR).get());

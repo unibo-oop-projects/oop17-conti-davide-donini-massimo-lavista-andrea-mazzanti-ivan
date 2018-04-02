@@ -13,7 +13,7 @@ import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
-import model.utilities.Pair;
+import model.data.HighScoreImpl;
 
 /**
  * Test for global data.
@@ -52,13 +52,13 @@ public class GlobalDataTest {
         assertNotEquals(globalData.getAttackPowerUp(), 2);
         assertNotEquals(globalData.getDeadEnemies(), 4);
         assertNotEquals(globalData.getTimePlayed(), 1000);
-        System.out.println(globalData.getHighScores().stream().map(e -> e.getX() + e.getY()).collect(Collectors.toList()));
+        System.out.println(globalData.getHighScores().stream().map(e -> e.getName() + e.getScore()).collect(Collectors.toList()));
         this.globalData.addGameData(gameData, pluto);
         assertNotEquals(globalData.getLifePowerUp(), 2);
         assertNotEquals(globalData.getDefensePowerUp(), 4);
         assertNotEquals(globalData.getGamesPlayed(), 2);
-        System.out.println(globalData.getHighScores().stream().map(e -> e.getX() + e.getY()).collect(Collectors.toList()));
-        assertTrue(this.globalData.getHighScores().contains(new Pair<String, Integer>("pluto", 1000)));
+        System.out.println(globalData.getHighScores().stream().map(e -> e.getName() + e.getScore()).collect(Collectors.toList()));
+        assertTrue(this.globalData.getHighScores().contains(new HighScoreImpl("pluto", 1000)));
     }
 
     private void testUnsupported(final Runnable inc) {

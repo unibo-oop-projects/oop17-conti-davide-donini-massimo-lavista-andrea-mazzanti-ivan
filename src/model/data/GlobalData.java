@@ -1,6 +1,7 @@
 package model.data;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import model.utilities.Pair;
@@ -59,7 +60,7 @@ public interface GlobalData {
      * 
      * @return a collection that contains high scores
      */
-    Collection<Pair<String, Integer>> getHighScores();
+    List<HighScore> getHighScores();
 
     /**
      * 

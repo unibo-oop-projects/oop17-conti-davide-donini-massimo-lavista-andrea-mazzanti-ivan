@@ -1,6 +1,7 @@
 package model.data;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import model.utilities.Pair;
@@ -58,7 +59,7 @@ public class UnmodifiableGlobalData implements GlobalData {
     }
 
     @Override
-    public final Collection<Pair<String, Integer>> getHighScores() {
+    public final List<HighScore> getHighScores() {
         return this.globalData.getHighScores();
     }
 
