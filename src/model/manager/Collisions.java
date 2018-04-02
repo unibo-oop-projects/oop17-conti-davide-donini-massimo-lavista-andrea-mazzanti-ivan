@@ -1,4 +1,4 @@
-package model.collisions;
+package model.manager;
 
 import java.util.ArrayList;
 import java.util.Arrays;
