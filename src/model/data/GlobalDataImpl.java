@@ -1,16 +1,10 @@
 package model.data;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
-
-import model.utilities.Pair;
 
 /**
  * Class that implements the global data.
@@ -18,8 +12,9 @@ import model.utilities.Pair;
 public class GlobalDataImpl implements GlobalData {
 
     private static final int NUM_HIGHSCORES = 5;
-    private static final Comparator<HighScore> HIGH_SCORES_COMPARATOR = (a, b) -> 
-        Integer.compare(a.getScore(), b.getScore());
+    private static final Comparator<HighScore> HIGH_SCORES_COMPARATOR = (a, b) -> Integer.compare(a.getScore(),
+            b.getScore());
+    private static final int FROM_MILLISECONDS_TO_MINUTE = 60000;
 
     private int gamePlayed;
     private int numDeadEnemies;
@@ -29,18 +24,6 @@ public class GlobalDataImpl implements GlobalData {
     private int numDefensePowerUp;
     private int timePlayed;
     private final List<HighScore> highScores;
-
-    static class Achievements {
-
-        public static final Collection<Integer> GAMES_PLAYED = Arrays.asList(10, 100, 500);
-        public static final Collection<Integer> DEAD_ENEMIES = Arrays.asList(250, 2500, 10000);
-        public static final Collection<Integer> LIFE_POWER_UP = Arrays.asList(25, 100, 500);
-        public static final Collection<Integer> ATTACK_POWER_UP = Arrays.asList(25, 100, 500);
-        public static final Collection<Integer> RATE_OF_FIRE_POWER_UP = Arrays.asList(25, 100, 500);
-        public static final Collection<Integer> DEFENSE_POWER_UP = Arrays.asList(25, 100, 500);
-        public static final Collection<Integer> TIME_PLAYED = Arrays.asList(20, 200, 1000);
-
-    }
 
     /**
      * Constructor used to initialize data when Magnum Chaos start for the first
@@ -55,60 +38,54 @@ public class GlobalDataImpl implements GlobalData {
         this.numDefensePowerUp = 0;
         this.timePlayed = 0;
         this.highScores = new ArrayList<>();
-        this.highScores.add(new HighScoreImpl("Andrea", 1000));
-        this.highScores.add(new HighScoreImpl("Ivan", 100));
-    }
-
-    /**
-     * 
-     * @param gd
-     *            global data to clone
-     */
-    public GlobalDataImpl(final GlobalData gd) {
-        this.gamePlayed = gd.getGamesPlayed().getX();
-        this.numDeadEnemies = gd.getDeadEnemies().getX();
-        this.numLifePowerUp = gd.getLifePowerUp().getX();
-        this.numAttackPowerUp = gd.getAttackPowerUp().getX();
-        this.numRateOfFirePowerUp = gd.getRateOfFirePowerUp().getX();
-        this.numDefensePowerUp = gd.getDefensePowerUp().getX();
-        this.timePlayed = gd.getTimePlayed().getX();
-        this.highScores = new ArrayList<>();
-        gd.getHighScores().forEach(e -> this.highScores.add(e));
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getGamesPlayed() {
-        return new Pair<>(this.gamePlayed, Achievements.GAMES_PLAYED);
+    public final int getGamesPlayed() {
+        return this.gamePlayed;
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getDeadEnemies() {
-        return new Pair<>(this.numDeadEnemies, Achievements.DEAD_ENEMIES);
+    public final int getDeadEnemies() {
+        return this.numDeadEnemies;
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getLifePowerUp() {
-        return new Pair<>(this.numLifePowerUp, Achievements.LIFE_POWER_UP);
+    public final int getLifePowerUp() {
+        return this.numLifePowerUp;
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getAttackPowerUp() {
-        return new Pair<>(this.numAttackPowerUp, Achievements.LIFE_POWER_UP);
+    public final int getAttackPowerUp() {
+        return this.numAttackPowerUp;
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getRateOfFirePowerUp() {
-        return new Pair<>(this.numRateOfFirePowerUp, Achievements.RATE_OF_FIRE_POWER_UP);
+    public final int getRateOfFirePowerUp() {
+        return this.numRateOfFirePowerUp;
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getDefensePowerUp() {
-        return new Pair<>(this.numDefensePowerUp, Achievements.DEFENSE_POWER_UP);
+    public final int getDefensePowerUp() {
+        return this.numDefensePowerUp;
     }
 
     @Override
-    public final Pair<Integer, Collection<Integer>> getTimePlayed() {
-        return new Pair<>(this.timePlayed, Achievements.TIME_PLAYED);
+    public final int getTimePlayed() {
+        return this.timePlayed;
+    }
+
+    @Override
+    public final List<Achievement> getAchievements() {
+        final List<Achievement> achievements = new ArrayList<>();
+        achievements.add(new AchievementImpl(AchievementType.GAMES_PLAYES, this.gamePlayed));
+        achievements.add(
+                new AchievementImpl(AchievementType.TIME_PLAYED, (int) this.timePlayed / FROM_MILLISECONDS_TO_MINUTE));
+        achievements.add(new AchievementImpl(AchievementType.NUM_DEAD_ENEMIES, this.numDeadEnemies));
+        final int numPowerUp = this.numAttackPowerUp + this.numLifePowerUp + this.numRateOfFirePowerUp
+                + this.numDefensePowerUp;
+        achievements.add(new AchievementImpl(AchievementType.NUM_POWER_UP, numPowerUp));
+        return Collections.unmodifiableList(achievements);
     }
 
     @Override
@@ -118,7 +95,8 @@ public class GlobalDataImpl implements GlobalData {
 
     @Override
     public final boolean isHighscore(final int score) {
-        return score > this.highScores.stream().mapToInt(h -> h.getScore()).min().getAsInt();
+        return this.highScores.size() < GlobalDataImpl.NUM_HIGHSCORES
+                || score > this.highScores.stream().mapToInt(h -> h.getScore()).min().getAsInt();
     }
 
     @Override
@@ -138,11 +116,6 @@ public class GlobalDataImpl implements GlobalData {
                 this.highScores.remove(this.highScores.stream().min(HIGH_SCORES_COMPARATOR).get());
             }
         }
-    }
-
-    @Override
-    public final GlobalData unmodifiableGlobalData() {
-        return new UnmodifiableGlobalData(new GlobalDataImpl(this));
     }
 
     @Override

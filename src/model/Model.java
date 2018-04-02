@@ -4,8 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import model.entities.ViewEntity;
+import model.data.Achievement;
 import model.data.GameData;
-import model.data.GlobalData;
+import model.data.HighScore;
 
 /**
  * Model of the application.
@@ -26,9 +27,15 @@ public interface Model {
 
     /**
      * 
-     * @return the global data
+     * @return a collection that contains high scores
      */
-    GlobalData getGlobalData();
+    List<Achievement> getAchievements();
+
+    /**
+     * 
+     * @return a collection that contains high scores
+     */
+    List<HighScore> getHighScores();
 
     /**
      * Initialize state of model to start the game.

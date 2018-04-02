@@ -2,8 +2,9 @@ package view;
 
 import java.util.List;
 
+import model.data.Achievement;
 import model.data.GameData;
-import model.data.GlobalData;
+import model.data.HighScore;
 import model.entities.ViewEntity;
 import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
@@ -43,27 +44,40 @@ public interface View {
      *            games entities
      * 
      * @param gameData
-     *            game data
+     *            current game data
      */
     void setStateGame(List<ViewEntity> gameEntities, GameData gameData);
 
     /**
      * 
-     * @param globalData
-     *            globalData to set
+     * @param achievements
+     *            current achievements
      */
-    void setGlobalData(GlobalData globalData);
+    void setAchievements(List<Achievement> achievements);
+
+    /**
+     * 
+     * @return a collection that contains high scores
+     */
+    List<Achievement> getAchievements();
+
+    /**
+     * 
+     * @return a collection that contains high scores
+     */
+    List<HighScore> getHighScores();
+
+    /**
+     * 
+     * @param highScores
+     *            current high scores
+     */
+    void setHighScores(List<HighScore> highScores);
 
     /**
      * 
      * @return the factory used to change page into view
      */
     SceneFactory getSceneFactory();
-
-    /**
-     * 
-     * @return the global data (statistics, achievements, high scores)
-     */
-    GlobalData getGlobalData();
 
 }

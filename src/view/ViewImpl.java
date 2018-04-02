@@ -17,8 +17,9 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import model.data.Achievement;
 import model.data.GameData;
-import model.data.GlobalData;
+import model.data.HighScore;
 import model.entities.ViewEntity;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
@@ -46,7 +47,8 @@ public final class ViewImpl extends Application implements View {
     private ViewRender viewRender;
     private List<ViewEntity> stateEntities;
     private GameData stateGameData;
-    private GlobalData globalData;
+    private List<Achievement> achievements;
+    private List<HighScore> highScores;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
 
@@ -102,20 +104,31 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void setGlobalData(final GlobalData globalData) {
-        this.globalData = globalData;
+    public void setAchievements(final List<Achievement> achievements) {
+        this.achievements = achievements;
     }
 
+    @Override
+    public void setHighScores(final List<HighScore> highScores) {
+        this.highScores = highScores;
+    }
+
+
+    @Override
+    public List<Achievement> getAchievements() {
+        return this.achievements;
+    }
+
+    @Override
+    public List<HighScore> getHighScores() {
+        return this.highScores;
+    }
+    
     @Override
     public SceneFactory getSceneFactory() {
         return this.sceneFactory;
     }
-
-    @Override
-    public GlobalData getGlobalData() {
-        return this.globalData;
-    }
-
+    
     /**
      * Thread that renders view.
      */

@@ -5,10 +5,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import model.data.Achievement;
 import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
+import model.data.HighScore;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
@@ -73,9 +75,15 @@ public class ModelImpl implements Model {
         return this.gameData.unmodifiableGameData();
     }
 
+
     @Override
-    public final GlobalData getGlobalData() {
-        return this.globalData.unmodifiableGlobalData();
+    public final List<Achievement> getAchievements() {
+        return this.globalData.getAchievements();
+    }
+
+    @Override
+    public final List<HighScore> getHighScores() {
+        return this.globalData.getHighScores();
     }
 
     @Override

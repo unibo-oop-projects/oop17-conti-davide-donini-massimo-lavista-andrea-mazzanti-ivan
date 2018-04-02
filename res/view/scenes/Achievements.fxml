@@ -12,12 +12,11 @@
    <center>
       <VBox alignment="CENTER" prefHeight="500.0" prefWidth="800.0">
          <children>
-            <GridPane prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+            <GridPane fx:id="achievementsTable" prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
               <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" />
                   <ColumnConstraints hgrow="SOMETIMES" />
-                <ColumnConstraints hgrow="SOMETIMES" percentWidth="0.0" />
-                <ColumnConstraints hgrow="SOMETIMES" />
+                	<ColumnConstraints hgrow="SOMETIMES" />
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="75.0" prefWidth="80.0" />
               </columnConstraints>
               <rowConstraints>
@@ -25,23 +24,9 @@
                   <RowConstraints vgrow="SOMETIMES" />
                   <RowConstraints vgrow="SOMETIMES" />
                   <RowConstraints vgrow="SOMETIMES" />
-                <RowConstraints vgrow="SOMETIMES" />
-                <RowConstraints vgrow="SOMETIMES" />
+	              <RowConstraints vgrow="SOMETIMES" />
+	              <RowConstraints vgrow="SOMETIMES" />
               </rowConstraints>
-               <children>
-                  <Label text="ENEMIES KILLED: " GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
-                  <Label text="POWER-UP COLLECTED: " GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
-                  <Label text="BOSS KILLED: " GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
-                  <Label text="GAMES PLAYED: " GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
-                  <Label text="/100" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                  <Label text="/50" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-                  <Label text="/1" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-                  <Label text="/100" GridPane.columnIndex="3" GridPane.rowIndex="4" />
-                  <Label text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
-                  <Label text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
-                  <Label text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
-                  <Label text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
-               </children>
             </GridPane>
             <HBox maxHeight="100.0" maxWidth="800.0">
                <children>

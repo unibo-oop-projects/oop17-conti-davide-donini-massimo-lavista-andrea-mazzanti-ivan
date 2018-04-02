@@ -2,17 +2,20 @@ package model.test;
 
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.junit.Test;
 
+import model.data.Achievement;
 import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
+import model.data.HighScore;
 import model.data.HighScoreImpl;
 
 /**
@@ -41,7 +44,7 @@ public class GlobalDataTest {
     }
 
     /**
-     * Test unmodifiable game data.
+     * Basic test game data.
      */
     @Test
     public final void testAddingGameData() {
@@ -50,41 +53,29 @@ public class GlobalDataTest {
         final Optional<String> pluto = Optional.of("pluto");
         this.globalData.addGameData(gameData, pippo);
         assertNotEquals(globalData.getAttackPowerUp(), 2);
-        assertNotEquals(globalData.getDeadEnemies(), 4);
-        assertNotEquals(globalData.getTimePlayed(), 1000);
+        assertNotEquals(globalData.getDeadEnemies(), 3);
+        assertEquals(globalData.getTimePlayed(), 1000);
         System.out.println(globalData.getHighScores().stream().map(e -> e.getName() + e.getScore()).collect(Collectors.toList()));
         this.globalData.addGameData(gameData, pluto);
         assertNotEquals(globalData.getLifePowerUp(), 2);
         assertNotEquals(globalData.getDefensePowerUp(), 4);
-        assertNotEquals(globalData.getGamesPlayed(), 2);
-        System.out.println(globalData.getHighScores().stream().map(e -> e.getName() + e.getScore()).collect(Collectors.toList()));
+        assertEquals(globalData.getGamesPlayed(), 2);
         assertTrue(this.globalData.getHighScores().contains(new HighScoreImpl("pluto", 1000)));
     }
 
-    private void testUnsupported(final Runnable inc) {
-        try {
-            inc.run();
-            fail();
-        } catch (UnsupportedOperationException exp) {
-        } catch (Exception e) {
-            fail();
-        }
-    }
-
     /**
-     * Test unmodifiable game data.
+     * Test element for view.
      */
     @Test
     public final void testUnmodifiable() {
         final GameData gameData = generateGameData();
         final Optional<String> paperino = Optional.of("paperino");
         globalData.addGameData(gameData, paperino);
-        final GlobalData uGlobalData = this.globalData.unmodifiableGlobalData();
-        testUnsupported(() -> uGlobalData.addGameData(gameData, paperino));
+        final List<HighScore> hs = this.globalData.getHighScores();
+        final List<Achievement> a = this.globalData.getAchievements();
         globalData.addGameData(gameData, paperino);
-        assertNotEquals(globalData.getAttackPowerUp(), uGlobalData.getAttackPowerUp());
-        assertNotEquals(globalData.getTimePlayed(), uGlobalData.getTimePlayed());
-        assertNotEquals(globalData.getHighScores(), uGlobalData.getHighScores());
+        assertNotEquals(this.globalData.getHighScores(), hs);
+        assertNotEquals(this.globalData.getAchievements(), a);
     }
 
 }

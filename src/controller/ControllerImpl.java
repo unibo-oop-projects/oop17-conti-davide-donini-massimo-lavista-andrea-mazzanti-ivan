@@ -44,15 +44,9 @@ public final class ControllerImpl implements Controller {
         super();
         this.model = new ModelImpl(Optional.empty());
         this.view = view;
-        this.view.setGlobalData(this.model.getGlobalData());
+        this.setMenuGlobalData();
         this.commandList = new LinkedList<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
-    }
-
-    @Override
-    public void stopGame() {
-        this.gameLoop.stopGameLoop();
-        this.view.stopViewRender();
     }
 
     @Override
@@ -64,35 +58,41 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
+    public void stopGame() {
+        this.gameLoop.stopGameLoop();
+        this.view.stopViewRender();
+    }
+
+    @Override
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         Optional<Command> command = Optional.empty();
         switch (pressure) {
-            case PRESS:
-                switch (commandType) {
-                    case SHOOT:
-                        command = Optional.of(new Shoot());
-                        break;
-                    case DOWN:
-                        command = Optional.of(new MoveDown());
-                        break;
-                    case UP:
-                        command = Optional.of(new MoveUp());
-                        break;
-                    case RIGHT:
-                        command = Optional.of(new MoveRight());
-                        break;
-                    case LEFT:
-                        command = Optional.of(new MoveLeft());
-                        break;
-                    default:
-                        break;
-                }
+        case PRESS:
+            switch (commandType) {
+            case SHOOT:
+                command = Optional.of(new Shoot());
                 break;
-            case RELEASE:
-                command = Optional.of(new StopMovement());
+            case DOWN:
+                command = Optional.of(new MoveDown());
+                break;
+            case UP:
+                command = Optional.of(new MoveUp());
+                break;
+            case RIGHT:
+                command = Optional.of(new MoveRight());
+                break;
+            case LEFT:
+                command = Optional.of(new MoveLeft());
                 break;
             default:
                 break;
+            }
+            break;
+        case RELEASE:
+            command = Optional.of(new StopMovement());
+            break;
+        default:
+            break;
         }
         command.ifPresent(c -> {
             try {
@@ -105,6 +105,18 @@ public final class ControllerImpl implements Controller {
         });
     }
 
+    private void setMenuGlobalData() {
+        this.view.setAchievements(this.model.getAchievements());
+        this.view.setHighScores(this.model.getHighScores());
+    }
+
+    private void endGame() {
+        this.stopGame();
+        //TODO eventually ask to player his name
+        this.model.endGame(Optional.ofNullable("Player"));
+        this.setMenuGlobalData();
+        //TODO start view menu
+    }
 
     private class GameLoop extends Thread {
         private volatile boolean running;
@@ -116,7 +128,7 @@ public final class ControllerImpl implements Controller {
 
         public void run() {
             long lastTime = System.currentTimeMillis();
-            while (this.running) {
+            while (this.running && !model.isGameOver()) {
                 final long current = System.currentTimeMillis();
                 final int elapsed = (int) (current - lastTime);
                 processInput();
@@ -124,6 +136,9 @@ public final class ControllerImpl implements Controller {
                 view.setStateGame(model.getEntities(), model.getGameData());
                 StaticUtilities.waitForNextFrame(PERIOD, current);
                 lastTime = current;
+            }
+            if (model.isGameOver()) {
+                endGame();
             }
         }
 

@@ -1,6 +1,8 @@
 package view.controller;
 
-import model.data.GlobalData;
+import java.util.List;
+
+import model.data.Achievement;
 
 /**
  * Represent the scene for achievements.
@@ -9,9 +11,9 @@ public interface AchievementsSceneController extends SecondarySceneController {
 
     /**
      * 
-     * @param globalData
-     *            global data that contains achievements.
+     * @param achievements
+     *            game's achievements
      */
-    void setGlobalData(GlobalData globalData);
+    void setAchievements(List<Achievement> achievements);
 
 }
