@@ -29,7 +29,6 @@ import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
 import view.scenefactory.SceneFactoryImpl;
 
-
 /**
  * 
  * Implements methods to initialize the Game.
@@ -161,7 +160,7 @@ public final class ViewImpl extends Application implements View {
             this.redSpace.setRotate(90);
             this.redSpace.setPreserveRatio(true);
             this.redSpace.setFitWidth(CANVAS_WIDTH);
-            
+
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
@@ -209,35 +208,33 @@ public final class ViewImpl extends Application implements View {
                 Platform.runLater(() -> {
 
                     updateBackground();
-                    //this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+                    // this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
                     this.gameSceneController.setGameData(currentStateGameData);
                     /*
-                    this.gamecanvas.setFill(Color.RED);
-                    this.gamecanvas.setStroke(Color.YELLOW);
-                    this.gamecanvas.setLineWidth(2.0);
-                    this.gamecanvas.fillOval(70, 80, 25, 25);
-                    this.gamecanvas.strokeOval(70, 80, 25, 25);
-
-                    this.gamecanvas.fillRect(20, 40, 40, 20);
-                    this.gamecanvas.strokeRect(20, 40, 40, 20);
-
-                    this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                    this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                    */
+                     * this.gamecanvas.setFill(Color.RED); this.gamecanvas.setStroke(Color.YELLOW);
+                     * this.gamecanvas.setLineWidth(2.0); this.gamecanvas.fillOval(70, 80, 25, 25);
+                     * this.gamecanvas.strokeOval(70, 80, 25, 25);
+                     * 
+                     * this.gamecanvas.fillRect(20, 40, 40, 20); this.gamecanvas.strokeRect(20, 40,
+                     * 40, 20);
+                     * 
+                     * this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
+                     * this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
+                     */
                     for (final ViewEntity ve : currentStateEntities) {
                         if (ve.getShape() instanceof Circle) {
                             final Circle c = (Circle) ve.getShape();
-                            this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - c.getRadius(), 
+                            this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - c.getRadius(),
                                     ve.getPosition().getY() - c.getRadius(), c.getRadius() * 2, c.getRadius() * 2);
                         } else if (ve.getShape() instanceof Rectangle) {
                             final Rectangle r = (Rectangle) ve.getShape();
-                            this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - (r.getWidth() / 2), 
-                                    ve.getPosition().getY() - (r.getHeight() / 2), r.getWidth(), r.getHeight());
+                            this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX(), ve.getPosition().getY(),
+                                    r.getWidth(), r.getHeight());
                         }
                     }
 
-                    //Draw all objects
+                    // Draw all objects
                     /*
                      * this.currentStateEntities.stream().forEach(e -> { final ViewEntity obj =
                      * this.currentStateEntities.stream().findAny().get();
@@ -261,9 +258,11 @@ public final class ViewImpl extends Application implements View {
         }
 
         private void updateBackground() {
-            this.background = new PositionImpl(this.background.getX(), (this.background.getY()+3)%this.redSpace.getImage().getHeight());
+            this.background = new PositionImpl(this.background.getX(),
+                    (this.background.getY() + 3) % this.redSpace.getImage().getHeight());
             this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(), this.background.getY());
-            this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(), this.background.getY()-this.redSpace.getImage().getHeight());
+            this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(),
+                    this.background.getY() - this.redSpace.getImage().getHeight());
 
         }
     }

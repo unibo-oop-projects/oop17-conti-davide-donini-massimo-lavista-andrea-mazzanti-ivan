@@ -1,11 +1,13 @@
 package model.decorator;
 
 import java.util.List;
+import java.util.Optional;
 
 import javafx.scene.shape.Shape;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
+import model.entities.PowerUpType;
 import model.entities.ViewEntity;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
@@ -18,7 +20,6 @@ import model.entities.properties.Velocity;
 
 public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
 
-
     /**
      * Zero approximated.
      */
@@ -28,7 +29,7 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     /**
      * 
      * @param enemy
-     *           decorated.
+     *            decorated.
      */
     public EnemyDecorator(final Enemy enemy) {
         this.enemy = enemy;
@@ -129,6 +130,11 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     @Override
     public ViewEntity getEntityForView() {
         return this.enemy.getEntityForView();
+    }
+
+    @Override
+    public Optional<PowerUpType> getPowerUp() {
+        return this.enemy.getPowerUp();
     }
 
 }
