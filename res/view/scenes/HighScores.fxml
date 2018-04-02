@@ -12,22 +12,25 @@
    <center>
       <VBox alignment="CENTER" prefHeight="500.0" prefWidth="800.0">
          <children>
-            <GridPane prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+            <GridPane fx:id="highScoresGridPane" prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
               <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="249.0" minWidth="118.0" prefWidth="210.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="379.0" minWidth="212.0" prefWidth="243.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="31.0" percentWidth="0.0" prefWidth="150.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="197.0" minWidth="75.0" prefWidth="197.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="185.0" prefWidth="367.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="175.0" minWidth="81.0" prefWidth="149.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="75.0" prefWidth="80.0" />
               </columnConstraints>
               <rowConstraints>
-                  <RowConstraints maxHeight="85.0" minHeight="28.0" prefHeight="74.0" vgrow="SOMETIMES" />
-                  <RowConstraints maxHeight="381.0" minHeight="206.0" prefHeight="288.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="175.0" minHeight="0.0" prefHeight="60.0" vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
               </rowConstraints>
-               <children>
-                  <Label id="names" prefHeight="295.0" prefWidth="325.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
-                  <Label id="scores" prefHeight="295.0" prefWidth="172.0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
-               </children>
             </GridPane>
             <HBox maxHeight="100.0" maxWidth="800.0">
                <children>
@@ -38,9 +41,8 @@
                         <ColumnConstraints hgrow="SOMETIMES" />
                     </columnConstraints>
                     <rowConstraints>
-                      <RowConstraints vgrow="SOMETIMES" />
-                      <RowConstraints vgrow="SOMETIMES" />
-                      <RowConstraints vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints />
                     </rowConstraints>
                      <children>
                         <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />

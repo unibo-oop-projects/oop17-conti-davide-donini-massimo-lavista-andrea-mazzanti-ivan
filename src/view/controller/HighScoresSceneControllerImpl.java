@@ -1,11 +1,14 @@
 package view.controller;
 
-import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
 
-import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import model.utilities.Pair;
+import javafx.scene.layout.GridPane;
+import javafx.scene.text.Font;
+import model.data.HighScore;
 
 /**
  * Implements the scene for high scores.
@@ -14,21 +17,22 @@ public class HighScoresSceneControllerImpl extends AbstractSecondarySceneControl
         implements HighScoresSceneController {
 
     @FXML
-    private final Label names = new Label();
-    @FXML
-    private final Label scores = new Label();
-
-    /**
-     * Initialize page.
-     */
-    public void initialize() {
-        names.textProperty().bind(Bindings.format("pluto"));
-        scores.textProperty().bind(Bindings.format("1000"));
-    }
+    private GridPane highScoresGridPane;
 
     @Override
-    public final void setHighScores(final Collection<Pair<String, Integer>> highScores) {
+    public final void setHighScores(final List<HighScore> highScores) {
+        //sort high scores
+        final List<HighScore> sortedHighScores = highScores.stream()
+                .sorted((a, b) -> Integer.compare(b.getScore(), a.getScore()))
+                .collect(Collectors.toList());
+        for (int i = 0; i < sortedHighScores.size(); i++) {
+            final HighScore hs = sortedHighScores.get(i);
+            final Label name = new Label(hs.getName());
+            final Label score = new Label(String.valueOf(hs.getScore()));
+            this.highScoresGridPane.add(name, 1, i); // (child, columnIndex, rowIndex)
+            this.highScoresGridPane.add(score, 2, i);
+        }
+        this.highScoresGridPane.setAlignment(Pos.CENTER);
         // TODO Auto-generated method stub
-        highScores.stream().sorted((a, b) -> Integer.compare(b.getY(), a.getY())).forEach(e -> System.out.println(e));
     }
 }
