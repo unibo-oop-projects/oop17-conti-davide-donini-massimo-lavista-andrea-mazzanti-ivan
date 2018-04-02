@@ -20,6 +20,7 @@ import model.entities.SpaceshipImpl;
 import model.entities.properties.VelocityImpl;
 import model.manager.Collisions;
 import model.manager.GarbageCollector;
+import model.manager.GarbageCollectorImpl;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
 import model.entities.ViewEntity;
@@ -54,7 +55,7 @@ public class ModelImpl implements Model {
         this.bullets = new ArrayList<>();
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
-        this.garbageCollector = new GarbageCollector(GAME_WIDTH, GAME_HEIGHT);
+        this.garbageCollector = new GarbageCollectorImpl(GAME_WIDTH, GAME_HEIGHT);
     }
 
     @Override
