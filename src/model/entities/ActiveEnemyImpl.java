@@ -24,7 +24,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     /**
      * Enemy's bullet radius.
      */
-    public static final double RADIUS = 20.0;
+    public static final double RADIUS = 17.5;
     private final int fireRate;
 
     /**

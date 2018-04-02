@@ -20,6 +20,10 @@ public enum EntityType {
     /**
      * passiveEnemy.
      */
+    AIM_ENEMY("aimEnemy.png"),
+    /**
+     * passiveEnemy.
+     */
     PASSIVE_ENEMY("passiveEnemy.jpg"),
     /**
      * kamikaze.
