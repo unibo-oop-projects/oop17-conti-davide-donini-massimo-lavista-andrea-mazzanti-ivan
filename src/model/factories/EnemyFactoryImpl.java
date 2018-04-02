@@ -1,6 +1,7 @@
 package model.factories;
 
 import javafx.scene.shape.Shape;
+import model.decorator.ComeBackEnemy;
 import model.decorator.KamikazeEnemy;
 import model.decorator.StarShootEnemy;
 import model.decorator.StopEnemy;
@@ -56,6 +57,11 @@ public final class EnemyFactoryImpl implements EnemyFactory {
     @Override
     public StarShootEnemy createStarShootEnemy(final Enemy enemy) {
         return new StarShootEnemy(enemy);
+    }
+
+    @Override
+    public ComeBackEnemy createComeBackEnemy(final Enemy enemy, final int timeBeforeStop, final int timeStopped) {
+        return new ComeBackEnemy(enemy, timeBeforeStop, timeStopped);
     }
 
 }
