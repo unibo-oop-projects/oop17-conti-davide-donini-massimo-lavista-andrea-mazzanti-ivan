@@ -21,7 +21,7 @@ public class FiveKamikazeState extends AbstractState {
     private static final int ENEMY_LIFE = 50;
     private static final double PROPORTION = 1.0 / 6.0;
     private static final int KAMIKAZE_NUMBER = 5;
-    private static final int KAMIKAZE_DIMENSION = 20;
+    private static final int KAMIKAZE_DIMENSION = 30;
     private static final int ENEMY_SPEED = 150;
 
     /**
@@ -41,7 +41,7 @@ public class FiveKamikazeState extends AbstractState {
         for (int i = 1; i <= KAMIKAZE_NUMBER; i++) {
             enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
                     new VelocityImpl(0, ENEMY_SPEED), 
-                    new Rectangle(PROPORTION * i * super.getGameWidth(), 0, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
+                    new Rectangle(PROPORTION * i * super.getGameWidth(), 0 - KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
                     ENEMY_LIFE), super.getSpaceship()));
         }
 

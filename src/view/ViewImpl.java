@@ -209,7 +209,7 @@ public final class ViewImpl extends Application implements View {
                         } else if (ve.getShape() instanceof Rectangle) {
                             final Rectangle r = (Rectangle) ve.getShape();
                             this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - (r.getWidth() / 2), 
-                                    ve.getPosition().getY() - (r.getHeight() / 2), r.getWidth() / 2, r.getHeight() / 2);
+                                    ve.getPosition().getY() - (r.getHeight() / 2), r.getWidth(), r.getHeight());
                         }
                     }
 

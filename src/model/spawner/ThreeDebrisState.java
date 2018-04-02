@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -21,7 +21,7 @@ public final class ThreeDebrisState extends AbstractState {
     private static final int ENEMY_LIFE = 26;
     private static final int ENEMY_SPEED_X = 50;
     private static final int ENEMY_SPEED_Y = 100;
-    private static final double RADIUS = 15.0;
+    private static final double SIDE = 30.0;
 
     /**
      * 
@@ -38,11 +38,11 @@ public final class ThreeDebrisState extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
 
         enemies.add(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(-ENEMY_SPEED_X, ENEMY_SPEED_Y), new Circle(super.getGameWidth(), 0, RADIUS), ENEMY_LIFE));
+                new VelocityImpl(-ENEMY_SPEED_X, ENEMY_SPEED_Y), new Rectangle(super.getGameWidth() - SIDE / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
         enemies.add(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(0, ENEMY_SPEED_Y), new Circle(super.getGameWidth() / 2, 0, RADIUS), ENEMY_LIFE));
+                new VelocityImpl(0, ENEMY_SPEED_Y), new Rectangle(super.getGameWidth() / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
         enemies.add(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(ENEMY_SPEED_X, ENEMY_SPEED_Y), new Circle(0, 0, RADIUS), ENEMY_LIFE));
+                new VelocityImpl(ENEMY_SPEED_X, ENEMY_SPEED_Y), new Rectangle(0 + SIDE / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
 
         return enemies;
     }
