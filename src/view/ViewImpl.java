@@ -1,11 +1,8 @@
 package view;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
-import java.util.stream.Collectors;
-
 import controller.Controller;
 import controller.ControllerImpl;
 import controller.input.CommandPressure;
@@ -13,6 +10,8 @@ import controller.input.CommandType;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.shape.Circle;
@@ -120,6 +119,8 @@ public final class ViewImpl extends Application implements View {
      */
     private class ViewRender extends Thread {
 
+        private final ImageView redSpace;
+
         private volatile boolean running;
         private List<ViewEntity> currentStateEntities;
         private GameData currentStateGameData;
@@ -139,6 +140,11 @@ public final class ViewImpl extends Application implements View {
             this.gameSceneController = gameSceneController;
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
             this.running = true;
+            this.redSpace = new ImageView();
+            this.redSpace.setImage(new Image("file:res/view/images/red_space.jpg"));
+            this.redSpace.setRotate(90);
+            this.redSpace.setPreserveRatio(true);
+            this.redSpace.setFitWidth(CANVAS_WIDTH);
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
@@ -186,7 +192,9 @@ public final class ViewImpl extends Application implements View {
                 }
                 Platform.runLater(() -> {
 
-                    this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+                    updateBackground();
+                    //this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
                     this.gameSceneController.setGameData(currentStateGameData);
                     /*
                     this.gamecanvas.setFill(Color.RED);
@@ -236,6 +244,9 @@ public final class ViewImpl extends Application implements View {
             super.start();
         }
 
+        private void updateBackground() {
+            this.gamecanvas.drawImage(this.redSpace.getImage(), -50, -50);
+        }
     }
 
 }
