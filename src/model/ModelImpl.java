@@ -13,6 +13,7 @@ import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
+import model.entities.Entity;
 import model.entities.GarbageCollector;
 import model.entities.PowerUp;
 
@@ -58,13 +59,12 @@ public class ModelImpl implements Model {
 
     @Override
     public final List<ViewEntity> getEntities() {
-        final List<ViewEntity> entities = new ArrayList<>();
-
-        entities.addAll(this.powerUp.stream().map(PowerUp::getEntityForView).collect(Collectors.toList()));
-        entities.addAll(this.enemies.stream().map(Enemy::getEntityForView).collect(Collectors.toList()));
-        entities.addAll(this.bullets.stream().map(Bullet::getEntityForView).collect(Collectors.toList()));
-        entities.add(this.spaceship.getEntityForView());
-        return entities;
+        final List<Entity> entities = new ArrayList<>();
+        entities.addAll(this.enemies);
+        entities.addAll(this.powerUp);
+        entities.addAll(this.bullets);
+        entities.add(this.spaceship);
+        return entities.stream().map(Entity::getEntityForView).collect(Collectors.toList());
     }
 
     @Override
