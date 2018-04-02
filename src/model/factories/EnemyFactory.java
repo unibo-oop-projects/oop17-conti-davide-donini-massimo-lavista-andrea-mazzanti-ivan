@@ -1,6 +1,7 @@
 package model.factories;
 
 import javafx.scene.shape.Shape;
+import model.decorator.ComeBackEnemy;
 import model.decorator.KamikazeEnemy;
 import model.decorator.StarShootEnemy;
 import model.decorator.StopEnemy;
@@ -73,5 +74,14 @@ public interface EnemyFactory {
      * @return an active enemy that shoot in all directions.
      */
     StarShootEnemy createStarShootEnemy(Enemy enemy);
+
+    /**
+     * 
+     * @param enemy decorated.
+     * @param timeBeforeStop .
+     * @param timeStopped .
+     * @return an enemy comes back after a while.
+     */
+    ComeBackEnemy createComeBackEnemy(Enemy enemy, int timeBeforeStop, int timeStopped);
 
 }
