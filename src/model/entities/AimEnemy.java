@@ -2,6 +2,7 @@ package model.entities;
 
 import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
+import view.utilities.EntityType;
 
 /**
  * 
@@ -58,4 +59,8 @@ public class AimEnemy extends ActiveEnemyImpl {
         return this.spaceship.getPosition().sub(super.getPosition());
     }
 
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getShape(), EntityType.AIM_ENEMY);
+    }
 }

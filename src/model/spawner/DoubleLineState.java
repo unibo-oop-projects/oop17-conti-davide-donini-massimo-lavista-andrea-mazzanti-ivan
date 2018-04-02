@@ -17,7 +17,7 @@ import model.entities.properties.VelocityImpl;
 public final class DoubleLineState extends AbstractState {
 
     private static final double RADIUS = 20.0;
-    private static final int FIRE_RATE = 700;
+    private static final int FIRE_RATE = 500;
     private static final int NEXT_DELAY = 2000;
     private static final int SPAWN_DELAY = 350;
     private static final int ENEMY_LIFE = 26;

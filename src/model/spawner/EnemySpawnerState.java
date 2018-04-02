@@ -60,11 +60,11 @@ public final class EnemySpawnerState implements Spawner {
         final Collection<Enemy> enemies = this.state.get().spawn();
         this.enemySpawned += enemies.size();
 
+        this.setSpawnDelay(this.state.get().getSpawnDelay());
+
         if (this.state.get().isStateEnded()) {
             this.state = this.state.get().getNextState();
         }
-
-        this.setSpawnDelay(this.state.get().getSpawnDelay());
 
         return enemies;
     }
