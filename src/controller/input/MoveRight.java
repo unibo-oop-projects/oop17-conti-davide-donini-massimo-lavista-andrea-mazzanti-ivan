@@ -22,4 +22,23 @@ public class MoveRight implements Command {
         return this.commandType;
     }
 
+    @Override
+    public final int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((this.commandType == null) ? 0 : this.commandType.hashCode());
+        return result;
+    }
+
+    @Override
+    public final boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        final MoveRight other = (MoveRight) obj;
+        return this.commandType != other.commandType ? false : true;
+    }
 }
