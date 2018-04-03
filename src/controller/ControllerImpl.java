@@ -53,21 +53,19 @@ public final class ControllerImpl implements Controller {
     @Override
     public void initGame() {
         this.model.initGame();
-        gameLoop = new GameLoop();
-        this.gameLoop.start();
         this.view.setStateGame(this.model.getEntities(), this.model.getGameData());
-        this.view.startViewRender();
+    }
+
+    @Override
+    public void startGame() {
+        this.gameLoop = new GameLoop();
+        this.gameLoop.start();
     }
 
     @Override
     public void stopGame() {
         this.gameLoop.stopGameLoop();
         this.view.stopViewRender();
-    }
-
-    @Override
-    public void resumeGame() {
-        this.gameLoop.resumeGame();
     }
 
     @Override
@@ -136,7 +134,7 @@ public final class ControllerImpl implements Controller {
     }
 
     private void endGame() {
-        //TODO eventually ask to player his name
+        // TODO eventually ask to player his name
         this.model.endGame(Optional.ofNullable("Player"));
         this.setMenuGlobalData();
         this.view.closeGame();
@@ -182,12 +180,6 @@ public final class ControllerImpl implements Controller {
 
         public void stopGameLoop() {
             this.running = false;
-            this.suspend();
-        }
-
-        public void resumeGame() {
-            this.running = true;
-            super.resume();
         }
 
         @Override

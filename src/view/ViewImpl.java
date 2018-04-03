@@ -14,7 +14,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Region;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -51,7 +50,7 @@ public final class ViewImpl extends Application implements View {
     private List<HighScore> highScores;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
-    private boolean gamePaused;
+    private boolean gameStarted;
 
     /**
      * Initialize fields.
@@ -80,21 +79,8 @@ public final class ViewImpl extends Application implements View {
     public void startGame(final GameSceneController gameSceneController) {
 
         this.viewRender = new ViewRender(gameSceneController);
-        if (gamePaused) {
-            this.viewRender.start();
-            this.controller.resumeGame();
+        this.viewRender.start();
 
-        } else {
-            this.gamePaused = true;
-            this.controller.initGame();
-        }
-
-    }
-
-    @Override
-    public void resumeGame() {
-        this.viewRender.resumeGame();
-        this.controller.resumeGame();
     }
 
     @Override
@@ -109,7 +95,7 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void closeGame() {
-        this.gamePaused = false;
+        this.gameStarted = false;
         Platform.runLater(() -> {
             this.sceneFactory.openMenuScene();
         });
@@ -224,6 +210,13 @@ public final class ViewImpl extends Application implements View {
 
         @Override
         public final void run() {
+            if (gameStarted) {
+                controller.startGame();
+            } else {
+                gameStarted = true;
+                controller.initGame();
+                controller.startGame();
+            }
             while (this.running) {
                 final long current = System.currentTimeMillis();
                 try {
@@ -270,14 +263,14 @@ public final class ViewImpl extends Application implements View {
 
         public final void stopRender() {
             this.running = false;
-            this.suspend();
+            //this.suspend();
         }
-
+/*
         public void resumeGame() {
             this.running = true;
             super.resume();
         }
-
+*/
         @Override
         public void start() {
             this.running = true;

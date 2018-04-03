@@ -170,6 +170,7 @@ public final class Collisions {
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
+            gameData.setLife(spaceship.getLife(), false);
             Collisions.bullets.remove(entity);
         }
 

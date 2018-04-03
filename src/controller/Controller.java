@@ -10,19 +10,19 @@ import controller.input.CommandType;
 public interface Controller {
 
     /**
-     * Start or resume the game.
+     * Initialize game's model.
      */
     void initGame();
+
+    /**
+     * Start game loop that update model and give to view data.
+     */
+    void startGame();
 
     /**
      * Stop the game.
      */
     void stopGame();
-
-    /**
-     * Resume the game.
-     */
-    void resumeGame();
 
     /**
      * Add the command at the commandList.
