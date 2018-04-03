@@ -1,7 +1,8 @@
 package controller;
 
-import java.util.LinkedList;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.Semaphore;
 
 import controller.input.Command;
@@ -32,7 +33,7 @@ public final class ControllerImpl implements Controller {
     private final Model model;
     private final View view;
     private final Semaphore inputMutex;
-    private final LinkedList<Command> commandList;
+    private final Set<Command> commandList;
 
     /**
      * The constructor of the class GameLoop.
@@ -45,7 +46,7 @@ public final class ControllerImpl implements Controller {
         this.model = new ModelImpl(Optional.empty());
         this.view = view;
         this.setMenuGlobalData();
-        this.commandList = new LinkedList<>();
+        this.commandList = new HashSet<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
     }
 
@@ -67,37 +68,51 @@ public final class ControllerImpl implements Controller {
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         Optional<Command> command = Optional.empty();
         switch (pressure) {
-        case PRESS:
-            switch (commandType) {
-            case SHOOT:
-                command = Optional.of(new Shoot());
+            case PRESS:
+                switch (commandType) {
+                    case SHOOT:
+                        command = Optional.of(new Shoot());
+                        break;
+                    case DOWN:
+                        command = Optional.of(new MoveDown());
+                        break;
+                    case UP:
+                        command = Optional.of(new MoveUp());
+                        break;
+                    case RIGHT:
+                        command = Optional.of(new MoveRight());
+                        break;
+                    case LEFT:
+                        command = Optional.of(new MoveLeft());
+                        break;
+                    default:
+                        break;
+                }
                 break;
-            case DOWN:
-                command = Optional.of(new MoveDown());
-                break;
-            case UP:
-                command = Optional.of(new MoveUp());
-                break;
-            case RIGHT:
-                command = Optional.of(new MoveRight());
-                break;
-            case LEFT:
-                command = Optional.of(new MoveLeft());
-                break;
+            case RELEASE:
+                switch (commandType) {
+                    case STOP_MOVEMENT:
+                        this.commandList.remove(new MoveDown());
+                        this.commandList.remove(new MoveUp());
+                        this.commandList.remove(new MoveLeft());
+                        this.commandList.remove(new MoveRight());
+                        command = Optional.of(new StopMovement());
+                        break;
+                    case STOP_SHOOT:
+                        this.commandList.remove(new Shoot());
+                        break;
+                    default:
+                        break;
+                }
             default:
                 break;
-            }
-            break;
-        case RELEASE:
-            command = Optional.of(new StopMovement());
-            break;
-        default:
-            break;
         }
         command.ifPresent(c -> {
             try {
                 this.inputMutex.acquire();
-                this.commandList.add(c);
+                if (!this.commandList.contains(c)) {
+                    this.commandList.add(c);
+                }
                 this.inputMutex.release();
             } catch (InterruptedException e) {
                 e.printStackTrace();
@@ -146,7 +161,8 @@ public final class ControllerImpl implements Controller {
             try {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
-                    ControllerImpl.this.commandList.pop().execute(ControllerImpl.this.model);
+                    commandList.stream().forEach(c -> c.execute(model));
+                    commandList.remove(new StopMovement());
                 }
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {
