@@ -49,7 +49,7 @@ public class UnmodifiableGameData implements GameData {
 
     @Override
     public final int getNumRateOfFirePowerUp() {
-        return this.gameData.getNumAttackPowerUp();
+        return this.gameData.getNumRateOfFirePowerUp();
     }
 
     @Override

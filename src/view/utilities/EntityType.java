@@ -40,26 +40,25 @@ public enum EntityType {
     /**
      * lifePowerUp.
      */
-    LIFE_POWER_UP("lifePowerUp.png"),
+    LIFE_POWER_UP(/*"lifePowerUp.png"*/"linux.jpg"),
     /**
      * attackPowerUp.
      */
-    ATTACK_POWER_UP("lifePowerUp.png"),
+    ATTACK_POWER_UP(/*"attackPowerUp.png"*/"linux.jpg"),
     /**
      * rateOfFirePowerUp.
      */
-    RATE_OF_FIRE_POWER_UP("lifePowerUp.png"),
+    RATE_OF_FIRE_POWER_UP(/*"rateOfFirePowerUp.png"*/"linux.jpg"),
     /**
      * defensePowerUp.
      */
-    DEFENSE_POWER_UP("lifePowerUp.png"),
+    DEFENSE_POWER_UP(/*"defensePowerUp.png"*/"linux.jpg"),
     /**
      * bullet.
      */
     BULLET("bullet.png");
 
     private static final String PATH = "file:res/view/images/";
-    private static final String EXAMPLE = "img.png";
 
     private Image picture;
 
@@ -70,7 +69,6 @@ public enum EntityType {
      */
     EntityType(final String imageName) {
         this.picture = new Image(PATH + imageName);
-        //this.picture = new Image(PATH + EXAMPLE);
     }
 
     /**

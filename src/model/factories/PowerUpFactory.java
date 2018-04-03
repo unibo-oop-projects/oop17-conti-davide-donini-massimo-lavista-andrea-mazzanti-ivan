@@ -1,6 +1,7 @@
 package model.factories;
 
 import model.entities.PowerUp;
+import model.entities.PowerUpType;
 import model.entities.properties.Position;
 
 /**
@@ -9,10 +10,19 @@ import model.entities.properties.Position;
 public interface PowerUpFactory {
 
     /**
+     * @param type
+     *            type of the power up
+     * @param position
+     *            position to assign to the power up
+     * @return a power up which type is random
+     */
+    PowerUp createPowerUp(PowerUpType type, Position position);
+
+    /**
      * 
      * @param position
      *            position to assign to the power up
      * @return a power up which type is random
      */
-    PowerUp createRandomPowerUpWithSpecifiedPosition(Position position);
+    PowerUp createRandomPowerUp(Position position);
 }

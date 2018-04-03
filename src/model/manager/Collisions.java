@@ -14,9 +14,11 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.Entity;
 import model.entities.PowerUp;
-import model.entities.PowerUpImpl;
+import model.entities.PowerUpType;
 import model.entities.Spaceship;
-import model.entities.properties.VelocityImpl;
+import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
+import model.factories.PowerUpFactoryImpl;
 import model.utilities.Pair;
 
 /**
@@ -152,7 +154,7 @@ public final class Collisions {
                 gameData.setLife(spaceship.getLife(), true);
                 break;
             case RATE_OF_FIRE:
-                gameData.getNumRateOfFirePowerUp();
+                gameData.increaseNumRateOfFirePowerUp();
                 break;
             default:
                 break;
@@ -188,23 +190,13 @@ public final class Collisions {
         final Entity entity = collidingEntities.iterator().next();
 
         if (entity instanceof Enemy) {
-            ((Enemy) entity).decreaseLife(spaceshipBullet.getDamage());
-            if (((Enemy) entity).getLife() <= 0) {
-
-                // TODO: Andrea modificare cotruttore Powerup ---> mettere solo tipo_powerup e
-                // posizione come parametri del costruttore.
-                if (((Enemy) entity).getPowerUp().isPresent()) {
-                    if (entity.getShape() instanceof Rectangle) {
-                        Collisions.powerup.add(new PowerUpImpl(((Enemy) entity).getPowerUp().get(),
-                                entity.getPosition(), new VelocityImpl(0, 200),
-                                new Rectangle(
-                                        entity.getPosition().getX() + ((Rectangle) entity.getShape()).getWidth() / 2,
-                                        entity.getPosition().getY(), 15, 15)));
-                    } else {
-                        Collisions.powerup.add(new PowerUpImpl(((Enemy) entity).getPowerUp().get(),
-                                entity.getPosition(), new VelocityImpl(0, 200),
-                                new Rectangle(entity.getPosition().getX(), entity.getPosition().getY(), 15, 15)));
-                    }
+            final Enemy enemy = ((Enemy) entity);
+            enemy.decreaseLife(spaceshipBullet.getDamage());
+            if (enemy.getLife() <= 0) {
+                if (enemy.getPowerUp().isPresent()) {
+                    final Position powerUpPosition = Collisions.getEnemyCenter(enemy);
+                    final PowerUpType type = enemy.getPowerUp().get();
+                    Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
 
                 }
 
@@ -230,6 +222,15 @@ public final class Collisions {
 
         return (Shape.intersect(entity.getShape(), entity2.getShape()).getBoundsInLocal().getWidth() != -1);
 
+    }
+
+    private static Position getEnemyCenter(final Enemy enemy) {
+        if (enemy.getShape() instanceof Rectangle) {
+            final Rectangle r = ((Rectangle) enemy.getShape());
+            return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2, enemy.getPosition().getY());
+        } else {
+            return new PositionImpl(enemy.getPosition().getX(), enemy.getPosition().getY());
+        }
     }
 
 }

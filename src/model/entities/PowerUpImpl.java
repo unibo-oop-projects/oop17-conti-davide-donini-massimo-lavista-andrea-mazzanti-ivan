@@ -1,6 +1,5 @@
 package model.entities;
 
-import model.entities.properties.Position;
 import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
 import view.utilities.EntityType;
@@ -17,14 +16,12 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
      * 
      * @param type
      *            power up's type
-     * @param position
-     *            initial position
      * @param velocity
      *            initial velocity
      * @param shape
      *            power up's shape
      */
-    public PowerUpImpl(final PowerUpType type, final Position position, final Velocity velocity, final Shape shape) {
+    public PowerUpImpl(final PowerUpType type, final Velocity velocity, final Shape shape) {
         super(shape, velocity);
         this.type = type;
     }
@@ -38,18 +35,18 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
     public ViewEntity getEntityForView() {
         final EntityType type;
         switch (this.type) {
-            case LIFE:
-                type = EntityType.ATTACK_POWER_UP;
-                break;
-            case ATTACK:
-                type = EntityType.ATTACK_POWER_UP;
-                break;
-            case RATE_OF_FIRE:
-                type = EntityType.ATTACK_POWER_UP;
-                break;
-           default:
-                type = EntityType.ATTACK_POWER_UP;
-                break;
+        case LIFE:
+            type = EntityType.LIFE_POWER_UP;
+            break;
+        case ATTACK:
+            type = EntityType.ATTACK_POWER_UP;
+            break;
+        case RATE_OF_FIRE:
+            type = EntityType.RATE_OF_FIRE_POWER_UP;
+            break;
+        default:
+            type = EntityType.DEFENSE_POWER_UP;
+            break;
         }
         return new ViewEntityImpl(this.getShape(), type);
     }

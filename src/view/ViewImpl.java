@@ -112,7 +112,6 @@ public final class ViewImpl extends Application implements View {
         this.highScores = highScores;
     }
 
-
     @Override
     public List<Achievement> getAchievements() {
         return this.achievements;
@@ -122,12 +121,12 @@ public final class ViewImpl extends Application implements View {
     public List<HighScore> getHighScores() {
         return this.highScores;
     }
-    
+
     @Override
     public SceneFactory getSceneFactory() {
         return this.sceneFactory;
     }
-    
+
     /**
      * Thread that renders view.
      */
