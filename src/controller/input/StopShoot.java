@@ -1,5 +1,8 @@
 package controller.input;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 import model.Model;
 
 /**
@@ -20,21 +23,15 @@ public class StopShoot implements Command {
 
     @Override
     public final int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((this.commandType == null) ? 0 : this.commandType.hashCode());
-        return result;
+        return new HashCodeBuilder().append(this.commandType).toHashCode();
     }
 
     @Override
     public final boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
+        if (obj instanceof StopShoot) {
+            final StopShoot other = (StopShoot) obj;
+            return new EqualsBuilder().append(this.commandType, other.commandType).isEquals();
         }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        final StopShoot other = (StopShoot) obj;
-        return this.commandType != other.commandType ? false : true;
+        return false;
     }
 }

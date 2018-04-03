@@ -162,8 +162,8 @@ public final class ControllerImpl implements Controller {
             try {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
-                    commandList.stream().forEach(c -> c.execute(model));
-                    commandList.remove(new StopMovement());
+                    ControllerImpl.this.commandList.stream().forEach(c -> c.execute(model));
+                    ControllerImpl.this.commandList.remove(new StopMovement());
                 }
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {
