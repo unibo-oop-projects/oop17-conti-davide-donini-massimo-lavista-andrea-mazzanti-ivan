@@ -110,12 +110,16 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void update(final int time) {
         final Circle circle = (Circle) super.getShape();
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        if (!(circle.getCenterX() + velocity.getX() < SHIFT_COLLISION_EDGE_WORLD 
-                || circle.getCenterX() + velocity.getX() > ModelImpl.GAME_WIDTH - SHIFT_COLLISION_EDGE_WORLD
-                || circle.getCenterY() + velocity.getY() < SHIFT_COLLISION_EDGE_WORLD 
-                || circle.getCenterY() + velocity.getY() > ModelImpl.GAME_HEIGHT - SHIFT_COLLISION_EDGE_WORLD)) {
-            circle.setCenterX(circle.getCenterX() + velocity.getX());
-            circle.setCenterY(circle.getCenterY() + velocity.getY());
+        final double circleCenterX = circle.getCenterX();
+        final double circleCenterY = circle.getCenterY();
+        final double velocityX = velocity.getX();
+        final double velocityY = velocity.getY();
+        if (!(circleCenterX + velocityX < SHIFT_COLLISION_EDGE_WORLD 
+                || circleCenterX + velocityX > ModelImpl.GAME_WIDTH - SHIFT_COLLISION_EDGE_WORLD
+                || circleCenterY + velocityY < SHIFT_COLLISION_EDGE_WORLD 
+                || circleCenterY + velocityY > ModelImpl.GAME_HEIGHT - SHIFT_COLLISION_EDGE_WORLD)) {
+            circle.setCenterX(circleCenterX + velocityX);
+            circle.setCenterY(circleCenterY + velocityY);
         }
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
