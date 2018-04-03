@@ -164,23 +164,23 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                case SPACE:
-                    commandType = Optional.of(CommandType.SHOOT);
-                    break;
-                case UP:
-                    commandType = Optional.of(CommandType.UP);
-                    break;
-                case DOWN:
-                    commandType = Optional.of(CommandType.DOWN);
-                    break;
-                case RIGHT:
-                    commandType = Optional.of(CommandType.RIGHT);
-                    break;
-                case LEFT:
-                    commandType = Optional.of(CommandType.LEFT);
-                    break;
-                default:
-                    break;
+                    case SPACE:
+                        commandType = Optional.of(CommandType.SHOOT);
+                        break;
+                    case UP:
+                        commandType = Optional.of(CommandType.UP);
+                        break;
+                    case DOWN:
+                        commandType = Optional.of(CommandType.DOWN);
+                        break;
+                    case RIGHT:
+                        commandType = Optional.of(CommandType.RIGHT);
+                        break;
+                    case LEFT:
+                        commandType = Optional.of(CommandType.LEFT);
+                        break;
+                    default:
+                        break;
                 }
                 commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
@@ -189,6 +189,8 @@ public final class ViewImpl extends Application implements View {
                 if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.RIGHT
                         || e.getCode() == KeyCode.LEFT) {
                     controller.notifyCommand(CommandType.STOP_MOVEMENT, CommandPressure.RELEASE);
+                } else if (e.getCode() == KeyCode.SPACE) {
+                    controller.notifyCommand(CommandType.STOP_SHOOT, CommandPressure.RELEASE);
                 }
             });
         }
