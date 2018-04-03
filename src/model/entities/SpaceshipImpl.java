@@ -16,7 +16,7 @@ import view.utilities.EntityType;
 public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
-    private static final int INITIAL_FIRE_RATE = 100;
+    private static final int INITIAL_FIRE_RATE = 450;
     private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
     private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
