@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -100,14 +101,12 @@ public final class ControllerImpl implements Controller {
         case RELEASE:
             switch (commandType) {
             case STOP_MOVEMENT:
-                this.commandList.remove(new MoveDown());
-                this.commandList.remove(new MoveUp());
-                this.commandList.remove(new MoveLeft());
-                this.commandList.remove(new MoveRight());
+                this.deleteCommands(new HashSet<Command>(Arrays.asList(new MoveDown(), new MoveUp(),
+                        new MoveLeft(), new MoveRight())));
                 command = Optional.of(new StopMovement());
                 break;
             case STOP_SHOOT:
-                this.commandList.remove(new Shoot());
+                this.deleteCommands(new HashSet<>(Arrays.asList(new Shoot())));
                 break;
             default:
                 break;
@@ -128,6 +127,16 @@ public final class ControllerImpl implements Controller {
         });
     }
 
+    private void deleteCommands(final Set<Command> commands) {
+        try {
+            this.inputMutex.acquire();
+            commands.stream().forEach(c -> this.commandList.remove(c));
+            this.inputMutex.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+    
     private void setMenuGlobalData() {
         this.view.setAchievements(this.model.getAchievements());
         this.view.setHighScores(this.model.getHighScores());
