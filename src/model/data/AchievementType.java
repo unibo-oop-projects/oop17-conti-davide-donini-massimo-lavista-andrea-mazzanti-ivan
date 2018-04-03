@@ -1,7 +1,8 @@
 package model.data;
 
 import java.util.Arrays;
-import java.util.List;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 /**
  * Classification of the different type of obtainable achievements.
@@ -11,15 +12,15 @@ public enum AchievementType {
     /**
      * All types of obtainable achievements.
      */
-    GAMES_PLAYES(10, 100, 500),
+    GAMES_PLAYES(1, 2, 3),
     /**
      * time played in minute.
      */
-    TIME_PLAYED(20, 60, 180),
+    TIME_PLAYED(2, 6, 18),
     /***/
-    NUM_DEAD_ENEMIES(250, 2500, 10000), NUM_POWER_UP(100, 500, 2000);
+    NUM_DEAD_ENEMIES(11, 22, 33), NUM_POWER_UP(5, 10, 15);
 
-    private final List<Integer> achievementsTargets;
+    private final SortedSet<Integer> achievementsTargets;
 
     /**
      * Initialize targets of achievements.
@@ -28,14 +29,14 @@ public enum AchievementType {
      *            value of the target
      */
     AchievementType(final Integer... targets) {
-        achievementsTargets = Arrays.asList(targets);
+        achievementsTargets = new TreeSet<>(Arrays.asList(targets));
     }
 
     /**
      * 
      * @return all target for this type of achievement
      */
-    public List<Integer> getAchievementsTargets() {
+    public SortedSet<Integer> getAchievementsTargets() {
         return achievementsTargets;
     }
 

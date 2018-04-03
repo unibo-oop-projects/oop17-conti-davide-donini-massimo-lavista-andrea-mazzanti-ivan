@@ -1,7 +1,7 @@
 package model.data;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.SortedSet;
 
 /**
  * Implementation of achievement obtainable by player.
@@ -36,7 +36,7 @@ public class AchievementImpl implements Achievement {
     }
 
     @Override
-    public final List<Integer> getAllTargets() {
+    public final SortedSet<Integer> getAllTargets() {
         return this.type.getAchievementsTargets();
     }
 
@@ -47,8 +47,7 @@ public class AchievementImpl implements Achievement {
 
     @Override
     public final int getLevelAchievement() {
-        return this.getNextTargets().isPresent() ? this.getAllTargets().indexOf(this.getNextTargets().get())
-                : this.getAllTargets().size();
+        return (int) this.getAllTargets().stream().filter(t -> t <= this.playerValue).count();
     }
 
     @Override

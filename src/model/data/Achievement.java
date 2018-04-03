@@ -1,6 +1,6 @@
 package model.data;
 
-import java.util.List;
+import java.util.SortedSet;
 import java.util.Optional;
 
 /**
@@ -24,7 +24,7 @@ public interface Achievement {
      * 
      * @return all the target achievable by player.
      */
-    List<Integer> getAllTargets();
+    SortedSet<Integer> getAllTargets();
 
     /**
      * 

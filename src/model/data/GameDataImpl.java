@@ -5,15 +5,11 @@ package model.data;
  */
 public class GameDataImpl implements GameData {
 
-    /*
-     * private static final int MILLISECONDS_IN_SECOND = 1000; private static final
-     * int SECOND_IN_MINUTE = 60;
-     */
     private double life;
-    private int numLifePowerUp;
     private int score;
     private int numEnemiesDied;
     private int timer;
+    private int numLifePowerUp;
     private int numDamagePowerUp;
     private int numRateOfFirePowerUp;
     private int numDefensePowerUp;
@@ -36,19 +32,19 @@ public class GameDataImpl implements GameData {
 
     /**
      * 
-     * @param gd
+     * @param gameData
      *            game data to clone
      */
-    public GameDataImpl(final GameData gd) {
-        this.life = gd.getLife();
-        this.numLifePowerUp = gd.getNumLifePowerUp();
-        this.score = gd.getScore();
-        this.numEnemiesDied = gd.getNumDeadEemies();
-        this.timer = gd.getTimer();
-        this.numDamagePowerUp = gd.getNumDamagePowerUp();
-        this.numRateOfFirePowerUp = gd.getNumRateOfFirePowerUp();
-        this.numDefensePowerUp = gd.getNumDefensePowerUp();
-        this.defensePowerUpActive = gd.isDefensePowerUpActive();
+    public GameDataImpl(final GameData gameData) {
+        this.life = gameData.getLife();
+        this.numLifePowerUp = gameData.getNumLifePowerUp();
+        this.score = gameData.getScore();
+        this.numEnemiesDied = gameData.getNumDeadEemies();
+        this.timer = gameData.getTimer();
+        this.numDamagePowerUp = gameData.getNumDamagePowerUp();
+        this.numRateOfFirePowerUp = gameData.getNumRateOfFirePowerUp();
+        this.numDefensePowerUp = gameData.getNumDefensePowerUp();
+        this.defensePowerUpActive = gameData.isDefensePowerUpActive();
     }
 
     @Override
@@ -68,12 +64,6 @@ public class GameDataImpl implements GameData {
 
     @Override
     public final int getTimer() {
-        /*
-         * final int m = timer / (MILLISECONDS_IN_SECOND * SECOND_IN_MINUTE); final int
-         * s = (timer / MILLISECONDS_IN_SECOND) % SECOND_IN_MINUTE; final int ms = timer
-         * % MILLISECONDS_IN_SECOND; return String.format("%02d", m) + ":" +
-         * String.format("%02d", s) + ":" + String.format("%03d", ms);
-         */
         return this.timer;
     }
 
@@ -103,9 +93,8 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final void setLife(final double lives, final boolean byPowerUp) {
-        this.numLifePowerUp += (byPowerUp) ? 1 : 0;
-        this.life = lives;
+    public final void setLife(final double life) {
+        this.life = life;
     }
 
     @Override
@@ -121,6 +110,11 @@ public class GameDataImpl implements GameData {
     @Override
     public final void addTime(final int time) {
         this.timer += time;
+    }
+
+    @Override
+    public final void increaseLifePowerUp() {
+        this.numLifePowerUp++;
     }
 
     @Override

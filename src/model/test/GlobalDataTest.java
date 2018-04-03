@@ -36,8 +36,8 @@ public class GlobalDataTest {
         gameData.increaseNumDeadEemies();
         gameData.increaseNumDeadEemies();
         gameData.increaseNumDeadEemies();
-        gameData.setLife(1, true);
-        gameData.setLife(2, false);
+        gameData.setLife(1);
+        gameData.setLife(2);
         gameData.turnOnDefensePowerUp();
         gameData.turnOnDefensePowerUp();
         return gameData;

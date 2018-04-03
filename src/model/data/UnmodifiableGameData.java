@@ -63,19 +63,17 @@ public class UnmodifiableGameData implements GameData {
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
      * @param life
      *            ignored
-     * @param byPowerUp
-     *            ignored
      */
-    public void setLife(final double life, final boolean byPowerUp) {
+    public void setLife(final double life) {
         throw new UnsupportedOperationException();
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
      * @param score
      *            ignored
@@ -85,7 +83,7 @@ public class UnmodifiableGameData implements GameData {
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
      */
     public void increaseNumDeadEemies() {
@@ -93,25 +91,34 @@ public class UnmodifiableGameData implements GameData {
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
-     * @param timer
+     * @param timeElapsed
      *            ignored
      */
-    public void addTime(final int timer) {
+    public void addTime(final int timeElapsed) {
         throw new UnsupportedOperationException();
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
+     */
+    @Override
+    public void increaseLifePowerUp() {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * UnomodifiableGameData doesn't support set operation.
+     *
      */
     public void increaseNumAttackPowerUp() {
         throw new UnsupportedOperationException();
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
      */
     public void increaseNumRateOfFirePowerUp() {
@@ -119,7 +126,7 @@ public class UnmodifiableGameData implements GameData {
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
      */
     public void turnOnDefensePowerUp() {
@@ -127,7 +134,7 @@ public class UnmodifiableGameData implements GameData {
     }
 
     /**
-     * UnomodifiableGameData doesn't support setPosition operation.
+     * UnomodifiableGameData doesn't support set operation.
      * 
      */
     public void turnOffDefensePowerUp() {

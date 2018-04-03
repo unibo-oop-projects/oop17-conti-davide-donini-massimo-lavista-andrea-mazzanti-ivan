@@ -95,7 +95,7 @@ public class ModelImpl implements Model {
     public final void initGame() {
         this.gameData = new GameDataImpl();
         this.spaceship = new SpaceshipImpl();
-        this.gameData.setLife(this.spaceship.getLife(), false);
+        this.gameData.setLife(this.spaceship.getLife());
         this.enemySpawner = new EnemySpawnerState(this.spaceship);
     }
 
@@ -125,13 +125,12 @@ public class ModelImpl implements Model {
         this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
         // check collisions
         this.checkEntitiesCollisions();
-        System.out.println("Bullet: " + this.bullets.size() + ", Enemies: " + this.enemies.size() + ", PowerUp: "
-                + this.powerUp.size());
         // update game data
         this.gameData.addTime(timeElapsed);
         if (!this.spaceship.isActiveShield()) {
             this.gameData.turnOffDefensePowerUp();
         }
+        this.gameData.setLife(this.spaceship.getLife());
     }
 
     @Override

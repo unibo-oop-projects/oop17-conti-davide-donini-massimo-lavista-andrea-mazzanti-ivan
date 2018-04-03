@@ -151,7 +151,7 @@ public final class Collisions {
                 gameData.turnOnDefensePowerUp();
                 break;
             case LIFE:
-                gameData.setLife(spaceship.getLife(), true);
+                gameData.increaseLifePowerUp();
                 break;
             case RATE_OF_FIRE:
                 gameData.increaseNumRateOfFirePowerUp();
@@ -162,7 +162,6 @@ public final class Collisions {
             Collisions.powerup.remove(entity);
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
-            gameData.setLife(spaceship.getLife(), false);
             ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
@@ -170,7 +169,6 @@ public final class Collisions {
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
-            gameData.setLife(spaceship.getLife(), false);
             Collisions.bullets.remove(entity);
         }
 

@@ -101,8 +101,8 @@ public final class ControllerImpl implements Controller {
         case RELEASE:
             switch (commandType) {
             case STOP_MOVEMENT:
-                this.deleteCommands(new HashSet<Command>(Arrays.asList(new MoveDown(), new MoveUp(),
-                        new MoveLeft(), new MoveRight())));
+                this.deleteCommands(new HashSet<Command>(
+                        Arrays.asList(new MoveDown(), new MoveUp(), new MoveLeft(), new MoveRight())));
                 command = Optional.of(new StopMovement());
                 break;
             case STOP_SHOOT:
@@ -136,7 +136,7 @@ public final class ControllerImpl implements Controller {
             e.printStackTrace();
         }
     }
-    
+
     private void setMenuGlobalData() {
         this.view.setAchievements(this.model.getAchievements());
         this.view.setHighScores(this.model.getHighScores());

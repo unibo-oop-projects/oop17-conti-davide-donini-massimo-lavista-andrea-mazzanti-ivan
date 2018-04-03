@@ -63,9 +63,8 @@ public interface GameData {
      * 
      * @param life
      *            set spaceship's life
-     * @param byPowerUp is true if lives changing is due to a power up
      */
-    void setLife(double life, boolean byPowerUp);
+    void setLife(double life);
 
     /**
      * 
@@ -81,10 +80,15 @@ public interface GameData {
 
     /**
      * 
-     * @param time
-     *            add time (in ms)
+     * @param timeElapsed
+     *            add time (in milliseconds)
      */
-    void addTime(int time);
+    void addTime(int timeElapsed);
+
+    /**
+     * Increase 1 to the number of life power up taken.
+     */
+    void increaseLifePowerUp();
 
     /**
      * Increase 1 to the number of attack power up taken.

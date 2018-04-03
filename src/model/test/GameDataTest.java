@@ -35,13 +35,13 @@ public class GameDataTest {
     @Test
     public final void testLife() {
         final double firstLife = 3.0, secondLife = 4.0, thirdLife = 5.0;
-        this.gd.setLife(firstLife, false);
+        this.gd.setLife(firstLife);
         assertEquals(this.gd.getLife(), firstLife, DELTA);
         assertEquals(this.gd.getNumLifePowerUp(), 0);
-        this.gd.setLife(secondLife, true);
+        this.gd.setLife(secondLife);
         assertEquals(this.gd.getLife(), secondLife, DELTA);
         assertEquals(this.gd.getNumLifePowerUp(), 1);
-        this.gd.setLife(thirdLife, true);
+        this.gd.setLife(thirdLife);
         assertEquals(this.gd.getLife(), thirdLife, DELTA);
         assertEquals(this.gd.getNumLifePowerUp(), 2);
     }
@@ -115,7 +115,7 @@ public class GameDataTest {
     @Test
     public final void testUnmodifiable() {
         final GameData ugd = this.gd.unmodifiableGameData();
-        testUnsupported(() -> ugd.setLife(1, true));
+        testUnsupported(() -> ugd.setLife(1));
         testUnsupported(() -> ugd.addScore(1));
         testUnsupported(() -> ugd.increaseNumDeadEemies());
         testUnsupported(() -> ugd.addTime(1));

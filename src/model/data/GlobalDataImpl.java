@@ -17,12 +17,12 @@ public class GlobalDataImpl implements GlobalData {
     private static final int FROM_MILLISECONDS_TO_MINUTE = 60000;
 
     private int gamePlayed;
+    private int timePlayed;
     private int numDeadEnemies;
     private int numLifePowerUp;
-    private int numAttackPowerUp;
+    private int numDamagePowerUp;
     private int numRateOfFirePowerUp;
     private int numDefensePowerUp;
-    private int timePlayed;
     private final List<HighScore> highScores;
 
     /**
@@ -31,12 +31,12 @@ public class GlobalDataImpl implements GlobalData {
      */
     public GlobalDataImpl() {
         this.gamePlayed = 0;
+        this.timePlayed = 0;
         this.numDeadEnemies = 0;
         this.numLifePowerUp = 0;
-        this.numAttackPowerUp = 0;
+        this.numDamagePowerUp = 0;
         this.numRateOfFirePowerUp = 0;
         this.numDefensePowerUp = 0;
-        this.timePlayed = 0;
         this.highScores = new ArrayList<>();
     }
 
@@ -57,7 +57,7 @@ public class GlobalDataImpl implements GlobalData {
 
     @Override
     public final int getAttackPowerUp() {
-        return this.numAttackPowerUp;
+        return this.numDamagePowerUp;
     }
 
     @Override
@@ -82,7 +82,7 @@ public class GlobalDataImpl implements GlobalData {
         achievements.add(
                 new AchievementImpl(AchievementType.TIME_PLAYED, (int) this.timePlayed / FROM_MILLISECONDS_TO_MINUTE));
         achievements.add(new AchievementImpl(AchievementType.NUM_DEAD_ENEMIES, this.numDeadEnemies));
-        final int numPowerUp = this.numAttackPowerUp + this.numLifePowerUp + this.numRateOfFirePowerUp
+        final int numPowerUp = this.numDamagePowerUp + this.numLifePowerUp + this.numRateOfFirePowerUp
                 + this.numDefensePowerUp;
         achievements.add(new AchievementImpl(AchievementType.NUM_POWER_UP, numPowerUp));
         return Collections.unmodifiableList(achievements);
@@ -104,10 +104,9 @@ public class GlobalDataImpl implements GlobalData {
         this.gamePlayed++;
         this.numDeadEnemies += gameData.getNumDeadEemies();
         this.numLifePowerUp += gameData.getNumLifePowerUp();
-        this.numAttackPowerUp += gameData.getNumLifePowerUp();
-        this.numRateOfFirePowerUp += gameData.getNumLifePowerUp();
-        this.numDefensePowerUp += gameData.getNumLifePowerUp();
-        this.numLifePowerUp += gameData.getNumLifePowerUp();
+        this.numDamagePowerUp += gameData.getNumDamagePowerUp();
+        this.numRateOfFirePowerUp += gameData.getNumRateOfFirePowerUp();
+        this.numDefensePowerUp += gameData.getNumDefensePowerUp();
         this.timePlayed += gameData.getTimer();
         if (isHighscore(gameData.getScore())) {
             this.highScores.add(new HighScoreImpl(name.get(), gameData.getScore()));
@@ -121,7 +120,7 @@ public class GlobalDataImpl implements GlobalData {
     @Override
     public final String toString() {
         return "GlobalDataImpl [gamePlayed=" + gamePlayed + ", numDeadEnemies=" + numDeadEnemies + ", numLifePowerUp="
-                + numLifePowerUp + ", numAttackPowerUp=" + numAttackPowerUp + ", numRateOfFirePowerUp="
+                + numLifePowerUp + ", numAttackPowerUp=" + numDamagePowerUp + ", numRateOfFirePowerUp="
                 + numRateOfFirePowerUp + ", numDefensePowerUp=" + numDefensePowerUp + ", timePlayed=" + timePlayed
                 + ", highScores=" + highScores + "]";
     }
