@@ -99,13 +99,9 @@ public class SceneManagerImpl implements SceneManager {
             }
 
             this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
-            this.stage.setTitle("MAGNUM CHAOS");
-            this.stage.setResizable(false);
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
-            // this.stage.setFullScreen(true);
-
-            this.stage.show();
+            //this.stage.setFullScreen(true);
 
         } catch (IOException e) {
             e.printStackTrace();
