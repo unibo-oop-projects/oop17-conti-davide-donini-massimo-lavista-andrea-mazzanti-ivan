@@ -260,7 +260,7 @@ public final class ViewImpl extends Application implements View {
 
         private void updateBackground() {
             this.background = new PositionImpl(this.background.getX(),
-                    (this.background.getY() + 3) % this.redSpace.getImage().getHeight());
+                    (this.background.getY() + 1) % this.redSpace.getImage().getHeight());
             this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(), this.background.getY());
             this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(),
                     this.background.getY() - this.redSpace.getImage().getHeight());

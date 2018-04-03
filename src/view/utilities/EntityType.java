@@ -40,19 +40,19 @@ public enum EntityType {
     /**
      * lifePowerUp.
      */
-    LIFE_POWER_UP(/*"lifePowerUp.png"*/"linux.jpg"),
+    LIFE_POWER_UP("lifePowerUp.jpg"),
     /**
      * attackPowerUp.
      */
-    ATTACK_POWER_UP(/*"attackPowerUp.png"*/"linux.jpg"),
+    ATTACK_POWER_UP("attackPowerUp.jpg"),
     /**
      * rateOfFirePowerUp.
      */
-    RATE_OF_FIRE_POWER_UP(/*"rateOfFirePowerUp.png"*/"linux.jpg"),
+    RATE_OF_FIRE_POWER_UP("rateOfFirePowerUp.jpg"),
     /**
      * defensePowerUp.
      */
-    DEFENSE_POWER_UP(/*"defensePowerUp.png"*/"linux.jpg"),
+    DEFENSE_POWER_UP("defensePowerUp.jpg"),
     /**
      * bullet.
      */
