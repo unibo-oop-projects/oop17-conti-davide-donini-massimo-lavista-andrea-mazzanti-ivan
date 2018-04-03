@@ -20,12 +20,17 @@ public interface Controller {
     void stopGame();
 
     /**
+     * Resume the game.
+     */
+    void resumeGame();
+
+    /**
      * Add the command at the commandList.
      * 
      * @param commandType
-     *                  the type of the command.
+     *            the type of the command.
      * @param pressure
-     *                  to determine the pressure of the key.
+     *            to determine the pressure of the key.
      */
     void notifyCommand(CommandType commandType, CommandPressure pressure);
 

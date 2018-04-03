@@ -14,6 +14,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Region;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -50,6 +51,7 @@ public final class ViewImpl extends Application implements View {
     private List<HighScore> highScores;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
+    private boolean gamePaused;
 
     /**
      * Initialize fields.
@@ -76,8 +78,23 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void startGame(final GameSceneController gameSceneController) {
+
         this.viewRender = new ViewRender(gameSceneController);
-        this.controller.startGame();
+        if (gamePaused) {
+            this.viewRender.start();
+            this.controller.resumeGame();
+
+        } else {
+            this.gamePaused = true;
+            this.controller.startGame();
+        }
+
+    }
+
+    @Override
+    public void resumeGame() {
+        this.viewRender.resumeGame();
+        this.controller.resumeGame();
     }
 
     @Override
@@ -163,23 +180,26 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                    case SPACE:
-                        commandType = Optional.of(CommandType.SHOOT);
-                        break;
-                    case UP:
-                        commandType = Optional.of(CommandType.UP);
-                        break;
-                    case DOWN:
-                        commandType = Optional.of(CommandType.DOWN);
-                        break;
-                    case RIGHT:
-                        commandType = Optional.of(CommandType.RIGHT);
-                        break;
-                    case LEFT:
-                        commandType = Optional.of(CommandType.LEFT);
-                        break;
-                    default:
-                        break;
+                case SPACE:
+                    commandType = Optional.of(CommandType.SHOOT);
+                    break;
+                case UP:
+                    commandType = Optional.of(CommandType.UP);
+                    break;
+                case DOWN:
+                    commandType = Optional.of(CommandType.DOWN);
+                    break;
+                case RIGHT:
+                    commandType = Optional.of(CommandType.RIGHT);
+                    break;
+                case LEFT:
+                    commandType = Optional.of(CommandType.LEFT);
+                    break;
+                case ESCAPE:
+                    commandType = Optional.of(CommandType.PAUSE);
+                    break;
+                default:
+                    break;
                 }
                 commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
@@ -242,6 +262,12 @@ public final class ViewImpl extends Application implements View {
 
         public final void stopRender() {
             this.running = false;
+            this.suspend();
+        }
+
+        public void resumeGame() {
+            this.running = true;
+            super.resume();
         }
 
         @Override

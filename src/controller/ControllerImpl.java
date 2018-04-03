@@ -65,47 +65,56 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
+    public void resumeGame() {
+        this.gameLoop.resumeGame();
+    }
+
+    @Override
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         Optional<Command> command = Optional.empty();
         switch (pressure) {
-            case PRESS:
-                switch (commandType) {
-                    case SHOOT:
-                        command = Optional.of(new Shoot());
-                        break;
-                    case DOWN:
-                        command = Optional.of(new MoveDown());
-                        break;
-                    case UP:
-                        command = Optional.of(new MoveUp());
-                        break;
-                    case RIGHT:
-                        command = Optional.of(new MoveRight());
-                        break;
-                    case LEFT:
-                        command = Optional.of(new MoveLeft());
-                        break;
-                    default:
-                        break;
-                }
+        case PRESS:
+            switch (commandType) {
+            case SHOOT:
+                command = Optional.of(new Shoot());
                 break;
-            case RELEASE:
-                switch (commandType) {
-                    case STOP_MOVEMENT:
-                        this.commandList.remove(new MoveDown());
-                        this.commandList.remove(new MoveUp());
-                        this.commandList.remove(new MoveLeft());
-                        this.commandList.remove(new MoveRight());
-                        command = Optional.of(new StopMovement());
-                        break;
-                    case STOP_SHOOT:
-                        this.commandList.remove(new Shoot());
-                        break;
-                    default:
-                        break;
-                }
+            case DOWN:
+                command = Optional.of(new MoveDown());
+                break;
+            case UP:
+                command = Optional.of(new MoveUp());
+                break;
+            case RIGHT:
+                command = Optional.of(new MoveRight());
+                break;
+            case LEFT:
+                command = Optional.of(new MoveLeft());
+                break;
+            case PAUSE:
+                this.stopGame();
+                this.view.getSceneFactory().openPauseScene();
+                break;
             default:
                 break;
+            }
+            break;
+        case RELEASE:
+            switch (commandType) {
+            case STOP_MOVEMENT:
+                this.commandList.remove(new MoveDown());
+                this.commandList.remove(new MoveUp());
+                this.commandList.remove(new MoveLeft());
+                this.commandList.remove(new MoveRight());
+                command = Optional.of(new StopMovement());
+                break;
+            case STOP_SHOOT:
+                this.commandList.remove(new Shoot());
+                break;
+            default:
+                break;
+            }
+        default:
+            break;
         }
         command.ifPresent(c -> {
             try {
@@ -127,10 +136,10 @@ public final class ControllerImpl implements Controller {
 
     private void endGame() {
         this.stopGame();
-        //TODO eventually ask to player his name
+        // TODO eventually ask to player his name
         this.model.endGame(Optional.ofNullable("Player"));
         this.setMenuGlobalData();
-        //TODO start view menu
+        // TODO start view menu
     }
 
     private class GameLoop extends Thread {
@@ -172,6 +181,12 @@ public final class ControllerImpl implements Controller {
 
         public void stopGameLoop() {
             this.running = false;
+            this.suspend();
+        }
+
+        public void resumeGame() {
+            this.running = true;
+            super.resume();
         }
 
         @Override

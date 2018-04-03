@@ -14,6 +14,7 @@ import view.View;
 import view.controller.AchievementsSceneController;
 import view.controller.GameSceneController;
 import view.controller.HighScoresSceneController;
+import view.controller.PauseController;
 import view.controller.SceneController;
 import view.utilities.Screens;
 
@@ -86,9 +87,12 @@ public class SceneManagerImpl implements SceneManager {
             case GAME:
                 this.view.startGame((GameSceneController) controller);
                 break;
+            case PAUSE:
+                ((PauseController) controller).setView(this.view);
+                break;
             case HIGH_SCORES:
                 final HighScoresSceneController hsController = (HighScoresSceneController) controller;
-                hsController.setHighScores(this.view.getHighScores()); 
+                hsController.setHighScores(this.view.getHighScores());
                 break;
             case ACHIEVEMENTS:
                 final AchievementsSceneController aController = (AchievementsSceneController) controller;

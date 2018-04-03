@@ -29,6 +29,11 @@ public interface View {
     void startGame(GameSceneController gameSceneController);
 
     /**
+     * Resumes the game.
+     */
+    void resumeGame();
+
+    /**
      * Start thread that renders view.
      */
     void startViewRender();
