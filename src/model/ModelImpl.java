@@ -75,7 +75,6 @@ public class ModelImpl implements Model {
         return this.gameData.unmodifiableGameData();
     }
 
-
     @Override
     public final List<Achievement> getAchievements() {
         return this.globalData.getAchievements();
@@ -95,14 +94,19 @@ public class ModelImpl implements Model {
 
     @Override
     public final void update(final int timeElapsed) {
+        //delete unnecessary entities
         this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
+        //update game data
         this.gameData.addTime(timeElapsed);
-        //TODO check shield spaceship
+        if (!this.spaceship.isActiveShield()) {
+            this.gameData.turnOffDefensePowerUp();
+        }
+        //update enemy spawner
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
             this.enemies.addAll(this.enemySpawner.spawn());
         }
-
+        //update entities
         this.powerUp.forEach(p -> p.update(timeElapsed));
         this.spaceship.update(timeElapsed);
         this.enemies.forEach(e -> {
@@ -117,6 +121,7 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
+        //check collisions
         this.checkEntitiesCollisions();
         System.out.println("Bullet: " + this.bullets.size() + ", Enemies: " + this.enemies.size() + ", PowerUp: "
                 + this.powerUp.size());
