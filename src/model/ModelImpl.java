@@ -33,8 +33,14 @@ import model.entities.ViewEntity;
  */
 public class ModelImpl implements Model {
 
-    private static final int GAME_WIDTH = 600 * 6 / 7;
-    private static final int GAME_HEIGHT = 600;
+    /**
+     * world's width.
+     */
+    public static final int GAME_WIDTH = 600 * 6 / 7;
+    /**
+     * world's height.
+     */
+    public static final int GAME_HEIGHT = 600;
 
     private Spaceship spaceship;
     private final List<Enemy> enemies;
