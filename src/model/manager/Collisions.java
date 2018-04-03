@@ -162,6 +162,7 @@ public final class Collisions {
             Collisions.powerup.remove(entity);
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
+            gameData.setLife(spaceship.getLife(), false);
             ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);

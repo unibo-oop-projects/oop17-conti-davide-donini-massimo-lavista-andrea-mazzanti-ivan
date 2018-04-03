@@ -12,7 +12,7 @@ public interface Controller {
     /**
      * Start or resume the game.
      */
-    void startGame();
+    void initGame();
 
     /**
      * Stop the game.

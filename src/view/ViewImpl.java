@@ -86,7 +86,7 @@ public final class ViewImpl extends Application implements View {
 
         } else {
             this.gamePaused = true;
-            this.controller.startGame();
+            this.controller.initGame();
         }
 
     }
@@ -105,6 +105,14 @@ public final class ViewImpl extends Application implements View {
     @Override
     public void stopViewRender() {
         this.viewRender.stopRender();
+    }
+
+    @Override
+    public void closeGame() {
+        this.gamePaused = false;
+        Platform.runLater(() -> {
+            this.sceneFactory.openMenuScene();
+        });
     }
 
     @Override

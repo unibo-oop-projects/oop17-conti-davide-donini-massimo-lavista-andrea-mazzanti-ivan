@@ -44,6 +44,11 @@ public interface View {
     void stopViewRender();
 
     /**
+     * Go to game's menu.
+     */
+    void closeGame();
+
+    /**
      * 
      * @param gameEntities
      *            games entities
@@ -62,6 +67,13 @@ public interface View {
 
     /**
      * 
+     * @param highScores
+     *            current high scores
+     */
+    void setHighScores(List<HighScore> highScores);
+
+    /**
+     * 
      * @return a collection that contains high scores
      */
     List<Achievement> getAchievements();
@@ -71,13 +83,6 @@ public interface View {
      * @return a collection that contains high scores
      */
     List<HighScore> getHighScores();
-
-    /**
-     * 
-     * @param highScores
-     *            current high scores
-     */
-    void setHighScores(List<HighScore> highScores);
 
     /**
      * 

@@ -12,4 +12,10 @@ public interface Spaceship extends Character, Shooter {
      */
     void pickUpPowerUp(PowerUpType powerUp);
 
+    /**
+     * 
+     * @return true if the shield is active, otherwise false.
+     */
+    boolean isActiveShield();
+
 }

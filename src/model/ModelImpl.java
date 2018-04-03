@@ -33,8 +33,14 @@ import model.entities.ViewEntity;
  */
 public class ModelImpl implements Model {
 
-    private static final int GAME_WIDTH = 600 * 6 / 7;
-    private static final int GAME_HEIGHT = 600;
+    /**
+     * world's width.
+     */
+    public static final int GAME_WIDTH = 600 * 6 / 7;
+    /**
+     * world's height.
+     */
+    public static final int GAME_HEIGHT = 600;
 
     private Spaceship spaceship;
     private final List<Enemy> enemies;
@@ -75,7 +81,6 @@ public class ModelImpl implements Model {
         return this.gameData.unmodifiableGameData();
     }
 
-
     @Override
     public final List<Achievement> getAchievements() {
         return this.globalData.getAchievements();
@@ -90,19 +95,18 @@ public class ModelImpl implements Model {
     public final void initGame() {
         this.gameData = new GameDataImpl();
         this.spaceship = new SpaceshipImpl();
+        this.gameData.setLife(this.spaceship.getLife(), false);
         this.enemySpawner = new EnemySpawnerState(GAME_WIDTH, GAME_HEIGHT, this.spaceship);
     }
 
     @Override
     public final void update(final int timeElapsed) {
-        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
-        this.gameData.addTime(timeElapsed);
-        //TODO check shield spaceship
+        // update enemy spawner
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
             this.enemies.addAll(this.enemySpawner.spawn());
         }
-
+        // update entities
         this.powerUp.forEach(p -> p.update(timeElapsed));
         this.spaceship.update(timeElapsed);
         this.enemies.forEach(e -> {
@@ -117,14 +121,22 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
+        // delete unnecessary entities
+        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
+        // check collisions
         this.checkEntitiesCollisions();
         System.out.println("Bullet: " + this.bullets.size() + ", Enemies: " + this.enemies.size() + ", PowerUp: "
                 + this.powerUp.size());
+        // update game data
+        this.gameData.addTime(timeElapsed);
+        if (!this.spaceship.isActiveShield()) {
+            this.gameData.turnOffDefensePowerUp();
+        }
     }
 
     @Override
     public final boolean isGameOver() {
-        return false;
+        return ((Double) this.spaceship.getLife()).equals(0.0);
     }
 
     @Override

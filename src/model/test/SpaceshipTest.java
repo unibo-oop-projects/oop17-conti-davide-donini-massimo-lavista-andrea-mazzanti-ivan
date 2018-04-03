@@ -35,14 +35,16 @@ public class SpaceshipTest {
     private static final double POSITION_AXIS_X = 2.1;
     private static final double POSITION_AXIS_Y = 2.1;
     private static final double RADIUS = 2.0;
-    private static final int INITIAL_FIRE_RATE = 100;
+    private static final int INITIAL_FIRE_RATE = 450;
+    private static final int FINAL_FIRE_RATE = 200;
+    private static final int FIRE_RATE_POWER_UP = 50;
     private static final double BULLET_DAMAGE1 = 25.0;
     private static final double BULLET_DAMAGE2 = 37.5;
     private static final double BULLET_DAMAGE3 = 56.25;
     private static final double BULLET_DAMAGE4 = 84.375;
     private static final double BULLET_DAMAGE5 = 126.5625;
     private static final int ELAPSED1 = 100;
-    private static final int ELAPSED2 = 100;
+    private static final int ELAPSED2 = 450;
     private static final int ELAPSED3 = 1100;
     private static final double MARGIN_0F_ERROR1 = 0.0;
     private static final double MARGIN_0F_ERROR2 = 0.1;
@@ -222,6 +224,17 @@ public class SpaceshipTest {
      */
     @Test
     public void testPickUpPowerUpRateOfFire() {
-        //TODO
+        assertEquals(this.spacehip.getFireRate(), INITIAL_FIRE_RATE, MARGIN_0F_ERROR1);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        assertEquals(this.spacehip.getFireRate(), INITIAL_FIRE_RATE - FIRE_RATE_POWER_UP, MARGIN_0F_ERROR2);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        assertEquals(this.spacehip.getFireRate(), FINAL_FIRE_RATE, MARGIN_0F_ERROR2);
+        this.spacehip.pickUpPowerUp(PowerUpType.RATE_OF_FIRE);
+        assertEquals(this.spacehip.getFireRate(), FINAL_FIRE_RATE, MARGIN_0F_ERROR2);
     }
 }
