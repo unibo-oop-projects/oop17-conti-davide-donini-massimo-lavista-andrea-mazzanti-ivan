@@ -29,6 +29,7 @@ public final class ControllerImpl implements Controller {
 
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
+    private static final String USER_NAME = System.getProperty("user.name");
 
     private GameLoop gameLoop;
     private final Model model;
@@ -144,7 +145,7 @@ public final class ControllerImpl implements Controller {
 
     private void endGame() {
         // TODO eventually ask to player his name
-        this.model.endGame(Optional.ofNullable("Player"));
+        this.model.endGame(Optional.ofNullable(USER_NAME));
         this.setMenuGlobalData();
         this.view.closeGame();
         this.stopGame();
