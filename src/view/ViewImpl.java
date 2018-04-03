@@ -234,14 +234,6 @@ public final class ViewImpl extends Application implements View {
                                     r.getWidth(), r.getHeight());
                         }
                     }
-
-                    // Draw all objects
-                    /*
-                     * this.currentStateEntities.stream().forEach(e -> { final ViewEntity obj =
-                     * this.currentStateEntities.stream().findAny().get();
-                     * this.gamecanvas.drawImage(obj.getPicture(), obj.getPosition().getX(),
-                     * obj.getPosition().getY(), 20, 20); });
-                     */
                 });
 
                 StaticUtilities.waitForNextFrame(PERIOD, current);

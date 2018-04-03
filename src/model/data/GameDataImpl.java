@@ -14,7 +14,7 @@ public class GameDataImpl implements GameData {
     private int score;
     private int numEnemiesDied;
     private int timer;
-    private int numAttackPowerUp;
+    private int numDamagePowerUp;
     private int numRateOfFirePowerUp;
     private int numDefensePowerUp;
     private boolean defensePowerUpActive;
@@ -28,7 +28,7 @@ public class GameDataImpl implements GameData {
         this.score = 0;
         this.numEnemiesDied = 0;
         this.timer = 0;
-        this.numAttackPowerUp = 0;
+        this.numDamagePowerUp = 0;
         this.numRateOfFirePowerUp = 0;
         this.numDefensePowerUp = 0;
         this.defensePowerUpActive = false;
@@ -45,7 +45,7 @@ public class GameDataImpl implements GameData {
         this.score = gd.getScore();
         this.numEnemiesDied = gd.getNumDeadEemies();
         this.timer = gd.getTimer();
-        this.numAttackPowerUp = gd.getNumAttackPowerUp();
+        this.numDamagePowerUp = gd.getNumDamagePowerUp();
         this.numRateOfFirePowerUp = gd.getNumRateOfFirePowerUp();
         this.numDefensePowerUp = gd.getNumDefensePowerUp();
         this.defensePowerUpActive = gd.isDefensePowerUpActive();
@@ -83,8 +83,8 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final int getNumAttackPowerUp() {
-        return this.numAttackPowerUp;
+    public final int getNumDamagePowerUp() {
+        return this.numDamagePowerUp;
     }
 
     @Override
@@ -125,7 +125,7 @@ public class GameDataImpl implements GameData {
 
     @Override
     public final void increaseNumAttackPowerUp() {
-        this.numAttackPowerUp++;
+        this.numDamagePowerUp++;
     }
 
     @Override
@@ -152,7 +152,7 @@ public class GameDataImpl implements GameData {
     @Override
     public final String toString() {
         return "GameDataImpl [lives=" + lives + ", numLifePowerUp=" + numLifePowerUp + ", score=" + score
-                + ", numEnemiesDied=" + numEnemiesDied + ", timer=" + timer + ", numAttackPowerUp=" + numAttackPowerUp
+                + ", numEnemiesDied=" + numEnemiesDied + ", timer=" + timer + ", numAttackPowerUp=" + numDamagePowerUp
                 + ", numRateOfFirePowerUp=" + numRateOfFirePowerUp + ", numDefensePowerUp=" + numDefensePowerUp
                 + ", defensePowerUpActive=" + defensePowerUpActive + "]";
     }

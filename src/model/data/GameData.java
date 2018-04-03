@@ -39,7 +39,7 @@ public interface GameData {
      * 
      * @return the number of attack power up taken
      */
-    int getNumAttackPowerUp();
+    int getNumDamagePowerUp();
 
     /**
      * 

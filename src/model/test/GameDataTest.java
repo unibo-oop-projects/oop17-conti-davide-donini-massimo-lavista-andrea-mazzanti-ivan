@@ -88,7 +88,7 @@ public class GameDataTest {
      */
     @Test
     public final void testPowerUp() {
-        testCounter(() -> this.gd.increaseNumAttackPowerUp(), () -> this.gd.getNumAttackPowerUp());
+        testCounter(() -> this.gd.increaseNumAttackPowerUp(), () -> this.gd.getNumDamagePowerUp());
         testCounter(() -> this.gd.increaseNumRateOfFirePowerUp(), () -> this.gd.getNumRateOfFirePowerUp());
         assertFalse(this.gd.isDefensePowerUpActive());
         this.gd.turnOnDefensePowerUp();
@@ -125,7 +125,7 @@ public class GameDataTest {
         testUnsupported(() -> ugd.turnOffDefensePowerUp());
         /* check if ugd is a copy of gd */
         gd.increaseNumAttackPowerUp();
-        assertNotEquals(ugd.getNumAttackPowerUp(), gd.getNumAttackPowerUp());
+        assertNotEquals(ugd.getNumDamagePowerUp(), gd.getNumDamagePowerUp());
         gd.turnOnDefensePowerUp();
         assertNotEquals(ugd.isDefensePowerUpActive(), gd.isDefensePowerUpActive());
     }

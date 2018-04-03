@@ -144,7 +144,7 @@ public final class Collisions {
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
             switch (((PowerUp) entity).getType()) {
-            case ATTACK:
+            case DAMAGE:
                 gameData.increaseNumAttackPowerUp();
                 break;
             case DEFENCE:

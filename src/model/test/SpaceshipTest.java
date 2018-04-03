@@ -207,13 +207,13 @@ public class SpaceshipTest {
     @Test
     public void testPickUpPowerUpAttack() {
         assertEquals(this.spacehip.shoot().get(0).getDamage(), BULLET_DAMAGE1, MARGIN_0F_ERROR2);
-        this.spacehip.pickUpPowerUp(PowerUpType.ATTACK);
+        this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE);
         assertEquals(this.spacehip.shoot().get(0).getDamage(), BULLET_DAMAGE2, MARGIN_0F_ERROR2);
-        this.spacehip.pickUpPowerUp(PowerUpType.ATTACK);
+        this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE);
         assertEquals(this.spacehip.shoot().get(0).getDamage(), BULLET_DAMAGE3, MARGIN_0F_ERROR2);
-        this.spacehip.pickUpPowerUp(PowerUpType.ATTACK);
+        this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE);
         assertEquals(this.spacehip.shoot().get(0).getDamage(), BULLET_DAMAGE4, MARGIN_0F_ERROR2);
-        this.spacehip.pickUpPowerUp(PowerUpType.ATTACK);
+        this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE);
         assertEquals(this.spacehip.shoot().get(0).getDamage(), BULLET_DAMAGE5, MARGIN_0F_ERROR2);
     }
 

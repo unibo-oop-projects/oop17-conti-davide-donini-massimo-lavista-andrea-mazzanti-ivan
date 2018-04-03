@@ -64,7 +64,7 @@ public class GlobalDataTest {
     }
 
     /**
-     * Test element for view.
+     * Test unmodifiable lists.
      */
     @Test
     public final void testUnmodifiable() {
@@ -73,6 +73,8 @@ public class GlobalDataTest {
         globalData.addGameData(gameData, paperino);
         final List<HighScore> hs = this.globalData.getHighScores();
         final List<Achievement> a = this.globalData.getAchievements();
+        assertEquals(this.globalData.getHighScores(), hs);
+        assertEquals(this.globalData.getAchievements(), a);
         globalData.addGameData(gameData, paperino);
         assertNotEquals(this.globalData.getHighScores(), hs);
         assertNotEquals(this.globalData.getAchievements(), a);

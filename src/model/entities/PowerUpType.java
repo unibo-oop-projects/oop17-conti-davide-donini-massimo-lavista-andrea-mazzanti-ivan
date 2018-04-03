@@ -7,5 +7,5 @@ public enum PowerUpType {
     /**
      * All types of power ups.
      */
-    LIFE, ATTACK, DEFENCE, RATE_OF_FIRE;
+    LIFE, DAMAGE, DEFENCE, RATE_OF_FIRE;
 }

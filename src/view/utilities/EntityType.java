@@ -59,7 +59,6 @@ public enum EntityType {
     BULLET("bullet.png");
 
     private static final String PATH = "file:res/view/images/";
-
     private Image picture;
 
     /**

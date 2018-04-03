@@ -33,7 +33,7 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
     @Override
     public void setGameData(final GameData gameData) {
         this.life.setText(String.valueOf(gameData.getLives()));
-        this.attack.setText(String.valueOf(gameData.getNumAttackPowerUp()));
+        this.attack.setText(String.valueOf(gameData.getNumDamagePowerUp()));
         this.rateOfFire.setText(String.valueOf(gameData.getNumRateOfFirePowerUp()));
         this.shield.setText(gameData.isDefensePowerUpActive() ? "active" : "inactive");
         this.kills.setText(String.valueOf(gameData.getNumDeadEemies()));

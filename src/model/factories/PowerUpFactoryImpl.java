@@ -16,8 +16,8 @@ import model.entities.properties.VelocityImpl;
  */
 public class PowerUpFactoryImpl implements PowerUpFactory {
 
-    private static final double POWER_UP_SIDE = 20.0;
-    private static final Velocity POWER_UP_VELOCITY = new VelocityImpl(0.0, 400.0);
+    private static final double POWER_UP_SIDE = 17.5;
+    private static final Velocity POWER_UP_VELOCITY = new VelocityImpl(0.0, 300.0);
 
     @Override
     public final PowerUp createPowerUp(final PowerUpType type, final Position pos) {

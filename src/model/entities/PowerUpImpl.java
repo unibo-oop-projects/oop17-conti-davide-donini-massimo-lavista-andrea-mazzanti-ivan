@@ -33,12 +33,12 @@ public final class PowerUpImpl extends AbstractEntity implements PowerUp {
 
     @Override
     public ViewEntity getEntityForView() {
-        final EntityType type;
+        EntityType type;
         switch (this.type) {
         case LIFE:
             type = EntityType.LIFE_POWER_UP;
             break;
-        case ATTACK:
+        case DAMAGE:
             type = EntityType.ATTACK_POWER_UP;
             break;
         case RATE_OF_FIRE:
