@@ -9,7 +9,7 @@ public interface GameData {
      * 
      * @return the life of the spaceship
      */
-    double getLives();
+    double getLife();
 
     /**
      * 

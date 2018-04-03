@@ -9,7 +9,7 @@ public class GameDataImpl implements GameData {
      * private static final int MILLISECONDS_IN_SECOND = 1000; private static final
      * int SECOND_IN_MINUTE = 60;
      */
-    private double lives;
+    private double life;
     private int numLifePowerUp;
     private int score;
     private int numEnemiesDied;
@@ -23,7 +23,7 @@ public class GameDataImpl implements GameData {
      * Constructor used to initialize data when new game start.
      */
     public GameDataImpl() {
-        this.lives = 0;
+        this.life = 0;
         this.numLifePowerUp = 0;
         this.score = 0;
         this.numEnemiesDied = 0;
@@ -40,7 +40,7 @@ public class GameDataImpl implements GameData {
      *            game data to clone
      */
     public GameDataImpl(final GameData gd) {
-        this.lives = gd.getLives();
+        this.life = gd.getLife();
         this.numLifePowerUp = gd.getNumLifePowerUp();
         this.score = gd.getScore();
         this.numEnemiesDied = gd.getNumDeadEemies();
@@ -52,8 +52,8 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final double getLives() {
-        return this.lives;
+    public final double getLife() {
+        return this.life;
     }
 
     @Override
@@ -105,7 +105,7 @@ public class GameDataImpl implements GameData {
     @Override
     public final void setLife(final double lives, final boolean byPowerUp) {
         this.numLifePowerUp += (byPowerUp) ? 1 : 0;
-        this.lives = lives;
+        this.life = lives;
     }
 
     @Override
@@ -151,7 +151,7 @@ public class GameDataImpl implements GameData {
 
     @Override
     public final String toString() {
-        return "GameDataImpl [lives=" + lives + ", numLifePowerUp=" + numLifePowerUp + ", score=" + score
+        return "GameDataImpl [lives=" + life + ", numLifePowerUp=" + numLifePowerUp + ", score=" + score
                 + ", numEnemiesDied=" + numEnemiesDied + ", timer=" + timer + ", numAttackPowerUp=" + numDamagePowerUp
                 + ", numRateOfFirePowerUp=" + numRateOfFirePowerUp + ", numDefensePowerUp=" + numDefensePowerUp
                 + ", defensePowerUpActive=" + defensePowerUpActive + "]";

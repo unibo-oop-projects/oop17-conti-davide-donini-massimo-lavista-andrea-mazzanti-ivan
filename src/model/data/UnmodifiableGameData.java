@@ -18,8 +18,8 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final double getLives() {
-        return this.gameData.getLives();
+    public final double getLife() {
+        return this.gameData.getLife();
     }
 
     @Override
