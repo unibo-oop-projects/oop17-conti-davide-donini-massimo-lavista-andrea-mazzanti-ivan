@@ -17,6 +17,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import model.ModelImpl;
 import model.data.Achievement;
 import model.data.GameData;
 import model.data.HighScore;
@@ -28,16 +29,12 @@ import utility.StaticUtilities;
 import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
 import view.scenefactory.SceneFactoryImpl;
-
 /**
  * 
  * Implements methods to initialize the Game.
  *
  */
 public final class ViewImpl extends Application implements View {
-
-    private static final int CANVAS_WIDTH = 514;
-    private static final int CANVAS_HEIGHT = 600;
 
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
@@ -169,7 +166,7 @@ public final class ViewImpl extends Application implements View {
             this.redSpace.setImage(new Image("file:res/view/images/red_space.jpg"));
             this.redSpace.setRotate(90);
             this.redSpace.setPreserveRatio(true);
-            this.redSpace.setFitWidth(CANVAS_WIDTH);
+            this.redSpace.setFitWidth(ModelImpl.GAME_WIDTH);
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();

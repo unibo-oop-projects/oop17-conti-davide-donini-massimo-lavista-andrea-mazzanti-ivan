@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 import javafx.scene.shape.Rectangle;
+import model.ModelImpl;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -22,18 +23,16 @@ public final class InitialState extends AbstractState {
 
     /**
      * 
-     * @param width of the screen.
-     * @param height of the screen.
      * @param spaceship of the player.
      */
-    public InitialState(final int width, final int height, final Spaceship spaceship) {
-        super(width, height, spaceship);
+    public InitialState(final Spaceship spaceship) {
+        super(spaceship);
     }
 
     @Override
     public Collection<Enemy> spawn() {
         return Arrays.asList(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(0, 100), new Rectangle(super.getGameWidth() / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
+                new VelocityImpl(0, 100), new Rectangle(ModelImpl.GAME_WIDTH / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
     }
 
     @Override
@@ -43,7 +42,7 @@ public final class InitialState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new ThreeDebrisState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
+        return Optional.of(new ThreeDebrisState(super.getSpaceship()));
     }
 
     @Override

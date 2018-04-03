@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 import javafx.scene.shape.Circle;
+import model.ModelImpl;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -28,12 +29,10 @@ public final class DoubleLineState extends AbstractState {
     private int enemiesSpawned;
     /**
      * 
-     * @param width of the screen.
-     * @param height of the screen.
      * @param spaceship of the player.
      */
-    public DoubleLineState(final int width, final int height, final Spaceship spaceship) {
-        super(width, height, spaceship);
+    public DoubleLineState(final Spaceship spaceship) {
+        super(spaceship);
         this.enemiesSpawned = 0;
     }
 
@@ -42,10 +41,10 @@ public final class DoubleLineState extends AbstractState {
         this.enemiesSpawned++;
         if (this.enemiesSpawned <= ENEMY_LINE) {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(-ENEMY_SPEED, 0), new Circle(super.getGameWidth() + RADIUS, super.getGameHeight() * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+                    new VelocityImpl(-ENEMY_SPEED, 0), new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
         } else {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(0 - RADIUS, super.getGameHeight() * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(0 - RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
         }
     }
 
@@ -57,7 +56,7 @@ public final class DoubleLineState extends AbstractState {
     @Override
     public Optional<State> getNextState() {
         // TODO Auto-generated method stub
-        return Optional.of(new FiveKamikazeState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
+        return Optional.of(new FiveKamikazeState(super.getSpaceship()));
     }
 
     @Override

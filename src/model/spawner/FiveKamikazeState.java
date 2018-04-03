@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import javafx.scene.shape.Rectangle;
+import model.ModelImpl;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -28,12 +29,10 @@ public class FiveKamikazeState extends AbstractState {
 
     /**
      * 
-     * @param width of the screen.
-     * @param height of the screen.
      * @param spaceship of the player.
      */
-    public FiveKamikazeState(final int width, final int height, final Spaceship spaceship) {
-        super(width, height, spaceship);
+    public FiveKamikazeState(final Spaceship spaceship) {
+        super(spaceship);
         this.n = 0;
     }
 
@@ -45,7 +44,7 @@ public class FiveKamikazeState extends AbstractState {
         for (int i = 1; i <= KAMIKAZE_NUMBER; i++) {
             enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
                     new VelocityImpl(0, ENEMY_SPEED), 
-                    new Rectangle(PROPORTION * i * super.getGameWidth(), 0 - KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
+                    new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH, 0 - KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
                     ENEMY_LIFE), super.getSpaceship()));
         }
 
@@ -59,8 +58,7 @@ public class FiveKamikazeState extends AbstractState {
 
     @Override
     public final Optional<State> getNextState() {
-        //todo
-        return Optional.of(new ObliqueAimEnemies(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
+        return Optional.of(new ObliqueAimEnemies(super.getSpaceship()));
     }
 
     @Override

@@ -15,39 +15,17 @@ import model.factories.EnemyFactoryImpl;
  */
 public abstract class AbstractState implements State {
 
-    private final int gameWidth;
-    private final int gameHeight;
     private final Spaceship spaceship;
 
     private final EnemyFactory enemyFactory;
 
     /**
      * 
-     * @param width of the screen.
-     * @param height of the screen.
      * @param spaceship of the player.
      */
-    public AbstractState(final int width, final int height, final Spaceship spaceship) {
-        this.gameWidth = width;
-        this.gameHeight = height;
+    public AbstractState(final Spaceship spaceship) {
         this.spaceship = spaceship;
         this.enemyFactory = new EnemyFactoryImpl();
-    }
-
-    /**
-     * 
-     * @return game width.
-     */
-    public int getGameWidth() {
-        return gameWidth;
-    }
-
-    /**
-     * 
-     * @return game height.
-     */
-    public int getGameHeight() {
-        return gameHeight;
     }
 
     /**

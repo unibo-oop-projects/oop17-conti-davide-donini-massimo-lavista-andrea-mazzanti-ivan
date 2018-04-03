@@ -23,15 +23,13 @@ public final class EnemySpawnerState implements Spawner {
 
     /**
      * 
-     * @param width of the screen.
-     * @param height of the screen.
      * @param spaceship of the player.
      */
-    public EnemySpawnerState(final int width, final int height, final Spaceship spaceship) {
+    public EnemySpawnerState(final Spaceship spaceship) {
         this.spawnDelay = INITIAL_SPAWN_TIME;
         this.enemySpawned = 0;
         this.timeElapsed = 0;
-        this.state = Optional.of(new InitialState(width, height, spaceship));
+        this.state = Optional.of(new InitialState(spaceship));
     }
 
     @Override

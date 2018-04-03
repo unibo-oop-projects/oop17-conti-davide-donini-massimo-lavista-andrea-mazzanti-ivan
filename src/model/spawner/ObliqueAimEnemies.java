@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import javafx.scene.shape.Circle;
+import model.ModelImpl;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -30,15 +31,11 @@ public final class ObliqueAimEnemies extends AbstractState {
 
     /**
      * 
-     * @param width
-     *            of the screen.
-     * @param height
-     *            of the screen.
      * @param spaceship
      *            of the player.
      */
-    public ObliqueAimEnemies(final int width, final int height, final Spaceship spaceship) {
-        super(width, height, spaceship);
+    public ObliqueAimEnemies(final Spaceship spaceship) {
+        super(spaceship);
     }
 
     @Override
@@ -47,11 +44,11 @@ public final class ObliqueAimEnemies extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
 
         enemies.add(super.getEnemyFactory().createAimEnemy(new VelocityImpl(-ENEMY_SPEED, -ENEMY_SPEED / 2),
-                new Circle(super.getGameWidth() + RADIUS, super.getGameHeight() * PROPORTION_Y, RADIUS),
+                new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
                 ENEMY_LIFE, FIRE_RATE, super.getSpaceship()));
 
         enemies.add(super.getEnemyFactory().createAimEnemy(new VelocityImpl(ENEMY_SPEED, -ENEMY_SPEED / 2),
-                new Circle(0 - RADIUS, super.getGameHeight() * PROPORTION_Y, RADIUS),
+                new Circle(0 - RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
                 ENEMY_LIFE, FIRE_RATE, super.getSpaceship()));
 
         return enemies;
@@ -66,7 +63,7 @@ public final class ObliqueAimEnemies extends AbstractState {
     @Override
     public Optional<State> getNextState() {
         // todo
-        return Optional.of(new FiveKamikazeState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
+        return Optional.of(new FiveKamikazeState(super.getSpaceship()));
     }
 
     @Override

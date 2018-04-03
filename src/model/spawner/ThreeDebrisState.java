@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import javafx.scene.shape.Rectangle;
+import model.ModelImpl;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.properties.VelocityImpl;
@@ -25,12 +26,10 @@ public final class ThreeDebrisState extends AbstractState {
 
     /**
      * 
-     * @param gameWidth of the screen.
-     * @param gameHeight of the screen.
      * @param spaceship of the player.
      */
-    public ThreeDebrisState(final int gameWidth, final int gameHeight, final Spaceship spaceship) {
-        super(gameWidth, gameHeight, spaceship);
+    public ThreeDebrisState(final Spaceship spaceship) {
+        super(spaceship);
     }
 
     @Override
@@ -38,9 +37,9 @@ public final class ThreeDebrisState extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
 
         enemies.add(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(-ENEMY_SPEED_X, ENEMY_SPEED_Y), new Rectangle(super.getGameWidth() - SIDE / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
+                new VelocityImpl(-ENEMY_SPEED_X, ENEMY_SPEED_Y), new Rectangle(ModelImpl.GAME_WIDTH - SIDE / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
         enemies.add(super.getEnemyFactory().createBasicPassive(
-                new VelocityImpl(0, ENEMY_SPEED_Y), new Rectangle(super.getGameWidth() / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
+                new VelocityImpl(0, ENEMY_SPEED_Y), new Rectangle(ModelImpl.GAME_WIDTH / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
         enemies.add(super.getEnemyFactory().createBasicPassive(
                 new VelocityImpl(ENEMY_SPEED_X, ENEMY_SPEED_Y), new Rectangle(0 + SIDE / 2, 0 - SIDE / 2, SIDE, SIDE), ENEMY_LIFE));
 
@@ -54,7 +53,7 @@ public final class ThreeDebrisState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new DoubleLineState(super.getGameWidth(), super.getGameHeight(), super.getSpaceship()));
+        return Optional.of(new DoubleLineState(super.getSpaceship()));
     }
 
     @Override
