@@ -34,7 +34,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final int BULLET_SPEED = -1000;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
-    private static final int COLLISION_WORLD_SHIFT = 6;
+    private static final int SHIFT_COLLISION_EDGE_WORLD = 6;
 
     private double bulletDamage;
     private int fireRate;
@@ -110,10 +110,10 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void update(final int time) {
         final Circle circle = (Circle) super.getShape();
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        if (!(circle.getCenterX() + velocity.getX() < COLLISION_WORLD_SHIFT 
-                || circle.getCenterX() + velocity.getX() > ModelImpl.GAME_WIDTH - COLLISION_WORLD_SHIFT
-                || circle.getCenterY() + velocity.getY() < COLLISION_WORLD_SHIFT 
-                || circle.getCenterY() + velocity.getY() > ModelImpl.GAME_HEIGHT - COLLISION_WORLD_SHIFT)) {
+        if (!(circle.getCenterX() + velocity.getX() < SHIFT_COLLISION_EDGE_WORLD 
+                || circle.getCenterX() + velocity.getX() > ModelImpl.GAME_WIDTH - SHIFT_COLLISION_EDGE_WORLD
+                || circle.getCenterY() + velocity.getY() < SHIFT_COLLISION_EDGE_WORLD 
+                || circle.getCenterY() + velocity.getY() > ModelImpl.GAME_HEIGHT - SHIFT_COLLISION_EDGE_WORLD)) {
             circle.setCenterX(circle.getCenterX() + velocity.getX());
             circle.setCenterY(circle.getCenterY() + velocity.getY());
         }
