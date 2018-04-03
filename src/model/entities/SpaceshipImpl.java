@@ -127,4 +127,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         return new ViewEntityImpl(this.getShape(), EntityType.SPACESHIP);
     }
 
+    @Override
+    public final boolean isActiveShield() {
+        return this.shield;
+    }
+
 }
