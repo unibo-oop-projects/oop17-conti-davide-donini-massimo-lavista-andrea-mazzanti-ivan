@@ -29,7 +29,7 @@ public final class ControllerImpl implements Controller {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
 
-    private final GameLoop gameLoop = new GameLoop();
+    private GameLoop gameLoop;
     private final Model model;
     private final View view;
     private final Semaphore inputMutex;
@@ -51,8 +51,9 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGame() {
+    public void initGame() {
         this.model.initGame();
+        gameLoop = new GameLoop();
         this.gameLoop.start();
         this.view.setStateGame(this.model.getEntities(), this.model.getGameData());
         this.view.startViewRender();
@@ -126,11 +127,11 @@ public final class ControllerImpl implements Controller {
     }
 
     private void endGame() {
-        this.stopGame();
         //TODO eventually ask to player his name
         this.model.endGame(Optional.ofNullable("Player"));
         this.setMenuGlobalData();
-        //TODO start view menu
+        this.view.closeGame();
+        this.stopGame();
     }
 
     private class GameLoop extends Thread {
@@ -172,6 +173,7 @@ public final class ControllerImpl implements Controller {
 
         public void stopGameLoop() {
             this.running = false;
+            this.suspend();
         }
 
         @Override
