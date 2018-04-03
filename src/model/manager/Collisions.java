@@ -14,12 +14,10 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.Entity;
 import model.entities.PowerUp;
-import model.entities.PowerUpImpl;
 import model.entities.PowerUpType;
 import model.entities.Spaceship;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import model.entities.properties.VelocityImpl;
 import model.factories.PowerUpFactoryImpl;
 import model.utilities.Pair;
 
@@ -156,7 +154,7 @@ public final class Collisions {
                 gameData.setLife(spaceship.getLife(), true);
                 break;
             case RATE_OF_FIRE:
-                gameData.getNumRateOfFirePowerUp();
+                gameData.increaseNumRateOfFirePowerUp();
                 break;
             default:
                 break;
@@ -195,12 +193,9 @@ public final class Collisions {
             final Enemy enemy = ((Enemy) entity);
             enemy.decreaseLife(spaceshipBullet.getDamage());
             if (enemy.getLife() <= 0) {
-
-                // TODO: Andrea modificare cotruttore Powerup ---> mettere solo tipo_powerup e
-                // posizione come parametri del costruttore.
                 if (enemy.getPowerUp().isPresent()) {
                     final Position powerUpPosition = Collisions.getEnemyCenter(enemy);
-                    PowerUpType type = enemy.getPowerUp().get();
+                    final PowerUpType type = enemy.getPowerUp().get();
                     Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
 
                 }
