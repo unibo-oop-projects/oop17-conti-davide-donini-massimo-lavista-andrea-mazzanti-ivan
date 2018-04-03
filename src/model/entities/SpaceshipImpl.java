@@ -5,6 +5,7 @@ import java.util.List;
 
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
+import model.ModelImpl;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
@@ -32,6 +33,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double MAX_LIFE = 3.0;
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final int BULLET_SPEED = -1000;
+    private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
+    private static final int COLLISION_WORLD_SHIFT = 6;
 
     private double bulletDamage;
     private int fireRate;
@@ -105,7 +108,15 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void update(final int time) {
-        super.update(time);
+        final Circle circle = (Circle) super.getShape();
+        final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
+        if (!(circle.getCenterX() + velocity.getX() < COLLISION_WORLD_SHIFT 
+                || circle.getCenterX() + velocity.getX() > ModelImpl.GAME_WIDTH - COLLISION_WORLD_SHIFT
+                || circle.getCenterY() + velocity.getY() < COLLISION_WORLD_SHIFT 
+                || circle.getCenterY() + velocity.getY() > ModelImpl.GAME_HEIGHT - COLLISION_WORLD_SHIFT)) {
+            circle.setCenterX(circle.getCenterX() + velocity.getX());
+            circle.setCenterY(circle.getCenterY() + velocity.getY());
+        }
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }
