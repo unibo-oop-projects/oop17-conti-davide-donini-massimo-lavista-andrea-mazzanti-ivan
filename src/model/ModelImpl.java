@@ -89,18 +89,12 @@ public class ModelImpl implements Model {
     public final void initGame() {
         this.gameData = new GameDataImpl();
         this.spaceship = new SpaceshipImpl();
+        this.gameData.setLife(this.spaceship.getLife(), false);
         this.enemySpawner = new EnemySpawnerState(GAME_WIDTH, GAME_HEIGHT, this.spaceship);
     }
 
     @Override
     public final void update(final int timeElapsed) {
-        //delete unnecessary entities
-        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
-        //update game data
-        this.gameData.addTime(timeElapsed);
-        if (!this.spaceship.isActiveShield()) {
-            this.gameData.turnOffDefensePowerUp();
-        }
         //update enemy spawner
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
@@ -121,10 +115,17 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
+        //delete unnecessary entities
+        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
         //check collisions
         this.checkEntitiesCollisions();
         System.out.println("Bullet: " + this.bullets.size() + ", Enemies: " + this.enemies.size() + ", PowerUp: "
                 + this.powerUp.size());
+        //update game data
+        this.gameData.addTime(timeElapsed);
+        if (!this.spaceship.isActiveShield()) {
+            this.gameData.turnOffDefensePowerUp();
+        }
     }
 
     @Override
