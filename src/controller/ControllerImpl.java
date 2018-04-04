@@ -228,11 +228,11 @@ public final class ControllerImpl implements Controller {
 
     private void endGame() {
         // TODO eventually ask to player his name
-        this.model.endGame(Optional.ofNullable(USER_NAME));
         final GlobalData globalData = this.model.getGlobalData();
+        this.model.endGame(Optional.ofNullable(USER_NAME));
         this.setMenuGlobalData(globalData);
         writeGlobalDataFromFile(globalData);
-        this.view.closeGame();
+        this.view.closeGame(this.model.getGameData());
         this.stopGame();
         this.clearInput();
     }

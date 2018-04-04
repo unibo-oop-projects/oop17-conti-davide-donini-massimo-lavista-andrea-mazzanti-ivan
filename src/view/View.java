@@ -39,9 +39,12 @@ public interface View {
     void stopViewRender();
 
     /**
-     * Go to game's menu.
+     * Close game scene.
+     * 
+     * @param gameData
+     *            the data relative to the game just finished.
      */
-    void closeGame();
+    void closeGame(GameData gameData);
 
     /**
      * Causes the game to reset.
@@ -83,6 +86,12 @@ public interface View {
      * @return a collection that contains high scores
      */
     List<HighScore> getHighScores();
+
+    /**
+     * 
+     * @return a collection that contains high scores
+     */
+    GameData getGameData();
 
     /**
      * 

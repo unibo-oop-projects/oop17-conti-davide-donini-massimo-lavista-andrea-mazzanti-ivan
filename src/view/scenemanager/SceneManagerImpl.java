@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import settings.defaultsettings.StaticSettings;
 import view.View;
 import view.controller.AchievementsSceneController;
+import view.controller.GameOverSceneController;
 import view.controller.GameSceneController;
 import view.controller.HighScoresSceneController;
 import view.controller.SceneController;
@@ -85,6 +86,10 @@ public class SceneManagerImpl implements SceneManager {
             switch (this.screens) {
             case GAME:
                 this.view.startGame((GameSceneController) controller);
+                break;
+            case GAME_OVER:
+                final GameOverSceneController goController = (GameOverSceneController) controller;
+                goController.setGameData(this.view.getGameData());
                 break;
             case HIGH_SCORES:
                 final HighScoresSceneController hsController = (HighScoresSceneController) controller;

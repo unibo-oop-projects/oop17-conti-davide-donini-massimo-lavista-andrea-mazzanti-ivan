@@ -5,7 +5,7 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.ManualController">
+<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.GameOverSceneControllerImpl">
    <top>
       <Label id="title" text="GAME OVER" BorderPane.alignment="CENTER" />
    </top>
@@ -29,7 +29,7 @@
               </rowConstraints>
                <children>
                   <Label text="YOUR SCORE:" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
-                  <Label text="0" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
+                  <Label fx:id="score" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
                </children>
             </GridPane>
             <HBox maxHeight="100.0" maxWidth="800.0">

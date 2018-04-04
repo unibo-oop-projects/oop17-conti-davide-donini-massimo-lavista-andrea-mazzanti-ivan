@@ -12,7 +12,6 @@ import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
@@ -66,8 +65,7 @@ public final class ViewImpl extends Application implements View {
         this.sceneFactory.openMenuScene();
         stage.setTitle("MAGNUM CHAOS");
         stage.setResizable(false);
-        stage.setOnCloseRequest(e -> 
-        Runtime.getRuntime().exit(0));
+        stage.setOnCloseRequest(e -> Runtime.getRuntime().exit(0));
         stage.show();
 
     }
@@ -96,10 +94,11 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void closeGame() {
+    public void closeGame(final GameData gameData) {
+        this.stateGameData = gameData;
         this.resetGame();
         Platform.runLater(() -> {
-            this.sceneFactory.openMenuScene();
+            this.sceneFactory.openGameOverScene();
         });
     }
 
@@ -138,6 +137,11 @@ public final class ViewImpl extends Application implements View {
     @Override
     public List<HighScore> getHighScores() {
         return this.highScores;
+    }
+
+    @Override
+    public GameData getGameData() {
+        return this.stateGameData;
     }
 
     @Override
@@ -186,26 +190,26 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                    case UP:
-                        commandType = Optional.of(CommandType.UP);
-                        break;
-                    case DOWN:
-                        commandType = Optional.of(CommandType.DOWN);
-                        break;
-                    case RIGHT:
-                        commandType = Optional.of(CommandType.RIGHT);
-                        break;
-                    case LEFT:
-                        commandType = Optional.of(CommandType.LEFT);
-                        break;
-                    case X:
-                        commandType = Optional.of(CommandType.SHOOT);
-                        break;
-                    case ESCAPE:
-                        commandType = Optional.of(CommandType.PAUSE);
-                        break;
-                    default:
-                        break;
+                case UP:
+                    commandType = Optional.of(CommandType.UP);
+                    break;
+                case DOWN:
+                    commandType = Optional.of(CommandType.DOWN);
+                    break;
+                case RIGHT:
+                    commandType = Optional.of(CommandType.RIGHT);
+                    break;
+                case LEFT:
+                    commandType = Optional.of(CommandType.LEFT);
+                    break;
+                case X:
+                    commandType = Optional.of(CommandType.SHOOT);
+                    break;
+                case ESCAPE:
+                    commandType = Optional.of(CommandType.PAUSE);
+                    break;
+                default:
+                    break;
                 }
                 commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
@@ -213,26 +217,26 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                    case UP:
-                        commandType = Optional.of(CommandType.STOP_UP);
-                        break;
-                    case DOWN:
-                        commandType = Optional.of(CommandType.STOP_DOWN);
-                        break;
-                    case RIGHT:
-                        commandType = Optional.of(CommandType.STOP_RIGHT);
-                        break;
-                    case LEFT:
-                        commandType = Optional.of(CommandType.STOP_LEFT);
-                        break;
-                    case X:
-                        commandType = Optional.of(CommandType.STOP_SHOOT);
-                        break;
-                    case ESCAPE:
-                        commandType = Optional.of(CommandType.PAUSE);
-                        break;
-                    default:
-                        break;
+                case UP:
+                    commandType = Optional.of(CommandType.STOP_UP);
+                    break;
+                case DOWN:
+                    commandType = Optional.of(CommandType.STOP_DOWN);
+                    break;
+                case RIGHT:
+                    commandType = Optional.of(CommandType.STOP_RIGHT);
+                    break;
+                case LEFT:
+                    commandType = Optional.of(CommandType.STOP_LEFT);
+                    break;
+                case X:
+                    commandType = Optional.of(CommandType.STOP_SHOOT);
+                    break;
+                case ESCAPE:
+                    commandType = Optional.of(CommandType.PAUSE);
+                    break;
+                default:
+                    break;
                 }
                 commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.RELEASE));
             });
@@ -306,7 +310,8 @@ public final class ViewImpl extends Application implements View {
 
         private void updateBackground() {
             this.backgroundPosition = new PositionImpl(this.backgroundPosition.getX(),
-                    (this.backgroundPosition.getY() + backgroundVelocity) % this.backgroundImage.getImage().getHeight());
+                    (this.backgroundPosition.getY() + backgroundVelocity)
+                            % this.backgroundImage.getImage().getHeight());
             this.gamecanvas.drawImage(this.backgroundImage.getImage(), this.backgroundPosition.getX(),
                     this.backgroundPosition.getY());
             this.gamecanvas.drawImage(this.backgroundImage.getImage(), this.backgroundPosition.getX(),
