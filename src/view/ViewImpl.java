@@ -38,7 +38,6 @@ import view.scenefactory.SceneFactoryImpl;
 public final class ViewImpl extends Application implements View {
 
     private static final int GREEN_SEMAPHORE = 1;
-    private static final int PERIOD = 1000 / StaticSettings.getSelectedFPS();
 
     private final Controller controller;
     private ViewRender viewRender;
@@ -151,14 +150,16 @@ public final class ViewImpl extends Application implements View {
      */
     private class ViewRender extends Thread {
 
-        private final ImageView redSpace;
-
         private volatile boolean running;
+
+        private final int period;
         private List<ViewEntity> currentStateEntities;
         private GameData currentStateGameData;
         private final GameSceneController gameSceneController;
         private final GraphicsContext gamecanvas;
-        private Position background = new PositionImpl(0, 0);
+        private final double backgroundVelocity;
+        private Position backgroundPosition;
+        private final ImageView backgroundImage;
 
         /**
          * 
@@ -170,14 +171,17 @@ public final class ViewImpl extends Application implements View {
          */
         ViewRender(final GameSceneController gameSceneController) {
             super();
+            this.period = 1000 / StaticSettings.getSelectedFPS();
             this.gameSceneController = gameSceneController;
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
             this.running = true;
-            this.redSpace = new ImageView();
-            this.redSpace.setImage(new Image("file:res/view/images/red_space.jpg"));
-            this.redSpace.setRotate(90);
-            this.redSpace.setPreserveRatio(true);
-            this.redSpace.setFitWidth(ModelImpl.GAME_WIDTH);
+            this.backgroundVelocity = (double) period / 8;
+            this.backgroundPosition = new PositionImpl(0, 0);
+            this.backgroundImage = new ImageView();
+            this.backgroundImage.setImage(new Image("file:res/view/images/red_space.jpg"));
+            this.backgroundImage.setRotate(90);
+            this.backgroundImage.setPreserveRatio(true);
+            this.backgroundImage.setFitWidth(ModelImpl.GAME_WIDTH);
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
@@ -265,13 +269,12 @@ public final class ViewImpl extends Application implements View {
                     }
                 });
 
-                StaticUtilities.waitForNextFrame(PERIOD, current);
+                StaticUtilities.waitForNextFrame(period, current);
             }
         }
 
         public final void stopRender() {
             this.running = false;
-            // this.suspend();
         }
 
         /*
@@ -284,11 +287,12 @@ public final class ViewImpl extends Application implements View {
         }
 
         private void updateBackground() {
-            this.background = new PositionImpl(this.background.getX(),
-                    (this.background.getY() + 1) % this.redSpace.getImage().getHeight());
-            this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(), this.background.getY());
-            this.gamecanvas.drawImage(this.redSpace.getImage(), this.background.getX(),
-                    this.background.getY() - this.redSpace.getImage().getHeight());
+            this.backgroundPosition = new PositionImpl(this.backgroundPosition.getX(),
+                    (this.backgroundPosition.getY() + backgroundVelocity) % this.backgroundImage.getImage().getHeight());
+            this.gamecanvas.drawImage(this.backgroundImage.getImage(), this.backgroundPosition.getX(),
+                    this.backgroundPosition.getY());
+            this.gamecanvas.drawImage(this.backgroundImage.getImage(), this.backgroundPosition.getX(),
+                    this.backgroundPosition.getY() - this.backgroundImage.getImage().getHeight());
 
         }
     }

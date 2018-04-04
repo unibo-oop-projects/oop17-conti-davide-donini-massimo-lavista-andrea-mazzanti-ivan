@@ -1,5 +1,6 @@
 package model.data;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
 
@@ -7,7 +8,7 @@ import java.util.Optional;
 /**
  * Represent the information of all games played, including high scores.
  */
-public interface GlobalData {
+public interface GlobalData extends Serializable {
 
     /**
      * 

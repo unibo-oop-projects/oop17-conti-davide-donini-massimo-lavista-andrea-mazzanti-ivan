@@ -5,6 +5,10 @@ package model.data;
  */
 public class HighScoreImpl implements HighScore {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -8621947495869368975L;
     private final String name;
     private final int score;
 

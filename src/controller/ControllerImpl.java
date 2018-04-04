@@ -1,5 +1,14 @@
 package controller;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Optional;
@@ -17,6 +26,7 @@ import controller.input.Shoot;
 import controller.input.StopMovement;
 import model.Model;
 import model.ModelImpl;
+import model.data.GlobalData;
 import utility.StaticUtilities;
 import view.View;
 
@@ -30,6 +40,9 @@ public final class ControllerImpl implements Controller {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
     private static final String USER_NAME = System.getProperty("user.name");
+    private static final String USER_HOME = System.getProperty("user.home");
+    private static final String STORED_DATA_FILE_NAME = "MagnumChaosStoredData";
+    private static final String STORED_DATA_FILE_PATH = USER_HOME + File.separator + STORED_DATA_FILE_NAME;
 
     private GameLoop gameLoop;
     private final Model model;
@@ -45,9 +58,9 @@ public final class ControllerImpl implements Controller {
      */
     public ControllerImpl(final View view) {
         super();
-        this.model = new ModelImpl(Optional.empty());
+        this.model = new ModelImpl(this.readGlobalDataFromFile());
         this.view = view;
-        this.setMenuGlobalData();
+        this.setMenuGlobalData(this.model.getGlobalData());
         this.commandList = new HashSet<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
     }
@@ -138,15 +151,43 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    private void setMenuGlobalData() {
-        this.view.setAchievements(this.model.getAchievements());
-        this.view.setHighScores(this.model.getHighScores());
+    private Optional<GlobalData> readGlobalDataFromFile() {
+        try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(STORED_DATA_FILE_PATH)))) {
+            return Optional.of((GlobalData) in.readObject());
+        } catch (FileNotFoundException e) {
+            return Optional.empty();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return Optional.empty();
+        }
+    }
+
+    private void writeGlobalDataFromFile(final GlobalData globalData) {
+        final File outputFile = new File(STORED_DATA_FILE_PATH);
+        try {
+            outputFile.createNewFile();
+        } catch (IOException e1) {
+            e1.printStackTrace();
+        }
+        try (ObjectOutputStream out = new ObjectOutputStream(
+                new BufferedOutputStream(new FileOutputStream(outputFile)))) {
+            out.writeObject(globalData);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void setMenuGlobalData(final GlobalData globalData) {
+        this.view.setAchievements(globalData.getAchievements());
+        this.view.setHighScores(globalData.getHighScores());
     }
 
     private void endGame() {
         // TODO eventually ask to player his name
         this.model.endGame(Optional.ofNullable(USER_NAME));
-        this.setMenuGlobalData();
+        final GlobalData globalData = this.model.getGlobalData();
+        this.setMenuGlobalData(globalData);
+        writeGlobalDataFromFile(globalData);
         this.view.closeGame();
         this.stopGame();
     }

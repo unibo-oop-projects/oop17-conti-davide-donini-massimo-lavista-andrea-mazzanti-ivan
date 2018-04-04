@@ -11,6 +11,10 @@ import java.util.Optional;
  */
 public class GlobalDataImpl implements GlobalData {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -6744064130529602212L;
     private static final int NUM_HIGHSCORES = 5;
     private static final Comparator<HighScore> HIGH_SCORES_COMPARATOR = (a, b) -> Integer.compare(a.getScore(),
             b.getScore());
