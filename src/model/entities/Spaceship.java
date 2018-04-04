@@ -18,4 +18,17 @@ public interface Spaceship extends Character, Shooter {
      */
     boolean isActiveShield();
 
+    /**
+     * 
+     * @param shoot
+     *          indicates if the spaceship can shoot.
+     */
+    void setIsShooting(boolean shoot);
+
+    /**
+     * 
+     * @return true if the spaceship is shooting, false otherwise.
+     */
+    boolean getIsShooting();
+
 }
