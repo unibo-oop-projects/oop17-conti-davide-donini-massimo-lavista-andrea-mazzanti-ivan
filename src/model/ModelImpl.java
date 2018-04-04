@@ -149,16 +149,21 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final void spaceshipShoot() {
-        if (this.spaceship.canShoot()) {
-            this.bullets.addAll(this.spaceship.shoot());
+    public final void setSpaceshipShoot(final boolean shoot) {
+        this.spaceship.setIsShooting(shoot);
+    }
+
+    @Override
+    public final void setSpaceshipVelocityX(final double x) {
+        if (this.spaceship.getVelocity().getX() != x) {
+            this.spaceship.setVelocity(new VelocityImpl(x, this.spaceship.getVelocity().getY()));
         }
     }
 
     @Override
-    public final void setSpaceshipVelocity(final double x, final double y) {
-        if (this.spaceship.getVelocity().getX() != x || spaceship.getVelocity().getY() != y) {
-            spaceship.setVelocity(new VelocityImpl(x, y));
+    public final void setSpaceshipVelocityY(final double y) {
+        if (this.spaceship.getVelocity().getY() != y) {
+            this.spaceship.setVelocity(new VelocityImpl(this.spaceship.getVelocity().getX(), y));
         }
     }
 
