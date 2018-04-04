@@ -215,7 +215,6 @@ public final class ViewImpl extends Application implements View {
 
         @Override
         public final void run() {
-            System.out.println(period);
             if (gameStarted) {
                 controller.startGame();
             } else {
