@@ -106,6 +106,9 @@ public class ModelImpl implements Model {
         // update entities
         this.powerUp.forEach(p -> p.update(timeElapsed));
         this.spaceship.update(timeElapsed);
+        if (this.spaceship.canShoot()) {
+            this.bullets.addAll(this.spaceship.shoot());
+        }
         this.enemies.forEach(e -> {
             e.update(timeElapsed);
             if (e instanceof ActiveEnemy) {
