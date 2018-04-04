@@ -9,7 +9,7 @@ public interface HighScore extends Serializable {
 
     /**
      * 
-     * @return the name of the player that realize the high score.
+     * @return the name of the player that realizes the high score.
      */
     String getName();
 

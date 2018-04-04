@@ -14,7 +14,6 @@ public class GameOverSceneControllerImpl extends AbstractSecondarySceneControlle
 
     @Override
     public final void setGameData(final GameData gameData) {
-        System.out.println(gameData);
         this.score.setText(String.valueOf(gameData.getScore()));
     }
 

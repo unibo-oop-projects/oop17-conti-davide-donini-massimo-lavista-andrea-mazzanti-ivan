@@ -105,6 +105,7 @@ public class GameDataTest {
             inc.run();
             fail();
         } catch (UnsupportedOperationException exp) {
+            exp.printStackTrace();
         } catch (Exception e) {
             fail();
         }

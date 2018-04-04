@@ -25,7 +25,7 @@ public interface GameData {
 
     /**
      * 
-     * @return the time (in ms) elapsed from the start
+     * @return the time (in milliseconds) elapsed from the start
      */
     int getTimer();
 
@@ -55,21 +55,21 @@ public interface GameData {
 
     /**
      * 
-     * @return true if spaceship has got defense power up
+     * @return true if the defense power up is actine on spaceship
      */
     boolean isDefensePowerUpActive();
 
     /**
      * 
      * @param life
-     *            set spaceship's life
+     *            spaceship's life
      */
     void setLife(double life);
 
     /**
      * 
      * @param score
-     *            add score
+     *            score
      */
     void addScore(int score);
 
@@ -81,7 +81,7 @@ public interface GameData {
     /**
      * 
      * @param timeElapsed
-     *            add time (in milliseconds)
+     *            time elapsed (in milliseconds)
      */
     void addTime(int timeElapsed);
 
@@ -102,12 +102,12 @@ public interface GameData {
     void increaseNumRateOfFirePowerUp();
 
     /**
-     * Defense power up is active.
+     * Active defense power up.
      */
     void turnOnDefensePowerUp();
 
     /**
-     * Defense power up isn't active.
+     * Deactivate defense power up.
      */
     void turnOffDefensePowerUp();
 

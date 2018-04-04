@@ -6,7 +6,7 @@ import java.util.Optional;
 
 
 /**
- * Represent the information of all games played, including high scores.
+ * Represent all information of every games played.
  */
 public interface GlobalData extends Serializable {
 
@@ -48,7 +48,7 @@ public interface GlobalData extends Serializable {
 
     /**
      * 
-     * @return the time played
+     * @return the time played (in milliseconds)
      */
     int getTimePlayed();
 

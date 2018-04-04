@@ -22,13 +22,13 @@ public interface Achievement {
 
     /**
      * 
-     * @return all the target achievable by player.
+     * @return all the target achievable by player for this type.
      */
     SortedSet<Integer> getAllTargets();
 
     /**
      * 
-     * @return the closest target obtainable.
+     * @return the closest target obtainable in this type.
      */
     Optional<Integer> getNextTargets();
 
