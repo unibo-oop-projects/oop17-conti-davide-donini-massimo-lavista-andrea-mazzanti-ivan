@@ -97,6 +97,10 @@ public class ModelImpl implements Model {
         this.spaceship = new SpaceshipImpl();
         this.gameData.setLife(this.spaceship.getLife());
         this.enemySpawner = new EnemySpawnerState(this.spaceship);
+
+        this.enemies.clear();
+        this.bullets.clear();
+        this.powerUp.clear();
     }
 
     @Override

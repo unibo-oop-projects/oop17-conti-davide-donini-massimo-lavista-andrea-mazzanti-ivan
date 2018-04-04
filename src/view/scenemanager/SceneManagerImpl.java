@@ -94,6 +94,9 @@ public class SceneManagerImpl implements SceneManager {
                 final AchievementsSceneController aController = (AchievementsSceneController) controller;
                 aController.setAchievements(this.view.getAchievements());
                 break;
+            case MENU:
+                this.view.stopGame();
+                break;
             default:
                 break;
             }
@@ -101,7 +104,7 @@ public class SceneManagerImpl implements SceneManager {
             this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
             this.stage.sizeToScene();
             this.stage.centerOnScreen();
-            //this.stage.setFullScreen(true);
+            // this.stage.setFullScreen(true);
 
         } catch (IOException e) {
             e.printStackTrace();

@@ -44,6 +44,11 @@ public interface View {
     void closeGame();
 
     /**
+     * Causes the game to stop.
+     */
+    void stopGame();
+
+    /**
      * 
      * @param gameEntities
      *            games entities

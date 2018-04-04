@@ -29,6 +29,7 @@ import utility.StaticUtilities;
 import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
 import view.scenefactory.SceneFactoryImpl;
+
 /**
  * 
  * Implements methods to initialize the Game.
@@ -47,7 +48,7 @@ public final class ViewImpl extends Application implements View {
     private List<HighScore> highScores;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
-    private boolean gameStarted;
+    private boolean gamePaused;
 
     /**
      * Initialize fields.
@@ -66,6 +67,8 @@ public final class ViewImpl extends Application implements View {
         this.sceneFactory.openMenuScene();
         stage.setTitle("MAGNUM CHAOS");
         stage.setResizable(false);
+        stage.setOnCloseRequest(e -> 
+        Runtime.getRuntime().exit(0));
         stage.show();
 
     }
@@ -95,10 +98,15 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void closeGame() {
-        this.gameStarted = false;
+        this.stopGame();
         Platform.runLater(() -> {
             this.sceneFactory.openMenuScene();
         });
+    }
+
+    @Override
+    public void stopGame() {
+        this.gamePaused = false;
     }
 
     @Override
@@ -210,10 +218,10 @@ public final class ViewImpl extends Application implements View {
 
         @Override
         public final void run() {
-            if (gameStarted) {
+            if (gamePaused) {
                 controller.startGame();
             } else {
-                gameStarted = true;
+                gamePaused = true;
                 controller.initGame();
                 controller.startGame();
             }
@@ -263,14 +271,12 @@ public final class ViewImpl extends Application implements View {
 
         public final void stopRender() {
             this.running = false;
-            //this.suspend();
+            // this.suspend();
         }
-/*
-        public void resumeGame() {
-            this.running = true;
-            super.resume();
-        }
-*/
+
+        /*
+         * public void resumeGame() { this.running = true; super.resume(); }
+         */
         @Override
         public void start() {
             this.running = true;
