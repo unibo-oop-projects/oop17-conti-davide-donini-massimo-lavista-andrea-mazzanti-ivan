@@ -186,37 +186,55 @@ public final class ViewImpl extends Application implements View {
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_PRESSED, e -> {
                 Optional<CommandType> commandType = Optional.empty();
                 switch (e.getCode()) {
-                case SPACE:
-                    commandType = Optional.of(CommandType.SHOOT);
-                    break;
-                case UP:
-                    commandType = Optional.of(CommandType.UP);
-                    break;
-                case DOWN:
-                    commandType = Optional.of(CommandType.DOWN);
-                    break;
-                case RIGHT:
-                    commandType = Optional.of(CommandType.RIGHT);
-                    break;
-                case LEFT:
-                    commandType = Optional.of(CommandType.LEFT);
-                    break;
-                case ESCAPE:
-                    commandType = Optional.of(CommandType.PAUSE);
-                    break;
-                default:
-                    break;
+                    case UP:
+                        commandType = Optional.of(CommandType.UP);
+                        break;
+                    case DOWN:
+                        commandType = Optional.of(CommandType.DOWN);
+                        break;
+                    case RIGHT:
+                        commandType = Optional.of(CommandType.RIGHT);
+                        break;
+                    case LEFT:
+                        commandType = Optional.of(CommandType.LEFT);
+                        break;
+                    case X:
+                        commandType = Optional.of(CommandType.SHOOT);
+                        break;
+                    case ESCAPE:
+                        commandType = Optional.of(CommandType.PAUSE);
+                        break;
+                    default:
+                        break;
                 }
                 commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
             });
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
-                if (e.getCode() == KeyCode.UP || e.getCode() == KeyCode.DOWN || e.getCode() == KeyCode.RIGHT
-                        || e.getCode() == KeyCode.LEFT) {
-                    controller.notifyCommand(CommandType.STOP_MOVEMENT, CommandPressure.RELEASE);
-                } else if (e.getCode() == KeyCode.SPACE) {
-                    controller.notifyCommand(CommandType.STOP_SHOOT, CommandPressure.RELEASE);
+                Optional<CommandType> commandType = Optional.empty();
+                switch (e.getCode()) {
+                    case UP:
+                        commandType = Optional.of(CommandType.STOP_UP);
+                        break;
+                    case DOWN:
+                        commandType = Optional.of(CommandType.STOP_DOWN);
+                        break;
+                    case RIGHT:
+                        commandType = Optional.of(CommandType.STOP_RIGHT);
+                        break;
+                    case LEFT:
+                        commandType = Optional.of(CommandType.STOP_LEFT);
+                        break;
+                    case X:
+                        commandType = Optional.of(CommandType.STOP_SHOOT);
+                        break;
+                    case ESCAPE:
+                        commandType = Optional.of(CommandType.PAUSE);
+                        break;
+                    default:
+                        break;
                 }
+                commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.RELEASE));
             });
         }
 
