@@ -14,7 +14,7 @@ public class Shoot implements Command {
 
     @Override
     public final void execute(final Model model) {
-        model.spaceshipShoot();
+        model.setSpaceshipShoot(true);
     }
 
     @Override

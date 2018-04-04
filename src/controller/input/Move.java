@@ -23,7 +23,7 @@ public class Move implements Command {
      * The constructor of the class Move.
      * 
      * @param command
-     *                  the type of the command.
+     *                  the type
      */
     public Move(final CommandType command) {
         this.commandType = command;

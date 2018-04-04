@@ -14,6 +14,7 @@ public class StopShoot implements Command {
 
     @Override
     public final void execute(final Model model) {
+        model.setSpaceshipShoot(false);
     }
 
     @Override
