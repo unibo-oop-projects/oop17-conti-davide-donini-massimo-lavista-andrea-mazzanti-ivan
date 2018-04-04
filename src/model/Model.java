@@ -64,18 +64,27 @@ public interface Model {
     void endGame(Optional<String> name);
 
     /**
-     * Allow at the spaceship of shoot.
-     */
-    void spaceshipShoot();
-
-    /**
-     * set the velocity of the spaceship.
+     * Set the velocity of the spaceship on the X axis.
      * 
      * @param x
      *            velocity axis X
+     */
+    void setSpaceshipVelocityX(double x);
+
+    /**
+     * Set the velocity of the spaceship on the Y axis.
+     * 
      * @param y
      *            velocity axis Y
      */
-    void setSpaceshipVelocity(double x, double y);
+    void setSpaceshipVelocityY(double y);
+
+    /**
+     * Set spaceship of shoot.
+     *
+     * @param shoot
+     *          indicates if the spaceship can shoot.
+     */
+    void setSpaceshipShoot(boolean shoot);
 
 }
