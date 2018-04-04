@@ -1,9 +1,11 @@
 package model.data;
 
+import java.io.Serializable;
+
 /**
  * Represents an high score realized by a player.
  */
-public interface HighScore {
+public interface HighScore extends Serializable {
 
     /**
      * 
