@@ -105,7 +105,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final boolean canShoot() {
-        return super.getCounterElapsed() >= this.fireRate;
+        return this.isShooting && super.getCounterElapsed() >= this.fireRate;
     }
 
     @Override
@@ -152,8 +152,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public final void setIsShooting(final boolean s) {
-        this.isShooting = s;
+    public final void setIsShooting(final boolean shoot) {
+        this.isShooting = shoot;
     }
 
     @Override
