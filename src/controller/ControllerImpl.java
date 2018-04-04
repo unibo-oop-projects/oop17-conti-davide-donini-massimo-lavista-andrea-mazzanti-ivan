@@ -217,6 +217,8 @@ public final class ControllerImpl implements Controller {
 
     private void endGame() {
         // TODO eventually ask to player his name
+        this.commandList.clear();
+        this.pressedKeys.clear();
         this.model.endGame(Optional.ofNullable(USER_NAME));
         final GlobalData globalData = this.model.getGlobalData();
         this.setMenuGlobalData(globalData);
