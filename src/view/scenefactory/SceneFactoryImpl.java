@@ -74,6 +74,11 @@ public final class SceneFactoryImpl implements SceneFactory {
         openNewPage(Screens.SELECTMODE);
     }
 
+    @Override
+    public void openGameOverScene() {
+        openNewPage(Screens.GAME_OVER);
+    }
+
     private void openNewPage(final Screens screen) {
         new SceneManagerImpl(view, this.stage, screen);
     }

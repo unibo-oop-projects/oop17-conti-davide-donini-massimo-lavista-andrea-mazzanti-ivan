@@ -38,7 +38,11 @@ public enum Screens {
     /**
      * The High scores scene.
      */
-    HIGH_SCORES("HighScores.fxml");
+    HIGH_SCORES("HighScores.fxml"),
+    /**
+     * The Game Over scene.
+     */
+    GAME_OVER("GameOver.fxml");
 
     private static final String PATH = "/view/scenes/";
     private final String sceneName;

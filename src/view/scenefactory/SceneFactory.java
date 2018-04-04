@@ -63,4 +63,9 @@ public interface SceneFactory {
      */
     void openSelectModeScene();
 
+    /**
+     * Opens the game over scene.
+     */
+    void openGameOverScene();
+
 }
