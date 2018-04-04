@@ -150,14 +150,14 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final boolean isActiveShield() {
         return this.shield;
     }
-    
+
     @Override
-    public void setIsShooting(boolean s) {
+    public final void setIsShooting(final boolean s) {
         this.isShooting = s;
     }
-    
+
     @Override
-    public boolean getIsShooting() {
+    public final boolean isShooting() {
         return this.isShooting;
     }
 

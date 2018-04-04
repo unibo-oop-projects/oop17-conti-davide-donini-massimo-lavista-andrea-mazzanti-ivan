@@ -29,6 +29,6 @@ public interface Spaceship extends Character, Shooter {
      * 
      * @return true if the spaceship is shooting, false otherwise.
      */
-    boolean getIsShooting();
+    boolean isShooting();
 
 }
