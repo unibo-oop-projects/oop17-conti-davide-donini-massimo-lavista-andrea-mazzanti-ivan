@@ -106,9 +106,7 @@ public final class ControllerImpl implements Controller {
                         commands.add(this.addMovement(CommandType.LEFT));
                         break;
                     case PAUSE:
-                        this.pressedKeys.clear();
-                        commands.add(Optional.of(new Move(CommandType.STOP_MOVEMENT)));
-                        commands.add(Optional.of(new StopShoot()));
+                        this.clearInput();
                         this.stopGame();
                         this.view.getSceneFactory().openPauseScene();
                         break;
@@ -184,6 +182,19 @@ public final class ControllerImpl implements Controller {
         return commands;
     }
 
+    private void clearInput() {
+        this.pressedKeys.clear();
+        try {
+            this.inputMutex.acquire();
+            this.commandList.clear();
+            this.commandList.add(new Move(CommandType.STOP_MOVEMENT));
+            this.commandList.add(new StopShoot());
+            this.inputMutex.release();
+        } catch (InterruptedException e1) {
+            e1.printStackTrace();
+        }
+    }
+
     private Optional<GlobalData> readGlobalDataFromFile() {
         try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(STORED_DATA_FILE_PATH)))) {
             return Optional.of((GlobalData) in.readObject());
@@ -217,14 +228,13 @@ public final class ControllerImpl implements Controller {
 
     private void endGame() {
         // TODO eventually ask to player his name
-        this.commandList.clear();
-        this.pressedKeys.clear();
         this.model.endGame(Optional.ofNullable(USER_NAME));
         final GlobalData globalData = this.model.getGlobalData();
         this.setMenuGlobalData(globalData);
         writeGlobalDataFromFile(globalData);
         this.view.closeGame();
         this.stopGame();
+        this.clearInput();
     }
 
     private class GameLoop extends Thread {
