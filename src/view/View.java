@@ -44,9 +44,9 @@ public interface View {
     void closeGame();
 
     /**
-     * Causes the game to stop.
+     * Causes the game to reset.
      */
-    void stopGame();
+    void resetGame();
 
     /**
      * 

@@ -95,7 +95,7 @@ public class SceneManagerImpl implements SceneManager {
                 aController.setAchievements(this.view.getAchievements());
                 break;
             case MENU:
-                this.view.stopGame();
+                this.view.resetGame();
                 break;
             default:
                 break;

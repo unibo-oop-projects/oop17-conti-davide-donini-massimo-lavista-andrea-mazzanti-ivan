@@ -97,14 +97,14 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void closeGame() {
-        this.stopGame();
+        this.resetGame();
         Platform.runLater(() -> {
             this.sceneFactory.openMenuScene();
         });
     }
 
     @Override
-    public void stopGame() {
+    public void resetGame() {
         this.gamePaused = false;
     }
 
