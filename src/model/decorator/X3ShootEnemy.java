@@ -12,8 +12,10 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
+import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import model.manager.Collisions;
 import view.utilities.EntityType;
 
 /**
@@ -34,27 +36,28 @@ public final class X3ShootEnemy extends EnemyDecorator {
     public X3ShootEnemy(final Enemy enemy) {
         super(enemy);
 
-        if (enemy instanceof ActiveEnemy && !(enemy instanceof StarShootEnemy)) {
-            this.enemy = ((ActiveEnemy) enemy);
+        if (!(enemy instanceof ActiveEnemy) && enemy instanceof StarShootEnemy) {
+            throw new UnsupportedOperationException();
         }
-        throw new UnsupportedOperationException();
+        this.enemy = ((ActiveEnemy) enemy);
     }
 
     @Override
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
+        final Position p = Collisions.getEnemyCenter(this);
 
         final List<Bullet> bullets = new ArrayList<>();
-        bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
                 this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         final Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
         final Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
-        bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
                 lower, ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
-        bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
                 upper, ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         return bullets;
@@ -77,7 +80,7 @@ public final class X3ShootEnemy extends EnemyDecorator {
         final double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX())) + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
         final double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
 
-        velX = Math.sqrt(vector % (1 + (proportionYX * proportionYX)));
+        velX = Math.sqrt(vector / (1 + (proportionYX * proportionYX)));
         velY = velX * proportionYX;
 
         if (velY > 0 && velX > 0) {
@@ -85,7 +88,7 @@ public final class X3ShootEnemy extends EnemyDecorator {
             velX = -velX;
         }
 
-        return new VelocityImpl(velX, velY);
+        return new VelocityImpl(velX, -velY);
     }
 
     @Override

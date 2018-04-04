@@ -58,7 +58,7 @@ public class FiveKamikazeState extends AbstractState {
 
     @Override
     public final Optional<State> getNextState() {
-        return Optional.of(new ObliqueAimEnemies(super.getSpaceship()));
+        return Optional.of(new ObliqueAimEnemiesState(super.getSpaceship()));
     }
 
     @Override

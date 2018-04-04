@@ -1,0 +1,73 @@
+package model.spawner;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+import javafx.scene.shape.Rectangle;
+import model.ModelImpl;
+import model.entities.Enemy;
+import model.entities.Spaceship;
+import model.entities.properties.VelocityImpl;
+
+/**
+ * 
+ * State that spawns three x3ShootEnemy.
+ *
+ */
+public final class X3x3ShootEnemyState extends AbstractState {
+
+    private static final int SPAWN_DELAY = 4000;
+    private static final int ENEMY_LIFE = 100;
+    private static final double PROPORTION = 1.0 / 4.0;
+    private static final int ENEMY_NUMBER = 3;
+    private static final int ENEMY_DIMENSION = 60;
+    private static final int ENEMY_SPEED = 150;
+    private static final int FIRE_RATE = 600;
+    private static final int STOP_TIME = 500;
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
+     */
+    public X3x3ShootEnemyState(final Spaceship spaceship) {
+        super(spaceship);
+    }
+
+    @Override
+    public Collection<Enemy> spawn() {
+        final List<Enemy> enemies = new ArrayList<>();
+
+        for (int i = 1; i <= ENEMY_NUMBER; i++) {
+            enemies.add(
+                    super.getEnemyFactory()
+                            .createStopEnemy(super.getEnemyFactory().createX3ShootEnemy(
+                                    super.getEnemyFactory().createBasicActive(new VelocityImpl(0, ENEMY_SPEED),
+                                            new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH,
+                                                    0 - ENEMY_DIMENSION / 2, ENEMY_DIMENSION, ENEMY_DIMENSION),
+                                            ENEMY_LIFE, FIRE_RATE)),
+                                    STOP_TIME));
+        }
+
+        return enemies;
+    }
+
+    @Override
+    public boolean isStateEnded() {
+        return true;
+    }
+
+    @Override
+    public Optional<State> getNextState() {
+        // TODO Auto-generated method stub
+        return Optional.of(new FiveKamikazeState(super.getSpaceship()));
+    }
+
+    @Override
+    public int getSpawnDelay() {
+        return SPAWN_DELAY;
+    }
+
+}

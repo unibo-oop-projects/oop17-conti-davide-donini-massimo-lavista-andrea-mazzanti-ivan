@@ -16,7 +16,7 @@ import model.entities.properties.VelocityImpl;
  * State that spawns two line of aim enemies at the same time.
  *
  */
-public final class ObliqueAimEnemies extends AbstractState {
+public final class ObliqueAimEnemiesState extends AbstractState {
 
     private static final double RADIUS = 20.0;
     private static final int FIRE_RATE = 600;
@@ -34,7 +34,7 @@ public final class ObliqueAimEnemies extends AbstractState {
      * @param spaceship
      *            of the player.
      */
-    public ObliqueAimEnemies(final Spaceship spaceship) {
+    public ObliqueAimEnemiesState(final Spaceship spaceship) {
         super(spaceship);
     }
 
@@ -62,8 +62,7 @@ public final class ObliqueAimEnemies extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        // todo
-        return Optional.of(new FiveKamikazeState(super.getSpaceship()));
+        return Optional.of(new X3x3ShootEnemyState(super.getSpaceship()));
     }
 
     @Override

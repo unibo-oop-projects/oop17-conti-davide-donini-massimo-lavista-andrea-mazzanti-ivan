@@ -224,10 +224,15 @@ public final class Collisions {
 
     }
 
-    private static Position getEnemyCenter(final Enemy enemy) {
+    /**
+     * 
+     * @param enemy studied.
+     * @return the enemy's center.
+     */
+    public static Position getEnemyCenter(final Enemy enemy) {
         if (enemy.getShape() instanceof Rectangle) {
             final Rectangle r = ((Rectangle) enemy.getShape());
-            return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2, enemy.getPosition().getY());
+            return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2, enemy.getPosition().getY() + r.getHeight() / 2);
         } else {
             return new PositionImpl(enemy.getPosition().getX(), enemy.getPosition().getY());
         }

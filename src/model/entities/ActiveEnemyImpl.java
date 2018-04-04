@@ -5,8 +5,10 @@ import java.util.List;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
+import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import model.manager.Collisions;
 import view.utilities.EntityType;
 
 /**
@@ -67,8 +69,10 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     @Override
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
+
+        final Position p = Collisions.getEnemyCenter(this);
         return Arrays.asList(new BulletImpl(
-                new Circle(super.getPosition().getX(), super.getPosition().getY(), RADIUS),
+                new Circle(p.getX(), p.getY(), RADIUS),
                 this.getBulletVelocity(), DAMAGE, BulletType.ENEMY));
     }
 
