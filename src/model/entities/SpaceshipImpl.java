@@ -40,6 +40,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private int fireRate;
     private boolean shield;
     private int shieldCounterElapsed;
+    private boolean isShooting;
 
     /**
      * The constructor of the class SpaceshipImpl.
@@ -60,6 +61,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
+        this.isShooting = false;
         this.shield = false;
         this.shieldCounterElapsed = 0;
     }
@@ -147,6 +149,16 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     @Override
     public final boolean isActiveShield() {
         return this.shield;
+    }
+    
+    @Override
+    public void setIsShooting(boolean s) {
+        this.isShooting = s;
+    }
+    
+    @Override
+    public boolean getIsShooting() {
+        return this.isShooting;
     }
 
 }
