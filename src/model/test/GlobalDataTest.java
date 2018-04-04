@@ -52,13 +52,14 @@ public class GlobalDataTest {
         final Optional<String> pippo = Optional.of("pippo");
         final Optional<String> pluto = Optional.of("pluto");
         this.globalData.addGameData(gameData, pippo);
-        assertNotEquals(globalData.getAttackPowerUp(), 2);
+        assertEquals(globalData.getAttackPowerUp(), 2);
         assertNotEquals(globalData.getDeadEnemies(), 3);
         assertEquals(globalData.getTimePlayed(), 1000);
         System.out.println(globalData.getHighScores().stream().map(e -> e.getName() + e.getScore()).collect(Collectors.toList()));
         this.globalData.addGameData(gameData, pluto);
         assertNotEquals(globalData.getLifePowerUp(), 2);
-        assertNotEquals(globalData.getDefensePowerUp(), 4);
+        assertEquals(globalData.getDefensePowerUp(), 4);
+        assertEquals(globalData.getDeadEnemies(), 8);
         assertEquals(globalData.getGamesPlayed(), 2);
         assertTrue(this.globalData.getHighScores().contains(new HighScoreImpl("pluto", 1000)));
     }
@@ -67,7 +68,7 @@ public class GlobalDataTest {
      * Test unmodifiable lists.
      */
     @Test
-    public final void testUnmodifiable() {
+    public final void testUnmodifiableLists() {
         final GameData gameData = generateGameData();
         final Optional<String> paperino = Optional.of("paperino");
         globalData.addGameData(gameData, paperino);

@@ -39,11 +39,12 @@ public class GameDataTest {
         assertEquals(this.gd.getLife(), firstLife, DELTA);
         assertEquals(this.gd.getNumLifePowerUp(), 0);
         this.gd.setLife(secondLife);
+        this.gd.increaseLifePowerUp();
         assertEquals(this.gd.getLife(), secondLife, DELTA);
         assertEquals(this.gd.getNumLifePowerUp(), 1);
         this.gd.setLife(thirdLife);
         assertEquals(this.gd.getLife(), thirdLife, DELTA);
-        assertEquals(this.gd.getNumLifePowerUp(), 2);
+        assertEquals(this.gd.getNumLifePowerUp(), 1);
     }
 
     /**
