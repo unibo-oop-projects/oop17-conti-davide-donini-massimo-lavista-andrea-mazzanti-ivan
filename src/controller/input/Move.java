@@ -4,18 +4,12 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import model.Model;
+import model.entities.properties.Direction;
 
 /**
  * This command allow at the spaceship to move or to stop.
  */
 public class Move implements Command {
-
-    private static final double VELOCITY1_AXIS_X = -200.0;
-    private static final double VELOCITY2_AXIS_X = 200.0;
-    private static final double VELOCITY3_AXIS_X = 0.0;
-    private static final double VELOCITY1_AXIS_Y = -200.0;
-    private static final double VELOCITY2_AXIS_Y = 200.0;
-    private static final double VELOCITY3_AXIS_Y = 0.0;
 
     private final CommandType commandType;
 
@@ -33,32 +27,32 @@ public class Move implements Command {
     public final void execute(final Model model) {
         switch (this.commandType) {
             case UP:
-                model.setSpaceshipVelocityY(VELOCITY1_AXIS_Y);
+                model.setSpaceshipDirectionY(Direction.UP);
                 break;
             case DOWN:
-                model.setSpaceshipVelocityY(VELOCITY2_AXIS_Y);
+                model.setSpaceshipDirectionY(Direction.DOWN);
                 break;
             case LEFT:
-                model.setSpaceshipVelocityX(VELOCITY1_AXIS_X);
+                model.setSpaceshipDirectionX(Direction.LEFT);
                 break;
             case RIGHT:
-                model.setSpaceshipVelocityX(VELOCITY2_AXIS_X);
+                model.setSpaceshipDirectionX(Direction.RIGHT);
                 break;
             case STOP_UP:
-                model.setSpaceshipVelocityY(VELOCITY3_AXIS_Y);
+                model.setSpaceshipDirectionY(Direction.STOP);
                 break;
             case STOP_DOWN:
-                model.setSpaceshipVelocityY(VELOCITY3_AXIS_Y);
+                model.setSpaceshipDirectionY(Direction.STOP);
                 break;
             case STOP_RIGHT:
-                model.setSpaceshipVelocityX(VELOCITY3_AXIS_X);
+                model.setSpaceshipDirectionX(Direction.STOP);
                 break;
             case STOP_LEFT:
-                model.setSpaceshipVelocityX(VELOCITY3_AXIS_X);
+                model.setSpaceshipDirectionX(Direction.STOP);
                 break;
             case STOP_MOVEMENT:
-                model.setSpaceshipVelocityX(VELOCITY3_AXIS_X);
-                model.setSpaceshipVelocityY(VELOCITY3_AXIS_Y);
+                model.setSpaceshipDirectionX(Direction.STOP);
+                model.setSpaceshipDirectionY(Direction.STOP);
             default:
                 break;
         }

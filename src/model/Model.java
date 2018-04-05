@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import model.entities.ViewEntity;
+import model.entities.properties.Direction;
 import model.data.GameData;
 import model.data.GlobalData;
 
@@ -64,20 +65,20 @@ public interface Model {
     void endGame(Optional<String> name);
 
     /**
-     * Set the velocity of the spaceship on the X axis.
+     * Set the direction of the spaceship on the X axis.
      * 
-     * @param x
-     *            velocity axis X
+     * @param direction
+     *            direction axis X
      */
-    void setSpaceshipVelocityX(double x);
+    void setSpaceshipDirectionX(Direction direction);
 
     /**
-     * Set the velocity of the spaceship on the Y axis.
+     * Set the direction of the spaceship on the Y axis.
      * 
-     * @param y
+     * @param direction
      *            velocity axis Y
      */
-    void setSpaceshipVelocityY(double y);
+    void setSpaceshipDirectionY(Direction direction);
 
     /**
      * Set spaceship of shoot.

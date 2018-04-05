@@ -17,7 +17,7 @@ import model.entities.PowerUp;
 
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
-import model.entities.properties.VelocityImpl;
+import model.entities.properties.Direction;
 import model.manager.Collisions;
 import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
@@ -157,16 +157,16 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final void setSpaceshipVelocityX(final double x) {
-        if (this.spaceship.getVelocity().getX() != x) {
-            this.spaceship.setVelocity(new VelocityImpl(x, this.spaceship.getVelocity().getY()));
+    public final void setSpaceshipDirectionX(final Direction direction) {
+        if (this.spaceship.getDirection().getX() != direction) {
+            this.spaceship.setDirectionX(direction);
         }
     }
 
     @Override
-    public final void setSpaceshipVelocityY(final double y) {
-        if (this.spaceship.getVelocity().getY() != y) {
-            this.spaceship.setVelocity(new VelocityImpl(this.spaceship.getVelocity().getX(), y));
+    public final void setSpaceshipDirectionY(final Direction direction) {
+        if (this.spaceship.getDirection().getY() != direction) {
+            this.spaceship.setDirectionY(direction);
         }
     }
 
