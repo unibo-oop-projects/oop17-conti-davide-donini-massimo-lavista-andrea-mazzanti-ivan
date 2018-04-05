@@ -1,19 +1,11 @@
 package model.entities.properties;
 
 /**
- * Enumeration used for the direction's entity.
+ * Enumeration used for the direction's entity on the axis X.
  *
  */
-public enum Direction {
+public enum DirectionX {
 
-    /**
-     * Up.
-     */
-    UP(-1),
-    /**
-     * Down.
-     */
-    DOWN(1),
     /**
      * Right.
      */
@@ -31,10 +23,10 @@ public enum Direction {
 
     /**
      * 
-     * @param x
+     * @param unitVector
      *          indicate if the direction is positive or negative.
      */
-    Direction(final Integer unitVector) {
+    DirectionX(final Integer unitVector) {
         this.unitVector = unitVector;
     }
 

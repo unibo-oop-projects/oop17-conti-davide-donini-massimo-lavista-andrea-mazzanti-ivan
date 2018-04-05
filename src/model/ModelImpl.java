@@ -15,7 +15,8 @@ import model.entities.Enemy;
 import model.entities.Entity;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
-import model.entities.properties.Direction;
+import model.entities.properties.DirectionX;
+import model.entities.properties.DirectionY;
 import model.manager.Collisions;
 import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
@@ -156,14 +157,14 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final void setSpaceshipDirectionX(final Direction direction) {
+    public final void setSpaceshipDirectionX(final DirectionX direction) {
         if (this.spaceship.getDirection().getX() != direction) {
             this.spaceship.setDirectionX(direction);
         }
     }
 
     @Override
-    public final void setSpaceshipDirectionY(final Direction direction) {
+    public final void setSpaceshipDirectionY(final DirectionY direction) {
         if (this.spaceship.getDirection().getY() != direction) {
             this.spaceship.setDirectionY(direction);
         }

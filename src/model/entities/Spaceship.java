@@ -1,7 +1,8 @@
 package model.entities;
 
+import model.entities.properties.DirectionX;
+import model.entities.properties.DirectionY;
 import model.entities.powerup.PowerUpType;
-import model.entities.properties.Direction;
 import model.utilities.Pair;
 
 /**
@@ -39,7 +40,7 @@ public interface Spaceship extends Character, Shooter {
      * 
      * @return the direction.
      */
-    Pair<Direction, Direction> getDirection();
+    Pair<DirectionX, DirectionY> getDirection();
 
     /**
      * Set the direction of the spaceship on the X axis.
@@ -47,7 +48,7 @@ public interface Spaceship extends Character, Shooter {
      * @param direction
      *            velocity axis X
      */
-    void setDirectionX(Direction direction);
+    void setDirectionX(DirectionX direction);
 
     /**
      * Set the direction of the spaceship on the Y axis.
@@ -55,6 +56,6 @@ public interface Spaceship extends Character, Shooter {
      * @param direction
      *            velocity axis Y
      */
-    void setDirectionY(Direction direction);
+    void setDirectionY(DirectionY direction);
 
 }
