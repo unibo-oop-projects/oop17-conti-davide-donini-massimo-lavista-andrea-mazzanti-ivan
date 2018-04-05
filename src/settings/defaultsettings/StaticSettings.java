@@ -27,7 +27,7 @@ public final class StaticSettings {
 
     private static List<Pair<Integer, Integer>> supportedresolutionslist = new ArrayList<>();
 
-    private static final List<Integer> FPS_LIST = new ArrayList<Integer>(Arrays.asList(10, 20, 30, 50, 60));
+    private static final List<Integer> FPS_LIST = new ArrayList<Integer>(Arrays.asList(30, 60, 120, 240));
     private static final int DEFAULT_FPS = 60;
     private static int selectedFPS = DEFAULT_FPS;
 
