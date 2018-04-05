@@ -58,12 +58,14 @@ public final class ControllerImpl implements Controller {
      */
     public ControllerImpl(final View view) {
         super();
-        this.model = new ModelImpl(this.readGlobalDataFromFile());
+        this.model = new ModelImpl(Optional.of((GlobalData) this.readFromFile(STORED_DATA_FILE_PATH).get()));
         this.view = view;
         this.setMenuGlobalData(this.model.getGlobalData());
         this.commandList = new LinkedList<>();
         this.pressedKeys = new HashSet<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
+        this.loadImage();
+
     }
 
     @Override
@@ -88,58 +90,58 @@ public final class ControllerImpl implements Controller {
     public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
         final List<Optional<Command>> commands = new ArrayList<>();
         switch (pressure) {
-            case PRESS:
-                switch (commandType) {
-                    case SHOOT:
-                        commands.add(Optional.of(new Shoot()));
-                        break;
-                    case DOWN:
-                        commands.add(this.addMovement(CommandType.DOWN));
-                        break;
-                    case UP:
-                        commands.add(this.addMovement(CommandType.UP));
-                        break;
-                    case RIGHT:
-                        commands.add(this.addMovement(CommandType.RIGHT)); 
-                        break;
-                    case LEFT:
-                        commands.add(this.addMovement(CommandType.LEFT));
-                        break;
-                    case PAUSE:
-                        this.clearInput();
-                        this.stopGame();
-                        this.view.getSceneFactory().openPauseScene();
-                        break;
-                    default:
-                        break;
-                }
+        case PRESS:
+            switch (commandType) {
+            case SHOOT:
+                commands.add(Optional.of(new Shoot()));
                 break;
-            case RELEASE:
-                switch (commandType) {
-                    case STOP_UP:
-                        this.pressedKeys.remove(new Move(CommandType.UP));
-                        commands.addAll(this.deleteMovement(CommandType.STOP_UP));
-                        break;
-                    case STOP_DOWN:
-                        this.pressedKeys.remove(new Move(CommandType.DOWN));
-                        commands.addAll(this.deleteMovement(CommandType.STOP_DOWN));
-                        break;
-                    case STOP_LEFT:
-                        this.pressedKeys.remove(new Move(CommandType.LEFT));
-                        commands.addAll(this.deleteMovement(CommandType.STOP_LEFT));
-                        break;
-                    case STOP_RIGHT:
-                        this.pressedKeys.remove(new Move(CommandType.RIGHT));
-                        commands.addAll(this.deleteMovement(CommandType.STOP_RIGHT));
-                        break;
-                    case STOP_SHOOT:
-                        commands.add(Optional.of(new StopShoot()));
-                        break;
-                    default:
-                        break;
-                }
+            case DOWN:
+                commands.add(this.addMovement(CommandType.DOWN));
+                break;
+            case UP:
+                commands.add(this.addMovement(CommandType.UP));
+                break;
+            case RIGHT:
+                commands.add(this.addMovement(CommandType.RIGHT));
+                break;
+            case LEFT:
+                commands.add(this.addMovement(CommandType.LEFT));
+                break;
+            case PAUSE:
+                this.clearInput();
+                this.stopGame();
+                this.view.getSceneFactory().openPauseScene();
+                break;
             default:
                 break;
+            }
+            break;
+        case RELEASE:
+            switch (commandType) {
+            case STOP_UP:
+                this.pressedKeys.remove(new Move(CommandType.UP));
+                commands.addAll(this.deleteMovement(CommandType.STOP_UP));
+                break;
+            case STOP_DOWN:
+                this.pressedKeys.remove(new Move(CommandType.DOWN));
+                commands.addAll(this.deleteMovement(CommandType.STOP_DOWN));
+                break;
+            case STOP_LEFT:
+                this.pressedKeys.remove(new Move(CommandType.LEFT));
+                commands.addAll(this.deleteMovement(CommandType.STOP_LEFT));
+                break;
+            case STOP_RIGHT:
+                this.pressedKeys.remove(new Move(CommandType.RIGHT));
+                commands.addAll(this.deleteMovement(CommandType.STOP_RIGHT));
+                break;
+            case STOP_SHOOT:
+                commands.add(Optional.of(new StopShoot()));
+                break;
+            default:
+                break;
+            }
+        default:
+            break;
         }
         commands.forEach(command -> command.ifPresent(c -> {
             try {
@@ -154,13 +156,21 @@ public final class ControllerImpl implements Controller {
         }));
     }
 
+    private void loadImage() {
+        try {
+            Class.forName("view.utilities.EntityType");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
     private Optional<Command> getMovement() {
         return pressedKeys.contains(new Move(CommandType.DOWN)) ? Optional.of(new Move(CommandType.DOWN))
                 : pressedKeys.contains(new Move(CommandType.UP)) ? Optional.of(new Move(CommandType.UP))
-                        : pressedKeys.contains(new Move(CommandType.RIGHT))
-                                ? Optional.of(new Move(CommandType.RIGHT)) 
+                        : pressedKeys.contains(new Move(CommandType.RIGHT)) ? Optional.of(new Move(CommandType.RIGHT))
                                 : pressedKeys.contains(new Move(CommandType.LEFT))
-                                ? Optional.of(new Move(CommandType.LEFT)) : Optional.empty();
+                                        ? Optional.of(new Move(CommandType.LEFT))
+                                        : Optional.empty();
     }
 
     private Optional<Command> addMovement(final CommandType commandType) {
@@ -195,9 +205,9 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    private Optional<GlobalData> readGlobalDataFromFile() {
-        try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(STORED_DATA_FILE_PATH)))) {
-            return Optional.of((GlobalData) in.readObject());
+    private Optional<Object> readFromFile(final String fileName) {
+        try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(fileName)))) {
+            return Optional.of(in.readObject());
         } catch (FileNotFoundException e) {
             return Optional.empty();
         } catch (IOException | ClassNotFoundException e) {
@@ -206,8 +216,8 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    private void writeGlobalDataFromFile(final GlobalData globalData) {
-        final File outputFile = new File(STORED_DATA_FILE_PATH);
+    private void writeFromFile(final String fileName, final Object data) {
+        final File outputFile = new File(fileName);
         try {
             outputFile.createNewFile();
         } catch (IOException e1) {
@@ -215,7 +225,7 @@ public final class ControllerImpl implements Controller {
         }
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(outputFile)))) {
-            out.writeObject(globalData);
+            out.writeObject(data);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -231,7 +241,7 @@ public final class ControllerImpl implements Controller {
         final GlobalData globalData = this.model.getGlobalData();
         this.model.endGame(Optional.ofNullable(USER_NAME));
         this.setMenuGlobalData(globalData);
-        writeGlobalDataFromFile(globalData);
+        writeFromFile(STORED_DATA_FILE_PATH, globalData);
         this.view.closeGame(this.model.getGameData());
         this.stopGame();
     }
@@ -265,7 +275,7 @@ public final class ControllerImpl implements Controller {
             try {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
-                    commandList.pop().execute(model); 
+                    commandList.pop().execute(model);
                 }
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {
