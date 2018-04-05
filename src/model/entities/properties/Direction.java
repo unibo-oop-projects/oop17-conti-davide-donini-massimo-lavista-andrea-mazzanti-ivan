@@ -27,22 +27,22 @@ public enum Direction {
      */
     STOP(0);
 
-    private final Integer direction;
+    private final Integer unitVector;
 
     /**
      * 
      * @param x
      *          indicate if the direction is positive or negative.
      */
-    Direction(final Integer direction) {
-        this.direction = direction;
+    Direction(final Integer unitVector) {
+        this.unitVector = unitVector;
     }
 
     /**
      * 
      * @return the direction is positive or negative
      */
-    public Integer geDirection() {
-        return this.direction;
+    public Integer getUnitVector() {
+        return this.unitVector;
     }
 }
