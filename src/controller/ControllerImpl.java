@@ -159,7 +159,7 @@ public final class ControllerImpl implements Controller {
 
     private void loadImage() {
         try {
-            Class.forName("view.utilities.EntityType");
+            Class.forName("model.entities.properties.EntityType");
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
         }
