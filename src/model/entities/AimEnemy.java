@@ -11,6 +11,8 @@ import model.entities.properties.Velocity;
  */
 public class AimEnemy extends ActiveEnemyImpl {
 
+    private static final double SCORE_MULTIPLICATOR = 1.5;
+
     private final Spaceship spaceship;
 
     /**
@@ -49,8 +51,8 @@ public class AimEnemy extends ActiveEnemyImpl {
      * @param spaceship
      *            that the enemy will try to destroy.
      */
-    public AimEnemy(final Velocity velocity, final Shape shape, 
-            final double life, final int fireRate, final Spaceship spaceship) {
+    public AimEnemy(final Velocity velocity, final Shape shape, final double life, final int fireRate,
+            final Spaceship spaceship) {
         this(velocity, shape, life, life, 1, fireRate, spaceship);
     }
 
@@ -62,5 +64,10 @@ public class AimEnemy extends ActiveEnemyImpl {
     @Override
     public ViewEntity getEntityForView() {
         return new ViewEntityImpl(this.getShape(), EntityType.AIM_ENEMY);
+    }
+
+    @Override
+    public int getScore() {
+        return (int) (super.getScore() * SCORE_MULTIPLICATOR);
     }
 }

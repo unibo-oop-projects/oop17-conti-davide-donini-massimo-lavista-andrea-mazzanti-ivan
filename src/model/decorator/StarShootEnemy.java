@@ -17,17 +17,21 @@ import model.entities.properties.VelocityImpl;
 
 /**
  * 
- * Decorator for enemies that shoot a certain number of bullets at time equidistant from each other.
+ * Decorator for enemies that shoot a certain number of bullets at time
+ * equidistant from each other.
  *
  */
 public final class StarShootEnemy extends EnemyDecorator {
 
+    private static final double SCORE_MULTIPLICATOR = 3.0;
+
     private static final int SHOOTS_NUMBER = 16;
     private final ActiveEnemy enemy;
+
     /**
      * 
-     * @param enemy 
-     *          decorated.
+     * @param enemy
+     *            decorated.
      */
     public StarShootEnemy(final Enemy enemy) {
         super(enemy);
@@ -46,15 +50,18 @@ public final class StarShootEnemy extends EnemyDecorator {
 
         final double delta = Math.atan(this.enemy.getBulletVelocity().getY()
                 / (this.enemy.getBulletVelocity().getX() != 0 ? this.enemy.getBulletVelocity().getX() : ZERO));
-        final double speed = Math.sqrt(((this.enemy.getBulletVelocity().getX()) * (this.enemy.getBulletVelocity().getX()))
-                + ((this.enemy.getBulletVelocity().getY()) * (this.enemy.getBulletVelocity().getY())));
+        final double speed = Math
+                .sqrt(((this.enemy.getBulletVelocity().getX()) * (this.enemy.getBulletVelocity().getX()))
+                        + ((this.enemy.getBulletVelocity().getY()) * (this.enemy.getBulletVelocity().getY())));
 
         final List<Bullet> bullets = new ArrayList<>();
 
         for (int i = 0; i < SHOOTS_NUMBER; i++) {
-            bullets.add(new BulletImpl(new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
-                    new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed, Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed), 
-                     ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+            bullets.add(new BulletImpl(
+                    new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
+                    new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed,
+                            Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed),
+                    ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
         }
 
         return bullets;
@@ -63,5 +70,10 @@ public final class StarShootEnemy extends EnemyDecorator {
     @Override
     public ViewEntity getEntityForView() {
         return new ViewEntityImpl(this.getShape(), EntityType.STAR_SHOOT_ENEMY);
+    }
+
+    @Override
+    public double getScoreMultiplicator() {
+        return SCORE_MULTIPLICATOR;
     }
 }

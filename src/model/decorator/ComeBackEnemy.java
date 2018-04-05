@@ -11,6 +11,8 @@ import model.entities.properties.VelocityImpl;
  */
 public final class ComeBackEnemy extends EnemyDecorator {
 
+    private static final double SCORE_MULTIPLICATOR = 2.0;
+
     private int timeBeforeStop;
     private int timeStopped;
     private final Velocity velocity;
@@ -18,9 +20,11 @@ public final class ComeBackEnemy extends EnemyDecorator {
     /**
      * 
      * @param enemy
-     *          decorated.
-     * @param timeBeforeStop .
-     * @param timeStopped .
+     *            decorated.
+     * @param timeBeforeStop
+     *            .
+     * @param timeStopped
+     *            .
      */
     public ComeBackEnemy(final Enemy enemy, final int timeBeforeStop, final int timeStopped) {
         super(enemy);
@@ -47,5 +51,10 @@ public final class ComeBackEnemy extends EnemyDecorator {
         }
 
         super.update(time);
+    }
+
+    @Override
+    public double getScoreMultiplicator() {
+        return SCORE_MULTIPLICATOR;
     }
 }

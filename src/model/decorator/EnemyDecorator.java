@@ -137,4 +137,15 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return this.enemy.getPowerUp();
     }
 
+    @Override
+    public int getScore() {
+        return (int) (this.enemy.getScore() * this.getScoreMultiplicator());
+    }
+
+    /**
+     * 
+     * Template method used to get the score multiplicator of the decoration.
+     * @return the score multiplicator
+     */
+    public abstract double getScoreMultiplicator();
 }

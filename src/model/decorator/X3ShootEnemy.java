@@ -25,13 +25,15 @@ import model.manager.Collisions;
  */
 public final class X3ShootEnemy extends EnemyDecorator {
 
+    private static final double SCORE_MULTIPLICATOR = 3.0;
+
     private static final int DEGREE_DISTANCE = 20;
     private final ActiveEnemy enemy;
 
     /**
      * 
-     * @param enemy 
-     *          decorated.
+     * @param enemy
+     *            decorated.
      */
     public X3ShootEnemy(final Enemy enemy) {
         super(enemy);
@@ -54,11 +56,11 @@ public final class X3ShootEnemy extends EnemyDecorator {
         final Velocity lower = this.calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
         final Velocity upper = this.calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
-        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
-                lower, ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), lower,
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
-        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
-                upper, ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+        bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), upper,
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
         return bullets;
     }
@@ -68,17 +70,19 @@ public final class X3ShootEnemy extends EnemyDecorator {
      * Method that calculate the velocity of a bullet that diverge from a given one.
      * 
      * @param bulletVelocity
-     *          velocity of the given bullet.
+     *            velocity of the given bullet.
      * @param delta
-     *          divergence (degree) from the bullet given.
+     *            divergence (degree) from the bullet given.
      * @return new bullet velocity
      */
     private Velocity calculateNewVelocity(final Velocity bulletVelocity, final double delta) {
 
         double velX, velY;
 
-        final double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX())) + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
-        final double proportionYX = Math.tan(Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
+        final double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX()))
+                + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
+        final double proportionYX = Math.tan(
+                Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
 
         velX = Math.sqrt(vector / (1 + (proportionYX * proportionYX)));
         velY = velX * proportionYX;
@@ -94,5 +98,10 @@ public final class X3ShootEnemy extends EnemyDecorator {
     @Override
     public ViewEntity getEntityForView() {
         return new ViewEntityImpl(this.getShape(), EntityType.X3_SHOOT_ENEMY);
+    }
+
+    @Override
+    public double getScoreMultiplicator() {
+        return SCORE_MULTIPLICATOR;
     }
 }

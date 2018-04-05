@@ -15,4 +15,10 @@ public interface Enemy extends Character {
      * @return the power up that may spawn after the enemy death.
      */
     Optional<PowerUpType> getPowerUp();
+
+    /**
+     * 
+     * @return the score get after killing the enemy.
+     */
+    int getScore();
 }

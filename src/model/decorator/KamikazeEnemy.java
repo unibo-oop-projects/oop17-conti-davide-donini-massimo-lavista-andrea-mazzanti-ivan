@@ -17,6 +17,8 @@ import model.entities.properties.VelocityImpl;
  */
 public final class KamikazeEnemy extends EnemyDecorator {
 
+    private static final double SCORE_MULTIPLICATOR = 2.5;
+
     private static final int TIME_BEFORE_STOP = 500;
     private static final int TIME_BEFORE_KAMIKAZE = 500;
     private boolean kamikazed;
@@ -69,5 +71,10 @@ public final class KamikazeEnemy extends EnemyDecorator {
     @Override
     public ViewEntity getEntityForView() {
         return new ViewEntityImpl(this.getShape(), EntityType.KAMIKAZE);
+    }
+
+    @Override
+    public double getScoreMultiplicator() {
+        return SCORE_MULTIPLICATOR;
     }
 }

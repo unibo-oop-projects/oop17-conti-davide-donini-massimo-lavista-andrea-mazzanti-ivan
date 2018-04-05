@@ -26,7 +26,9 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     /**
      * Enemy's bullet radius.
      */
-    public static final double RADIUS = 17.5;
+    public static final double RADIUS = 17.0;
+    private static final double SCORE_MULTIPLICATOR = 1.5;
+
     private final int fireRate;
 
     /**
@@ -61,8 +63,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
      * @param fireRate
      *            of the enemy.
      */
-    public ActiveEnemyImpl(final Velocity velocity, final Shape shape, 
-            final double life, final int fireRate) {
+    public ActiveEnemyImpl(final Velocity velocity, final Shape shape, final double life, final int fireRate) {
         this(velocity, shape, life, life, 1, fireRate);
     }
 
@@ -71,9 +72,8 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
         super.setCounterElapsed(0);
 
         final Position p = Collisions.getEnemyCenter(this);
-        return Arrays.asList(new BulletImpl(
-                new Circle(p.getX(), p.getY(), RADIUS),
-                this.getBulletVelocity(), DAMAGE, BulletType.ENEMY));
+        return Arrays.asList(new BulletImpl(new Circle(p.getX(), p.getY(), RADIUS), this.getBulletVelocity(), DAMAGE,
+                BulletType.ENEMY));
     }
 
     @Override
@@ -102,5 +102,10 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     @Override
     public ViewEntity getEntityForView() {
         return new ViewEntityImpl(this.getShape(), EntityType.ACTIVE_ENEMY);
+    }
+
+    @Override
+    public int getScore() {
+        return (int) (super.getScore() * SCORE_MULTIPLICATOR);
     }
 }

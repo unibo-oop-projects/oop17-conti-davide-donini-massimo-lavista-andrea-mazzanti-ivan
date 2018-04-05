@@ -10,6 +10,8 @@ import model.entities.properties.VelocityImpl;
  */
 public final class StopEnemy extends EnemyDecorator {
 
+    private static final double SCORE_MULTIPLICATOR = 1.5;
+
     private int timeBeforeStop;
 
     /**
@@ -35,6 +37,11 @@ public final class StopEnemy extends EnemyDecorator {
             }
         }
         super.update(time);
+    }
+
+    @Override
+    public double getScoreMultiplicator() {
+        return SCORE_MULTIPLICATOR;
     }
 
 }

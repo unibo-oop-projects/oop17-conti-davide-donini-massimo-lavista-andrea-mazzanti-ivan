@@ -20,6 +20,7 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
     private static final int DEFENCE_POX = 50;
     private static final int ATTACK_DAMAGE_POX = 150;
     private static final int RATE_OF_FIRE_POX = 150;
+    private static final int SCORE = 100;
     private Optional<PowerUpType> powerUp;
 
     /**
@@ -84,5 +85,10 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
     @Override
     public ViewEntity getEntityForView() {
         return new ViewEntityImpl(this.getShape(), EntityType.PASSIVE_ENEMY);
+    }
+
+    @Override
+    public int getScore() {
+        return (int) (SCORE * this.getLife() / 4);
     }
 }
