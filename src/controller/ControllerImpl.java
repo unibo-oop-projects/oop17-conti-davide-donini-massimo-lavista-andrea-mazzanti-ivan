@@ -234,7 +234,6 @@ public final class ControllerImpl implements Controller {
         writeGlobalDataFromFile(globalData);
         this.view.closeGame(this.model.getGameData());
         this.stopGame();
-        this.clearInput();
     }
 
     private class GameLoop extends Thread {
@@ -246,6 +245,7 @@ public final class ControllerImpl implements Controller {
         }
 
         public void run() {
+            ControllerImpl.this.clearInput();
             long lastTime = System.currentTimeMillis();
             while (this.running && !model.isGameOver()) {
                 final long current = System.currentTimeMillis();
