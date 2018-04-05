@@ -6,7 +6,8 @@ import java.util.List;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.ModelImpl;
-import model.entities.properties.Direction;
+import model.entities.properties.DirectionX;
+import model.entities.properties.DirectionY;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
@@ -44,7 +45,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private boolean shield;
     private int shieldCounterElapsed;
     private boolean isShooting;
-    private Pair<Direction, Direction> direction;
+    private Pair<DirectionX, DirectionY> direction;
 
     /**
      * The constructor of the class SpaceshipImpl.
@@ -65,7 +66,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
-        this.direction = new Pair<>(Direction.STOP, Direction.STOP);
+        this.direction = new Pair<>(DirectionX.STOP, DirectionY.STOP);
         this.isShooting = false;
         this.shield = false;
         this.shieldCounterElapsed = 0;
@@ -167,26 +168,26 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public final Pair<Direction, Direction> getDirection() {
+    public final Pair<DirectionX, DirectionY> getDirection() {
         return this.direction;
     }
 
     @Override
-    public final void setDirectionX(final Direction direction) {
+    public final void setDirectionX(final DirectionX direction) {
         this.direction = new Pair<>(direction, this.direction.getY());
         this.setVelocity();
     }
 
     @Override
-    public final void setDirectionY(final Direction direction) {
+    public final void setDirectionY(final DirectionY direction) {
         this.direction = new Pair<>(this.direction.getX(), direction);
         this.setVelocity();
     }
 
     private void setVelocity() {
-        final Direction directionX = this.direction.getX();
-        final Direction directionY = this.direction.getY();
-        if (directionX != Direction.STOP && directionY != Direction.STOP) {
+        final DirectionX directionX = this.direction.getX();
+        final DirectionY directionY = this.direction.getY();
+        if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
             this.setVelocity(new VelocityImpl(DIAGONAL_VELOCITY * directionX.getUnitVector(), 
                     DIAGONAL_VELOCITY * directionY.getUnitVector()));
         } else {
