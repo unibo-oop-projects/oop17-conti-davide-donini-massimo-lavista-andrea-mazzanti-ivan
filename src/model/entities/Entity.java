@@ -52,7 +52,7 @@ public interface Entity {
 
     /**
      * 
-     * @return only data necessary to draw the entity in the view.
+     * @return ViewEntity that contains only data necessary to draw the entity.
      */
     ViewEntity getEntityForView();
 }

@@ -6,9 +6,9 @@ import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
+import model.entities.properties.EntityType;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
-import view.utilities.EntityType;
 
 /**
  * 

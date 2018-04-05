@@ -1,12 +1,15 @@
-package model.entities;
+package model.entities.powerup;
 
 import javafx.scene.shape.Shape;
+import model.entities.AbstractEntity;
+import model.entities.ViewEntity;
+import model.entities.ViewEntityImpl;
+import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
-import view.utilities.EntityType;
 
 /**
  * Implementation of power up, an entity of the game that is generate sometimes
- * after enemies' dead.
+ * after enemies' dead. If spaceship take a power up, it will be upgraded.
  */
 public final class PowerUpImpl extends AbstractEntity implements PowerUp {
 

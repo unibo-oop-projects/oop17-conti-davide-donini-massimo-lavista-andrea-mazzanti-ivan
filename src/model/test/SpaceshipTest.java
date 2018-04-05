@@ -14,9 +14,9 @@ import org.junit.Test;
 
 import model.entities.Bullet;
 import model.entities.BulletType;
-import model.entities.PowerUpType;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
+import model.entities.powerup.PowerUpType;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.entities.properties.Position;

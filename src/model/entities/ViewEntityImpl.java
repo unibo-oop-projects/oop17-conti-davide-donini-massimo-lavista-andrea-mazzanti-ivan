@@ -1,10 +1,10 @@
 package model.entities;
 
 import javafx.scene.image.Image;
+import model.entities.properties.EntityType;
 import model.entities.properties.Position;
-import model.entities.properties.Shapes;
+import model.utilities.Shapes;
 import javafx.scene.shape.Shape;
-import view.utilities.EntityType;
 
 /**
  * Class used by view to get information about entities.

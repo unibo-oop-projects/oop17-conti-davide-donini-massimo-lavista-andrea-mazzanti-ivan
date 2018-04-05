@@ -2,6 +2,7 @@ package model.entities;
 
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
+import model.entities.powerup.PowerUpType;
 import model.utilities.Pair;
 
 /**

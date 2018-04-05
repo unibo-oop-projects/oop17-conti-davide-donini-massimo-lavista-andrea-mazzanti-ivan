@@ -5,11 +5,11 @@ import java.util.List;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
+import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.manager.Collisions;
-import view.utilities.EntityType;
 
 /**
  * 

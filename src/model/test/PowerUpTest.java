@@ -7,8 +7,8 @@ import org.junit.Test;
 
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import model.entities.PowerUp;
 import model.entities.ViewEntity;
+import model.entities.powerup.PowerUp;
 import model.factories.PowerUpFactory;
 import model.factories.PowerUpFactoryImpl;
 

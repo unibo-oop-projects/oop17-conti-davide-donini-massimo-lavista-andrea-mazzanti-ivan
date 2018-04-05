@@ -2,6 +2,8 @@ package model.entities;
 
 import java.util.Optional;
 
+import model.entities.powerup.PowerUpType;
+
 /**
  * 
  * Interface that represents an hostile character.

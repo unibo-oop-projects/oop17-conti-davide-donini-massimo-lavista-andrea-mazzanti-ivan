@@ -7,7 +7,7 @@ import javafx.scene.shape.Shape;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.Entity;
-import model.entities.PowerUp;
+import model.entities.powerup.PowerUp;
 
 /**
  * Implement method to delete from model object not necessary.
