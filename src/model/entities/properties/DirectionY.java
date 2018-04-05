@@ -22,7 +22,7 @@ public enum DirectionY {
 
     /**
      * 
-     * @param x
+     * @param unitVector
      *          indicate if the direction is positive or negative.
      */
     DirectionY(final Integer unitVector) {
