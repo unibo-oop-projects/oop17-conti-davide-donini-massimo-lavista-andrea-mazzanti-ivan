@@ -1,5 +1,6 @@
 package model.entities;
 
+import model.entities.powerup.PowerUpType;
 import model.entities.properties.Direction;
 import model.utilities.Pair;
 

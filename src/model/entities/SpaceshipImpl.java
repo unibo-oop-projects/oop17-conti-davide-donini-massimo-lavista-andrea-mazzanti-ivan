@@ -6,12 +6,13 @@ import java.util.List;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.ModelImpl;
+import model.entities.powerup.PowerUpType;
 import model.entities.properties.Direction;
+import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.utilities.Pair;
-import view.utilities.EntityType;
 
 /**
  * Represent the player.

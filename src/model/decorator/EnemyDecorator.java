@@ -7,8 +7,8 @@ import javafx.scene.shape.Shape;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
-import model.entities.PowerUpType;
 import model.entities.ViewEntity;
+import model.entities.powerup.PowerUpType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 

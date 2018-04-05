@@ -13,8 +13,6 @@ import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.Entity;
-import model.entities.PowerUp;
-
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
 import model.entities.properties.Direction;
@@ -24,6 +22,7 @@ import model.manager.GarbageCollectorImpl;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
 import model.entities.ViewEntity;
+import model.entities.powerup.PowerUp;
 
 /**
  * Defines the main class of the model. Contains all the model entities and

@@ -4,7 +4,7 @@ import java.util.List;
 
 import model.entities.Bullet;
 import model.entities.Enemy;
-import model.entities.PowerUp;
+import model.entities.powerup.PowerUp;
 
 /**
  * Represents the class that delete reference to unnecessary object, reducing computing and memory.

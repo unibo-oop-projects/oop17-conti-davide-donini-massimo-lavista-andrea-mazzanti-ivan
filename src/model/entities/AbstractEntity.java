@@ -5,8 +5,8 @@ import javafx.scene.shape.Rectangle;
 
 import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
-import model.entities.properties.Shapes;
 import model.entities.properties.Velocity;
+import model.utilities.Shapes;
 
 /**
  * AbstractEntity contains the common data of all the entities: shape and

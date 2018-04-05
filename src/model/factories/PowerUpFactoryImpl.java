@@ -4,10 +4,10 @@ import java.util.Random;
 
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Rectangle;
+import model.entities.powerup.PowerUp;
+import model.entities.powerup.PowerUpImpl;
+import model.entities.powerup.PowerUpType;
 import model.entities.properties.Position;
-import model.entities.PowerUp;
-import model.entities.PowerUpImpl;
-import model.entities.PowerUpType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 

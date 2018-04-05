@@ -12,11 +12,11 @@ import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
+import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.manager.Collisions;
-import view.utilities.EntityType;
 
 /**
  * 

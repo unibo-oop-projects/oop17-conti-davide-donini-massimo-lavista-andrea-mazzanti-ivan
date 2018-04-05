@@ -1,8 +1,8 @@
 package model.entities;
 
 import javafx.scene.shape.Shape;
+import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
-import view.utilities.EntityType;
 
 /**
  * Represent the bullet of the entity shoot.

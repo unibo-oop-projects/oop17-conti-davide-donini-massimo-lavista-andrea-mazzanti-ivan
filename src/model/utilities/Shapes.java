@@ -1,13 +1,15 @@
-package model.entities.properties;
+package model.utilities;
 
 import java.util.Optional;
 
 import javafx.scene.shape.Shape;
+import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
 /**
- * Utilities methods for shape.
+ * Utilities methods for shapes.
  */
 public final class Shapes {
 
@@ -34,16 +36,17 @@ public final class Shapes {
 
     /**
      * 
-     * @param s shape
+     * @param shape
+     *            shape
      * @return copy of the shape received
      */
-    public static Shape getShapeCopy(final Shape s) {
+    public static Shape getShapeCopy(final Shape shape) {
         final Shape copy;
-        if (s instanceof Rectangle) {
-            final Rectangle r = (Rectangle) s;
+        if (shape instanceof Rectangle) {
+            final Rectangle r = (Rectangle) shape;
             copy = new Rectangle(r.getX(), r.getY(), r.getWidth(), r.getHeight());
         } else {
-            final Circle c = (Circle) s;
+            final Circle c = (Circle) shape;
             copy = new Circle(c.getCenterX(), c.getCenterY(), c.getRadius());
         }
         return copy;

@@ -1,7 +1,7 @@
 package model.factories;
 
-import model.entities.PowerUp;
-import model.entities.PowerUpType;
+import model.entities.powerup.PowerUp;
+import model.entities.powerup.PowerUpType;
 import model.entities.properties.Position;
 
 /**
