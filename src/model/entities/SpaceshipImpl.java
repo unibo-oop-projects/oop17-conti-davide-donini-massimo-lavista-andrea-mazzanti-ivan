@@ -116,15 +116,6 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     @Override
     public final void update(final int time) {
         final Circle circle = (Circle) super.getShape();
-        final Direction directionX = this.direction.getX();
-        final Direction directionY = this.direction.getY();
-        if (directionX != Direction.STOP && directionY != Direction.STOP) {
-            this.setVelocity(new VelocityImpl(VELOCITY2 * directionX.geDirection(), 
-                    VELOCITY2 * directionY.geDirection()));
-        } else {
-            this.setVelocity(new VelocityImpl(VELOCITY1 * directionX.geDirection(), 
-                    VELOCITY1 * directionY.geDirection()));
-        }
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
         final double circleCenterX = circle.getCenterX();
         final double circleCenterY = circle.getCenterY();
@@ -183,11 +174,24 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     @Override
     public final void setDirectionX(final Direction direction) {
         this.direction = new Pair<>(direction, this.direction.getY());
+        this.setVelocity();
     }
 
     @Override
     public final void setDirectionY(final Direction direction) {
         this.direction = new Pair<>(this.direction.getX(), direction);
+        this.setVelocity();
     }
 
+    private void setVelocity() {
+        final Direction directionX = this.direction.getX();
+        final Direction directionY = this.direction.getY();
+        if (directionX != Direction.STOP && directionY != Direction.STOP) {
+            this.setVelocity(new VelocityImpl(VELOCITY2 * directionX.geDirection(), 
+                    VELOCITY2 * directionY.geDirection()));
+        } else {
+            this.setVelocity(new VelocityImpl(VELOCITY1 * directionX.geDirection(), 
+                    VELOCITY1 * directionY.geDirection()));
+        }
+    }
 }
