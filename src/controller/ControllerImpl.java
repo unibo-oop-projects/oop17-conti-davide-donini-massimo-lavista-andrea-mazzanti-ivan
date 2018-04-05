@@ -93,19 +93,19 @@ public final class ControllerImpl implements Controller {
         case PRESS:
             switch (commandType) {
             case SHOOT:
-                commands.add(Optional.of(new Shoot()));
+                commands.add(this.addCommand(CommandType.SHOOT));
                 break;
             case DOWN:
-                commands.add(this.addMovement(CommandType.DOWN));
+                commands.add(this.addCommand(CommandType.DOWN));
                 break;
             case UP:
-                commands.add(this.addMovement(CommandType.UP));
+                commands.add(this.addCommand(CommandType.UP));
                 break;
             case RIGHT:
-                commands.add(this.addMovement(CommandType.RIGHT));
+                commands.add(this.addCommand(CommandType.RIGHT));
                 break;
             case LEFT:
-                commands.add(this.addMovement(CommandType.LEFT));
+                commands.add(this.addCommand(CommandType.LEFT));
                 break;
             case PAUSE:
                 this.clearInput();
@@ -135,6 +135,7 @@ public final class ControllerImpl implements Controller {
                 commands.addAll(this.deleteMovement(CommandType.STOP_RIGHT));
                 break;
             case STOP_SHOOT:
+                this.pressedKeys.remove(new Shoot());
                 commands.add(Optional.of(new StopShoot()));
                 break;
             default:
@@ -173,8 +174,11 @@ public final class ControllerImpl implements Controller {
                                         : Optional.empty();
     }
 
-    private Optional<Command> addMovement(final CommandType commandType) {
-        if (!this.pressedKeys.contains(new Move(commandType))) {
+    private Optional<Command> addCommand(final CommandType commandType) {
+        if (commandType == CommandType.SHOOT && !this.pressedKeys.contains(new Shoot())) {
+            this.pressedKeys.add(new Shoot());
+            return Optional.of(new Shoot());
+        } else if (!this.pressedKeys.contains(new Move(commandType))) {
             this.pressedKeys.add(new Move(commandType));
             return Optional.of(new Move(commandType));
         }
@@ -183,7 +187,7 @@ public final class ControllerImpl implements Controller {
 
     private List<Optional<Command>> deleteMovement(final CommandType commandType) {
         final List<Optional<Command>> commands = new ArrayList<>();
-        if (pressedKeys.isEmpty()) {
+        if (pressedKeys.isEmpty() || (pressedKeys.size() == 1 && pressedKeys.contains(new Shoot()))) {
             commands.add(Optional.of(new Move(CommandType.STOP_MOVEMENT)));
         } else {
             commands.add(Optional.of(new Move(commandType)));
