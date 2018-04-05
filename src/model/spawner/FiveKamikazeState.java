@@ -22,7 +22,7 @@ public class FiveKamikazeState extends AbstractState {
     private static final int ENEMY_LIFE = 50;
     private static final double PROPORTION = 1.0 / 6.0;
     private static final int KAMIKAZE_NUMBER = 5;
-    private static final int KAMIKAZE_DIMENSION = 30;
+    private static final int KAMIKAZE_DIMENSION = 35;
     private static final int ENEMY_SPEED = 150;
 
     private int n;

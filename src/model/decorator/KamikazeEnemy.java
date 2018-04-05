@@ -2,6 +2,7 @@ package model.decorator;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.Spaceship;
 import model.entities.ViewEntity;
@@ -17,6 +18,7 @@ import model.entities.properties.VelocityImpl;
  */
 public final class KamikazeEnemy extends EnemyDecorator {
 
+    private static final int VELOCITY_MODULE = 500000;
     private static final double SCORE_MULTIPLICATOR = 2.5;
 
     private static final int TIME_BEFORE_STOP = 500;
@@ -57,12 +59,16 @@ public final class KamikazeEnemy extends EnemyDecorator {
             if (this.time > TIME_BEFORE_STOP + TIME_BEFORE_KAMIKAZE) {
                 this.kamikazed = true;
                 if (super.getShape() instanceof Circle) {
-                    super.setVelocity(this.spaceship.getPosition().sub(super.getPosition()));
+                    super.setVelocity(AimEnemy.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()),
+                            VELOCITY_MODULE));
                 } else if (super.getShape() instanceof Rectangle) {
-                    super.setVelocity(this.spaceship.getPosition()
-                            .sub(new PositionImpl(
-                                    super.getPosition().getX() + ((Rectangle) super.getShape()).getWidth() / 2,
-                                    super.getPosition().getY() + ((Rectangle) super.getShape()).getHeight() / 2)));
+                    super.setVelocity(AimEnemy.fixVelocity(
+                            this.spaceship.getPosition()
+                                    .sub(new PositionImpl(
+                                            super.getPosition().getX() + ((Rectangle) super.getShape()).getWidth() / 2,
+                                            super.getPosition().getY()
+                                                    + ((Rectangle) super.getShape()).getHeight() / 2)),
+                            VELOCITY_MODULE));
                 }
             }
         }
