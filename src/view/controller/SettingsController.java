@@ -10,6 +10,7 @@ import javafx.scene.control.ComboBox;
 
 import settings.defaultsettings.StaticSettings;
 import settings.observers.FpsObserver;
+import settings.observers.NoDamageModeObserver;
 import settings.observers.Observer;
 import settings.observers.ResolutionObserver;
 
@@ -30,19 +31,36 @@ public class SettingsController extends AbstractSecondarySceneController {
     private CheckBox bgaudiocheckbox;
 
     @FXML
-    private CheckBox efxaudiocheckbox;
+    private CheckBox nodamagemodecheckbox;
 
-    private List<Observer> observers = new ArrayList<>();
+    private final List<Observer> observers = new ArrayList<>();
 
     @FXML
     private void initialize() {
         this.resolutioncombobox.getItems().addAll(StaticSettings.getSupportedResolutionsList());
         this.resolutioncombobox.setValue(StaticSettings.getSelectedresolution());
 
-        this.fpscombobox.getItems().addAll(StaticSettings.getFpsList());
+        this.fpscombobox.getItems().addAll(StaticSettings.getFpsSet());
         this.fpscombobox.setValue(StaticSettings.getSelectedFPS());
 
-        this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox), new FpsObserver(this.fpscombobox)));
+        this.bgaudiocheckbox.selectedProperty().addListener(e -> {
+            if (this.bgaudiocheckbox.isSelected()) {
+                this.bgaudiocheckbox.setText("ON");
+            } else {
+                this.bgaudiocheckbox.setText("OFF");
+            }
+        });
+
+        this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
+            if (this.nodamagemodecheckbox.isSelected()) {
+                this.nodamagemodecheckbox.setText("ON (Your score will not be saved)");
+            } else {
+                this.nodamagemodecheckbox.setText("OFF");
+            }
+        });
+
+        this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox),
+                new FpsObserver(this.fpscombobox), new NoDamageModeObserver(this.nodamagemodecheckbox)));
     }
 
     @FXML
