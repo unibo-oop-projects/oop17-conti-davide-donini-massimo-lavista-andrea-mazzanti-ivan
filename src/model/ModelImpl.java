@@ -153,7 +153,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final void setSpaceshipShoot(final boolean shoot) {
-        this.spaceship.setIsShooting(shoot);
+        this.spaceship.setFire(shoot);
     }
 
     @Override

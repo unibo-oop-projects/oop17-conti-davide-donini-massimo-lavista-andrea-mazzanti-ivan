@@ -27,16 +27,16 @@ public interface Spaceship extends Character, Shooter {
 
     /**
      * 
-     * @param shoot
-     *          indicates if the spaceship can shoot.
+     * @param fire
+     *          indicates if the spaceship can fire.
      */
-    void setIsShooting(boolean shoot);
+    void setFire(boolean fire);
 
     /**
      * 
-     * @return true if the spaceship is shooting, false otherwise.
+     * @return true if the spaceship is firing, false otherwise.
      */
-    boolean isShooting();
+    boolean isFiring();
 
     /**
      * 
