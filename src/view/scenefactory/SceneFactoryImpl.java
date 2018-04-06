@@ -36,47 +36,47 @@ public final class SceneFactoryImpl implements SceneFactory {
 
     @Override
     public void openMenuScene() {
-        openNewPage(Screens.MENU);
+        this.openNewPage(Screens.MENU);
     }
 
     @Override
     public void openSettingsScene() {
-        openNewPage(Screens.SETTINGS);
+        this.openNewPage(Screens.SETTINGS);
     }
 
     @Override
     public void openAchievementsScene() {
-        openNewPage(Screens.ACHIEVEMENTS);
+        this.openNewPage(Screens.ACHIEVEMENTS);
     }
 
     @Override
     public void openHighScoresScene() {
-        openNewPage(Screens.HIGH_SCORES);
+        this.openNewPage(Screens.HIGH_SCORES);
     }
 
     @Override
     public void openManualScene() {
-        openNewPage(Screens.MANUAL);
+        this.openNewPage(Screens.MANUAL);
     }
 
     @Override
     public void openPauseScene() {
-        openNewPage(Screens.PAUSE);
+        this.openNewPage(Screens.PAUSE);
     }
 
     @Override
     public void openGameScene() {
-        openNewPage(Screens.GAME);
+        this.openNewPage(Screens.GAME);
     }
 
     @Override
     public void openSelectModeScene() {
-        openNewPage(Screens.SELECTMODE);
+        this.openNewPage(Screens.SELECTMODE);
     }
 
     @Override
     public void openGameOverScene() {
-        openNewPage(Screens.GAME_OVER);
+        this.openNewPage(Screens.GAME_OVER);
     }
 
     private void openNewPage(final Screens screen) {
