@@ -89,6 +89,6 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     @Override
     public int getScore() {
-        return (int) (SCORE * this.getLife() / 4);
+        return (int) (SCORE * this.getMaxLife() / 4);
     }
 }

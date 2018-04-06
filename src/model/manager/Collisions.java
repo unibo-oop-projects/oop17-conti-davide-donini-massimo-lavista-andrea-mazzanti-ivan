@@ -197,12 +197,11 @@ public final class Collisions {
                     final Position powerUpPosition = Collisions.getEnemyCenter(enemy);
                     final PowerUpType type = enemy.getPowerUp().get();
                     Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
-
                 }
 
                 Collisions.enemies.remove(entity);
                 Collisions.gameData.increaseNumDeadEemies();
-                // Collisions.gameData.addScore(score);
+                Collisions.gameData.addScore(enemy.getScore());
             }
             Collisions.bullets.remove(spaceshipBullet);
         }

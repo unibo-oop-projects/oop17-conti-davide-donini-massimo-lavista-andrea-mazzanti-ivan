@@ -4,7 +4,8 @@ import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
 
 /**
- * This class factories the common methods between Spaceship's class and enemy's class.
+ * This class factories the common methods between Spaceship's class and enemy's
+ * class.
  * 
  */
 public abstract class AbstractCharacter extends AbstractEntity implements Character {
@@ -28,8 +29,8 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      */
-    public AbstractCharacter(final Shape shape, final Velocity velocity, 
-            final double life, final double maxLife, final double collisionDamage) {
+    public AbstractCharacter(final Shape shape, final Velocity velocity, final double life, final double maxLife,
+            final double collisionDamage) {
         super(shape, velocity);
         this.life = life;
         this.maxLife = maxLife;
@@ -43,6 +44,11 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     }
 
     @Override
+    public double getMaxLife() {
+        return this.maxLife;
+    }
+
+    @Override
     public void decreaseLife(final double decrease) {
         final double updateLife = this.life - decrease;
         this.life = updateLife > MIN_LIFE ? updateLife : MIN_LIFE;
@@ -51,7 +57,7 @@ public abstract class AbstractCharacter extends AbstractEntity implements Charac
     @Override
     public void incrementLife(final double increment) {
         final double updateLife = this.life + increment;
-        this.life = updateLife < this.maxLife ? updateLife : this.maxLife; 
+        this.life = updateLife < this.maxLife ? updateLife : this.maxLife;
     }
 
     @Override

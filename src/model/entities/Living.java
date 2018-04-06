@@ -15,19 +15,26 @@ public interface Living extends Entity {
     double getLife();
 
     /**
+     * Get the max health of this entity.
+     * 
+     * @return the max health
+     */
+    double getMaxLife();
+
+    /**
      * The method called when this entity has been damaged.
      * 
      * @param decrease
-     *                  The quantity of life to decrease
-     * */
+     *            The quantity of life to decrease
+     */
     void decreaseLife(double decrease);
 
     /**
      * The method called when this entity regenerate the health.
      * 
      * @param increment
-     *                  The quantity of life to increment
-     * */
+     *            The quantity of life to increment
+     */
     void incrementLife(double increment);
 
 }
