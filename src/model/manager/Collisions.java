@@ -197,11 +197,11 @@ public final class Collisions {
                     final Position powerUpPosition = Collisions.getEnemyCenter(enemy);
                     final PowerUpType type = enemy.getPowerUp().get();
                     Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
-
                 }
                 Collisions.gameData.increaseNumDeadEemies();
-                Collisions.gameData.addScore(((Enemy) entity).getScore());
-                Collisions.enemies.remove(entity);
+                Collisions.gameData.addScore(enemy.getScore());
+                Collisions.enemies.remove(enemy);
+
             }
             Collisions.bullets.remove(spaceshipBullet);
         }
@@ -225,13 +225,15 @@ public final class Collisions {
 
     /**
      * 
-     * @param enemy studied.
+     * @param enemy
+     *            studied.
      * @return the enemy's center.
      */
     public static Position getEnemyCenter(final Enemy enemy) {
         if (enemy.getShape() instanceof Rectangle) {
             final Rectangle r = ((Rectangle) enemy.getShape());
-            return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2, enemy.getPosition().getY() + r.getHeight() / 2);
+            return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2,
+                    enemy.getPosition().getY() + r.getHeight() / 2);
         } else {
             return new PositionImpl(enemy.getPosition().getX(), enemy.getPosition().getY());
         }

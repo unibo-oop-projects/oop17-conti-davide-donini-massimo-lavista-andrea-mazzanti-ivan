@@ -107,7 +107,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
             this.shield = true;
             this.shieldCounterElapsed = 0;
         } else if (powerUp == PowerUpType.RATE_OF_FIRE && this.fireRate > FINAL_FIRE_RATE) {
-            this.fireRate -= (FINAL_FIRE_RATE - INITIAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED;
+            this.fireRate -= (INITIAL_FIRE_RATE - FINAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED;
+            System.out.println(this.fireRate);
         } 
 
     }

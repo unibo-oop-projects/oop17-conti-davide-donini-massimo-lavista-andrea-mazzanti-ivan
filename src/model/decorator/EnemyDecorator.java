@@ -56,6 +56,11 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     @Override
+    public double getMaxLife() {
+        return this.enemy.getMaxLife();
+    }
+
+    @Override
     public void decreaseLife(final double decrease) {
         this.enemy.decreaseLife(decrease);
     }
