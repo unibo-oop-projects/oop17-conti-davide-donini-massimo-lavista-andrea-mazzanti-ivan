@@ -1,6 +1,5 @@
 package controller;
 
-import controller.input.CommandPressure;
 import controller.input.CommandType;
 
 /**
@@ -29,9 +28,7 @@ public interface Controller {
      * 
      * @param commandType
      *            the type of the command.
-     * @param pressure
-     *            to determine the pressure of the key.
      */
-    void notifyCommand(CommandType commandType, CommandPressure pressure);
+    void notifyCommand(CommandType commandType);
 
 }

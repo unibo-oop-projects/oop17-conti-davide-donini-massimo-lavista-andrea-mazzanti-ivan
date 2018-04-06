@@ -18,7 +18,6 @@ import java.util.Set;
 import java.util.concurrent.Semaphore;
 
 import controller.input.Command;
-import controller.input.CommandPressure;
 import controller.input.CommandType;
 import controller.input.Move;
 import controller.input.Shoot;
@@ -87,62 +86,39 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void notifyCommand(final CommandType commandType, final CommandPressure pressure) {
+    public void notifyCommand(final CommandType commandType) {
         final List<Optional<Command>> commands = new ArrayList<>();
-        switch (pressure) {
-        case PRESS:
-            switch (commandType) {
+        switch (commandType) {
             case SHOOT:
-                commands.add(this.addCommand(CommandType.SHOOT));
-                break;
             case DOWN:
-                commands.add(this.addCommand(CommandType.DOWN));
-                break;
             case UP:
-                commands.add(this.addCommand(CommandType.UP));
-                break;
-            case RIGHT:
-                commands.add(this.addCommand(CommandType.RIGHT));
-                break;
             case LEFT:
-                commands.add(this.addCommand(CommandType.LEFT));
+            case RIGHT:
+                commands.add(this.addCommand(commandType));
                 break;
-            case PAUSE:
-                this.clearInput();
-                this.stopGame();
-                this.view.getSceneFactory().openPauseScene();
-                break;
-            default:
-                break;
-            }
-            break;
-        case RELEASE:
-            switch (commandType) {
             case STOP_UP:
-                this.pressedKeys.remove(new Move(CommandType.UP));
-                commands.addAll(this.deleteMovement(CommandType.STOP_UP));
+                commands.addAll(this.deleteMovement(commandType, CommandType.UP));
                 break;
             case STOP_DOWN:
-                this.pressedKeys.remove(new Move(CommandType.DOWN));
-                commands.addAll(this.deleteMovement(CommandType.STOP_DOWN));
+                commands.addAll(this.deleteMovement(commandType, CommandType.DOWN));
                 break;
             case STOP_LEFT:
-                this.pressedKeys.remove(new Move(CommandType.LEFT));
-                commands.addAll(this.deleteMovement(CommandType.STOP_LEFT));
+                commands.addAll(this.deleteMovement(commandType, CommandType.LEFT));
                 break;
             case STOP_RIGHT:
-                this.pressedKeys.remove(new Move(CommandType.RIGHT));
-                commands.addAll(this.deleteMovement(CommandType.STOP_RIGHT));
+                commands.addAll(this.deleteMovement(commandType, CommandType.RIGHT));
                 break;
             case STOP_SHOOT:
                 this.pressedKeys.remove(new Shoot());
                 commands.add(Optional.of(new StopShoot()));
                 break;
+            case PAUSE:
+                this.stopGame();
+                this.clearInput();
+                this.view.getSceneFactory().openPauseScene();
+                break;
             default:
                 break;
-            }
-        default:
-            break;
         }
         commands.forEach(command -> command.ifPresent(c -> {
             try {
@@ -185,12 +161,13 @@ public final class ControllerImpl implements Controller {
         return Optional.empty();
     }
 
-    private List<Optional<Command>> deleteMovement(final CommandType commandType) {
+    private List<Optional<Command>> deleteMovement(final CommandType command, final CommandType removeCommand) {
+        this.pressedKeys.remove(new Move(removeCommand));
         final List<Optional<Command>> commands = new ArrayList<>();
         if (pressedKeys.isEmpty() || (pressedKeys.size() == 1 && pressedKeys.contains(new Shoot()))) {
             commands.add(Optional.of(new Move(CommandType.STOP_MOVEMENT)));
         } else {
-            commands.add(Optional.of(new Move(commandType)));
+            commands.add(Optional.of(new Move(command)));
             commands.add(this.getMovement());
         }
         return commands;

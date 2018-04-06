@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.concurrent.Semaphore;
 import controller.Controller;
 import controller.ControllerImpl;
-import controller.input.CommandPressure;
 import controller.input.CommandType;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -211,7 +210,7 @@ public final class ViewImpl extends Application implements View {
                 default:
                     break;
                 }
-                commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.PRESS));
+                commandType.ifPresent(command -> controller.notifyCommand(command));
             });
 
             ViewImpl.this.sceneFactory.getStage().getScene().addEventHandler(KeyEvent.KEY_RELEASED, e -> {
@@ -238,7 +237,7 @@ public final class ViewImpl extends Application implements View {
                 default:
                     break;
                 }
-                commandType.ifPresent(c -> controller.notifyCommand(c, CommandPressure.RELEASE));
+                commandType.ifPresent(command -> controller.notifyCommand(command));
             });
         }
 
