@@ -2,8 +2,10 @@ package model.entities;
 
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
+
+import org.apache.commons.lang3.tuple.Pair;
+
 import model.entities.powerup.PowerUpType;
-import model.utilities.Pair;
 
 /**
  * Represent the player.

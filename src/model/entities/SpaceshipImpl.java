@@ -3,6 +3,9 @@ package model.entities;
 import java.util.Arrays;
 import java.util.List;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.ModelImpl;
@@ -13,7 +16,6 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import model.utilities.Pair;
 
 /**
  * Represent the player.
@@ -22,8 +24,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final int INITIAL_FIRE_RATE = 450;
-    private static final int FINAL_FIRE_RATE = 200;
-    private static final int FIRE_RATE_POWER_UP = 50;
+    private static final int FINAL_FIRE_RATE = 150;
+    private static final int MAX_NUM_FIRE_RATE_COLLECTED = 10;
     private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
     private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
@@ -38,8 +40,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final int BULLET_SPEED = -1000;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
-    private static final double NORMAL_VELOCITY = 200.0;
-    private static final double DIAGONAL_VELOCITY = 147.0;
+    private static final double VELOCITY = 200.0;
 
     private double bulletDamage;
     private int fireRate;
@@ -67,7 +68,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
-        this.direction = new Pair<>(DirectionX.STOP, DirectionY.STOP);
+        this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
         this.isShooting = false;
         this.shield = false;
         this.shieldCounterElapsed = 0;
@@ -105,7 +106,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
             this.shield = true;
             this.shieldCounterElapsed = 0;
         } else if (powerUp == PowerUpType.RATE_OF_FIRE && this.fireRate > FINAL_FIRE_RATE) {
-            this.fireRate -= FIRE_RATE_POWER_UP;
+            this.fireRate -= (FINAL_FIRE_RATE - INITIAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED;
         } 
 
     }
@@ -175,25 +176,27 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void setDirectionX(final DirectionX direction) {
-        this.direction = new Pair<>(direction, this.direction.getY());
+        this.direction = new ImmutablePair<>(direction, this.direction.getRight());
         this.setVelocity();
     }
 
     @Override
     public final void setDirectionY(final DirectionY direction) {
-        this.direction = new Pair<>(this.direction.getX(), direction);
+        this.direction = new ImmutablePair<>(this.direction.getLeft(), direction);
         this.setVelocity();
     }
 
     private void setVelocity() {
-        final DirectionX directionX = this.direction.getX();
-        final DirectionY directionY = this.direction.getY();
+        final DirectionX directionX = this.direction.getLeft();
+        final DirectionY directionY = this.direction.getRight();
         if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
-            this.setVelocity(new VelocityImpl(DIAGONAL_VELOCITY * directionX.getUnitVector(), 
-                    DIAGONAL_VELOCITY * directionY.getUnitVector()));
+            final double velocity = Math.sqrt(Math.pow(VELOCITY, 2) / 2);
+            this.setVelocity(new VelocityImpl(velocity * directionX.getUnitVector(), 
+                    velocity * directionY.getUnitVector()));
         } else {
-            this.setVelocity(new VelocityImpl(NORMAL_VELOCITY * directionX.getUnitVector(), 
-                    NORMAL_VELOCITY * directionY.getUnitVector()));
+            this.setVelocity(new VelocityImpl(VELOCITY * directionX.getUnitVector(), 
+                    VELOCITY * directionY.getUnitVector()));
         }
     }
+
 }
