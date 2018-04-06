@@ -22,8 +22,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final int INITIAL_FIRE_RATE = 450;
-    private static final int FINAL_FIRE_RATE = 200;
-    private static final int FIRE_RATE_POWER_UP = 50;
+    private static final int FINAL_FIRE_RATE = 150;
+    private static final int MAX_NUM_FIRE_RATE_COLLECTED = 10;
     private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
     private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
@@ -105,7 +105,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
             this.shield = true;
             this.shieldCounterElapsed = 0;
         } else if (powerUp == PowerUpType.RATE_OF_FIRE && this.fireRate > FINAL_FIRE_RATE) {
-            this.fireRate -= FIRE_RATE_POWER_UP;
+            this.fireRate -= (FINAL_FIRE_RATE - INITIAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED;
         } 
 
     }
