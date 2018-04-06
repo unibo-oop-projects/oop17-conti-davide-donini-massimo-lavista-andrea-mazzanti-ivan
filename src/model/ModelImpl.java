@@ -62,6 +62,7 @@ public class ModelImpl implements Model {
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
         this.garbageCollector = new GarbageCollectorImpl(GAME_WIDTH, GAME_HEIGHT);
+        this.loadImages();
     }
 
     @Override
@@ -167,6 +168,14 @@ public class ModelImpl implements Model {
     public final void setSpaceshipDirectionY(final DirectionY direction) {
         if (this.spaceship.getDirection().getRight() != direction) {
             this.spaceship.setDirectionY(direction);
+        }
+    }
+
+    private void loadImages() {
+        try {
+            Class.forName("model.entities.properties.EntityType");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
         }
     }
 

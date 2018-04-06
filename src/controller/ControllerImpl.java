@@ -65,8 +65,6 @@ public final class ControllerImpl implements Controller {
         this.commandList = new LinkedList<>();
         this.pressedKeys = new HashSet<>();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
-        this.loadImage();
-
     }
 
     @Override
@@ -133,14 +131,6 @@ public final class ControllerImpl implements Controller {
                 e.printStackTrace();
             }
         }));
-    }
-
-    private void loadImage() {
-        try {
-            Class.forName("model.entities.properties.EntityType");
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        }
     }
 
     private Optional<Command> getMovement() {
