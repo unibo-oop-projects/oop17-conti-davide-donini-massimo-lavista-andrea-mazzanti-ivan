@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 
@@ -22,6 +23,8 @@ import settings.observers.ResolutionObserver;
 public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
+    private Button appybutton;
+    @FXML
     private ComboBox<String> resolutioncombobox;
 
     @FXML
@@ -37,6 +40,8 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void initialize() {
+        this.appybutton.setDisable(true);
+
         this.resolutioncombobox.getItems().addAll(StaticSettings.getSupportedResolutionsList());
         this.resolutioncombobox.setValue(StaticSettings.getSelectedresolution());
 
@@ -67,6 +72,11 @@ public class SettingsController extends AbstractSecondarySceneController {
     private void applyChanges() {
         this.observers.forEach(observer -> observer.update());
         this.getSceneFactory().openSettingsScene();
+    }
+
+    @FXML
+    private void enableApplyButton() {
+        this.appybutton.setDisable(false);
     }
 
 }
