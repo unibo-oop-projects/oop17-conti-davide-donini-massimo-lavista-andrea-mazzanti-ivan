@@ -3,6 +3,9 @@ package model.entities;
 import java.util.Arrays;
 import java.util.List;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.ModelImpl;
@@ -13,7 +16,6 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import model.utilities.Pair;
 
 /**
  * Represent the player.
@@ -66,7 +68,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
-        this.direction = new Pair<>(DirectionX.STOP, DirectionY.STOP);
+        this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
         this.isShooting = false;
         this.shield = false;
         this.shieldCounterElapsed = 0;
@@ -174,19 +176,19 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void setDirectionX(final DirectionX direction) {
-        this.direction = new Pair<>(direction, this.direction.getY());
+        this.direction = new ImmutablePair<>(direction, this.direction.getRight());
         this.setVelocity();
     }
 
     @Override
     public final void setDirectionY(final DirectionY direction) {
-        this.direction = new Pair<>(this.direction.getX(), direction);
+        this.direction = new ImmutablePair<>(this.direction.getLeft(), direction);
         this.setVelocity();
     }
 
     private void setVelocity() {
-        final DirectionX directionX = this.direction.getX();
-        final DirectionY directionY = this.direction.getY();
+        final DirectionX directionX = this.direction.getLeft();
+        final DirectionY directionY = this.direction.getRight();
         if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
             final double velocity = Math.sqrt(Math.pow(VELOCITY, 2) / 2);
             this.setVelocity(new VelocityImpl(velocity * directionX.getUnitVector(), 
