@@ -8,7 +8,7 @@ package view.controller;
 public interface MenuController {
 
     /**
-     * Starts a new game.
+     * Opens the Game mode Selection page.
      */
     void newGame();
 
@@ -28,7 +28,7 @@ public interface MenuController {
     void openHighScores();
 
     /**
-     * Opens manual page.
+     * Opens Manual page.
      */
     void openManual();
 

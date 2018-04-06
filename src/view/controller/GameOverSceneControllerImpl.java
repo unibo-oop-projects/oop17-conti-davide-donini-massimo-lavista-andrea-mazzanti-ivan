@@ -13,6 +13,12 @@ public class GameOverSceneControllerImpl extends AbstractSecondarySceneControlle
     private Label score;
 
     @Override
+    @FXML
+    public final void newGame() {
+        this.getSceneFactory().openSelectModeScene();
+    }
+
+    @Override
     public final void setGameData(final GameData gameData) {
         this.score.setText(String.valueOf(gameData.getScore()));
     }

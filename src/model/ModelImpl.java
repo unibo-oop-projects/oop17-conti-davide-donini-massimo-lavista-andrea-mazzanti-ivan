@@ -98,6 +98,16 @@ public class ModelImpl implements Model {
 
     @Override
     public final void update(final int timeElapsed) {
+        // delete unnecessary entities
+        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
+        // check collisions
+        this.checkEntitiesCollisions();
+        // update game data
+        this.gameData.addTime(timeElapsed);
+        if (!this.spaceship.isActiveShield()) {
+            this.gameData.turnOffDefensePowerUp();
+        }
+        this.gameData.setLife(this.spaceship.getLife());
         // update enemy spawner
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
@@ -121,16 +131,7 @@ public class ModelImpl implements Model {
         this.bullets.forEach(b -> {
             b.update(timeElapsed);
         });
-        // delete unnecessary entities
-        this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
-        // check collisions
-        this.checkEntitiesCollisions();
-        // update game data
-        this.gameData.addTime(timeElapsed);
-        if (!this.spaceship.isActiveShield()) {
-            this.gameData.turnOffDefensePowerUp();
-        }
-        this.gameData.setLife(this.spaceship.getLife());
+
     }
 
     @Override

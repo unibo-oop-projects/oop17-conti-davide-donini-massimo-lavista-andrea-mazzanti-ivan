@@ -12,39 +12,55 @@
       <Label id="title" text="MAGNUM CHAOS" BorderPane.alignment="CENTER" />
    </top>
    <center>
-      <VBox alignment="CENTER" BorderPane.alignment="CENTER">
+      <GridPane BorderPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="SOMETIMES" />
+            <RowConstraints vgrow="SOMETIMES" />
+          <RowConstraints vgrow="SOMETIMES" />
+            <RowConstraints vgrow="SOMETIMES" />
+            <RowConstraints vgrow="SOMETIMES" />
+        </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" onAction="#newGame" text="NEW GAME">
-               <VBox.margin>
-                  <Insets bottom="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#openSettings" text="SETTINGS">
-               <VBox.margin>
-                  <Insets bottom="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#openAchievements" text="ACHIEVEMENTS">
-               <VBox.margin>
-                  <Insets bottom="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#openHighScores" text="HIGH SCORES">
-               <VBox.margin>
-                  <Insets bottom="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#openManual" text="MANUAL">
-               <VBox.margin>
-                  <Insets bottom="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#quitGame" text="EXIT">
-               <VBox.margin>
-                  <Insets bottom="25.0" />
-               </VBox.margin>
-            </Button>
+            <VBox alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#newGame" text="NEW GAME">
+                     <VBox.margin>
+                        <Insets top="-5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#openAchievements" text="ACHIEVEMENTS">
+                     <VBox.margin>
+                        <Insets top="11.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#openHighScores" text="HIGHSCORES">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#openSettings" text="SETTINGS">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#openManual" text="MANUAL">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#quitGame" text="EXIT">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
          </children>
-      </VBox>
+      </GridPane>
    </center>
 </BorderPane>

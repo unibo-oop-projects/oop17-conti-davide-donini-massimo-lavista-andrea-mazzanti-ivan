@@ -30,9 +30,9 @@ public class AchievementsSceneControllerImpl extends AbstractSecondarySceneContr
                 value = new Label("Completed");
             }
             // (node, columnIndex, rowIndex)
-            this.achievementsTable.add(level, 1, i);
-            this.achievementsTable.add(name, 2, i);
-            this.achievementsTable.add(value, 3, i);
+            this.achievementsTable.add(level, 1, i + 1);
+            this.achievementsTable.add(name, 2, i + 1);
+            this.achievementsTable.add(value, 3, i + 1);
         }
     }
 

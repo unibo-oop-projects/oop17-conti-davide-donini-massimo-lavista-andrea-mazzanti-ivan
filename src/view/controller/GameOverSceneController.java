@@ -8,6 +8,11 @@ import model.data.GameData;
 public interface GameOverSceneController extends SecondarySceneController {
 
     /**
+     * Opens the Game mode Selection page.
+     */
+    void newGame();
+
+    /**
      * 
      * @param gameData
      *            game data receive

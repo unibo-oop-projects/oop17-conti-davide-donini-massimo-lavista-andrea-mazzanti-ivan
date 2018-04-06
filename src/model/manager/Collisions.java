@@ -199,10 +199,9 @@ public final class Collisions {
                     Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
 
                 }
-
-                Collisions.enemies.remove(entity);
                 Collisions.gameData.increaseNumDeadEemies();
-                // Collisions.gameData.addScore(score);
+                Collisions.gameData.addScore(((Enemy) entity).getScore());
+                Collisions.enemies.remove(entity);
             }
             Collisions.bullets.remove(spaceshipBullet);
         }

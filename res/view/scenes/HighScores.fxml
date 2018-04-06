@@ -5,27 +5,22 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="600.0" prefWidth="800.0"
-	xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-	fx:controller="view.controller.HighScoresSceneControllerImpl">
+<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.HighScoresSceneControllerImpl">
 	<top>
-		<Label id="title" text="HIGH SCORES"
-			BorderPane.alignment="CENTER" />
+		<Label id="title" text="HIGH SCORES" BorderPane.alignment="CENTER" />
 	</top>
 	<center>
 		<VBox alignment="CENTER" prefHeight="500.0" prefWidth="800.0">
 			<children>
-				<GridPane fx:id="highScoresGridPane" prefHeight="500.0"
-					prefWidth="800.0" BorderPane.alignment="CENTER">
+				<GridPane fx:id="highScoresGridPane" prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
 					<columnConstraints>
 						<ColumnConstraints hgrow="SOMETIMES" />
-						<ColumnConstraints hgrow="SOMETIMES"
-							maxWidth="277.0" minWidth="246.0" prefWidth="270.0" />
-						<ColumnConstraints hgrow="SOMETIMES"
-							maxWidth="276.0" minWidth="234.0" prefWidth="276.0" />
+						<ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="277.0" minWidth="246.0" prefWidth="270.0" />
+						<ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="276.0" minWidth="234.0" prefWidth="276.0" />
 						<ColumnConstraints hgrow="SOMETIMES" />
 					</columnConstraints>
 					<rowConstraints>
+                  <RowConstraints vgrow="SOMETIMES" />
 						<RowConstraints vgrow="SOMETIMES" />
 						<RowConstraints vgrow="SOMETIMES" />
 						<RowConstraints vgrow="SOMETIMES" />
@@ -39,8 +34,7 @@
 						<GridPane prefHeight="100.0" prefWidth="375.0">
 							<columnConstraints>
 								<ColumnConstraints hgrow="SOMETIMES" />
-								<ColumnConstraints hgrow="SOMETIMES"
-									percentWidth="0.0" />
+								<ColumnConstraints hgrow="SOMETIMES" percentWidth="0.0" />
 								<ColumnConstraints hgrow="SOMETIMES" />
 							</columnConstraints>
 							<rowConstraints>
@@ -49,9 +43,7 @@
 								<RowConstraints vgrow="SOMETIMES" />
 							</rowConstraints>
 							<children>
-								<Button mnemonicParsing="false" onAction="#backtoMenu"
-									text="BACK TO MENU" GridPane.columnIndex="1"
-									GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+								<Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
 							</children>
 						</GridPane>
 					</children>

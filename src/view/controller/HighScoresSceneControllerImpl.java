@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import model.data.HighScore;
@@ -28,8 +29,8 @@ public class HighScoresSceneControllerImpl extends AbstractSecondarySceneControl
             final Label name = new Label(i + 1 + ") " + hs.getName());
             final Label score = new Label(String.valueOf(hs.getScore()));
             // (node, columnIndex, rowIndex)
-            this.highScoresGridPane.add(name, 1, i);
-            this.highScoresGridPane.add(score, 2, i);
+            this.highScoresGridPane.add(name, 1, i + 1);
+            this.highScoresGridPane.add(score, 2, i + 1);
         }
     }
 }
