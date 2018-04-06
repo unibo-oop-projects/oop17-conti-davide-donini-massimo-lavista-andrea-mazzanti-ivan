@@ -1,9 +1,12 @@
 package settings.defaultsettings;
 
+import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import javafx.util.Pair;
@@ -27,9 +30,13 @@ public final class StaticSettings {
 
     private static List<Pair<Integer, Integer>> supportedresolutionslist = new ArrayList<>();
 
-    private static final List<Integer> FPS_LIST = new ArrayList<Integer>(Arrays.asList(30, 60, 120, 240));
     private static final int DEFAULT_FPS = 60;
     private static int selectedFPS = DEFAULT_FPS;
+    private static final Set<Integer> FPS_SET = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
+            .getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getRefreshRate()));
+
+    private static boolean backgroundaudio;
+    private static boolean nodamageMode;
 
     private StaticSettings() {
 
@@ -49,7 +56,7 @@ public final class StaticSettings {
      * @return the string of the current game resolution.
      */
     public static String getSelectedresolution() {
-        return selectedresolution.getKey() + "x" + selectedresolution.getValue();
+        return StaticSettings.selectedresolution.getKey() + "x" + StaticSettings.selectedresolution.getValue();
     }
 
     /**
@@ -57,7 +64,7 @@ public final class StaticSettings {
      * @return the current resolution width.
      */
     public static int getSelectedResolutionX() {
-        return selectedresolution.getKey();
+        return StaticSettings.selectedresolution.getKey();
     }
 
     /**
@@ -65,7 +72,7 @@ public final class StaticSettings {
      * @return the current resolution height.
      */
     public static int getSelectedResolutionY() {
-        return selectedresolution.getValue();
+        return StaticSettings.selectedresolution.getValue();
     }
 
     /**
@@ -73,7 +80,7 @@ public final class StaticSettings {
      * @return the game FPS selected by the user.
      */
     public static int getSelectedFPS() {
-        return selectedFPS;
+        return StaticSettings.selectedFPS;
     }
 
     /**
@@ -92,7 +99,7 @@ public final class StaticSettings {
      * @return the scale factor.
      */
     public static double getScaleFactor() {
-        return (double) selectedresolution.getValue() / DEFAULT_RESOLUTION.getValue();
+        return (double) StaticSettings.selectedresolution.getValue() / StaticSettings.DEFAULT_RESOLUTION.getValue();
     }
 
     /**
@@ -100,8 +107,8 @@ public final class StaticSettings {
      * 
      * @return an Integer List of the default FPS.
      */
-    public static List<Integer> getFpsList() {
-        return FPS_LIST;
+    public static Set<Integer> getFpsSet() {
+        return StaticSettings.FPS_SET;
     }
 
     /**
@@ -109,7 +116,9 @@ public final class StaticSettings {
      */
     private static void setScreenResolutions() {
         for (int i = 3; i <= 8; i++) {
-            supportedresolutionslist.add(new Pair<>((int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * i / 8, (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * i / 8)); 
+            StaticSettings.supportedresolutionslist
+                    .add(new Pair<>((int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * i / 8,
+                            (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * i / 8));
         }
     }
 
@@ -123,6 +132,43 @@ public final class StaticSettings {
 
         return supportedresolutionslist.stream().distinct()
                 .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList());
+    }
+
+    /**
+     * 
+     * @return true if the background audio of the game is enabled, false otherwise.
+     */
+    public static boolean isBackGroundAudioActivated() {
+        return StaticSettings.backgroundaudio;
+    }
+
+    /**
+     * Causes the Game background audio to be enabled or disabled.
+     * 
+     * @param backgroundaudio
+     *            It is true if the game background audio is enabled, false otherwise.
+     */
+    public static void setBackGroundAudio(final boolean backgroundaudio) {
+        StaticSettings.backgroundaudio = backgroundaudio;
+    }
+
+    /**
+     * 
+     * @return true if "No Damage Mode" is selected, false otherwise.
+     */
+    public static boolean isNoDamageMode() {
+        return StaticSettings.nodamageMode;
+    }
+
+    /**
+     * Causes the "No Damage Mode" to be enabled or disabled.
+     * 
+     * @param nodamageMode
+     *            the "No Damage Mode" flag. It is true if god mode is selected,
+     *            false otherwise.
+     */
+    public static void setNoDamageMode(final boolean nodamageMode) {
+        StaticSettings.nodamageMode = nodamageMode;
     }
 
 }

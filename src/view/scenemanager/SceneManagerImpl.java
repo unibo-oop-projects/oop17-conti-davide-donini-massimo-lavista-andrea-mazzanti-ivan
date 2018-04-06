@@ -57,7 +57,9 @@ public class SceneManagerImpl implements SceneManager {
             loader.setLocation(getClass().getResource(this.screens.toString()));
             root = loader.load();
 
-            // get controller and give view's reference
+            /*
+             * Gets controller and give view's reference.
+             */
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 

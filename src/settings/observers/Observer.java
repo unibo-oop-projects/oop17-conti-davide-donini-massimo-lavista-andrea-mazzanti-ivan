@@ -8,7 +8,7 @@ package settings.observers;
 public interface Observer {
 
     /**
-     * Update the setting.
+     * Updates the setting.
      */
     void update();
 

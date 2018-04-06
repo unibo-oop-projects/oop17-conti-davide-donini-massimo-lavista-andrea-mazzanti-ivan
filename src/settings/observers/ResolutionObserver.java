@@ -16,7 +16,7 @@ public final class ResolutionObserver implements Observer {
     /**
      * 
      * @param resolutioncombobox
-     *            the graphic Combo Box where user can change the game resolution.
+     *            the graphic ComboBox where user can change the game resolution.
      */
     public ResolutionObserver(final ComboBox<String> resolutioncombobox) {
         this.resolutioncombobox = resolutioncombobox;
