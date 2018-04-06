@@ -89,36 +89,36 @@ public final class ControllerImpl implements Controller {
     public void notifyCommand(final CommandType commandType) {
         final List<Optional<Command>> commands = new ArrayList<>();
         switch (commandType) {
-            case SHOOT:
-            case DOWN:
-            case UP:
-            case LEFT:
-            case RIGHT:
-                commands.add(this.addCommand(commandType));
-                break;
-            case STOP_UP:
-                commands.addAll(this.deleteMovement(commandType, CommandType.UP));
-                break;
-            case STOP_DOWN:
-                commands.addAll(this.deleteMovement(commandType, CommandType.DOWN));
-                break;
-            case STOP_LEFT:
-                commands.addAll(this.deleteMovement(commandType, CommandType.LEFT));
-                break;
-            case STOP_RIGHT:
-                commands.addAll(this.deleteMovement(commandType, CommandType.RIGHT));
-                break;
-            case STOP_SHOOT:
-                this.pressedKeys.remove(new Shoot());
-                commands.add(Optional.of(new StopShoot()));
-                break;
-            case PAUSE:
-                this.stopGame();
-                this.clearInput();
-                this.view.getSceneFactory().openPauseScene();
-                break;
-            default:
-                break;
+        case SHOOT:
+        case DOWN:
+        case UP:
+        case LEFT:
+        case RIGHT:
+            commands.add(this.addCommand(commandType));
+            break;
+        case STOP_UP:
+            commands.addAll(this.deleteMovement(commandType, CommandType.UP));
+            break;
+        case STOP_DOWN:
+            commands.addAll(this.deleteMovement(commandType, CommandType.DOWN));
+            break;
+        case STOP_LEFT:
+            commands.addAll(this.deleteMovement(commandType, CommandType.LEFT));
+            break;
+        case STOP_RIGHT:
+            commands.addAll(this.deleteMovement(commandType, CommandType.RIGHT));
+            break;
+        case STOP_SHOOT:
+            this.pressedKeys.remove(new Shoot());
+            commands.add(Optional.of(new StopShoot()));
+            break;
+        case PAUSE:
+            this.stopGame();
+            this.clearInput();
+            this.view.getSceneFactory().openPauseScene();
+            break;
+        default:
+            break;
         }
         commands.forEach(command -> command.ifPresent(c -> {
             try {
@@ -215,7 +215,7 @@ public final class ControllerImpl implements Controller {
         this.model.endGame(Optional.ofNullable(USER_NAME));
         this.setMenuGlobalData(globalData);
         writeFromFile(STORED_DATA_FILE_PATH, globalData);
-        //writeFromFile(STORED_SETTINGS_FILE_NAME, data);
+        // writeFromFile(STORED_SETTINGS_FILE_NAME, data);
         this.view.closeGame(this.model.getGameData());
         this.stopGame();
     }
