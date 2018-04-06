@@ -16,6 +16,7 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import settings.defaultsettings.StaticSettings;
 
 /**
  * Represent the player.
@@ -40,13 +41,13 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final int BULLET_SPEED = -1000;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
-    private static final double VELOCITY = 200.0;
+    private static final double VELOCITY = 250.0;
 
     private double bulletDamage;
     private int fireRate;
     private boolean shield;
     private int shieldCounterElapsed;
-    private boolean isShooting;
+    private boolean fire;
     private Pair<DirectionX, DirectionY> direction;
 
     /**
@@ -69,7 +70,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
         this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
-        this.isShooting = false;
+        this.fire = false;
         this.shield = false;
         this.shieldCounterElapsed = 0;
     }
@@ -113,7 +114,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final boolean canShoot() {
-        return this.isShooting && super.getCounterElapsed() >= this.fireRate;
+        return this.fire && super.getCounterElapsed() >= this.fireRate;
     }
 
     @Override
@@ -144,7 +145,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void decreaseLife(final double decrease) {
-       if (!this.shield) {
+       if (!this.shield && !StaticSettings.isNoDamageMode()) {
            super.decreaseLife(decrease);
        }
     }
@@ -160,13 +161,13 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
-    public final void setIsShooting(final boolean shoot) {
-        this.isShooting = shoot;
+    public final void setFire(final boolean fire) {
+        this.fire = fire;
     }
 
     @Override
-    public final boolean isShooting() {
-        return this.isShooting;
+    public final boolean isFiring() {
+        return this.fire;
     }
 
     @Override
