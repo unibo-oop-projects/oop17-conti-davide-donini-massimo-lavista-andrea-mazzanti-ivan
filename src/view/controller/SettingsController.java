@@ -10,6 +10,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 
 import settings.defaultsettings.StaticSettings;
+import settings.observers.BackGroundAudioObserver;
 import settings.observers.FpsObserver;
 import settings.observers.NoDamageModeObserver;
 import settings.observers.Observer;
@@ -48,6 +49,15 @@ public class SettingsController extends AbstractSecondarySceneController {
         this.fpscombobox.getItems().addAll(StaticSettings.getFpsSet());
         this.fpscombobox.setValue(StaticSettings.getSelectedFPS());
 
+        this.bgaudiocheckbox.setSelected(StaticSettings.isBackGroundAudioActivated());
+        this.nodamagemodecheckbox.setSelected(StaticSettings.isNoDamageMode());
+
+        if (this.bgaudiocheckbox.isSelected()) {
+            this.bgaudiocheckbox.setText("ON");
+        } else {
+            this.bgaudiocheckbox.setText("OFF");
+        }
+
         this.bgaudiocheckbox.selectedProperty().addListener(e -> {
             if (this.bgaudiocheckbox.isSelected()) {
                 this.bgaudiocheckbox.setText("ON");
@@ -55,6 +65,12 @@ public class SettingsController extends AbstractSecondarySceneController {
                 this.bgaudiocheckbox.setText("OFF");
             }
         });
+
+        if (this.nodamagemodecheckbox.isSelected()) {
+            this.nodamagemodecheckbox.setText("ON (Your score will not be saved)");
+        } else {
+            this.nodamagemodecheckbox.setText("OFF");
+        }
 
         this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
             if (this.nodamagemodecheckbox.isSelected()) {
@@ -65,7 +81,8 @@ public class SettingsController extends AbstractSecondarySceneController {
         });
 
         this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox),
-                new FpsObserver(this.fpscombobox), new NoDamageModeObserver(this.nodamagemodecheckbox)));
+                new FpsObserver(this.fpscombobox), new BackGroundAudioObserver(this.bgaudiocheckbox),
+                new NoDamageModeObserver(this.nodamagemodecheckbox)));
     }
 
     @FXML

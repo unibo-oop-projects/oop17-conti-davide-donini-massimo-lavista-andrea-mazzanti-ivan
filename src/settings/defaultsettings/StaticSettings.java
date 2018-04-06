@@ -35,7 +35,7 @@ public final class StaticSettings {
     private static final Set<Integer> FPS_SET = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
             .getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getRefreshRate()));
 
-    private static boolean backgroundaudio;
+    private static boolean backgroundaudio = true;
     private static boolean nodamageMode;
 
     private StaticSettings() {

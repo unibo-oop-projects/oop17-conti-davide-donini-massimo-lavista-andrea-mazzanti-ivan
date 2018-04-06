@@ -8,7 +8,7 @@ import settings.defaultsettings.StaticSettings;
  * Represents the Audio settings changes observer.
  *
  */
-public final class AudioObserver implements Observer {
+public final class BackGroundAudioObserver implements Observer {
 
     private final CheckBox bgaudiocheckbox;
 
@@ -18,13 +18,13 @@ public final class AudioObserver implements Observer {
      *            the graphic CheckBox where user can activate or deactivate the
      *            audio of the game.
      */
-    public AudioObserver(final CheckBox bgaudiocheckbox) {
+    public BackGroundAudioObserver(final CheckBox bgaudiocheckbox) {
         this.bgaudiocheckbox = bgaudiocheckbox;
     }
 
     @Override
     public void update() {
-        StaticSettings.setNoDamageMode(this.bgaudiocheckbox.isSelected());
+        StaticSettings.setBackGroundAudio(this.bgaudiocheckbox.isSelected());
     }
 
 }
