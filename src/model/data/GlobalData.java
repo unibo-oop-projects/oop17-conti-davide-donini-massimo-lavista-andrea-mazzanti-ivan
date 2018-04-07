@@ -2,8 +2,8 @@ package model.data;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
-
 
 /**
  * Represent all information of every games played.
@@ -12,51 +12,9 @@ public interface GlobalData extends Serializable {
 
     /**
      * 
-     * @return the number of games played
+     * @return an unmodifiable map that contains achievements
      */
-    int getGamesPlayed();
-
-    /**
-     * 
-     * @return the number of dead enemies
-     */
-    int getDeadEnemies();
-
-    /**
-     * 
-     * @return the number of life power ups taken
-     */
-    int getLifePowerUp();
-
-    /**
-     * 
-     * @return the number of attack power ups taken
-     */
-    int getAttackPowerUp();
-
-    /**
-     * 
-     * @return the number of rate of fire power ups taken
-     */
-    int getRateOfFirePowerUp();
-
-    /**
-     * 
-     * @return the number of defense power ups taken
-     */
-    int getDefensePowerUp();
-
-    /**
-     * 
-     * @return the time played (in milliseconds)
-     */
-    int getTimePlayed();
-
-    /**
-     * 
-     * @return an unmodifiable list that contains achievements
-     */
-    List<Achievement> getAchievements();
+    Map<AchievementType, Achievement> getAchievements();
 
     /**
      * 

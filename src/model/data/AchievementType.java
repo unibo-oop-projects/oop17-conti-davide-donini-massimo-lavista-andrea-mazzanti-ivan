@@ -12,7 +12,7 @@ public enum AchievementType {
     /**
      * All types of obtainable achievements.
      */
-    GAMES_PLAYES(3, 10, 20),
+    GAMES_PLAYED(3, 10, 20),
     /**
      * time played in minute.
      */
@@ -43,7 +43,7 @@ public enum AchievementType {
     @Override
     public String toString() {
         switch (this) {
-        case GAMES_PLAYES:
+        case GAMES_PLAYED:
             return "Games played";
         case TIME_PLAYED:
             return "Time played";

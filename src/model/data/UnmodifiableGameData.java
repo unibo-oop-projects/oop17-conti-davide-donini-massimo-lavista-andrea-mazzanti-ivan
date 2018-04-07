@@ -1,5 +1,7 @@
 package model.data;
 
+import model.entities.powerup.PowerUpType;
+
 /**
  * This class is a wrapper of a game data. Game data can be read, but not
  * modified.
@@ -38,23 +40,23 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final int getNumLifePowerUp() {
-        return this.gameData.getNumLifePowerUp();
+    public final int getNumPowerUpTakenByType(final PowerUpType type) {
+        return this.gameData.getNumPowerUpTakenByType(type);
     }
 
     @Override
-    public final int getNumDamagePowerUp() {
-        return this.gameData.getNumDamagePowerUp();
+    public final int getNumPowerUpTaken() {
+        return this.gameData.getNumPowerUpTaken();
     }
 
     @Override
-    public final int getNumRateOfFirePowerUp() {
-        return this.gameData.getNumRateOfFirePowerUp();
+    public final int getRateOfFire() {
+        return this.gameData.getRateOfFire();
     }
 
     @Override
-    public final int getNumDefensePowerUp() {
-        return this.gameData.getNumDefensePowerUp();
+    public final int getDamage() {
+        return this.gameData.getDamage();
     }
 
     @Override
@@ -62,93 +64,54 @@ public class UnmodifiableGameData implements GameData {
         return this.gameData.isDefensePowerUpActive();
     }
 
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     * @param life
-     *            ignored
-     */
-    public void setLife(final double life) {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     * @param score
-     *            ignored
-     */
-    public void addScore(final int score) {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     */
-    public void increaseNumDeadEemies() {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     * @param timeElapsed
-     *            ignored
-     */
-    public void addTime(final int timeElapsed) {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     */
     @Override
-    public void increaseLifePowerUp() {
+    public final void setLife(final double life) {
         throw new UnsupportedOperationException();
     }
 
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     *
-     */
-    public void increaseNumAttackPowerUp() {
+    @Override
+    public final void addScore(final int score) {
         throw new UnsupportedOperationException();
     }
 
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     */
-    public void increaseNumRateOfFirePowerUp() {
+    @Override
+    public final void increaseNumDeadEemies() {
         throw new UnsupportedOperationException();
     }
 
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     */
-    public void turnOnDefensePowerUp() {
+    @Override
+    public final void addTime(final int timeElapsed) {
         throw new UnsupportedOperationException();
     }
 
-    /**
-     * UnomodifiableGameData doesn't support set operation.
-     * 
-     */
-    public void turnOffDefensePowerUp() {
+    @Override
+    public final void increasePowerUpByType(final PowerUpType type) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void setRateOfFire(final int rateOfFire) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void setDamage(final int damage) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void turnOnShield() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void turnOffShield() {
         throw new UnsupportedOperationException();
     }
 
     @Override
     public final GameData unmodifiableGameData() {
         return this;
-    }
-
-    @Override
-    public final String toString() {
-        return "UnmodifiableGameData [gameData=" + gameData + "]";
     }
 
 }

@@ -31,11 +31,6 @@ public class AchievementImpl implements Achievement {
     }
 
     @Override
-    public final AchievementType getType() {
-        return type;
-    }
-
-    @Override
     public final SortedSet<Integer> getAllTargets() {
         return this.type.getAchievementsTargets();
     }

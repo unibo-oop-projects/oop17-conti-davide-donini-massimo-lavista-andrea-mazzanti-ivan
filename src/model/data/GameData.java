@@ -1,5 +1,7 @@
 package model.data;
 
+import model.entities.powerup.PowerUpType;
+
 /**
  * Represent the information of the current game.
  */
@@ -31,31 +33,33 @@ public interface GameData {
 
     /**
      * 
-     * @return the number of life power up taken
+     * @param type
+     *            indicates the type of power up
+     * @return the number of power up taken of this type
      */
-    int getNumLifePowerUp();
+    int getNumPowerUpTakenByType(PowerUpType type);
 
     /**
      * 
-     * @return the number of attack power up taken
+     * @return the total of power up taken in this game
      */
-    int getNumDamagePowerUp();
+    int getNumPowerUpTaken();
 
     /**
      * 
-     * @return the number of rate of fire power up taken
+     * @return the actual rate of fire (RPM).
      */
-    int getNumRateOfFirePowerUp();
+    int getRateOfFire();
 
     /**
      * 
-     * @return the number of defense power up taken
+     * @return the actual damage
      */
-    int getNumDefensePowerUp();
+    int getDamage();
 
     /**
      * 
-     * @return true if the defense power up is actine on spaceship
+     * @return true if the defense power up is active on spaceship
      */
     boolean isDefensePowerUpActive();
 
@@ -86,30 +90,36 @@ public interface GameData {
     void addTime(int timeElapsed);
 
     /**
-     * Increase 1 to the number of life power up taken.
+     * Increase 1 to the number of power up taken of this type.
+     * 
+     * @param type
+     *            indicates the type of power up
      */
-    void increaseLifePowerUp();
-
-    /**
-     * Increase 1 to the number of attack power up taken.
-     */
-    void increaseNumAttackPowerUp();
+    void increasePowerUpByType(PowerUpType type);
 
     /**
      * 
-     * Increase 1 to the number of rate of fire power up taken.
+     * @param rateOfFire
+     *            actual rate of fire
      */
-    void increaseNumRateOfFirePowerUp();
+    void setRateOfFire(int rateOfFire);
 
     /**
-     * Active defense power up.
+     * 
+     * @param damage
+     *            actual damage of spaceship
      */
-    void turnOnDefensePowerUp();
+    void setDamage(int damage);
 
     /**
-     * Deactivate defense power up.
+     * Store in game data that shield is active.
      */
-    void turnOffDefensePowerUp();
+    void turnOnShield();
+
+    /**
+     * Store in game data that shield isn't active.
+     */
+    void turnOffShield();
 
     /**
      * 

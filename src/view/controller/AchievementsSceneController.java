@@ -1,8 +1,9 @@
 package view.controller;
 
-import java.util.List;
+import java.util.Map;
 
 import model.data.Achievement;
+import model.data.AchievementType;
 
 /**
  * Represent the scene for achievements.
@@ -14,6 +15,6 @@ public interface AchievementsSceneController extends SecondarySceneController {
      * @param achievements
      *            game's achievements
      */
-    void setAchievements(List<Achievement> achievements);
+    void setAchievements(Map<AchievementType, Achievement> achievements);
 
 }

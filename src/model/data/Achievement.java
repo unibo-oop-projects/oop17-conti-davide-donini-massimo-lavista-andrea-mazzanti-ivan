@@ -16,12 +16,6 @@ public interface Achievement {
 
     /**
      * 
-     * @return the type of this achievement.
-     */
-    AchievementType getType();
-
-    /**
-     * 
      * @return all the target achievable by player for this type.
      */
     SortedSet<Integer> getAllTargets();

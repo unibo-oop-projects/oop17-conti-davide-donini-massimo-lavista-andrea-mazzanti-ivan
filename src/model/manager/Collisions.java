@@ -143,22 +143,7 @@ public final class Collisions {
 
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
-            switch (((PowerUp) entity).getType()) {
-            case DAMAGE:
-                gameData.increaseNumAttackPowerUp();
-                break;
-            case DEFENCE:
-                gameData.turnOnDefensePowerUp();
-                break;
-            case LIFE:
-                gameData.increaseLifePowerUp();
-                break;
-            case RATE_OF_FIRE:
-                gameData.increaseNumRateOfFirePowerUp();
-                break;
-            default:
-                break;
-            }
+            gameData.increasePowerUpByType(((PowerUp) entity).getType());
             Collisions.powerup.remove(entity);
         } else if (entity instanceof Enemy) {
             spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());

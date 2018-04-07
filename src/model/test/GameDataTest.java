@@ -12,6 +12,7 @@ import org.junit.Test;
 
 import model.data.GameData;
 import model.data.GameDataImpl;
+import model.entities.powerup.PowerUpType;
 
 /**
  * Test for game data.
@@ -37,14 +38,14 @@ public class GameDataTest {
         final double firstLife = 3.0, secondLife = 4.0, thirdLife = 5.0;
         this.gd.setLife(firstLife);
         assertEquals(this.gd.getLife(), firstLife, DELTA);
-        assertEquals(this.gd.getNumLifePowerUp(), 0);
+        assertEquals(this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 0);
         this.gd.setLife(secondLife);
-        this.gd.increaseLifePowerUp();
+        gd.increasePowerUpByType(PowerUpType.LIFE);
         assertEquals(this.gd.getLife(), secondLife, DELTA);
-        assertEquals(this.gd.getNumLifePowerUp(), 1);
+        assertEquals(this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 1);
         this.gd.setLife(thirdLife);
         assertEquals(this.gd.getLife(), thirdLife, DELTA);
-        assertEquals(this.gd.getNumLifePowerUp(), 1);
+        assertEquals(this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 1);
     }
 
     /**
@@ -89,14 +90,14 @@ public class GameDataTest {
      */
     @Test
     public final void testPowerUp() {
-        testCounter(() -> this.gd.increaseNumAttackPowerUp(), () -> this.gd.getNumDamagePowerUp());
-        testCounter(() -> this.gd.increaseNumRateOfFirePowerUp(), () -> this.gd.getNumRateOfFirePowerUp());
+        testCounter(() -> this.gd.increasePowerUpByType(PowerUpType.DAMAGE), () -> this.gd.getNumPowerUpTakenByType(PowerUpType.DAMAGE));
+        testCounter(() -> this.gd.increasePowerUpByType(PowerUpType.RATE_OF_FIRE), () -> this.gd.getNumPowerUpTakenByType(PowerUpType.RATE_OF_FIRE));
         assertFalse(this.gd.isDefensePowerUpActive());
-        this.gd.turnOnDefensePowerUp();
+        this.gd.turnOnShield();
         assertTrue(this.gd.isDefensePowerUpActive());
-        this.gd.turnOnDefensePowerUp();
+        this.gd.turnOnShield();
         assertTrue(this.gd.isDefensePowerUpActive());
-        this.gd.turnOffDefensePowerUp();
+        this.gd.turnOffShield();
         assertFalse(this.gd.isDefensePowerUpActive());
     }
 
@@ -104,9 +105,11 @@ public class GameDataTest {
         try {
             inc.run();
             fail();
+            System.out.println("Exception not catched");
         } catch (UnsupportedOperationException exp) {
-            exp.printStackTrace();
+            System.out.println("Exception catched");
         } catch (Exception e) {
+            System.out.println("Exception not catched");
             fail();
         }
     }
@@ -121,14 +124,14 @@ public class GameDataTest {
         testUnsupported(() -> ugd.addScore(1));
         testUnsupported(() -> ugd.increaseNumDeadEemies());
         testUnsupported(() -> ugd.addTime(1));
-        testUnsupported(() -> ugd.increaseNumAttackPowerUp());
-        testUnsupported(() -> ugd.increaseNumRateOfFirePowerUp());
-        testUnsupported(() -> ugd.turnOnDefensePowerUp());
-        testUnsupported(() -> ugd.turnOffDefensePowerUp());
+        testUnsupported(() -> ugd.increasePowerUpByType(PowerUpType.DAMAGE));
+        testUnsupported(() -> ugd.increasePowerUpByType(PowerUpType.RATE_OF_FIRE));
+        testUnsupported(() -> ugd.turnOnShield());
+        testUnsupported(() -> ugd.turnOffShield());
         /* check if ugd is a copy of gd */
-        gd.increaseNumAttackPowerUp();
-        assertNotEquals(ugd.getNumDamagePowerUp(), gd.getNumDamagePowerUp());
-        gd.turnOnDefensePowerUp();
+        gd.increasePowerUpByType(PowerUpType.DAMAGE);
+        assertNotEquals(ugd.getNumPowerUpTakenByType(PowerUpType.DAMAGE), gd.getNumPowerUpTakenByType(PowerUpType.DAMAGE));
+        gd.turnOnShield();
         assertNotEquals(ugd.isDefensePowerUpActive(), gd.isDefensePowerUpActive());
     }
 }

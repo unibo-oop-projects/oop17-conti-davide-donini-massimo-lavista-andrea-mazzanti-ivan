@@ -1,5 +1,11 @@
 package model.data;
 
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.Map;
+
+import model.entities.powerup.PowerUpType;
+
 /**
  * Class that represents the game data.
  */
@@ -9,10 +15,9 @@ public class GameDataImpl implements GameData {
     private int score;
     private int numEnemiesDied;
     private int timer;
-    private int numLifePowerUp;
-    private int numDamagePowerUp;
-    private int numRateOfFirePowerUp;
-    private int numDefensePowerUp;
+    private final Map<PowerUpType, Integer> numPowerUp;
+    private int rateOfFire;
+    private int damage;
     private boolean defensePowerUpActive;
 
     /**
@@ -20,13 +25,13 @@ public class GameDataImpl implements GameData {
      */
     public GameDataImpl() {
         this.life = 0;
-        this.numLifePowerUp = 0;
         this.score = 0;
         this.numEnemiesDied = 0;
         this.timer = 0;
-        this.numDamagePowerUp = 0;
-        this.numRateOfFirePowerUp = 0;
-        this.numDefensePowerUp = 0;
+        this.numPowerUp = new EnumMap<>(PowerUpType.class);
+        Arrays.asList(PowerUpType.values()).forEach(p -> this.numPowerUp.put(p, 0));
+        this.rateOfFire = 0;
+        this.damage = 0;
         this.defensePowerUpActive = false;
     }
 
@@ -37,13 +42,11 @@ public class GameDataImpl implements GameData {
      */
     public GameDataImpl(final GameData gameData) {
         this.life = gameData.getLife();
-        this.numLifePowerUp = gameData.getNumLifePowerUp();
         this.score = gameData.getScore();
         this.numEnemiesDied = gameData.getNumDeadEemies();
         this.timer = gameData.getTimer();
-        this.numDamagePowerUp = gameData.getNumDamagePowerUp();
-        this.numRateOfFirePowerUp = gameData.getNumRateOfFirePowerUp();
-        this.numDefensePowerUp = gameData.getNumDefensePowerUp();
+        this.numPowerUp = new EnumMap<>(PowerUpType.class);
+        Arrays.asList(PowerUpType.values()).forEach(p -> this.numPowerUp.put(p, gameData.getNumPowerUpTakenByType(p)));
         this.defensePowerUpActive = gameData.isDefensePowerUpActive();
     }
 
@@ -68,23 +71,23 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final int getNumLifePowerUp() {
-        return this.numLifePowerUp;
+    public final int getNumPowerUpTakenByType(final PowerUpType type) {
+        return this.numPowerUp.get(type);
     }
 
     @Override
-    public final int getNumDamagePowerUp() {
-        return this.numDamagePowerUp;
+    public final int getNumPowerUpTaken() {
+        return this.numPowerUp.values().stream().mapToInt(n -> n).sum();
     }
 
     @Override
-    public final int getNumRateOfFirePowerUp() {
-        return this.numRateOfFirePowerUp;
+    public final int getRateOfFire() {
+        return this.rateOfFire;
     }
 
     @Override
-    public final int getNumDefensePowerUp() {
-        return this.numDefensePowerUp;
+    public final int getDamage() {
+        return this.damage;
     }
 
     @Override
@@ -113,28 +116,27 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final void increaseLifePowerUp() {
-        this.numLifePowerUp++;
+    public final void increasePowerUpByType(final PowerUpType type) {
+        this.numPowerUp.put(type, this.numPowerUp.get(type) + 1);
     }
 
     @Override
-    public final void increaseNumAttackPowerUp() {
-        this.numDamagePowerUp++;
+    public final void setRateOfFire(final int rateOfFire) {
+        this.rateOfFire = rateOfFire;
     }
 
     @Override
-    public final void increaseNumRateOfFirePowerUp() {
-        this.numRateOfFirePowerUp++;
+    public final void setDamage(final int damage) {
+        this.damage = damage;
     }
 
     @Override
-    public final void turnOnDefensePowerUp() {
-        this.numDefensePowerUp++;
+    public final void turnOnShield() {
         this.defensePowerUpActive = true;
     }
 
     @Override
-    public final void turnOffDefensePowerUp() {
+    public final void turnOffShield() {
         this.defensePowerUpActive = false;
     }
 
@@ -145,10 +147,8 @@ public class GameDataImpl implements GameData {
 
     @Override
     public final String toString() {
-        return "GameDataImpl [lives=" + life + ", numLifePowerUp=" + numLifePowerUp + ", score=" + score
-                + ", numEnemiesDied=" + numEnemiesDied + ", timer=" + timer + ", numAttackPowerUp=" + numDamagePowerUp
-                + ", numRateOfFirePowerUp=" + numRateOfFirePowerUp + ", numDefensePowerUp=" + numDefensePowerUp
-                + ", defensePowerUpActive=" + defensePowerUpActive + "]";
+        return "GameDataImpl [life=" + life + ", score=" + score + ", numEnemiesDied=" + numEnemiesDied + ", timer="
+                + timer + ", numPowerUp=" + numPowerUp + ", defensePowerUpActive=" + defensePowerUpActive + "]";
     }
 
 }

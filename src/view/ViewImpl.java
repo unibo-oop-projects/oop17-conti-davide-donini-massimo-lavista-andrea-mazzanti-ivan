@@ -1,6 +1,7 @@
 package view;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 import controller.Controller;
@@ -17,6 +18,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import model.ModelImpl;
 import model.data.Achievement;
+import model.data.AchievementType;
 import model.data.GameData;
 import model.data.HighScore;
 import model.entities.ViewEntity;
@@ -41,7 +43,7 @@ public final class ViewImpl extends Application implements View {
     private ViewRender viewRender;
     private List<ViewEntity> stateEntities;
     private GameData stateGameData;
-    private List<Achievement> achievements;
+    private Map<AchievementType, Achievement> achievements;
     private List<HighScore> highScores;
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
@@ -119,7 +121,7 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void setAchievements(final List<Achievement> achievements) {
+    public void setAchievements(final Map<AchievementType, Achievement> achievements) {
         this.achievements = achievements;
     }
 
@@ -129,7 +131,7 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public List<Achievement> getAchievements() {
+    public Map<AchievementType, Achievement> getAchievements() {
         return this.achievements;
     }
 

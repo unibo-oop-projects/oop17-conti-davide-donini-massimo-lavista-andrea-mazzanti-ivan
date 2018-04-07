@@ -1,8 +1,10 @@
 package view;
 
 import java.util.List;
+import java.util.Map;
 
 import model.data.Achievement;
+import model.data.AchievementType;
 import model.data.GameData;
 import model.data.HighScore;
 import model.entities.ViewEntity;
@@ -66,7 +68,7 @@ public interface View {
      * @param achievements
      *            current achievements
      */
-    void setAchievements(List<Achievement> achievements);
+    void setAchievements(Map<AchievementType, Achievement> achievements);
 
     /**
      * 
@@ -79,7 +81,7 @@ public interface View {
      * 
      * @return a collection that contains high scores
      */
-    List<Achievement> getAchievements();
+    Map<AchievementType, Achievement> getAchievements();
 
     /**
      * 
