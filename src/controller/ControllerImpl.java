@@ -1,14 +1,6 @@
 package controller;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -59,7 +51,7 @@ public final class ControllerImpl implements Controller {
      */
     public ControllerImpl(final View view) {
         super();
-        this.model = new ModelImpl(Optional.of((GlobalData) this.readFromFile(STORED_DATA_FILE_PATH).get()));
+        this.model = new ModelImpl(StaticUtilities.readGlobalDataFromFile(STORED_DATA_FILE_PATH));
         this.view = view;
         this.setMenuGlobalData(this.model.getGlobalData());
         this.commandList = new LinkedList<>();
@@ -178,32 +170,6 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    private Optional<Object> readFromFile(final String fileName) {
-        try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(fileName)))) {
-            return Optional.of(in.readObject());
-        } catch (FileNotFoundException e) {
-            return Optional.empty();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-            return Optional.empty();
-        }
-    }
-
-    private void writeFromFile(final String fileName, final Object data) {
-        final File outputFile = new File(fileName);
-        try {
-            outputFile.createNewFile();
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
-        try (ObjectOutputStream out = new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(outputFile)))) {
-            out.writeObject(data);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
     private void setMenuGlobalData(final GlobalData globalData) {
         this.view.setAchievements(globalData.getAchievements());
         this.view.setHighScores(globalData.getHighScores());
@@ -214,7 +180,7 @@ public final class ControllerImpl implements Controller {
         final GlobalData globalData = this.model.getGlobalData();
         this.model.endGame(Optional.ofNullable(USER_NAME));
         this.setMenuGlobalData(globalData);
-        writeFromFile(STORED_DATA_FILE_PATH, globalData);
+        StaticUtilities.writeToFile(STORED_DATA_FILE_PATH, globalData, false);
         // writeFromFile(STORED_SETTINGS_FILE_NAME, data);
         this.view.closeGame(this.model.getGameData());
         this.stopGame();

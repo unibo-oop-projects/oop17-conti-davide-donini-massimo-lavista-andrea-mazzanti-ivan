@@ -165,7 +165,6 @@ public final class Collisions {
             ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
             if (((Enemy) entity).getLife() <= 0) {
                 Collisions.enemies.remove(entity);
-                Collisions.gameData.increaseNumDeadEemies();
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
