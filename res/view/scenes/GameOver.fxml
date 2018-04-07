@@ -29,8 +29,20 @@
                   <RowConstraints vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button mnemonicParsing="false" onAction="#newGame" text="NEW GAME" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.rowSpan="2" />
+                  <Button mnemonicParsing="false" onAction="#newGame" text="NEW GAME" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" />
+                  <HBox alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <children>
+                        <Label text="TIME PLAYED:   " />
+                        <Label fx:id="time" />
+                     </children>
+                  </HBox>
                   <HBox alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                     <children>
+                        <Label text="KILLS:   " />
+                        <Label fx:id="kills" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="3">
                      <children>
                         <Label text="YOUR SCORE:   " />
                         <Label fx:id="score" />
@@ -47,6 +59,7 @@
                         <ColumnConstraints hgrow="SOMETIMES" />
                     </columnConstraints>
                     <rowConstraints>
+                      <RowConstraints vgrow="SOMETIMES" />
                       <RowConstraints vgrow="SOMETIMES" />
                       <RowConstraints vgrow="SOMETIMES" />
                       <RowConstraints vgrow="SOMETIMES" />

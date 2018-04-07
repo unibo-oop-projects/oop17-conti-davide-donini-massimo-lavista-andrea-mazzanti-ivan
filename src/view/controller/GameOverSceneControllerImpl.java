@@ -3,6 +3,7 @@ package view.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import model.data.GameData;
+import view.utilities.DataConversions;
 
 /**
  * Implementation of the scene that appears after the end of the game.
@@ -10,7 +11,7 @@ import model.data.GameData;
 public class GameOverSceneControllerImpl extends AbstractSecondarySceneController implements GameOverSceneController {
 
     @FXML
-    private Label score;
+    private Label time, kills, score;
 
     @Override
     @FXML
@@ -20,6 +21,8 @@ public class GameOverSceneControllerImpl extends AbstractSecondarySceneControlle
 
     @Override
     public final void setGameData(final GameData gameData) {
+        this.time.setText(DataConversions.getTimeFromMilliseconds(gameData.getTimer()));
+        this.kills.setText(String.valueOf(gameData.getNumDeadEemies()));
         this.score.setText(String.valueOf(gameData.getScore()));
     }
 
