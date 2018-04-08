@@ -5,9 +5,11 @@ import java.util.Collection;
 import java.util.Optional;
 
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Shape;
 import model.ModelImpl;
 import model.entities.Enemy;
 import model.entities.Spaceship;
+import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 
 /**
@@ -42,38 +44,26 @@ public final class PerimetralState extends AbstractState {
 
     @Override
     public Collection<Enemy> spawn() {
+        Velocity velocity;
+        Shape shape;
         this.enemiesSpawned++;
 
         if (this.enemiesSpawned <= ENEMY_LINE) {
-            return Arrays
-                    .asList(super.getEnemyFactory().createComeBackEnemy(
-                            super.getEnemyFactory().createAimEnemy(new VelocityImpl(ENEMY_SPEED, 0),
-                                    new Circle(-RADIUS,
-                                            ModelImpl.GAME_WIDTH
-                                                    - (ModelImpl.GAME_WIDTH * PROPORTION * this.enemiesSpawned),
-                                            RADIUS),
-                                    ENEMY_LIFE, FIRE_RATE, super.getSpaceship()),
-                            TIME_BEFORE_STOP, TIME_STOPPED));
+            velocity = new VelocityImpl(ENEMY_SPEED, 0);
+            shape = new Circle(-RADIUS,
+                    ModelImpl.GAME_WIDTH - (ModelImpl.GAME_WIDTH * PROPORTION * this.enemiesSpawned), RADIUS);
         } else if (this.enemiesSpawned <= ENEMY_LINE * 2) {
-            return Arrays
-                    .asList(super.getEnemyFactory().createComeBackEnemy(
-                            super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, ENEMY_SPEED),
-                                    new Circle(
-                                            ModelImpl.GAME_WIDTH * PROPORTION * (this.enemiesSpawned - ENEMY_LINE),
-                                            -RADIUS, RADIUS),
-                                    ENEMY_LIFE, FIRE_RATE, super.getSpaceship()),
-                            TIME_BEFORE_STOP, TIME_STOPPED));
+            velocity = new VelocityImpl(0, ENEMY_SPEED);
+            shape = new Circle(ModelImpl.GAME_WIDTH * PROPORTION * (this.enemiesSpawned - ENEMY_LINE), -RADIUS, RADIUS);
         } else {
-            return Arrays
-                    .asList(super.getEnemyFactory().createComeBackEnemy(
-                            super.getEnemyFactory().createAimEnemy(new VelocityImpl(-ENEMY_SPEED, 0),
-                                    new Circle(ModelImpl.GAME_WIDTH + RADIUS,
-                                            ModelImpl.GAME_WIDTH * PROPORTION * (this.enemiesSpawned - ENEMY_LINE * 2),
-                                            RADIUS),
-                                    ENEMY_LIFE, FIRE_RATE, super.getSpaceship()),
-                            TIME_BEFORE_STOP, TIME_STOPPED));
+            velocity = new VelocityImpl(-ENEMY_SPEED, 0);
+            shape = new Circle(ModelImpl.GAME_WIDTH + RADIUS,
+                    ModelImpl.GAME_WIDTH * PROPORTION * (this.enemiesSpawned - ENEMY_LINE * 2), RADIUS);
         }
 
+        return Arrays.asList(super.getEnemyFactory().createComeBackEnemy(
+                super.getEnemyFactory().createAimEnemy(velocity, shape, ENEMY_LIFE, FIRE_RATE, super.getSpaceship()),
+                TIME_BEFORE_STOP, TIME_STOPPED));
     }
 
     @Override
@@ -83,7 +73,7 @@ public final class PerimetralState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        //todo
+        // todo
         return Optional.of(new DoubleLineState(super.getSpaceship()));
     }
 
