@@ -54,35 +54,16 @@ public class SettingsController extends AbstractSecondarySceneController {
         this.fpscombobox.setValue(StaticSettings.getSelectedFPS());
 
         this.bgaudiocheckbox.setSelected(StaticSettings.isBackGroundAudioActivated());
-        this.nodamagemodecheckbox.setSelected(StaticSettings.isNoDamageMode());
-
-        if (this.bgaudiocheckbox.isSelected()) {
-            this.bgaudiocheckbox.setText("ON");
-        } else {
-            this.bgaudiocheckbox.setText("OFF");
-        }
-
         this.bgaudiocheckbox.selectedProperty().addListener(e -> {
-            if (this.bgaudiocheckbox.isSelected()) {
-                this.bgaudiocheckbox.setText("ON");
-            } else {
-                this.bgaudiocheckbox.setText("OFF");
-            }
+            this.enableApplyButton();
         });
+        this.manageBgAudioCheckBoxStatus();
 
-        if (this.nodamagemodecheckbox.isSelected()) {
-            this.nodamagemodecheckbox.setText("ON (Your score will not be saved)");
-        } else {
-            this.nodamagemodecheckbox.setText("OFF");
-        }
-
+        this.nodamagemodecheckbox.setSelected(StaticSettings.isNoDamageMode());
         this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
-            if (this.nodamagemodecheckbox.isSelected()) {
-                this.nodamagemodecheckbox.setText("ON (Your score will not be saved)");
-            } else {
-                this.nodamagemodecheckbox.setText("OFF");
-            }
+            this.enableApplyButton();
         });
+        this.manageNoDamageModeCheckBoxStatus();
 
         this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox),
                 new FpsObserver(this.fpscombobox), new BackGroundAudioObserver(this.bgaudiocheckbox),
@@ -90,15 +71,33 @@ public class SettingsController extends AbstractSecondarySceneController {
     }
 
     @FXML
-    private void applyChanges() {
-        this.observers.forEach(observer -> observer.update());
-        this.saveSettingsToFile();
-        this.getSceneFactory().openSettingsScene();
+    private void manageBgAudioCheckBoxStatus() {
+        if (this.bgaudiocheckbox.isSelected()) {
+            this.bgaudiocheckbox.setText(CheckBoxText.ON.getText());
+        } else {
+            this.bgaudiocheckbox.setText(CheckBoxText.OFF.getText());
+        }
+    }
+
+    @FXML
+    private void manageNoDamageModeCheckBoxStatus() {
+        if (this.nodamagemodecheckbox.isSelected()) {
+            this.nodamagemodecheckbox.setText(CheckBoxText.NODAMAGEMODE_ON.getText());
+        } else {
+            this.nodamagemodecheckbox.setText(CheckBoxText.OFF.getText());
+        }
     }
 
     @FXML
     private void enableApplyButton() {
         this.appybutton.setDisable(false);
+    }
+
+    @FXML
+    private void applyChanges() {
+        this.observers.forEach(observer -> observer.update());
+        this.saveSettingsToFile();
+        this.getSceneFactory().openSettingsScene();
     }
 
     /**
@@ -115,6 +114,25 @@ public class SettingsController extends AbstractSecondarySceneController {
         settingsToSave.put(SettingsToSave.NODAMAGEMODE, StaticSettings.isNoDamageMode());
 
         StaticUtilities.writeSettingsToFile(settingsToSave);
+    }
+
+    private enum CheckBoxText {
+        ON("ON"), NODAMAGEMODE_ON("ON (Your score will not be saved)"), OFF("OFF");
+
+        private final String checkboxText;
+
+        CheckBoxText(final String checkboxText) {
+            this.checkboxText = checkboxText;
+        }
+
+        /**
+         * Provides the text that the Settings CheckBox must display.
+         * 
+         * @return the CheckBox text.
+         */
+        public String getText() {
+            return this.checkboxText;
+        }
     }
 
 }
