@@ -53,7 +53,8 @@ public final class StaticUtilities {
         } catch (FileNotFoundException e) {
             return Optional.empty();
         } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+            return Optional.empty();
+        } catch (Exception e) {
             return Optional.empty();
         }
     }
