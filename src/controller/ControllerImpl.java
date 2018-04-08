@@ -1,19 +1,26 @@
 package controller;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.concurrent.Semaphore;
 
 import controller.input.Command;
 import controller.input.CommandType;
-import controller.input.Move;
+import controller.input.KeyInput;
+import controller.input.KeyInputImpl;
+import controller.input.MoveDown;
+import controller.input.MoveLeft;
+import controller.input.MoveRight;
+import controller.input.MoveUp;
 import controller.input.Shoot;
+import controller.input.StopDown;
+import controller.input.StopLeft;
+import controller.input.StopMovement;
+import controller.input.StopRight;
 import controller.input.StopShoot;
+import controller.input.StopUp;
 import model.Model;
 import model.ModelImpl;
 import model.data.GlobalData;
@@ -41,7 +48,8 @@ public final class ControllerImpl implements Controller {
     private final View view;
     private final Semaphore inputMutex;
     private final LinkedList<Command> commandList;
-    private final Set<Command> pressedKeys;
+    private final KeyInput keyInput;
+    private final MoveDown moveDown;
 
     /**
      * The constructor of the class GameLoop.
@@ -55,8 +63,32 @@ public final class ControllerImpl implements Controller {
         this.view = view;
         this.setMenuGlobalData(this.model.getGlobalData());
         this.commandList = new LinkedList<>();
-        this.pressedKeys = new HashSet<>();
+        this.keyInput = new KeyInputImpl();
+        moveDown = new MoveDown(this.keyInput);
+        this.setChainOfKeyInput();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
+    }
+
+    private void setChainOfKeyInput() {
+        final MoveUp moveUp = new MoveUp(this.keyInput);
+        final MoveRight moveRight = new MoveRight(this.keyInput);
+        final MoveLeft moveLeft = new MoveLeft(this.keyInput);
+        final StopDown stopDown = new StopDown(this.keyInput);
+        final StopUp stopUp = new StopUp(this.keyInput);
+        final StopRight stopRight = new StopRight(this.keyInput);
+        final StopLeft stopLeft = new StopLeft(this.keyInput);
+        final Shoot shoot = new Shoot(this.keyInput);
+        final StopShoot stopShoot = new StopShoot(this.keyInput);
+        moveDown.setSuccessor(Optional.of(moveUp));
+        moveUp.setSuccessor(Optional.of(moveRight));
+        moveRight.setSuccessor(Optional.of(moveLeft));
+        moveLeft.setSuccessor(Optional.of(stopDown));
+        stopDown.setSuccessor(Optional.of(stopUp));
+        stopUp.setSuccessor(Optional.of(stopRight));
+        stopRight.setSuccessor(Optional.of(stopLeft));
+        stopLeft.setSuccessor(Optional.of(shoot));
+        shoot.setSuccessor(Optional.of(stopShoot));
+        stopShoot.setSuccessor(Optional.empty());
     }
 
     @Override
@@ -79,40 +111,15 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void notifyCommand(final CommandType commandType) {
-        final List<Optional<Command>> commands = new ArrayList<>();
-        switch (commandType) {
-        case SHOOT:
-        case DOWN:
-        case UP:
-        case LEFT:
-        case RIGHT:
-            commands.add(this.addCommand(commandType));
-            break;
-        case STOP_UP:
-            commands.addAll(this.deleteMovement(commandType, CommandType.UP));
-            break;
-        case STOP_DOWN:
-            commands.addAll(this.deleteMovement(commandType, CommandType.DOWN));
-            break;
-        case STOP_LEFT:
-            commands.addAll(this.deleteMovement(commandType, CommandType.LEFT));
-            break;
-        case STOP_RIGHT:
-            commands.addAll(this.deleteMovement(commandType, CommandType.RIGHT));
-            break;
-        case STOP_SHOOT:
-            this.pressedKeys.remove(new Shoot());
-            commands.add(Optional.of(new StopShoot()));
-            break;
-        case PAUSE:
+        Optional<List<Optional<Command>>> commandsList = Optional.empty();
+        if (commandType == CommandType.PAUSE) {
             this.stopGame();
-            this.clearInput();
+            this.clearKeyInput();
             this.view.getSceneFactory().openPauseScene();
-            break;
-        default:
-            break;
+        } else {
+            commandsList = Optional.of(this.moveDown.processRequest(commandType));
         }
-        commands.forEach(command -> command.ifPresent(c -> {
+        commandsList.ifPresent(commands -> commands.forEach(command -> command.ifPresent(c -> {
             try {
                 this.inputMutex.acquire();
                 if (!this.commandList.contains(c)) {
@@ -122,48 +129,16 @@ public final class ControllerImpl implements Controller {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-        }));
+        })));
     }
 
-    private Optional<Command> getMovement() {
-        return pressedKeys.contains(new Move(CommandType.DOWN)) ? Optional.of(new Move(CommandType.DOWN))
-                : pressedKeys.contains(new Move(CommandType.UP)) ? Optional.of(new Move(CommandType.UP))
-                        : pressedKeys.contains(new Move(CommandType.RIGHT)) ? Optional.of(new Move(CommandType.RIGHT))
-                                : pressedKeys.contains(new Move(CommandType.LEFT))
-                                        ? Optional.of(new Move(CommandType.LEFT))
-                                        : Optional.empty();
-    }
-
-    private Optional<Command> addCommand(final CommandType commandType) {
-        if (commandType == CommandType.SHOOT && !this.pressedKeys.contains(new Shoot())) {
-            this.pressedKeys.add(new Shoot());
-            return Optional.of(new Shoot());
-        } else if (!this.pressedKeys.contains(new Move(commandType))) {
-            this.pressedKeys.add(new Move(commandType));
-            return Optional.of(new Move(commandType));
-        }
-        return Optional.empty();
-    }
-
-    private List<Optional<Command>> deleteMovement(final CommandType command, final CommandType removeCommand) {
-        this.pressedKeys.remove(new Move(removeCommand));
-        final List<Optional<Command>> commands = new ArrayList<>();
-        if (pressedKeys.isEmpty() || (pressedKeys.size() == 1 && pressedKeys.contains(new Shoot()))) {
-            commands.add(Optional.of(new Move(CommandType.STOP_MOVEMENT)));
-        } else {
-            commands.add(Optional.of(new Move(command)));
-            commands.add(this.getMovement());
-        }
-        return commands;
-    }
-
-    private void clearInput() {
-        this.pressedKeys.clear();
+    private void clearKeyInput() {
+        this.keyInput.clear();
         try {
             this.inputMutex.acquire();
             this.commandList.clear();
-            this.commandList.add(new Move(CommandType.STOP_MOVEMENT));
-            this.commandList.add(new StopShoot());
+            this.commandList.add(new StopMovement());
+            this.commandList.add(new StopShoot(this.keyInput));
             this.inputMutex.release();
         } catch (InterruptedException e1) {
             e1.printStackTrace();
@@ -195,7 +170,7 @@ public final class ControllerImpl implements Controller {
         }
 
         public void run() {
-            ControllerImpl.this.clearInput();
+            ControllerImpl.this.clearKeyInput();
             long lastTime = System.currentTimeMillis();
             while (this.running && !model.isGameOver()) {
                 final long current = System.currentTimeMillis();
@@ -215,7 +190,7 @@ public final class ControllerImpl implements Controller {
             try {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
-                    commandList.pop().execute(model);
+                    ControllerImpl.this.commandList.pop().execute(model);
                 }
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {

@@ -1,16 +1,28 @@
 package controller.input;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import model.Model;
 
 /**
- * This command allow at the spaceship of shoot.
+ * This command allow at the spaceship of to shoot.
  */
-public class Shoot implements Command {
+public class Shoot extends AbstractHandler implements Command {
 
     private final CommandType commandType = CommandType.SHOOT;
+
+    /**
+     * 
+     * @param keyInput
+     *          the keys pressed by the user.
+     */
+    public Shoot(final KeyInput keyInput) {
+        super(keyInput);
+    }
 
     @Override
     public final void execute(final Model model) {
@@ -20,6 +32,16 @@ public class Shoot implements Command {
     @Override
     public final CommandType getCommandType() {
         return this.commandType;
+    }
+
+    @Override
+    protected final Command getCommand() {
+        return this;
+    }
+
+    @Override
+    protected final List<Optional<Command>> doOperation() {
+        return super.getKeyInput().addCommand(this);
     }
 
     @Override
