@@ -9,14 +9,22 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.Map;
 import java.util.Optional;
 
+import javafx.util.Pair;
 import model.data.GlobalData;
+import settings.defaultsettings.StaticSettings;
+import settings.utilities.SettingsToSave;
 
 /**
  * Utility Class that provides the general utility for the all application.
  */
 public final class StaticUtilities {
+
+    private static final String USER_HOME = System.getProperty("user.home");
+    private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosStoredSettings";
+    private static final String STORED_SETTINGS_FILE_PATH = USER_HOME + File.separator + STORED_SETTINGS_FILE_NAME;
 
     private StaticUtilities() {
 
@@ -101,6 +109,44 @@ public final class StaticUtilities {
             globalData = Optional.empty();
         }
         return globalData;
+    }
+
+    /**
+     * Read settings from file.
+     * 
+     * @param fileName
+     *            name of the file to read.
+     * 
+     */
+    public static void readSettingsFromFile(final String fileName) {
+        final Optional<Object> obj = StaticUtilities.readFromFile(fileName);
+
+        final Optional<Map<?, ?>> settingsToLoad;
+
+        if (obj.isPresent()) {
+            settingsToLoad = Optional.of((Map<?, ?>) obj.get());
+            StaticUtilities.loadSavedSettings(settingsToLoad.get());
+        }
+    }
+
+    /**
+     * Loads the saved settings.
+     */
+    private static void loadSavedSettings(final Map<?, ?> savedSettings) {
+        StaticSettings.setSelectedresolution(
+                new Pair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
+                        (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
+        StaticSettings.setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
+        StaticSettings.setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
+        StaticSettings.setNoDamageMode((boolean) savedSettings.get(SettingsToSave.NODAMAGEMODE));
+    }
+
+    /**
+     * 
+     * @return the path where the settings are saved.
+     */
+    public static String getStoredSettingsFilePath() {
+        return STORED_SETTINGS_FILE_PATH;
     }
 
 }
