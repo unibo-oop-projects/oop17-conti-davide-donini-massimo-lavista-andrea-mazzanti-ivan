@@ -143,13 +143,14 @@ public final class Collisions {
 
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
-            gameData.increasePowerUpByType(((PowerUp) entity).getType());
+            Collisions.gameData.increasePowerUpByType(((PowerUp) entity).getType());
             Collisions.powerup.remove(entity);
         } else if (entity instanceof Enemy) {
-            spaceship.decreaseLife(((Enemy) entity).getCollisionDamage());
-            ((Enemy) entity).decreaseLife(spaceship.getCollisionDamage());
-            if (((Enemy) entity).getLife() <= 0) {
-                Collisions.enemies.remove(entity);
+            final Enemy enemy = ((Enemy) entity);
+            spaceship.decreaseLife(enemy.getCollisionDamage());
+            enemy.decreaseLife(spaceship.getCollisionDamage());
+            if (enemy.getLife() <= 0) {
+                Collisions.enemies.remove(enemy);
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
