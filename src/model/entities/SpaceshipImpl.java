@@ -41,7 +41,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final int BULLET_SPEED = -1000;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
-    private static final double VELOCITY = 250.0;
+    private static final double MOVEMENT_VELOCITY = 250.0;
 
     private double bulletDamage;
     private int fireRate;
@@ -192,12 +192,12 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         final DirectionX directionX = this.direction.getLeft();
         final DirectionY directionY = this.direction.getRight();
         if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
-            final double velocity = Math.sqrt(Math.pow(VELOCITY, 2) / 2);
+            final double velocity = Math.sqrt(Math.pow(MOVEMENT_VELOCITY, 2) / 2);
             this.setVelocity(new VelocityImpl(velocity * directionX.getUnitVector(), 
                     velocity * directionY.getUnitVector()));
         } else {
-            this.setVelocity(new VelocityImpl(VELOCITY * directionX.getUnitVector(), 
-                    VELOCITY * directionY.getUnitVector()));
+            this.setVelocity(new VelocityImpl(MOVEMENT_VELOCITY * directionX.getUnitVector(), 
+                    MOVEMENT_VELOCITY * directionY.getUnitVector()));
         }
     }
 
