@@ -61,8 +61,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        // TODO Auto-generated method stub
-        return Optional.of(new FiveKamikazeState(super.getSpaceship()));
+        return Optional.of(new PerimetralState(super.getSpaceship()));
     }
 
     @Override

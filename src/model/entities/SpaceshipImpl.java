@@ -42,7 +42,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final int BULLET_SPEED = -1000;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
     private static final int MILLISECOND_IN_A_MINUT = 60000;
-    private static final double MOVEMENT_VELOCITY = 250.0;
+    private static final double MOVEMENT_VELOCITY = 330.0;
 
     private double bulletDamage;
     private int fireRate;

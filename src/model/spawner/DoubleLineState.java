@@ -44,7 +44,7 @@ public final class DoubleLineState extends AbstractState {
                     new VelocityImpl(-ENEMY_SPEED, 0), new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
         } else {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(0 - RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(-RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
         }
     }
 

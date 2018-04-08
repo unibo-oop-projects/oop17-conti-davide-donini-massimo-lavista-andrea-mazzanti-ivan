@@ -18,7 +18,7 @@ import model.entities.properties.VelocityImpl;
 public final class InitialState extends AbstractState {
 
     private static final double SIDE = 30.0;
-    private static final int SPAWN_DELAY = 2000;
+    private static final int SPAWN_DELAY = 2500;
     private static final int ENEMY_LIFE = 26;
 
     /**
