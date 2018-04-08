@@ -13,6 +13,8 @@ import view.utilities.DataConversions;
  */
 public final class GameSceneControllerImpl extends AbstractSecondarySceneController implements GameSceneController {
 
+    private static final int SECONDS_IN_A_MINUTE = 60;
+
     @FXML
     private Canvas canvas;
 
@@ -27,8 +29,8 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
     @Override
     public void setGameData(final GameData gameData) {
         this.life.setText(String.valueOf(gameData.getLife()));
-        this.attack.setText(String.valueOf(gameData.getDamage()));
-        this.rateOfFire.setText(String.valueOf(gameData.getRateOfFire()));
+        this.attack.setText(String.valueOf(gameData.getDamage()).substring(0, 4));
+        this.rateOfFire.setText(String.valueOf(gameData.getRateOfFire() / SECONDS_IN_A_MINUTE).substring(0, 4));
         this.shield.setText(gameData.isDefensePowerUpActive() ? "active" : "inactive");
         this.kills.setText(String.valueOf(gameData.getNumDeadEemies()));
         this.score.setText(String.valueOf(gameData.getScore()));

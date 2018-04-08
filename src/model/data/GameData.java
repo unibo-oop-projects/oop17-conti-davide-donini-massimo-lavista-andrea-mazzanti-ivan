@@ -49,13 +49,13 @@ public interface GameData {
      * 
      * @return the actual rate of fire (RPM).
      */
-    int getRateOfFire();
+    double getRateOfFire();
 
     /**
      * 
      * @return the actual damage
      */
-    int getDamage();
+    double getDamage();
 
     /**
      * 
@@ -102,14 +102,14 @@ public interface GameData {
      * @param rateOfFire
      *            actual rate of fire
      */
-    void setRateOfFire(int rateOfFire);
+    void setRateOfFire(double rateOfFire);
 
     /**
      * 
      * @param damage
      *            actual damage of spaceship
      */
-    void setDamage(int damage);
+    void setDamage(double damage);
 
     /**
      * Store in game data that shield is active.

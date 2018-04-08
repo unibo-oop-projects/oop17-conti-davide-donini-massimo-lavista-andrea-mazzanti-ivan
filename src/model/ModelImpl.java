@@ -90,6 +90,8 @@ public class ModelImpl implements Model {
         this.gameData = new GameDataImpl();
         this.spaceship = new SpaceshipImpl();
         this.gameData.setLife(this.spaceship.getLife());
+        this.gameData.setDamage(this.spaceship.getSpaceshipDamage());
+        this.gameData.setRateOfFire(this.spaceship.getBulletFiredForMinute());
         this.enemySpawner = new EnemySpawnerState(this.spaceship);
 
         this.enemies.clear();
@@ -108,7 +110,10 @@ public class ModelImpl implements Model {
         if (!this.spaceship.isActiveShield()) {
             this.gameData.turnOffShield();
         }
+        this.gameData.setDamage(this.spaceship.getSpaceshipDamage());
+        this.gameData.setRateOfFire(this.spaceship.getBulletFiredForMinute());
         this.gameData.setLife(this.spaceship.getLife());
+
         // update enemy spawner
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {
