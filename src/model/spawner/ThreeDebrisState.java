@@ -20,8 +20,8 @@ public final class ThreeDebrisState extends AbstractState {
 
     private static final int SPAWN_DELAY = 2000;
     private static final int ENEMY_LIFE = 26;
-    private static final int ENEMY_SPEED_X = 50;
-    private static final int ENEMY_SPEED_Y = 100;
+    private static final int ENEMY_SPEED_X = 75;
+    private static final int ENEMY_SPEED_Y = 150;
     private static final double SIDE = 30.0;
 
     /**

@@ -61,7 +61,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new PerimetralState(super.getSpaceship()));
+        return Optional.of(new BacksideKamikaze(super.getSpaceship()));
     }
 
     @Override
