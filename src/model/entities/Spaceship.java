@@ -40,6 +40,18 @@ public interface Spaceship extends Character, Shooter {
 
     /**
      * 
+     * @return the damage of spaceship.
+     */
+    double getSpaceshipDamage();
+
+    /**
+     * 
+     * @return the bullet fired in a minute.
+     */
+    int getBulletFiredForMinute();
+
+    /**
+     * 
      * @return the direction.
      */
     Pair<DirectionX, DirectionY> getDirection();
