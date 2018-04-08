@@ -22,6 +22,7 @@ import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
+import settings.defaultsettings.StaticSettings;
 import model.entities.ViewEntity;
 import model.entities.powerup.PowerUp;
 
@@ -107,7 +108,9 @@ public class ModelImpl implements Model {
         this.checkEntitiesCollisions();
         // update game data
         this.gameData.addTime(timeElapsed);
-        if (!this.spaceship.isActiveShield()) {
+        if (this.spaceship.isActiveShield()) {
+            this.gameData.turnOnShield();
+        } else {
             this.gameData.turnOffShield();
         }
         this.gameData.setDamage(this.spaceship.getSpaceshipDamage());
@@ -151,7 +154,9 @@ public class ModelImpl implements Model {
 
     @Override
     public final void endGame(final Optional<String> name) {
-        this.globalData.addGameData(this.gameData, name);
+        if (!StaticSettings.isNoDamageMode()) {
+            this.globalData.addGameData(this.gameData, name);
+        }
         this.enemies.clear();
         this.powerUp.clear();
         this.bullets.clear();
