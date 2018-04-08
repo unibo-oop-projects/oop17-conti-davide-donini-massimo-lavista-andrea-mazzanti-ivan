@@ -50,12 +50,12 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final int getRateOfFire() {
+    public final double getRateOfFire() {
         return this.gameData.getRateOfFire();
     }
 
     @Override
-    public final int getDamage() {
+    public final double getDamage() {
         return this.gameData.getDamage();
     }
 
@@ -90,12 +90,12 @@ public class UnmodifiableGameData implements GameData {
     }
 
     @Override
-    public final void setRateOfFire(final int rateOfFire) {
+    public final void setRateOfFire(final double rateOfFire) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void setDamage(final int damage) {
+    public final void setDamage(final double damage) {
         throw new UnsupportedOperationException();
     }
 

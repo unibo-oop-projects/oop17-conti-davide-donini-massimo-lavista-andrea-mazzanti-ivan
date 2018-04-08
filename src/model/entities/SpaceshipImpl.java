@@ -174,7 +174,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final double getSpaceshipDamage() {
-        return (int) this.bulletDamage;
+        return this.bulletDamage;
     }
 
     @Override

@@ -114,7 +114,7 @@ public class SettingsController extends AbstractSecondarySceneController {
         settingsToSave.put(SettingsToSave.BACKGROUND_AUDIO, StaticSettings.isBackGroundAudioActivated());
         settingsToSave.put(SettingsToSave.NODAMAGEMODE, StaticSettings.isNoDamageMode());
 
-        StaticUtilities.writeToFile(StaticUtilities.getStoredSettingsFilePath(), settingsToSave, false);
+        StaticUtilities.writeSettingsToFile(settingsToSave);
     }
 
 }

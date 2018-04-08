@@ -16,8 +16,8 @@ public class GameDataImpl implements GameData {
     private int numEnemiesDied;
     private int timer;
     private final Map<PowerUpType, Integer> numPowerUp;
-    private int rateOfFire;
-    private int damage;
+    private double rateOfFire;
+    private double damage;
     private boolean defensePowerUpActive;
 
     /**
@@ -30,8 +30,8 @@ public class GameDataImpl implements GameData {
         this.timer = 0;
         this.numPowerUp = new EnumMap<>(PowerUpType.class);
         Arrays.asList(PowerUpType.values()).forEach(p -> this.numPowerUp.put(p, 0));
-        this.rateOfFire = 0;
-        this.damage = 0;
+        this.rateOfFire = 0.0;
+        this.damage = 0.0;
         this.defensePowerUpActive = false;
     }
 
@@ -47,6 +47,8 @@ public class GameDataImpl implements GameData {
         this.timer = gameData.getTimer();
         this.numPowerUp = new EnumMap<>(PowerUpType.class);
         Arrays.asList(PowerUpType.values()).forEach(p -> this.numPowerUp.put(p, gameData.getNumPowerUpTakenByType(p)));
+        this.rateOfFire = gameData.getRateOfFire();
+        this.damage = gameData.getDamage();
         this.defensePowerUpActive = gameData.isDefensePowerUpActive();
     }
 
@@ -81,12 +83,12 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final int getRateOfFire() {
+    public final double getRateOfFire() {
         return this.rateOfFire;
     }
 
     @Override
-    public final int getDamage() {
+    public final double getDamage() {
         return this.damage;
     }
 
@@ -121,12 +123,12 @@ public class GameDataImpl implements GameData {
     }
 
     @Override
-    public final void setRateOfFire(final int rateOfFire) {
+    public final void setRateOfFire(final double rateOfFire) {
         this.rateOfFire = rateOfFire;
     }
 
     @Override
-    public final void setDamage(final int damage) {
+    public final void setDamage(final double damage) {
         this.damage = damage;
     }
 
