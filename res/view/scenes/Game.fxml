@@ -60,7 +60,7 @@
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
                   <Label id="lifelabel" fx:id="life" style="-fx-text-fill: lime;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
-                  <Label id="damagelabel" fx:id="attack" style="-fx-text-fill: red;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
+                  <Label id="damagelabel" fx:id="damage" style="-fx-text-fill: red;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
                   <Label id="ratelabel" fx:id="rateOfFire" style="-fx-text-fill: ce9361;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
                   <Label id="shieldlabel" fx:id="shield" style="-fx-text-fill: #41dcfd;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
                   <Label id="killslabel" fx:id="kills" style="-fx-text-fill: orange;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5" />

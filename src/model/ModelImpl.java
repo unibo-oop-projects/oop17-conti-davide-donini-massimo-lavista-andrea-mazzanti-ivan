@@ -109,6 +109,8 @@ public class ModelImpl implements Model {
             this.gameData.turnOffShield();
         }
         this.gameData.setLife(this.spaceship.getLife());
+        this.gameData.setDamage(this.spaceship.getSpaceshipDamage());
+        this.gameData.setRateOfFire(this.spaceship.getBulletFiredForMinute());
         // update enemy spawner
         this.enemySpawner.update(timeElapsed);
         if (this.enemySpawner.canSpawn()) {

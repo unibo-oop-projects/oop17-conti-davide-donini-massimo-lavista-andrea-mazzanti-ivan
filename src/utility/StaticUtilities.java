@@ -18,6 +18,12 @@ import model.data.GlobalData;
  */
 public final class StaticUtilities {
 
+    private static final String USER_HOME = System.getProperty("user.home");
+    private static final String STORED_DATA_FILE_NAME = "MagnumChaosStoredData";
+    private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosStoredSettings";
+    private static final String STORED_DATA_FILE_PATH = USER_HOME + File.separator + STORED_DATA_FILE_NAME;
+    private static final String STORED_SETTINGS_FILE_PATH = USER_HOME + File.separator + STORED_SETTINGS_FILE_NAME;
+
     private StaticUtilities() {
 
     }
@@ -88,12 +94,10 @@ public final class StaticUtilities {
     /**
      * Read global Data from file.
      * 
-     * @param fileName
-     *            name of the file to read
      * @return the global data read
      */
-    public static Optional<GlobalData> readGlobalDataFromFile(final String fileName) {
-        final Optional<Object> obj = StaticUtilities.readFromFile(fileName);
+    public static Optional<GlobalData> readGlobalDataFromFile() {
+        final Optional<Object> obj = StaticUtilities.readFromFile(StaticUtilities.STORED_DATA_FILE_PATH);
         final Optional<GlobalData> globalData;
         if (obj.isPresent()) {
             globalData = Optional.of((GlobalData) obj.get());
@@ -101,6 +105,14 @@ public final class StaticUtilities {
             globalData = Optional.empty();
         }
         return globalData;
+    }
+
+    /**
+     * 
+     * @param globalData global data to write
+     */
+    public static void writeGlobalDataToFile(final GlobalData globalData) {
+        StaticUtilities.writeToFile(STORED_DATA_FILE_PATH, globalData, false);
     }
 
 }
