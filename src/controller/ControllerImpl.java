@@ -1,6 +1,5 @@
 package controller;
 
-import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -37,11 +36,6 @@ public final class ControllerImpl implements Controller {
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
     private static final String USER_NAME = System.getProperty("user.name");
-    private static final String USER_HOME = System.getProperty("user.home");
-    private static final String STORED_DATA_FILE_NAME = "MagnumChaosStoredData";
-    private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosStoredSettings";
-    private static final String STORED_DATA_FILE_PATH = USER_HOME + File.separator + STORED_DATA_FILE_NAME;
-    private static final String STORED_SETTINGS_FILE_PATH = USER_HOME + File.separator + STORED_SETTINGS_FILE_NAME;
 
     private GameLoop gameLoop;
     private final Model model;
@@ -59,7 +53,8 @@ public final class ControllerImpl implements Controller {
      */
     public ControllerImpl(final View view) {
         super();
-        this.model = new ModelImpl(StaticUtilities.readGlobalDataFromFile(STORED_DATA_FILE_PATH));
+        this.model = new ModelImpl(StaticUtilities.readGlobalDataFromFile());
+        StaticUtilities.readSettingsFromFile();
         this.view = view;
         this.setMenuGlobalData(this.model.getGlobalData());
         this.commandList = new LinkedList<>();
@@ -155,7 +150,7 @@ public final class ControllerImpl implements Controller {
         final GlobalData globalData = this.model.getGlobalData();
         this.model.endGame(Optional.ofNullable(USER_NAME));
         this.setMenuGlobalData(globalData);
-        StaticUtilities.writeToFile(STORED_DATA_FILE_PATH, globalData, false);
+        StaticUtilities.writeGlobalDataToFile(globalData);
         // writeFromFile(STORED_SETTINGS_FILE_NAME, data);
         this.view.closeGame(this.model.getGameData());
         this.stopGame();

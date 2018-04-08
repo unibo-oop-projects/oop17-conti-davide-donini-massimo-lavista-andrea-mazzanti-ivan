@@ -19,7 +19,7 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
     private Canvas canvas;
 
     @FXML
-    private Label life, attack, rateOfFire, shield, kills, score, time;
+    private Label life, damage, rateOfFire, shield, kills, score, time;
 
     @Override
     public Canvas getCanvas() {
@@ -29,8 +29,8 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
     @Override
     public void setGameData(final GameData gameData) {
         this.life.setText(String.valueOf(gameData.getLife()));
-        this.attack.setText(String.valueOf(gameData.getDamage()).substring(0, 4));
-        this.rateOfFire.setText(String.valueOf(gameData.getRateOfFire() / SECONDS_IN_A_MINUTE).substring(0, 4));
+        this.damage.setText(String.format("%.2f", gameData.getDamage()));
+        this.rateOfFire.setText(String.format("%.2f", gameData.getRateOfFire() / SECONDS_IN_A_MINUTE));
         this.shield.setText(gameData.isDefensePowerUpActive() ? "active" : "inactive");
         this.kills.setText(String.valueOf(gameData.getNumDeadEemies()));
         this.score.setText(String.valueOf(gameData.getScore()));

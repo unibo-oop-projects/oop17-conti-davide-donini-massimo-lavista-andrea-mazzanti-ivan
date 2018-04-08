@@ -9,14 +9,24 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.Map;
 import java.util.Optional;
 
+import javafx.util.Pair;
 import model.data.GlobalData;
+import settings.defaultsettings.StaticSettings;
+import settings.utilities.SettingsToSave;
 
 /**
  * Utility Class that provides the general utility for the all application.
  */
 public final class StaticUtilities {
+
+    private static final String USER_HOME = System.getProperty("user.home");
+    private static final String STORED_DATA_FILE_NAME = "MagnumChaosStoredData";
+    private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosStoredSettings";
+    private static final String STORED_DATA_FILE_PATH = USER_HOME + File.separator + STORED_DATA_FILE_NAME;
+    private static final String STORED_SETTINGS_FILE_PATH = USER_HOME + File.separator + STORED_SETTINGS_FILE_NAME;
 
     private StaticUtilities() {
 
@@ -88,12 +98,10 @@ public final class StaticUtilities {
     /**
      * Read global Data from file.
      * 
-     * @param fileName
-     *            name of the file to read
      * @return the global data read
      */
-    public static Optional<GlobalData> readGlobalDataFromFile(final String fileName) {
-        final Optional<Object> obj = StaticUtilities.readFromFile(fileName);
+    public static Optional<GlobalData> readGlobalDataFromFile() {
+        final Optional<Object> obj = StaticUtilities.readFromFile(StaticUtilities.STORED_DATA_FILE_PATH);
         final Optional<GlobalData> globalData;
         if (obj.isPresent()) {
             globalData = Optional.of((GlobalData) obj.get());
@@ -101,6 +109,50 @@ public final class StaticUtilities {
             globalData = Optional.empty();
         }
         return globalData;
+    }
+
+    /**
+     * Read settings from file.
+     */
+    public static void readSettingsFromFile() {
+        final Optional<Object> obj = StaticUtilities.readFromFile(StaticUtilities.STORED_SETTINGS_FILE_PATH);
+
+        final Optional<Map<?, ?>> settingsToLoad;
+
+        if (obj.isPresent()) {
+            settingsToLoad = Optional.of((Map<?, ?>) obj.get());
+            StaticUtilities.loadSavedSettings(settingsToLoad.get());
+        }
+    }
+
+    /**
+     * Loads the saved settings.
+     */
+    private static void loadSavedSettings(final Map<?, ?> savedSettings) {
+        StaticSettings.setSelectedresolution(
+                new Pair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
+                        (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
+        StaticSettings.setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
+        StaticSettings.setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
+        StaticSettings.setNoDamageMode((boolean) savedSettings.get(SettingsToSave.NODAMAGEMODE));
+    }
+
+    /**
+     * 
+     * @param globalData
+     *            global data to write
+     */
+    public static void writeGlobalDataToFile(final GlobalData globalData) {
+        StaticUtilities.writeToFile(STORED_DATA_FILE_PATH, globalData, false);
+    }
+
+    /**
+     * 
+     * @param settingsToSave
+     *            the settings that must be saved.
+     */
+    public static void writeSettingsToFile(final Map<SettingsToSave, Object> settingsToSave) {
+        StaticUtilities.writeToFile(STORED_SETTINGS_FILE_PATH, settingsToSave, false);
     }
 
 }

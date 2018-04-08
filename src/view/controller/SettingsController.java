@@ -2,7 +2,9 @@ package view.controller;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -15,6 +17,8 @@ import settings.observers.FpsObserver;
 import settings.observers.NoDamageModeObserver;
 import settings.observers.Observer;
 import settings.observers.ResolutionObserver;
+import settings.utilities.SettingsToSave;
+import utility.StaticUtilities;
 
 /**
  * 
@@ -88,12 +92,29 @@ public class SettingsController extends AbstractSecondarySceneController {
     @FXML
     private void applyChanges() {
         this.observers.forEach(observer -> observer.update());
+        this.saveSettingsToFile();
         this.getSceneFactory().openSettingsScene();
     }
 
     @FXML
     private void enableApplyButton() {
         this.appybutton.setDisable(false);
+    }
+
+    /**
+     * Saves the settings to file.
+     */
+    private void saveSettingsToFile() {
+
+        final Map<SettingsToSave, Object> settingsToSave = new HashMap<>();
+
+        settingsToSave.put(SettingsToSave.RESOLUTION_WIDTH, StaticSettings.getSelectedResolutionX());
+        settingsToSave.put(SettingsToSave.RESOLUTION_HEIGHT, StaticSettings.getSelectedResolutionY());
+        settingsToSave.put(SettingsToSave.FPS, StaticSettings.getSelectedFPS());
+        settingsToSave.put(SettingsToSave.BACKGROUND_AUDIO, StaticSettings.isBackGroundAudioActivated());
+        settingsToSave.put(SettingsToSave.NODAMAGEMODE, StaticSettings.isNoDamageMode());
+
+        StaticUtilities.writeSettingsToFile(settingsToSave);
     }
 
 }
