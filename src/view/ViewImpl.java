@@ -67,8 +67,8 @@ public final class ViewImpl extends Application implements View {
 
         this.sceneFactory.setStage(stage);
         this.sceneFactory.openMenuScene();
-        stage.setResizable(false);
         stage.show();
+        stage.setResizable(false);
 
     }
 

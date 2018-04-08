@@ -72,20 +72,15 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void manageBgAudioCheckBoxStatus() {
-        if (this.bgaudiocheckbox.isSelected()) {
-            this.bgaudiocheckbox.setText(CheckBoxText.ON.getText());
-        } else {
-            this.bgaudiocheckbox.setText(CheckBoxText.OFF.getText());
-        }
+        this.bgaudiocheckbox
+                .setText(this.bgaudiocheckbox.isSelected() ? CheckBoxText.ON.getText() : CheckBoxText.OFF.getText());
     }
 
     @FXML
     private void manageNoDamageModeCheckBoxStatus() {
-        if (this.nodamagemodecheckbox.isSelected()) {
-            this.nodamagemodecheckbox.setText(CheckBoxText.NODAMAGEMODE_ON.getText());
-        } else {
-            this.nodamagemodecheckbox.setText(CheckBoxText.OFF.getText());
-        }
+        this.nodamagemodecheckbox
+                .setText(this.nodamagemodecheckbox.isSelected() ? CheckBoxText.NODAMAGEMODE_ON.getText()
+                        : CheckBoxText.OFF.getText());
     }
 
     @FXML
