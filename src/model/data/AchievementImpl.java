@@ -3,6 +3,8 @@ package model.data;
 import java.util.Optional;
 import java.util.SortedSet;
 
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 /**
  * Implementation of achievement obtainable by player.
  */
@@ -47,11 +49,7 @@ public class AchievementImpl implements Achievement {
 
     @Override
     public final int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + playerValue;
-        result = prime * result + ((type == null) ? 0 : type.hashCode());
-        return result;
+        return new HashCodeBuilder().append(this.playerValue).append(this.type).toHashCode();
     }
 
     @Override

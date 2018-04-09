@@ -1,5 +1,7 @@
 package model.data;
 
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 /**
  * Implements player's high score.
  */
@@ -37,11 +39,7 @@ public class HighScoreImpl implements HighScore {
 
     @Override
     public final int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((name == null) ? 0 : name.hashCode());
-        result = prime * result + score;
-        return result;
+        return new HashCodeBuilder().append(this.name).append(this.score).toHashCode();
     }
 
     @Override

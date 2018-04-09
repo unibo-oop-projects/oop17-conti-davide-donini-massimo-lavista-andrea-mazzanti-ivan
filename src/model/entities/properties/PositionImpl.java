@@ -1,5 +1,7 @@
 package model.entities.properties;
 
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 /**
  * Class that represent the entity's position in the game.
  */
@@ -54,14 +56,7 @@ public class PositionImpl implements Position {
 
     @Override
     public final int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        long temp;
-        temp = Double.doubleToLongBits(x);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(y);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        return new HashCodeBuilder().append(this.x).append(this.y).toHashCode();
     }
 
     @Override
