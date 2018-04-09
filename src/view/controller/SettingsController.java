@@ -72,15 +72,15 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void manageBgAudioCheckBoxStatus() {
-        this.bgaudiocheckbox
-                .setText(this.bgaudiocheckbox.isSelected() ? CheckBoxText.ON.getText() : CheckBoxText.OFF.getText());
+        this.bgaudiocheckbox.setText(
+                this.bgaudiocheckbox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
     }
 
     @FXML
     private void manageNoDamageModeCheckBoxStatus() {
         this.nodamagemodecheckbox
-                .setText(this.nodamagemodecheckbox.isSelected() ? CheckBoxText.NODAMAGEMODE_ON.getText()
-                        : CheckBoxText.OFF.getText());
+                .setText(this.nodamagemodecheckbox.isSelected() ? CheckBoxText.NODAMAGEMODE_CHECKED.getText()
+                        : CheckBoxText.UNCHECKED.getText());
     }
 
     @FXML
@@ -112,7 +112,7 @@ public class SettingsController extends AbstractSecondarySceneController {
     }
 
     private enum CheckBoxText {
-        ON("ON"), NODAMAGEMODE_ON("ON (Your score will not be saved)"), OFF("OFF");
+        CHECKED("ON"), NODAMAGEMODE_CHECKED("ON (Your score will not be saved)"), UNCHECKED("OFF");
 
         private final String checkboxText;
 
