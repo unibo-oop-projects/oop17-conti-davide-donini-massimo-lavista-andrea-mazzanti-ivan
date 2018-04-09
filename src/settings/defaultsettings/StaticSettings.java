@@ -99,7 +99,8 @@ public final class StaticSettings {
      * @return the scale factor.
      */
     public static double getScaleFactor() {
-        return (double) StaticSettings.selectedresolution.getValue() / StaticSettings.DEFAULT_RESOLUTION.getValue();
+        return Math.min((double) StaticSettings.selectedresolution.getValue() / StaticSettings.DEFAULT_RESOLUTION.getValue(),
+                (double) StaticSettings.selectedresolution.getKey() / StaticSettings.DEFAULT_RESOLUTION.getKey());
     }
 
     /**
@@ -146,7 +147,8 @@ public final class StaticSettings {
      * Causes the Game background audio to be enabled or disabled.
      * 
      * @param backgroundaudio
-     *            It is true if the game background audio is enabled, false otherwise.
+     *            It is true if the game background audio is enabled, false
+     *            otherwise.
      */
     public static void setBackGroundAudio(final boolean backgroundaudio) {
         StaticSettings.backgroundaudio = backgroundaudio;
