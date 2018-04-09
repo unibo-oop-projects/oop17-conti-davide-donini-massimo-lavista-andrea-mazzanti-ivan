@@ -36,7 +36,7 @@ public enum EntityType {
     /**
      * starShootEnemy.
      */
-    STAR_SHOOT_ENEMY("starShootEnemy.jpg"),
+    STAR_SHOOT_ENEMY("starShootEnemy.png"),
     /**
      * lifePowerUp.
      */

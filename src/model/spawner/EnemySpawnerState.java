@@ -29,7 +29,7 @@ public final class EnemySpawnerState implements Spawner {
         this.spawnDelay = INITIAL_SPAWN_TIME;
         this.enemySpawned = 0;
         this.timeElapsed = 0;
-        this.state = Optional.of(new InitialState(spaceship));
+        this.state = Optional.of(new DoubleStarsState(spaceship));
     }
 
     @Override
