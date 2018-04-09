@@ -24,18 +24,19 @@ import settings.defaultsettings.StaticSettings;
 public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
+    private static final double FINAL_BULLET_DAMAGE = 100.0;
+    private static final int MAX_NUM_BULLET_DAMAGE_COLLECTED = 10;
     private static final int INITIAL_FIRE_RATE = 450;
     private static final int FINAL_FIRE_RATE = 150;
     private static final int MAX_NUM_FIRE_RATE_COLLECTED = 10;
     private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
-    private static final double ATTACK_DAMAGE_POWER_UP = 0.50;
     private static final int DURATION_SHIELD = 10000;
     private static final double INIT_POSITION_AXIS_X = 600.0 * 3 / 7;
     private static final double INIT_POSITION_AXIS_Y = 500.0;
     private static final double INIT_VELOCITY_AXIS_X = 0.0;
     private static final double INIT_VELOCITY_AXIS_Y = 0.0;
-    private static final double RADIUS_SHAPE = 5.0;
+    private static final double RADIUS_SHAPE = 7.0;
     private static final double INIT_LIFE = 3.0;
     private static final double MAX_LIFE = 5.0;
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
@@ -102,8 +103,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void pickUpPowerUp(final PowerUpType powerUp) {
         if (powerUp == PowerUpType.LIFE) {
             super.incrementLife(LIFE_POWER_UP);
-        } else if (powerUp == PowerUpType.DAMAGE) {
-            this.bulletDamage += this.bulletDamage * ATTACK_DAMAGE_POWER_UP;
+        } else if (powerUp == PowerUpType.DAMAGE && this.bulletDamage < FINAL_BULLET_DAMAGE) {
+            this.bulletDamage += (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) / MAX_NUM_BULLET_DAMAGE_COLLECTED;
         } else if (powerUp == PowerUpType.DEFENCE) {
             this.shield = true;
             this.shieldCounterElapsed = 0;
