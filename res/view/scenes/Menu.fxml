@@ -12,7 +12,7 @@
       <Label id="title" text="MAGNUM CHAOS" BorderPane.alignment="CENTER" />
    </top>
    <center>
-      <GridPane BorderPane.alignment="CENTER">
+      <GridPane prefHeight="600.0" prefWidth="800.0" BorderPane.alignment="CENTER">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" />
           <ColumnConstraints hgrow="SOMETIMES" />
@@ -26,7 +26,7 @@
             <RowConstraints vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <VBox alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <VBox alignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <children>
                   <Button mnemonicParsing="false" onAction="#newGame" text="NEW GAME">
                      <VBox.margin>
