@@ -193,7 +193,7 @@ public final class ControllerImpl implements Controller {
             try {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
-                    commandList.pop().execute(model);
+                    ControllerImpl.this.commandList.pop().execute(model);
                 } 
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {
