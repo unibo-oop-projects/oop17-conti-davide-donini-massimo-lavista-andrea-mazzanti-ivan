@@ -13,7 +13,6 @@ import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
 import model.entities.properties.EntityType;
-import model.entities.properties.VelocityImpl;
 
 /**
  * 
@@ -48,19 +47,12 @@ public final class StarShootEnemy extends EnemyDecorator {
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
 
-        final double delta = Math.atan(this.enemy.getBulletVelocity().getY()
-                / (this.enemy.getBulletVelocity().getX() != 0 ? this.enemy.getBulletVelocity().getX() : ZERO));
-        final double speed = Math
-                .sqrt(((this.enemy.getBulletVelocity().getX()) * (this.enemy.getBulletVelocity().getX()))
-                        + ((this.enemy.getBulletVelocity().getY()) * (this.enemy.getBulletVelocity().getY())));
-
         final List<Bullet> bullets = new ArrayList<>();
 
-        for (int i = 0; i < SHOOTS_NUMBER; i++) {
+        for (int i = 1; i <= SHOOTS_NUMBER; i++) {
             bullets.add(new BulletImpl(
                     new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
-                    new VelocityImpl(Math.cos((360 / SHOOTS_NUMBER * i) + delta) * speed,
-                            Math.sin((360 / SHOOTS_NUMBER * i) + delta) * speed),
+                    X3ShootEnemy.calculateNewVelocity(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
                     ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
         }
 
