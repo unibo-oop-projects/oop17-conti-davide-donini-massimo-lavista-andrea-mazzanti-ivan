@@ -27,7 +27,7 @@ public final class X3ShootEnemy extends EnemyDecorator {
 
     private static final double SCORE_MULTIPLICATOR = 3.0;
 
-    private static final int DEGREE_DISTANCE = 20;
+    private static final int DEGREE_DISTANCE = 5;
     private final ActiveEnemy enemy;
 
     /**
@@ -79,10 +79,11 @@ public final class X3ShootEnemy extends EnemyDecorator {
 
         double velX, velY;
 
-        final double vector = ((bulletVelocity.getX()) * (bulletVelocity.getX()))
-                + ((bulletVelocity.getY()) * (bulletVelocity.getY()));
+        final double vector = bulletVelocity.getX() * bulletVelocity.getX()
+                + bulletVelocity.getY() * bulletVelocity.getY();
         final double proportionYX = Math.tan(
-                Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)) + delta);
+                Math.atan(bulletVelocity.getY() % (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)
+                        + delta));
 
         velX = Math.sqrt(vector / (1 + (proportionYX * proportionYX)));
         velY = velX * proportionYX;
