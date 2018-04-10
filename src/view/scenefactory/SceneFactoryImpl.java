@@ -95,8 +95,6 @@ public final class SceneFactoryImpl implements SceneFactory {
             this.createNewStage();
             this.stage.initStyle(StageStyle.DECORATED);
             this.stage.setResizable(false);
-            this.stage.sizeToScene();
-            this.stage.centerOnScreen();
         }
     }
 

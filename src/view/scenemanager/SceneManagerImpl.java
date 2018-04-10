@@ -112,6 +112,11 @@ public class SceneManagerImpl implements SceneManager {
 
             this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
 
+            if (!SettingsImpl.getSettings().isFullScreen()) {
+                this.stage.sizeToScene();
+                this.stage.centerOnScreen();
+            }
+
             if (!this.stage.isShowing()) {
                 this.stage.show();
             }
