@@ -118,7 +118,14 @@ public final class ControllerImpl implements Controller {
             try {
                 this.inputMutex.acquire();
                 if (!this.commandList.contains(c)) {
-                    this.commandList.add(c);
+                    if (c.getCommandType() == CommandType.STOP_DOWN 
+                            || c.getCommandType() == CommandType.STOP_LEFT
+                            || c.getCommandType() == CommandType.STOP_RIGHT 
+                            || c.getCommandType() == CommandType.STOP_UP) {
+                        this.commandList.add(0, c);
+                    } else {
+                        this.commandList.add(c);
+                    }
                 }
                 this.inputMutex.release();
             } catch (InterruptedException e) {
@@ -186,7 +193,7 @@ public final class ControllerImpl implements Controller {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
                     ControllerImpl.this.commandList.pop().execute(model);
-                }
+                } 
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {
                 e.printStackTrace();
