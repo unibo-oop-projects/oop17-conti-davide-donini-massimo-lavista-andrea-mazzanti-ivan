@@ -2,7 +2,7 @@ package settings.observers;
 
 import javafx.scene.control.ComboBox;
 import javafx.util.Pair;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 
 /**
  * 
@@ -26,7 +26,7 @@ public final class ResolutionObserver implements Observer {
     public void update() {
         final String[] comboboxresolution = this.resolutioncombobox.getValue().split("x");
 
-        StaticSettings.setSelectedresolution(new Pair<Integer, Integer>(Integer.parseInt(comboboxresolution[0]),
+        SettingsImpl.getSettings().setSelectedresolution(new Pair<Integer, Integer>(Integer.parseInt(comboboxresolution[0]),
                 Integer.parseInt(comboboxresolution[1])));
     }
 
