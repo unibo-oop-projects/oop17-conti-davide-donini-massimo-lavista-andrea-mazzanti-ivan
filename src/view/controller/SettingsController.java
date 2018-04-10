@@ -36,9 +36,6 @@ public class SettingsController extends AbstractSecondarySceneController {
     private ComboBox<Integer> fpscombobox;
 
     @FXML
-    private CheckBox fullscreencheckbox;
-
-    @FXML
     private CheckBox bgaudiocheckbox;
 
     @FXML
@@ -55,13 +52,6 @@ public class SettingsController extends AbstractSecondarySceneController {
 
         this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getFpsSet());
         this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
-
-        this.fullscreencheckbox.setSelected(SettingsImpl.getSettings().isFullScreen());
-        this.fullscreencheckbox.selectedProperty().addListener(e -> {
-            this.manageCheckBoxStatus(this.fullscreencheckbox);
-            this.enableApplyButton();
-        });
-        this.manageCheckBoxStatus(this.fullscreencheckbox);
 
         this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
         this.bgaudiocheckbox.selectedProperty().addListener(e -> {

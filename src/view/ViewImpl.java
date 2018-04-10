@@ -62,13 +62,9 @@ public final class ViewImpl extends Application implements View {
     @Override
     public void start(final Stage stage) throws Exception {
         stage.setTitle("MAGNUM CHAOS");
-
         stage.setOnCloseRequest(e -> Runtime.getRuntime().exit(0));
-
         this.sceneFactory.setStage(stage);
         this.sceneFactory.openMenuScene();
-        stage.show();
-        stage.setResizable(false);
 
     }
 

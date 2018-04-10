@@ -133,6 +133,7 @@ public final class StaticUtilities {
                 new Pair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
                         (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
         SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
+        SettingsImpl.getSettings().setFullScreen((boolean) savedSettings.get(SettingsToSave.FULLSCREEN));
         SettingsImpl.getSettings().setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
         SettingsImpl.getSettings().setNoDamageMode((boolean) savedSettings.get(SettingsToSave.NODAMAGEMODE));
     }

@@ -23,11 +23,13 @@ public final class SettingsImpl implements Settings {
     private static final int DEFAULT_Y_RESOLUTION = 600;
     private static final Pair<Integer, Integer> DEFAULT_RESOLUTION = new Pair<>(DEFAULT_X_RESOLUTION,
             DEFAULT_Y_RESOLUTION);
+    private static final Pair<Integer, Integer> SCREEN_RESOLUTION = new Pair<Integer, Integer>(
+            (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth(),
+            (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight());
     private static final int DEFAULT_FPS = 60;
 
-    private Pair<Integer, Integer> selectedresolution = new Pair<>(
-            (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 4 * 3,
-            (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 4 * 3);
+    private Pair<Integer, Integer> selectedresolution = new Pair<>(SettingsImpl.SCREEN_RESOLUTION.getKey() / 4 * 3,
+            SettingsImpl.SCREEN_RESOLUTION.getValue() / 4 * 3);
     private final List<Pair<Integer, Integer>> supportedresolutions = new ArrayList<>();
 
     private final Set<Integer> supportedFPS = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
@@ -59,6 +61,13 @@ public final class SettingsImpl implements Settings {
     @Override
     public void setSelectedresolution(final Pair<Integer, Integer> selectedresolution) {
         this.selectedresolution = selectedresolution;
+
+        if (this.selectedresolution.getKey().equals(SettingsImpl.SCREEN_RESOLUTION.getKey())
+                && this.selectedresolution.getValue().equals(SettingsImpl.SCREEN_RESOLUTION.getValue())) {
+            this.setFullScreen(true);
+        } else {
+            this.setFullScreen(false);
+        }
     }
 
     @Override
