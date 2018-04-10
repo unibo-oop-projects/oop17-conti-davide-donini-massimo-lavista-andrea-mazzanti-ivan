@@ -1,7 +1,7 @@
 package settings.observers;
 
 import javafx.scene.control.ComboBox;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 
 /**
  * 
@@ -23,6 +23,6 @@ public final class FpsObserver implements Observer {
 
     @Override
     public void update() {
-        StaticSettings.setSelectedFPS(this.fpscombobox.getValue());
+        SettingsImpl.getSettings().setSelectedFPS(this.fpscombobox.getValue());
     }
 }

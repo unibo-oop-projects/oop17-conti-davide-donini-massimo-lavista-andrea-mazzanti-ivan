@@ -9,7 +9,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 import view.View;
 import view.controller.AchievementsSceneController;
 import view.controller.GameOverSceneController;
@@ -63,11 +63,12 @@ public class SceneManagerImpl implements SceneManager {
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 
-            root.setPrefSize(StaticSettings.getSelectedResolutionX(), StaticSettings.getSelectedResolutionY());
+            root.setPrefSize(SettingsImpl.getSettings().getSelectedResolutionX(),
+                    SettingsImpl.getSettings().getSelectedResolutionY());
 
             root.getChildrenUnmodifiable().stream().forEach(e -> {
-                e.setScaleX(StaticSettings.getScaleFactor());
-                e.setScaleY(StaticSettings.getScaleFactor());
+                e.setScaleX(SettingsImpl.getSettings().getScaleFactor());
+                e.setScaleY(SettingsImpl.getSettings().getScaleFactor());
             });
 
             this.stage.setScene(new Scene(root));

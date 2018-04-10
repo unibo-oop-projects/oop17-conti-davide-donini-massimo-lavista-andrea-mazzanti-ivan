@@ -25,19 +25,22 @@
                   <RowConstraints vgrow="SOMETIMES" />
                   <RowConstraints vgrow="SOMETIMES" />
                   <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
                 <RowConstraints vgrow="SOMETIMES" />
                 <RowConstraints vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="appybutton" mnemonicParsing="false" onAction="#applyChanges" text="APPLY" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+                  <Button fx:id="appybutton" mnemonicParsing="false" onAction="#applyChanges" text="APPLY" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
                   <Label text="RESOLUTION" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
                   <Label text="FPS" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
-                  <Label text="BACKGROUND AUDIO" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
-                  <Label text="NO DAMAGE MODE" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+                  <Label text="BACKGROUND AUDIO" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+                  <Label text="NO DAMAGE MODE" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5" />
                   <ComboBox fx:id="resolutioncombobox" onAction="#enableApplyButton" prefWidth="150.0" promptText="1920x1080" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
                   <ComboBox fx:id="fpscombobox" onAction="#enableApplyButton" prefWidth="150.0" promptText="60" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
-                  <CheckBox fx:id="bgaudiocheckbox" mnemonicParsing="false" onAction="#manageBgAudioCheckBoxStatus" selected="true" text="ON" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
-                  <CheckBox fx:id="nodamagemodecheckbox" mnemonicParsing="false" onAction="#manageNoDamageModeCheckBoxStatus" text="OFF" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                  <CheckBox fx:id="bgaudiocheckbox" mnemonicParsing="false" selected="true" text="ON" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                  <CheckBox fx:id="nodamagemodecheckbox" mnemonicParsing="false" text="OFF" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="5" />
+                  <CheckBox fx:id="fullscreencheckbox" mnemonicParsing="false" text="OFF" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
+                  <Label text="FULL SCREEN" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
                </children>
             </GridPane>
             <HBox maxHeight="100.0" maxWidth="800.0">

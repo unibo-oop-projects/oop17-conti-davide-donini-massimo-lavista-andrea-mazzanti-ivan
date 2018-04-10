@@ -22,7 +22,7 @@ import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 import model.entities.ViewEntity;
 import model.entities.powerup.PowerUp;
 
@@ -154,7 +154,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final void endGame(final Optional<String> name) {
-        if (!StaticSettings.isNoDamageMode()) {
+        if (!SettingsImpl.getSettings().isNoDamageMode()) {
             this.globalData.addGameData(this.gameData, name);
         }
         this.enemies.clear();

@@ -16,7 +16,7 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 
 /**
  * Represent the player.
@@ -148,7 +148,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void decreaseLife(final double decrease) {
-       if (!this.shield && !StaticSettings.isNoDamageMode()) {
+       if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
            super.decreaseLife(decrease);
        }
     }

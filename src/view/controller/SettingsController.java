@@ -11,7 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 import settings.observers.BackGroundAudioObserver;
 import settings.observers.FpsObserver;
 import settings.observers.NoDamageModeObserver;
@@ -36,6 +36,9 @@ public class SettingsController extends AbstractSecondarySceneController {
     private ComboBox<Integer> fpscombobox;
 
     @FXML
+    private CheckBox fullscreencheckbox;
+
+    @FXML
     private CheckBox bgaudiocheckbox;
 
     @FXML
@@ -47,40 +50,40 @@ public class SettingsController extends AbstractSecondarySceneController {
     private void initialize() {
         this.appybutton.setDisable(true);
 
-        this.resolutioncombobox.getItems().addAll(StaticSettings.getSupportedResolutionsList());
-        this.resolutioncombobox.setValue(StaticSettings.getSelectedresolution());
+        this.resolutioncombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutionsList());
+        this.resolutioncombobox.setValue(SettingsImpl.getSettings().getSelectedresolution());
 
-        this.fpscombobox.getItems().addAll(StaticSettings.getFpsSet());
-        this.fpscombobox.setValue(StaticSettings.getSelectedFPS());
+        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getFpsSet());
+        this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
 
-        this.bgaudiocheckbox.setSelected(StaticSettings.isBackGroundAudioActivated());
+        this.fullscreencheckbox.setSelected(SettingsImpl.getSettings().isFullScreen());
+        this.fullscreencheckbox.selectedProperty().addListener(e -> {
+            this.manageCheckBoxStatus(this.fullscreencheckbox);
+            this.enableApplyButton();
+        });
+        this.manageCheckBoxStatus(this.fullscreencheckbox);
+
+        this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
         this.bgaudiocheckbox.selectedProperty().addListener(e -> {
+            this.manageCheckBoxStatus(this.bgaudiocheckbox);
             this.enableApplyButton();
         });
-        this.manageBgAudioCheckBoxStatus();
+        this.manageCheckBoxStatus(this.bgaudiocheckbox);
 
-        this.nodamagemodecheckbox.setSelected(StaticSettings.isNoDamageMode());
+        this.nodamagemodecheckbox.setSelected(SettingsImpl.getSettings().isNoDamageMode());
         this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
+            this.manageCheckBoxStatus(this.nodamagemodecheckbox);
             this.enableApplyButton();
         });
-        this.manageNoDamageModeCheckBoxStatus();
+        this.manageCheckBoxStatus(this.nodamagemodecheckbox);
 
         this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox),
                 new FpsObserver(this.fpscombobox), new BackGroundAudioObserver(this.bgaudiocheckbox),
                 new NoDamageModeObserver(this.nodamagemodecheckbox)));
     }
 
-    @FXML
-    private void manageBgAudioCheckBoxStatus() {
-        this.bgaudiocheckbox.setText(
-                this.bgaudiocheckbox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
-    }
-
-    @FXML
-    private void manageNoDamageModeCheckBoxStatus() {
-        this.nodamagemodecheckbox
-                .setText(this.nodamagemodecheckbox.isSelected() ? CheckBoxText.NODAMAGEMODE_CHECKED.getText()
-                        : CheckBoxText.UNCHECKED.getText());
+    private void manageCheckBoxStatus(final CheckBox checkbox) {
+        checkbox.setText(checkbox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
     }
 
     @FXML
@@ -102,11 +105,12 @@ public class SettingsController extends AbstractSecondarySceneController {
 
         final Map<SettingsToSave, Object> settingsToSave = new HashMap<>();
 
-        settingsToSave.put(SettingsToSave.RESOLUTION_WIDTH, StaticSettings.getSelectedResolutionX());
-        settingsToSave.put(SettingsToSave.RESOLUTION_HEIGHT, StaticSettings.getSelectedResolutionY());
-        settingsToSave.put(SettingsToSave.FPS, StaticSettings.getSelectedFPS());
-        settingsToSave.put(SettingsToSave.BACKGROUND_AUDIO, StaticSettings.isBackGroundAudioActivated());
-        settingsToSave.put(SettingsToSave.NODAMAGEMODE, StaticSettings.isNoDamageMode());
+        settingsToSave.put(SettingsToSave.RESOLUTION_WIDTH, SettingsImpl.getSettings().getSelectedResolutionX());
+        settingsToSave.put(SettingsToSave.RESOLUTION_HEIGHT, SettingsImpl.getSettings().getSelectedResolutionY());
+        settingsToSave.put(SettingsToSave.FPS, SettingsImpl.getSettings().getSelectedFPS());
+        settingsToSave.put(SettingsToSave.FULLSCREEN, SettingsImpl.getSettings().isFullScreen());
+        settingsToSave.put(SettingsToSave.BACKGROUND_AUDIO, SettingsImpl.getSettings().isBackGroundAudioActivated());
+        settingsToSave.put(SettingsToSave.NODAMAGEMODE, SettingsImpl.getSettings().isNoDamageMode());
 
         StaticUtilities.writeSettingsToFile(settingsToSave);
     }
