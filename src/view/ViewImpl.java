@@ -184,7 +184,7 @@ public final class ViewImpl extends Application implements View {
             this.backgroundVelocity = (double) period / 8;
             this.backgroundPosition = new PositionImpl(0, 0);
             this.backgroundImage = new ImageView();
-            this.backgroundImage.setImage(new Image("file:res/view/images/red_space.jpg"));
+            this.backgroundImage.setImage(new Image(getClass().getResourceAsStream("/view/images/red_space.jpg")));
             this.backgroundImage.setRotate(90);
             this.backgroundImage.setPreserveRatio(true);
             this.backgroundImage.setFitWidth(ModelImpl.GAME_WIDTH);

@@ -58,7 +58,8 @@ public enum EntityType {
      */
     BULLET("bullet.png");
 
-    private static final String PATH = "file:res/view/images/";
+
+    private static final String PATH = "/view/images/";
     private Image picture;
 
     /**
@@ -67,7 +68,7 @@ public enum EntityType {
      *            name of the image stored in the file system
      */
     EntityType(final String imageName) {
-        this.picture = new Image(PATH + imageName);
+        this.picture = new Image(getClass().getResourceAsStream(PATH + imageName));
     }
 
     /**
