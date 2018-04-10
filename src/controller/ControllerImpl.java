@@ -125,13 +125,6 @@ public final class ControllerImpl implements Controller {
                         this.commandList.add(0, c);
                     } else {
                         this.commandList.add(c);
-                        final Optional<Command> stopMovementCommand = this.commandList.stream()
-                             .filter(stopCommand -> stopCommand.getCommandType() == CommandType.STOP_MOVEMENT)
-                             .findFirst();
-                        if (stopMovementCommand.isPresent()) {
-                            this.commandList.remove(stopMovementCommand.get());
-                            this.commandList.add(stopMovementCommand.get());
-                        }
                     }
                 }
                 this.inputMutex.release();
