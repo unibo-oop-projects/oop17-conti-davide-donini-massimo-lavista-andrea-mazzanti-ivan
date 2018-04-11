@@ -8,13 +8,8 @@ package settings.observers;
 public interface Observer {
 
     /**
-     * Sets the Node text.
+     * Updates this Node and the Setting related to it.
      */
-    void setText();
-
-    /**
-     * Updates the setting.
-     */
-    void updateSetting();
+    void update();
 
 }

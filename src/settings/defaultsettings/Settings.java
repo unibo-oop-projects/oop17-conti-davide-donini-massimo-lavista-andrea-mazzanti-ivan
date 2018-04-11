@@ -23,7 +23,7 @@ public interface Settings {
      * 
      * @return the string of the current game resolution.
      */
-    String getSelectedresolution();
+    Pair<Integer, Integer> getSelectedresolution();
 
     /**
      * 

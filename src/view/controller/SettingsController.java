@@ -1,11 +1,9 @@
 package view.controller;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -47,37 +45,23 @@ public class SettingsController extends AbstractSecondarySceneController {
     @FXML
     private void initialize() {
 
-        this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox),
-                new FpsObserver(this.fpscombobox), new BackGroundAudioObserver(this.bgaudiocheckbox),
-                new NoDamageModeObserver(this.nodamagemodecheckbox)));
+        /*
+         * this.observers.addAll(Arrays.asList(new
+         * ResolutionObserver(this.resolutioncombobox), new
+         * FpsObserver(this.fpscombobox), new
+         * BackGroundAudioObserver(this.bgaudiocheckbox), new
+         * NoDamageModeObserver(this.nodamagemodecheckbox)));
+         */
 
-        this.resolutioncombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutionsList().stream()
-                .map(res -> res.getKey() + "x" + res.getValue()).collect(Collectors.toList()));
-        final int resolutionsLength = SettingsImpl.getSettings().getSupportedResolutionsList().size() - 1;
-        this.resolutioncombobox.getItems().set(resolutionsLength,
-                this.resolutioncombobox.getItems().get(resolutionsLength) + " (Full Screen)");
-        /*this.resolutioncombobox.setOnAction(e -> {
-            this.observers.stream().filter(observer -> observer instanceof ResolutionObserver).findFirst().get()
-                    .setText();
-        });*/
+        this.observers.add(new ResolutionObserver(this.resolutioncombobox));
+        this.observers.add(new FpsObserver(this.fpscombobox));
+        this.observers.add(new BackGroundAudioObserver(this.bgaudiocheckbox));
+        this.observers.add(new NoDamageModeObserver(this.nodamagemodecheckbox));
 
-        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getFpsSet());
-
-        this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
-        this.bgaudiocheckbox.selectedProperty().addListener(e -> {
-            this.observers.stream().filter(observer -> observer instanceof BackGroundAudioObserver).findFirst().get()
-                    .setText();
-        });
-
-        this.nodamagemodecheckbox.setSelected(SettingsImpl.getSettings().isNoDamageMode());
-        this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
-            this.observers.stream().filter(observer -> observer instanceof NoDamageModeObserver).findFirst().get()
-                    .setText();
-        });
-
-        this.observers.forEach(observer -> observer.setText());
+        this.observers.stream().forEach(observer -> observer.update());
 
         this.appybutton.setDisable(true);
+
     }
 
     @FXML
@@ -87,7 +71,7 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void applyChanges() {
-        this.observers.forEach(observer -> observer.updateSetting());
+        this.observers.stream().forEach(observer -> observer.update());
         this.saveSettingsToFile();
         this.getSceneFactory().openSettingsScene();
     }

@@ -71,8 +71,8 @@ public final class SettingsImpl implements Settings {
     }
 
     @Override
-    public String getSelectedresolution() {
-        return this.selectedresolution.getKey() + "x" + this.selectedresolution.getValue();
+    public Pair<Integer, Integer> getSelectedresolution() {
+        return this.selectedresolution;
     }
 
     @Override
