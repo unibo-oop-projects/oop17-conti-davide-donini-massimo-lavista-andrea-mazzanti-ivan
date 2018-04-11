@@ -27,7 +27,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double FINAL_BULLET_DAMAGE = 100.0;
     private static final int MAX_NUM_BULLET_DAMAGE_COLLECTED = 10;
     private static final int INITIAL_FIRE_RATE = 400;
-    private static final int FINAL_FIRE_RATE = 50;
+    private static final int FINAL_FIRE_RATE = 100;
     private static final int MAX_NUM_FIRE_RATE_COLLECTED = 8;
     private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
@@ -42,6 +42,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final int BULLET_SPEED = -1350;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
+    private static final int LOW_BOUNDARY = 0;
     private static final int MILLISECOND_IN_A_MINUT = 60000;
     private static final double MOVEMENT_VELOCITY = 330.0;
 
@@ -124,17 +125,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void update(final int time) {
         final Circle circle = (Circle) super.getShape();
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        final double circleCenterX = circle.getCenterX();
-        final double circleCenterY = circle.getCenterY();
-        final double velocityX = velocity.getX();
-        final double velocityY = velocity.getY();
-        if (!(circleCenterX + velocityX < circle.getRadius() 
-                || circleCenterX + velocityX > ModelImpl.GAME_WIDTH - circle.getRadius()
-                || circleCenterY + velocityY < circle.getRadius()
-                || circleCenterY + velocityY > ModelImpl.GAME_HEIGHT - circle.getRadius())) {
-            circle.setCenterX(circleCenterX + velocityX);
-            circle.setCenterY(circleCenterY + velocityY);
-        }
+        circle.setCenterX(this.computeCoordinate(circle.getCenterX(), velocity.getX(), ModelImpl.GAME_WIDTH));
+        circle.setCenterY(this.computeCoordinate(circle.getCenterY(), velocity.getY(), ModelImpl.GAME_HEIGHT));
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }
@@ -144,6 +136,13 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 this.shield = false;
             }
         }
+    }
+
+    private Double computeCoordinate(final double coordinate, final double velocityCoordinate, final int highBoundary) {
+        final Circle circle = (Circle) super.getShape();
+        return coordinate + velocityCoordinate < circle.getRadius() ? LOW_BOUNDARY + circle.getRadius() 
+            : coordinate + velocityCoordinate > highBoundary - circle.getRadius() 
+            ? highBoundary - circle.getRadius() : coordinate + velocityCoordinate;
     }
 
     @Override
