@@ -118,11 +118,10 @@ public final class ControllerImpl implements Controller {
             try {
                 this.inputMutex.acquire();
                 if (!this.commandList.contains(c)) {
-                    if(c.getCommandType() == CommandType.STOP_DOWN 
+                    if (c.getCommandType() == CommandType.STOP_DOWN 
                             || c.getCommandType() == CommandType.STOP_LEFT
                             || c.getCommandType() == CommandType.STOP_RIGHT 
-                            || c.getCommandType() == CommandType.STOP_UP
-                            || c.getCommandType() == CommandType.STOP_MOVEMENT) {
+                            || c.getCommandType() == CommandType.STOP_UP) {
                         this.commandList.add(0, c);
                     } else {
                         this.commandList.add(c);

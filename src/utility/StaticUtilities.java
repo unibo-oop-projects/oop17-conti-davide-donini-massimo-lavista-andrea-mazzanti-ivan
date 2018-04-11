@@ -14,7 +14,7 @@ import java.util.Optional;
 
 import javafx.util.Pair;
 import model.data.GlobalData;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 import settings.utilities.SettingsToSave;
 
 /**
@@ -129,12 +129,13 @@ public final class StaticUtilities {
      * Loads the saved settings.
      */
     private static void loadSavedSettings(final Map<?, ?> savedSettings) {
-        StaticSettings.setSelectedresolution(
+        SettingsImpl.getSettings().setSelectedresolution(
                 new Pair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
                         (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
-        StaticSettings.setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
-        StaticSettings.setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
-        StaticSettings.setNoDamageMode((boolean) savedSettings.get(SettingsToSave.NODAMAGEMODE));
+        SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
+        SettingsImpl.getSettings().setFullScreen((boolean) savedSettings.get(SettingsToSave.FULLSCREEN));
+        SettingsImpl.getSettings().setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
+        SettingsImpl.getSettings().setNoDamageMode((boolean) savedSettings.get(SettingsToSave.NODAMAGEMODE));
     }
 
     /**

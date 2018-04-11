@@ -1,7 +1,7 @@
 package settings.observers;
 
 import javafx.scene.control.CheckBox;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 
 /**
  * 
@@ -24,7 +24,7 @@ public final class NoDamageModeObserver implements Observer {
 
     @Override
     public void update() {
-        StaticSettings.setNoDamageMode(this.nodamagemodecheckbox.isSelected());
+        SettingsImpl.getSettings().setNoDamageMode(this.nodamagemodecheckbox.isSelected());
     }
 
 }

@@ -1,6 +1,8 @@
 package view.scenefactory;
 
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import settings.defaultsettings.SettingsImpl;
 import view.View;
 import view.scenemanager.SceneManagerImpl;
 import view.utilities.Screens;
@@ -80,7 +82,27 @@ public final class SceneFactoryImpl implements SceneFactory {
     }
 
     private void openNewPage(final Screens screen) {
+        this.checkFullScreen();
         new SceneManagerImpl(view, this.stage, screen);
+    }
+
+    private void checkFullScreen() {
+        if (SettingsImpl.getSettings().isFullScreen() && this.stage.getStyle().equals(StageStyle.DECORATED)) {
+            this.createNewStage();
+            this.stage.initStyle(StageStyle.UNDECORATED);
+            this.stage.setMaximized(true);
+        } else if (!SettingsImpl.getSettings().isFullScreen() && this.stage.getStyle().equals(StageStyle.UNDECORATED)) {
+            this.createNewStage();
+            this.stage.initStyle(StageStyle.DECORATED);
+            this.stage.setResizable(false);
+        }
+    }
+
+    private void createNewStage() {
+        this.stage.close();
+        this.stage = new Stage();
+        this.stage.setTitle("MAGNUM CHAOS");
+        this.stage.setOnCloseRequest(e -> Runtime.getRuntime().exit(0));
     }
 
 }

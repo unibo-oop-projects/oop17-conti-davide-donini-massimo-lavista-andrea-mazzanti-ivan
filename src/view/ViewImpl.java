@@ -24,7 +24,7 @@ import model.data.HighScore;
 import model.entities.ViewEntity;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import settings.defaultsettings.StaticSettings;
+import settings.defaultsettings.SettingsImpl;
 import utility.StaticUtilities;
 import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
@@ -62,13 +62,9 @@ public final class ViewImpl extends Application implements View {
     @Override
     public void start(final Stage stage) throws Exception {
         stage.setTitle("MAGNUM CHAOS");
-
         stage.setOnCloseRequest(e -> Runtime.getRuntime().exit(0));
-
         this.sceneFactory.setStage(stage);
         this.sceneFactory.openMenuScene();
-        stage.show();
-        stage.setResizable(false);
 
     }
 
@@ -177,7 +173,7 @@ public final class ViewImpl extends Application implements View {
          */
         ViewRender(final GameSceneController gameSceneController) {
             super();
-            this.period = 1000 / StaticSettings.getSelectedFPS();
+            this.period = 1000 / SettingsImpl.getSettings().getSelectedFPS();
             this.gameSceneController = gameSceneController;
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
             this.running = true;

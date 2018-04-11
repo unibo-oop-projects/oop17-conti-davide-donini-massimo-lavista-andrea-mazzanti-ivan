@@ -9,7 +9,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
-import settings.defaultsettings.StaticSettings;
+import javafx.stage.StageStyle;
+import settings.defaultsettings.SettingsImpl;
 import view.View;
 import view.controller.AchievementsSceneController;
 import view.controller.GameOverSceneController;
@@ -26,7 +27,7 @@ import view.utilities.Screens;
 public class SceneManagerImpl implements SceneManager {
 
     private final View view;
-    private final Stage stage;
+    private Stage stage;
     private final Screens screens;
 
     /**
@@ -63,11 +64,12 @@ public class SceneManagerImpl implements SceneManager {
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 
-            root.setPrefSize(StaticSettings.getSelectedResolutionX(), StaticSettings.getSelectedResolutionY());
+            root.setPrefSize(SettingsImpl.getSettings().getSelectedResolutionX(),
+                    SettingsImpl.getSettings().getSelectedResolutionY());
 
             root.getChildrenUnmodifiable().stream().forEach(e -> {
-                e.setScaleX(StaticSettings.getScaleFactor());
-                e.setScaleY(StaticSettings.getScaleFactor());
+                e.setScaleX(SettingsImpl.getSettings().getScaleFactor());
+                e.setScaleY(SettingsImpl.getSettings().getScaleFactor());
             });
 
             this.stage.setScene(new Scene(root));
@@ -109,9 +111,15 @@ public class SceneManagerImpl implements SceneManager {
             }
 
             this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
-            this.stage.sizeToScene();
-            this.stage.centerOnScreen();
-            // this.stage.setFullScreen(true);
+
+            if (!SettingsImpl.getSettings().isFullScreen()) {
+                this.stage.sizeToScene();
+                this.stage.centerOnScreen();
+            }
+
+            if (!this.stage.isShowing()) {
+                this.stage.show();
+            }
 
         } catch (IOException e) {
             e.printStackTrace();
