@@ -15,9 +15,9 @@
             <GridPane prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
               <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="277.0" minWidth="246.0" prefWidth="270.0" />
-                <ColumnConstraints hgrow="SOMETIMES" percentWidth="0.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="276.0" minWidth="234.0" prefWidth="276.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" />
+                <ColumnConstraints hgrow="SOMETIMES" />
+                <ColumnConstraints hgrow="SOMETIMES" />
                   <ColumnConstraints hgrow="SOMETIMES" />
               </columnConstraints>
               <rowConstraints>

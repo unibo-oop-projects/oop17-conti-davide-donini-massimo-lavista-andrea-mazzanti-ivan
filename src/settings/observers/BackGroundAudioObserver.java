@@ -2,6 +2,7 @@ package settings.observers;
 
 import javafx.scene.control.CheckBox;
 import settings.defaultsettings.SettingsImpl;
+import settings.utilities.CheckBoxText;
 
 /**
  * 
@@ -23,8 +24,14 @@ public final class BackGroundAudioObserver implements Observer {
     }
 
     @Override
-    public void update() {
+    public void updateSetting() {
         SettingsImpl.getSettings().setBackGroundAudio(this.bgaudiocheckbox.isSelected());
+    }
+
+    @Override
+    public void setText() {
+        this.bgaudiocheckbox.setText(this.bgaudiocheckbox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
+
     }
 
 }

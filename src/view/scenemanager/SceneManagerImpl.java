@@ -9,7 +9,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import settings.defaultsettings.SettingsImpl;
 import view.View;
 import view.controller.AchievementsSceneController;

@@ -22,7 +22,13 @@ public final class FpsObserver implements Observer {
     }
 
     @Override
-    public void update() {
+    public void updateSetting() {
         SettingsImpl.getSettings().setSelectedFPS(this.fpscombobox.getValue());
     }
+
+    @Override
+    public void setText() {
+        this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
+    }
+
 }

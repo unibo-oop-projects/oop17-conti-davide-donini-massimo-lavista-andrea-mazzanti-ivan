@@ -70,7 +70,7 @@ public interface Settings {
      * 
      * @return a String List of the resolutions supported by the current screen.
      */
-    List<String> getSupportedResolutionsList();
+    List<Pair<Integer, Integer>> getSupportedResolutionsList();
 
     /**
      * 

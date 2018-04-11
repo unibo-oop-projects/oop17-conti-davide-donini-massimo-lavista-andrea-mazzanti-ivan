@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -45,35 +46,38 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void initialize() {
-        this.appybutton.setDisable(true);
-
-        this.resolutioncombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutionsList());
-        this.resolutioncombobox.setValue(SettingsImpl.getSettings().getSelectedresolution());
-
-        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getFpsSet());
-        this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
-
-        this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
-        this.bgaudiocheckbox.selectedProperty().addListener(e -> {
-            this.manageCheckBoxStatus(this.bgaudiocheckbox);
-            this.enableApplyButton();
-        });
-        this.manageCheckBoxStatus(this.bgaudiocheckbox);
-
-        this.nodamagemodecheckbox.setSelected(SettingsImpl.getSettings().isNoDamageMode());
-        this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
-            this.manageCheckBoxStatus(this.nodamagemodecheckbox);
-            this.enableApplyButton();
-        });
-        this.manageCheckBoxStatus(this.nodamagemodecheckbox);
 
         this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutioncombobox),
                 new FpsObserver(this.fpscombobox), new BackGroundAudioObserver(this.bgaudiocheckbox),
                 new NoDamageModeObserver(this.nodamagemodecheckbox)));
-    }
 
-    private void manageCheckBoxStatus(final CheckBox checkbox) {
-        checkbox.setText(checkbox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
+        this.resolutioncombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutionsList().stream()
+                .map(res -> res.getKey() + "x" + res.getValue()).collect(Collectors.toList()));
+        final int resolutionsLength = SettingsImpl.getSettings().getSupportedResolutionsList().size() - 1;
+        this.resolutioncombobox.getItems().set(resolutionsLength,
+                this.resolutioncombobox.getItems().get(resolutionsLength) + " (Full Screen)");
+        /*this.resolutioncombobox.setOnAction(e -> {
+            this.observers.stream().filter(observer -> observer instanceof ResolutionObserver).findFirst().get()
+                    .setText();
+        });*/
+
+        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getFpsSet());
+
+        this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
+        this.bgaudiocheckbox.selectedProperty().addListener(e -> {
+            this.observers.stream().filter(observer -> observer instanceof BackGroundAudioObserver).findFirst().get()
+                    .setText();
+        });
+
+        this.nodamagemodecheckbox.setSelected(SettingsImpl.getSettings().isNoDamageMode());
+        this.nodamagemodecheckbox.selectedProperty().addListener(e -> {
+            this.observers.stream().filter(observer -> observer instanceof NoDamageModeObserver).findFirst().get()
+                    .setText();
+        });
+
+        this.observers.forEach(observer -> observer.setText());
+
+        this.appybutton.setDisable(true);
     }
 
     @FXML
@@ -83,7 +87,7 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void applyChanges() {
-        this.observers.forEach(observer -> observer.update());
+        this.observers.forEach(observer -> observer.updateSetting());
         this.saveSettingsToFile();
         this.getSceneFactory().openSettingsScene();
     }
@@ -103,25 +107,6 @@ public class SettingsController extends AbstractSecondarySceneController {
         settingsToSave.put(SettingsToSave.NODAMAGEMODE, SettingsImpl.getSettings().isNoDamageMode());
 
         StaticUtilities.writeSettingsToFile(settingsToSave);
-    }
-
-    private enum CheckBoxText {
-        CHECKED("ON"), NODAMAGEMODE_CHECKED("ON (Your score will not be saved)"), UNCHECKED("OFF");
-
-        private final String checkboxText;
-
-        CheckBoxText(final String checkboxText) {
-            this.checkboxText = checkboxText;
-        }
-
-        /**
-         * Provides the text that the Settings CheckBox must display.
-         * 
-         * @return the CheckBox text.
-         */
-        public String getText() {
-            return this.checkboxText;
-        }
     }
 
 }

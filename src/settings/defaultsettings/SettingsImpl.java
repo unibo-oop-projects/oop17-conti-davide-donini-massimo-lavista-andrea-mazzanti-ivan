@@ -28,9 +28,9 @@ public final class SettingsImpl implements Settings {
             (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight());
     private static final int DEFAULT_FPS = 60;
 
+    private final List<Pair<Integer, Integer>> supportedresolutions = new ArrayList<>();
     private Pair<Integer, Integer> selectedresolution = new Pair<>(SettingsImpl.SCREEN_RESOLUTION.getKey() / 4 * 3,
             SettingsImpl.SCREEN_RESOLUTION.getValue() / 4 * 3);
-    private final List<Pair<Integer, Integer>> supportedresolutions = new ArrayList<>();
 
     private final Set<Integer> supportedFPS = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
             .getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getRefreshRate()));
@@ -111,18 +111,15 @@ public final class SettingsImpl implements Settings {
      */
     private void setScreenResolutions() {
         for (int i = 3; i <= 8; i++) {
-            this.supportedresolutions
-                    .add(new Pair<>((int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * i / 8,
-                            (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * i / 8));
+            this.supportedresolutions.add(new Pair<>((int) SettingsImpl.SCREEN_RESOLUTION.getKey() * i / 8,
+                    (int) SettingsImpl.SCREEN_RESOLUTION.getValue() * i / 8));
         }
     }
 
     @Override
-    public List<String> getSupportedResolutionsList() {
+    public List<Pair<Integer, Integer>> getSupportedResolutionsList() {
         this.setScreenResolutions();
-
-        return this.supportedresolutions.stream().distinct()
-                .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList());
+         return this.supportedresolutions.stream().distinct().collect(Collectors.toList());
     }
 
     @Override

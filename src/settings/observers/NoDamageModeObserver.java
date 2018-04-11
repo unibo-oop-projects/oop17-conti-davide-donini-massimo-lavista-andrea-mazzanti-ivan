@@ -2,6 +2,7 @@ package settings.observers;
 
 import javafx.scene.control.CheckBox;
 import settings.defaultsettings.SettingsImpl;
+import settings.utilities.CheckBoxText;
 
 /**
  * 
@@ -23,8 +24,16 @@ public final class NoDamageModeObserver implements Observer {
     }
 
     @Override
-    public void update() {
+    public void updateSetting() {
         SettingsImpl.getSettings().setNoDamageMode(this.nodamagemodecheckbox.isSelected());
+    }
+
+    @Override
+    public void setText() {
+        this.nodamagemodecheckbox
+                .setText(this.nodamagemodecheckbox.isSelected() ? CheckBoxText.NODAMAGEMODE_CHECKED.getText()
+                        : CheckBoxText.UNCHECKED.getText());
+
     }
 
 }
