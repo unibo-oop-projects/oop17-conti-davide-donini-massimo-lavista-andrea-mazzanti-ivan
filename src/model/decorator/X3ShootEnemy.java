@@ -15,8 +15,8 @@ import model.entities.ViewEntityImpl;
 import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
-import model.entities.properties.VelocityImpl;
 import model.manager.Collisions;
+import utility.StaticUtilities;
 
 /**
  * 
@@ -53,8 +53,8 @@ public final class X3ShootEnemy extends EnemyDecorator {
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
                 this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
-        final Velocity lower = calculateNewVelocity(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
-        final Velocity upper = calculateNewVelocity(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
+        final Velocity lower = StaticUtilities.velocityByDegree(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
+        final Velocity upper = StaticUtilities.velocityByDegree(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), lower,
                 ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
@@ -73,26 +73,5 @@ public final class X3ShootEnemy extends EnemyDecorator {
     @Override
     public double getScoreMultiplicator() {
         return SCORE_MULTIPLICATOR;
-    }
-
-    /**
-     * 
-     * Method that calculate the velocity of a bullet that diverge from a given one.
-     * 
-     * @param bulletVelocity
-     *            velocity of the given bullet.
-     * @param delta
-     *            divergence (degree) from the bullet given.
-     * @return new bullet velocity
-     */
-    public static Velocity calculateNewVelocity(final Velocity bulletVelocity, final double delta) {
-
-        final double base = Math.toDegrees(
-                Math.atan(bulletVelocity.getY() / (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : ZERO)));
-        final double speed = Math
-                .sqrt(bulletVelocity.getX() * bulletVelocity.getX() + bulletVelocity.getY() * bulletVelocity.getY());
-
-        return new VelocityImpl(Math.cos(Math.toRadians(base + delta)) * speed,
-                Math.sin(Math.toRadians(base + delta)) * speed);
     }
 }
