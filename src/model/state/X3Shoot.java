@@ -26,8 +26,8 @@ public class X3Shoot implements ShootState {
     @Override
     public final List<Bullet> shoot(final Position spaceshipPosition, final double bulletDamage) {
         final Velocity bulletSpeed = new VelocityImpl(0, SPEED);
-        final Velocity lowerBullet = StaticUtilities.calculateVelocityByDegree(bulletSpeed, -DEGREE_DISTANCE);
-        final Velocity upperBullet = StaticUtilities.calculateVelocityByDegree(bulletSpeed, DEGREE_DISTANCE);
+        final Velocity lowerBullet = StaticUtilities.velocityByDegree(bulletSpeed, -DEGREE_DISTANCE);
+        final Velocity upperBullet = StaticUtilities.velocityByDegree(bulletSpeed, DEGREE_DISTANCE);
         return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
                 RADIUS_SHAPE), bulletSpeed, bulletDamage, BulletType.FRIENDLY), 
                 new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_SHAPE),
