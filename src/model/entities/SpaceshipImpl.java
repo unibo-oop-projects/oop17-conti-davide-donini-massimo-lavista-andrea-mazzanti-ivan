@@ -26,9 +26,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final double FINAL_BULLET_DAMAGE = 100.0;
     private static final int MAX_NUM_BULLET_DAMAGE_COLLECTED = 10;
-    private static final int INITIAL_FIRE_RATE = 450;
-    private static final int FINAL_FIRE_RATE = 150;
-    private static final int MAX_NUM_FIRE_RATE_COLLECTED = 10;
+    private static final int INITIAL_FIRE_RATE = 400;
+    private static final int FINAL_FIRE_RATE = 50;
+    private static final int MAX_NUM_FIRE_RATE_COLLECTED = 8;
     private static final double RADIUS_BULLET_SHAPE = 7.0;
     private static final double LIFE_POWER_UP = 1.0;
     private static final int DURATION_SHIELD = 10000;
@@ -40,7 +40,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double INIT_LIFE = 3.0;
     private static final double MAX_LIFE = 5.0;
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
-    private static final int BULLET_SPEED = -1000;
+    private static final int BULLET_SPEED = -1350;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
     private static final int MILLISECOND_IN_A_MINUT = 60000;
     private static final double MOVEMENT_VELOCITY = 330.0;
