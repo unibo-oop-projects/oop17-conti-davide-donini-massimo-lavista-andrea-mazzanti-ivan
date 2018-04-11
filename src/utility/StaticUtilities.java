@@ -14,6 +14,8 @@ import java.util.Optional;
 
 import javafx.util.Pair;
 import model.data.GlobalData;
+import model.entities.properties.Velocity;
+import model.entities.properties.VelocityImpl;
 import settings.defaultsettings.SettingsImpl;
 import settings.utilities.SettingsToSave;
 
@@ -154,6 +156,22 @@ public final class StaticUtilities {
      */
     public static void writeSettingsToFile(final Map<SettingsToSave, Object> settingsToSave) {
         StaticUtilities.writeToFile(STORED_SETTINGS_FILE_PATH, settingsToSave, false);
+    }
+
+    /**
+     * 
+     * @param bulletVelocity
+     *          the bullet's velocity.
+     * @param degreeDistance
+     *          degree distance.
+     * @return  the new velocity.
+     */
+    public static Velocity calculateVelocityByDegree(final Velocity bulletVelocity, final double degreeDistance) {
+        final double base = Math.toDegrees(
+                Math.atan(bulletVelocity.getY() / (bulletVelocity.getX() != 0 ? bulletVelocity.getX() : 0)));
+        final double speed = Math.sqrt(Math.pow(bulletVelocity.getX(), 2) + Math.pow(bulletVelocity.getY(), 2));
+        return new VelocityImpl(Math.cos(Math.toRadians(base + degreeDistance)) * speed,
+                Math.sin(Math.toRadians(base + degreeDistance)) * speed);
     }
 
 }
