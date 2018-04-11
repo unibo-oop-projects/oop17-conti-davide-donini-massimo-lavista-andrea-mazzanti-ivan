@@ -13,6 +13,7 @@ import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
 import model.entities.properties.EntityType;
+import utility.StaticUtilities;
 
 /**
  * 
@@ -52,7 +53,7 @@ public final class StarShootEnemy extends EnemyDecorator {
         for (int i = 1; i <= SHOOTS_NUMBER; i++) {
             bullets.add(new BulletImpl(
                     new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
-                    X3ShootEnemy.calculateNewVelocity(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
+                    StaticUtilities.velocityByDegree(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
                     ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
         }
 

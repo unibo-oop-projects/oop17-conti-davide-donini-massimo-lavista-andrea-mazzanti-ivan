@@ -184,4 +184,18 @@ public final class StaticUtilities {
         return Math.sqrt(Math.pow(velocity, 2) / 2);
     }
 
+    /**
+     * Method that calculate a new velocity based on the module.
+     * 
+     * @param velocity
+     *            initial
+     * @param velocityModole
+     *            .
+     * @return the new velocity
+     */
+    public static Velocity fixVelocity(final Velocity velocity, final int velocityModole) {
+        final double scale = Math.sqrt(velocityModole / (Math.pow(velocity.getX(), 2) + Math.pow(velocity.getY(), 2)));
+
+        return new VelocityImpl(velocity.getX() * scale, velocity.getY() * scale);
+    }
 }
