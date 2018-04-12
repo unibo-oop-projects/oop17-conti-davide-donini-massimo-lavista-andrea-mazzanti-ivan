@@ -126,8 +126,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                     this.bulletDamage += (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
                             / MAX_NUM_BULLET_DAMAGE_COLLECTED;
                 } else {
-                    this.shootState.getNextState().ifPresent(state -> {
-                        this.shootState = state;
+                    this.shootState.getNextState().ifPresent(nexteState -> {
+                        this.shootState = nexteState;
                         this.bulletDamage = INITIAL_BULLET_DAMAGE;
                     });
                 }
@@ -179,8 +179,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void decreaseLife(final double decrease) {
        if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
            super.decreaseLife(decrease);
-           this.shootState.getPreviosState().ifPresent(state -> {
-               this.shootState = state;
+           this.shootState.getPreviosState().ifPresent(previousState -> {
+               this.shootState = previousState;
                this.bulletDamage = FINAL_BULLET_DAMAGE;
            });
        }
