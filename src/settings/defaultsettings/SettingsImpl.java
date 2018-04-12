@@ -22,6 +22,8 @@ public final class SettingsImpl implements Settings {
 
     private static final int DEFAULT_X_RESOLUTION = 800;
     private static final int DEFAULT_Y_RESOLUTION = 600;
+    private static final int FIRST_SCREEN_PROPORTION = 3;
+    private static final int LAST_SCREEN_PROPORTION = 8;
     private static final Pair<Integer, Integer> DEFAULT_RESOLUTION = new ImmutablePair<>(DEFAULT_X_RESOLUTION,
             DEFAULT_Y_RESOLUTION);
     private static final Pair<Integer, Integer> SCREEN_RESOLUTION = new ImmutablePair<Integer, Integer>(
@@ -30,8 +32,8 @@ public final class SettingsImpl implements Settings {
     private static final int DEFAULT_FPS = 60;
 
     private final List<Pair<Integer, Integer>> supportedresolutions = new ArrayList<>();
-    private Pair<Integer, Integer> selectedresolution = new ImmutablePair<>(SettingsImpl.SCREEN_RESOLUTION.getKey() / 4 * 3,
-            SettingsImpl.SCREEN_RESOLUTION.getValue() / 4 * 3);
+    private Pair<Integer, Integer> selectedresolution = new ImmutablePair<>(
+            SettingsImpl.SCREEN_RESOLUTION.getKey() / 4 * 3, SettingsImpl.SCREEN_RESOLUTION.getValue() / 4 * 3);
 
     private final Set<Integer> supportedFPS = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
             .getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getRefreshRate()));
@@ -111,16 +113,16 @@ public final class SettingsImpl implements Settings {
      * Provides the resolutions supported by this screen.
      */
     private void setScreenResolutions() {
-        for (int i = 3; i <= 8; i++) {
+        for (int i = SettingsImpl.FIRST_SCREEN_PROPORTION; i <= SettingsImpl.LAST_SCREEN_PROPORTION; i++) {
             this.supportedresolutions.add(new ImmutablePair<>((int) SettingsImpl.SCREEN_RESOLUTION.getKey() * i / 8,
-                    (int) SettingsImpl.SCREEN_RESOLUTION.getValue() * i / 8));
+                    (int) SettingsImpl.SCREEN_RESOLUTION.getValue() * i / SettingsImpl.LAST_SCREEN_PROPORTION));
         }
     }
 
     @Override
     public List<Pair<Integer, Integer>> getSupportedResolutionsList() {
         this.setScreenResolutions();
-         return this.supportedresolutions.stream().distinct().collect(Collectors.toList());
+        return this.supportedresolutions.stream().distinct().collect(Collectors.toList());
     }
 
     @Override
