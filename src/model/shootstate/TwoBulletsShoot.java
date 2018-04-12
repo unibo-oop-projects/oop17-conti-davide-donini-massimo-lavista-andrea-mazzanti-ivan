@@ -1,0 +1,35 @@
+package model.shootstate;
+
+import java.util.Arrays;
+import java.util.List;
+
+import javafx.scene.shape.Circle;
+import model.entities.Bullet;
+import model.entities.BulletImpl;
+import model.entities.BulletType;
+import model.entities.properties.Position;
+import model.entities.properties.Velocity;
+import model.entities.properties.VelocityImpl;
+import model.utilities.StaticVelocity;
+
+/**
+ * 
+ * Implements behavior associated with a state: this behavior consists in firing two bullets spaced 5 degrees.
+ *
+ */
+public class TwoBulletsShoot extends AbstractShoot {
+
+    private static final int DEGREE_DISTANCE = 5;
+
+    @Override
+    public final List<Bullet> shoot(final Position spaceshipPosition, final double bulletDamage) {
+        final Velocity bulletSpeed = new VelocityImpl(0, BULLET_SPEED);
+        final Velocity lowerBullet = StaticVelocity.velocityByDegree(bulletSpeed, -DEGREE_DISTANCE);
+        final Velocity upperBullet = StaticVelocity.velocityByDegree(bulletSpeed, DEGREE_DISTANCE);
+        return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
+                RADIUS_BULLET_SHAPE), lowerBullet, bulletDamage, BulletType.FRIENDLY), 
+                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(),
+                        RADIUS_BULLET_SHAPE), upperBullet, bulletDamage, BulletType.FRIENDLY));
+    }
+
+}

@@ -19,7 +19,7 @@ import model.utilities.StaticVelocity;
  */
 public class ThreeBulletsShoot extends AbstractShoot {
 
-    private static final int DEGREE_DISTANCE = 25;
+    private static final int DEGREE_DISTANCE = 20;
 
     @Override
     public final List<Bullet> shoot(final Position spaceshipPosition, final double bulletDamage) {
@@ -28,10 +28,10 @@ public class ThreeBulletsShoot extends AbstractShoot {
         final Velocity upperBullet = StaticVelocity.velocityByDegree(bulletSpeed, DEGREE_DISTANCE);
         return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
                 RADIUS_BULLET_SHAPE), bulletSpeed, bulletDamage, BulletType.FRIENDLY), 
-                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_BULLET_SHAPE),
-                lowerBullet, bulletDamage, BulletType.FRIENDLY), 
-                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_BULLET_SHAPE),
-                upperBullet, bulletDamage, BulletType.FRIENDLY));
+                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(),
+                        RADIUS_BULLET_SHAPE), lowerBullet, bulletDamage, BulletType.FRIENDLY), 
+                        new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(),
+                                RADIUS_BULLET_SHAPE), upperBullet, bulletDamage, BulletType.FRIENDLY));
     }
 
 }

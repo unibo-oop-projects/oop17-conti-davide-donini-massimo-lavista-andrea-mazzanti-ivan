@@ -15,8 +15,10 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.shootstate.ShootState;
+import model.shootstate.FourBulletsShoot;
 import model.shootstate.OneBulletShoot;
 import model.shootstate.ThreeBulletsShoot;
+import model.shootstate.TwoBulletsShoot;
 import model.utilities.StaticVelocity;
 import settings.defaultsettings.SettingsImpl;
 
@@ -75,11 +77,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.fireRate = INITIAL_FIRE_RATE;
         this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
         this.fire = false;
-        this.shootState = new OneBulletShoot();
-        final ShootState threeBulletShoot = new ThreeBulletsShoot();
-        this.shootState.setNextState(threeBulletShoot);
         this.shield = false;
         this.shieldCounterElapsed = 0;
+        this.setBulletShootState();
     }
 
     /**
@@ -89,6 +89,19 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this(new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE), 
                 new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y), INIT_LIFE, MAX_LIFE, 
                 DAMAGE_COLLISION_DAMAGE);
+    }
+
+    private void setBulletShootState() {
+        this.shootState = new OneBulletShoot();
+        final ShootState twoBulletShoot = new TwoBulletsShoot();
+        final ShootState threeBulletShoot = new ThreeBulletsShoot();
+        final ShootState fourBulletShoot = new FourBulletsShoot();
+        this.shootState.setNextState(twoBulletShoot);
+        twoBulletShoot.setNextState(threeBulletShoot);
+        threeBulletShoot.setNextState(fourBulletShoot);
+        twoBulletShoot.setPreviosState(this.shootState);
+        threeBulletShoot.setPreviosState(twoBulletShoot);
+        fourBulletShoot.setPreviosState(threeBulletShoot);
     }
 
     @Override
@@ -166,6 +179,10 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void decreaseLife(final double decrease) {
        if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
            super.decreaseLife(decrease);
+           this.shootState.getPreviosState().ifPresent(state -> {
+               this.shootState = state;
+               this.bulletDamage = FINAL_BULLET_DAMAGE;
+           });
        }
     }
 
