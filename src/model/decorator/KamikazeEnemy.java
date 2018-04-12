@@ -18,7 +18,7 @@ import model.utilities.StaticVelocity;
  */
 public final class KamikazeEnemy extends EnemyDecorator {
 
-    private static final int VELOCITY_MODULE = 500000;
+    private static final int KAMIKAZE_SPEED = 708;
     private static final double SCORE_MULTIPLICATOR = 2.5;
 
     private static final int TIME_BEFORE_STOP = 500;
@@ -59,16 +59,16 @@ public final class KamikazeEnemy extends EnemyDecorator {
             if (this.time > TIME_BEFORE_STOP + TIME_BEFORE_KAMIKAZE) {
                 this.kamikazed = true;
                 if (super.getShape() instanceof Circle) {
-                    super.setVelocity(StaticVelocity.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()),
-                            VELOCITY_MODULE));
+                    super.setVelocity(StaticVelocity.setAbsoluteSpeed(this.spaceship.getPosition().sub(super.getPosition()),
+                            KAMIKAZE_SPEED));
                 } else if (super.getShape() instanceof Rectangle) {
-                    super.setVelocity(StaticVelocity.fixVelocity(
+                    super.setVelocity(StaticVelocity.setAbsoluteSpeed(
                             this.spaceship.getPosition()
                                     .sub(new PositionImpl(
                                             super.getPosition().getX() + ((Rectangle) super.getShape()).getWidth() / 2,
                                             super.getPosition().getY()
                                                     + ((Rectangle) super.getShape()).getHeight() / 2)),
-                            VELOCITY_MODULE));
+                                    KAMIKAZE_SPEED));
                 }
             }
         }

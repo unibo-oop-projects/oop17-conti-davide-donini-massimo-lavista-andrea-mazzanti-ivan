@@ -45,12 +45,12 @@ public final class StaticVelocity {
      * 
      * @param velocity
      *            initial
-     * @param velocityModole
-     *            .
+     * @param speed
+     *            absolute speed
      * @return the new velocity
      */
-    public static Velocity fixVelocity(final Velocity velocity, final int velocityModole) {
-        final double scale = Math.sqrt(velocityModole / (Math.pow(velocity.getX(), 2) + Math.pow(velocity.getY(), 2)));
+    public static Velocity setAbsoluteSpeed(final Velocity velocity, final int speed) {
+        final double scale = Math.sqrt(Math.pow(speed, 2) / (Math.pow(velocity.getX(), 2) + Math.pow(velocity.getY(), 2)));
 
         return new VelocityImpl(velocity.getX() * scale, velocity.getY() * scale);
     }

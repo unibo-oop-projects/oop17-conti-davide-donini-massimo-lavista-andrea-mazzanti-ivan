@@ -12,7 +12,7 @@ import model.utilities.StaticVelocity;
  */
 public class AimEnemy extends ActiveEnemyImpl {
 
-    private static final int VELOCITY_MODULE = 200000;
+    private static final int BULLET_SPEED = 448;
     private static final double SCORE_MULTIPLICATOR = 1.5;
 
     private final Spaceship spaceship;
@@ -60,7 +60,7 @@ public class AimEnemy extends ActiveEnemyImpl {
 
     @Override
     public Velocity getBulletVelocity() {
-        return StaticVelocity.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()), VELOCITY_MODULE);
+        return StaticVelocity.setAbsoluteSpeed(this.spaceship.getPosition().sub(super.getPosition()), BULLET_SPEED);
     }
 
     @Override
