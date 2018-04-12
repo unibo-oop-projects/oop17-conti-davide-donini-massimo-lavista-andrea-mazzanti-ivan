@@ -92,16 +92,16 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     private void setBulletShootState() {
-        this.shootState = new OneBulletShoot();
-        final ShootState twoBulletShoot = new TwoBulletsShoot();
-        final ShootState threeBulletShoot = new ThreeBulletsShoot();
-        final ShootState fourBulletShoot = new FourBulletsShoot();
+        this.shootState = new OneBulletShoot.Builder().build();
+        final ShootState twoBulletShoot = new TwoBulletsShoot.Builder()
+                                                             .previoustState(this.shootState).build();
+        final ShootState threeBulletShoot = new ThreeBulletsShoot.Builder()
+                                                                 .previoustState(twoBulletShoot).build();
+        final ShootState fourBulletShoot = new FourBulletsShoot.Builder()
+                                                               .previoustState(threeBulletShoot).build();
         this.shootState.setNextState(twoBulletShoot);
         twoBulletShoot.setNextState(threeBulletShoot);
         threeBulletShoot.setNextState(fourBulletShoot);
-        twoBulletShoot.setPreviosState(this.shootState);
-        threeBulletShoot.setPreviosState(twoBulletShoot);
-        fourBulletShoot.setPreviosState(threeBulletShoot);
     }
 
     @Override
