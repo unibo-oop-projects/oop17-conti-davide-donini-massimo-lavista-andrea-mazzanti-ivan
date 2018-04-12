@@ -14,9 +14,9 @@ import model.entities.powerup.PowerUpType;
 import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import model.state.ShootState;
-import model.state.StandardShoot;
-import model.state.X3Shoot;
+import model.shootstate.ShootState;
+import model.shootstate.StandardShoot;
+import model.shootstate.X3Shoot;
 import settings.defaultsettings.SettingsImpl;
 import utility.StaticUtilities;
 

@@ -1,4 +1,4 @@
-package model.state;
+package model.shootstate;
 
 import java.util.Arrays;
 import java.util.List;
