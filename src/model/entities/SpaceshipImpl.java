@@ -15,8 +15,10 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.shootstate.ShootState;
-import model.shootstate.StandardShoot;
-import model.shootstate.X3Shoot;
+import model.shootstate.FourBulletsShoot;
+import model.shootstate.OneBulletShoot;
+import model.shootstate.ThreeBulletsShoot;
+import model.shootstate.TwoBulletsShoot;
 import model.utilities.StaticVelocity;
 import settings.defaultsettings.SettingsImpl;
 
@@ -42,7 +44,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double MAX_LIFE = 5.0;
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
-    private static final int LOW_BOUNDARY = 0;
+    private static final int LOWER_EXTREME_LIMIT = 0;
     private static final int MILLISECOND_IN_A_MINUT = 60000;
     private static final double MOVEMENT_VELOCITY = 330.0;
 
@@ -75,9 +77,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.fireRate = INITIAL_FIRE_RATE;
         this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
         this.fire = false;
-        this.shootState = new StandardShoot();
         this.shield = false;
         this.shieldCounterElapsed = 0;
+        this.setBulletShootState();
     }
 
     /**
@@ -87,6 +89,19 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this(new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE), 
                 new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y), INIT_LIFE, MAX_LIFE, 
                 DAMAGE_COLLISION_DAMAGE);
+    }
+
+    private void setBulletShootState() {
+        this.shootState = new OneBulletShoot.Builder().build();
+        final ShootState twoBulletShoot = new TwoBulletsShoot.Builder()
+                                                             .previoustState(this.shootState).build();
+        final ShootState threeBulletShoot = new ThreeBulletsShoot.Builder()
+                                                                 .previoustState(twoBulletShoot).build();
+        final ShootState fourBulletShoot = new FourBulletsShoot.Builder()
+                                                               .previoustState(threeBulletShoot).build();
+        this.shootState.setNextState(twoBulletShoot);
+        twoBulletShoot.setNextState(threeBulletShoot);
+        threeBulletShoot.setNextState(fourBulletShoot);
     }
 
     @Override
@@ -110,9 +125,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 if (this.bulletDamage < FINAL_BULLET_DAMAGE) {
                     this.bulletDamage += (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
                             / MAX_NUM_BULLET_DAMAGE_COLLECTED;
-                } else if (this.shootState instanceof StandardShoot) {
-                    this.shootState = new X3Shoot();
-                    this.bulletDamage = INITIAL_BULLET_DAMAGE;
+                } else {
+                    this.shootState.getNextState().ifPresent(nexteState -> {
+                        this.shootState = nexteState;
+                        this.bulletDamage = INITIAL_BULLET_DAMAGE;
+                    });
                 }
                 break;
             case DEFENCE:
@@ -151,17 +168,22 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         }
     }
 
-    private Double computeCoordinate(final double coordinate, final double velocityCoordinate, final int highBoundary) {
+    private Double computeCoordinate(final double coordinate, final double velocityCoordinate, 
+            final int upperExtremeLimit) {
         final Circle circle = (Circle) super.getShape();
-        return coordinate + velocityCoordinate < circle.getRadius() ? LOW_BOUNDARY + circle.getRadius() 
-            : coordinate + velocityCoordinate > highBoundary - circle.getRadius() 
-            ? highBoundary - circle.getRadius() : coordinate + velocityCoordinate;
+        return coordinate + velocityCoordinate < circle.getRadius() ? LOWER_EXTREME_LIMIT + circle.getRadius() 
+            : coordinate + velocityCoordinate > upperExtremeLimit - circle.getRadius() 
+            ? upperExtremeLimit - circle.getRadius() : coordinate + velocityCoordinate;
     }
 
     @Override
     public final void decreaseLife(final double decrease) {
        if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
            super.decreaseLife(decrease);
+           this.shootState.getPreviosState().ifPresent(previousState -> {
+               this.shootState = previousState;
+               this.bulletDamage = FINAL_BULLET_DAMAGE;
+           });
        }
     }
 

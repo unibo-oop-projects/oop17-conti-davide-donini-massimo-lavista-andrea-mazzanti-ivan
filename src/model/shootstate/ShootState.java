@@ -1,6 +1,7 @@
 package model.shootstate;
 
 import java.util.List;
+import java.util.Optional;
 
 import model.entities.Bullet;
 import model.entities.properties.Position;
@@ -11,6 +12,35 @@ import model.entities.properties.Position;
  *
  */
 public interface ShootState {
+
+    /**
+     * Set the next state.
+     * 
+     * @param nextState
+     *          the next state.
+     */
+    void setNextState(ShootState nextState);
+
+    /**
+     * 
+     * Set the previous state.
+     * 
+     * @param previosState
+     *          the previosState.
+     */
+    void setPreviosState(ShootState previosState);
+
+    /**
+     * 
+     * @return the next state.
+     */
+    Optional<ShootState> getNextState();
+
+    /**
+     * 
+     * @return the previous state.
+     */
+    Optional<ShootState> getPreviosState();
 
     /**
      * 
