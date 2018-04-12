@@ -17,8 +17,8 @@ import model.entities.properties.VelocityImpl;
 import model.shootstate.ShootState;
 import model.shootstate.StandardShoot;
 import model.shootstate.X3Shoot;
+import model.utilities.StaticVelocity;
 import settings.defaultsettings.SettingsImpl;
-import utility.StaticUtilities;
 
 /**
  * Represent the player.
@@ -215,7 +215,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         final DirectionX directionX = this.direction.getLeft();
         final DirectionY directionY = this.direction.getRight();
         if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
-            final double velocity = StaticUtilities.diagonalVelocity(MOVEMENT_VELOCITY);
+            final double velocity = StaticVelocity.diagonalVelocity(MOVEMENT_VELOCITY);
             this.setVelocity(new VelocityImpl(velocity * directionX.getUnitVector(), 
                     velocity * directionY.getUnitVector()));
         } else {

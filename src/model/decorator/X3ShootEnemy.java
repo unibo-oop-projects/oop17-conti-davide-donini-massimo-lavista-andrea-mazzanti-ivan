@@ -16,7 +16,7 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.manager.Collisions;
-import utility.StaticUtilities;
+import model.utilities.StaticVelocity;
 
 /**
  * 
@@ -53,8 +53,8 @@ public final class X3ShootEnemy extends EnemyDecorator {
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
                 this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
 
-        final Velocity lower = StaticUtilities.velocityByDegree(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
-        final Velocity upper = StaticUtilities.velocityByDegree(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
+        final Velocity lower = StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
+        final Velocity upper = StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), lower,
                 ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));

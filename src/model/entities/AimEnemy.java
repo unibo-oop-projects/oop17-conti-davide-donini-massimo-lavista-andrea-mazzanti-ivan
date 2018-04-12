@@ -3,7 +3,7 @@ package model.entities;
 import javafx.scene.shape.Shape;
 import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
-import utility.StaticUtilities;
+import model.utilities.StaticVelocity;
 
 /**
  * 
@@ -60,7 +60,7 @@ public class AimEnemy extends ActiveEnemyImpl {
 
     @Override
     public Velocity getBulletVelocity() {
-        return StaticUtilities.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()), VELOCITY_MODULE);
+        return StaticVelocity.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()), VELOCITY_MODULE);
     }
 
     @Override

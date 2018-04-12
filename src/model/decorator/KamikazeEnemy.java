@@ -9,7 +9,7 @@ import model.entities.ViewEntityImpl;
 import model.entities.properties.EntityType;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
-import utility.StaticUtilities;
+import model.utilities.StaticVelocity;
 
 /**
  * 
@@ -59,10 +59,10 @@ public final class KamikazeEnemy extends EnemyDecorator {
             if (this.time > TIME_BEFORE_STOP + TIME_BEFORE_KAMIKAZE) {
                 this.kamikazed = true;
                 if (super.getShape() instanceof Circle) {
-                    super.setVelocity(StaticUtilities.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()),
+                    super.setVelocity(StaticVelocity.fixVelocity(this.spaceship.getPosition().sub(super.getPosition()),
                             VELOCITY_MODULE));
                 } else if (super.getShape() instanceof Rectangle) {
-                    super.setVelocity(StaticUtilities.fixVelocity(
+                    super.setVelocity(StaticVelocity.fixVelocity(
                             this.spaceship.getPosition()
                                     .sub(new PositionImpl(
                                             super.getPosition().getX() + ((Rectangle) super.getShape()).getWidth() / 2,
