@@ -44,7 +44,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final double MAX_LIFE = 5.0;
     private static final double DAMAGE_COLLISION_DAMAGE = 100.0;
     private static final double TRANSFORMATION_FROM_MILLISECOND_TO_SECOND = 0.001;
-    private static final int LOW_BOUNDARY = 0;
+    private static final int LOWER_EXTREME_LIMIT = 0;
     private static final int MILLISECOND_IN_A_MINUT = 60000;
     private static final double MOVEMENT_VELOCITY = 330.0;
 
@@ -168,11 +168,12 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         }
     }
 
-    private Double computeCoordinate(final double coordinate, final double velocityCoordinate, final int highBoundary) {
+    private Double computeCoordinate(final double coordinate, final double velocityCoordinate, 
+            final int upperExtremeLimit) {
         final Circle circle = (Circle) super.getShape();
-        return coordinate + velocityCoordinate < circle.getRadius() ? LOW_BOUNDARY + circle.getRadius() 
-            : coordinate + velocityCoordinate > highBoundary - circle.getRadius() 
-            ? highBoundary - circle.getRadius() : coordinate + velocityCoordinate;
+        return coordinate + velocityCoordinate < circle.getRadius() ? LOWER_EXTREME_LIMIT + circle.getRadius() 
+            : coordinate + velocityCoordinate > upperExtremeLimit - circle.getRadius() 
+            ? upperExtremeLimit - circle.getRadius() : coordinate + velocityCoordinate;
     }
 
     @Override
