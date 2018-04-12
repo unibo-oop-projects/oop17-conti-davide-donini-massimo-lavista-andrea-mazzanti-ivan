@@ -5,7 +5,7 @@ package view.controller;
  * Represents the pause scene of the game.
  *
  */
-public interface PauseController {
+public interface PauseSceneController {
 
     /**
      * Resumes the game.

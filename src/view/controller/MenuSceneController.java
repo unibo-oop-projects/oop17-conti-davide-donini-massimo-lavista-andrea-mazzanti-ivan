@@ -5,7 +5,7 @@ package view.controller;
  * Represents the main menu of the game.
  *
  */
-public interface MenuController {
+public interface MenuSceneController {
 
     /**
      * Opens the Game mode Selection page.

@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
  * Implements the main menu of the game.
  *
  */
-public class MenuControllerImpl extends AbstractSceneController implements MenuController {
+public class MenuSceneControllerImpl extends AbstractSceneController implements MenuSceneController {
 
     @Override
     @FXML

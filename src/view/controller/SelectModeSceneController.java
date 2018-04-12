@@ -5,7 +5,7 @@ package view.controller;
  * Represents the different game modes scene.
  *
  */
-public interface SelectModeController {
+public interface SelectModeSceneController {
 
     /**
      * Launches the game in story mode.

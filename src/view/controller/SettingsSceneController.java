@@ -24,7 +24,7 @@ import utility.StaticUtilities;
  * Implements the settings page of the menu.
  *
  */
-public class SettingsController extends AbstractSecondarySceneController {
+public class SettingsSceneController extends AbstractSecondarySceneController {
 
     @FXML
     private Button appybutton;
