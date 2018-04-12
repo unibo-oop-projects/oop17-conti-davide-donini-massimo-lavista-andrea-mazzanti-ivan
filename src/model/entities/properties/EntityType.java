@@ -44,7 +44,7 @@ public enum EntityType {
     /**
      * attackPowerUp.
      */
-    ATTACK_POWER_UP("attackPowerUp.jpg"),
+    ATTACK_POWER_UP("damagePowerUp.jpg"),
     /**
      * rateOfFirePowerUp.
      */
