@@ -76,6 +76,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
         this.fire = false;
         this.shootState = new OneBulletShoot();
+        final ShootState threeBulletShoot = new ThreeBulletsShoot();
+        this.shootState.setNextState(threeBulletShoot);
         this.shield = false;
         this.shieldCounterElapsed = 0;
     }
@@ -110,9 +112,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 if (this.bulletDamage < FINAL_BULLET_DAMAGE) {
                     this.bulletDamage += (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
                             / MAX_NUM_BULLET_DAMAGE_COLLECTED;
-                } else if (this.shootState instanceof OneBulletShoot) {
-                    this.shootState = new ThreeBulletsShoot();
-                    this.bulletDamage = INITIAL_BULLET_DAMAGE;
+                } else {
+                    this.shootState.getNextState().ifPresent(state -> {
+                        this.shootState = state;
+                        this.bulletDamage = INITIAL_BULLET_DAMAGE;
+                    });
                 }
                 break;
             case DEFENCE:
