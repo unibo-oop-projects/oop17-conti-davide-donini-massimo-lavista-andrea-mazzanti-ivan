@@ -31,7 +31,7 @@ public final class GameSceneControllerImpl extends AbstractSecondarySceneControl
         this.life.setText(String.valueOf(gameData.getLife()));
         this.damage.setText(String.format("%.2f", gameData.getDamage()));
         this.rateOfFire.setText(String.format("%.2f", gameData.getRateOfFire() / SECONDS_IN_A_MINUTE) + " RPS");
-        this.shield.setText(gameData.isDefensePowerUpActive() ? "ACTIVE" : "INACTIVE");
+        this.shield.setText(gameData.isDefensePowerUpActive() ? "ON" : "OFF");
         this.kills.setText(String.valueOf(gameData.getNumDeadEemies()));
         this.score.setText(String.valueOf(gameData.getScore()));
         this.time.setText(DataConversions.getTimeFromMilliseconds(gameData.getTimer()));
