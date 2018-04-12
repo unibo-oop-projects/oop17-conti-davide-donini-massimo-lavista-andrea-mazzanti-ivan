@@ -15,7 +15,7 @@ import model.entities.properties.VelocityImpl;
  * Implements behavior associated with a state: this behavior consists in firing only one bullet.
  *
  */
-public class StandardShoot implements ShootState {
+public class OneBulletShoot implements ShootState {
 
     private static final double RADIUS_SHAPE = 7.0;
     private static final int SPEED = -1350;

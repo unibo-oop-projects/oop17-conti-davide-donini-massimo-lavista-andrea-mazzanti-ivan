@@ -15,7 +15,7 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.shootstate.ShootState;
-import model.shootstate.StandardShoot;
+import model.shootstate.OneBulletShoot;
 import model.shootstate.X3Shoot;
 import model.utilities.StaticVelocity;
 import settings.defaultsettings.SettingsImpl;
@@ -75,7 +75,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         this.fireRate = INITIAL_FIRE_RATE;
         this.direction = new ImmutablePair<>(DirectionX.STOP, DirectionY.STOP);
         this.fire = false;
-        this.shootState = new StandardShoot();
+        this.shootState = new OneBulletShoot();
         this.shield = false;
         this.shieldCounterElapsed = 0;
     }
@@ -110,7 +110,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 if (this.bulletDamage < FINAL_BULLET_DAMAGE) {
                     this.bulletDamage += (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
                             / MAX_NUM_BULLET_DAMAGE_COLLECTED;
-                } else if (this.shootState instanceof StandardShoot) {
+                } else if (this.shootState instanceof OneBulletShoot) {
                     this.shootState = new X3Shoot();
                     this.bulletDamage = INITIAL_BULLET_DAMAGE;
                 }
