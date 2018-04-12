@@ -17,22 +17,20 @@ import model.utilities.StaticVelocity;
  * Implements behavior associated with a state: this behavior consists in firing three bullets spaced 25 degrees.
  *
  */
-public class ThreeBulletsShoot implements ShootState {
+public class ThreeBulletsShoot extends AbstractShoot {
 
     private static final int DEGREE_DISTANCE = 25;
-    private static final int SPEED = -1350;
-    private static final double RADIUS_SHAPE = 7.0;
 
     @Override
     public final List<Bullet> shoot(final Position spaceshipPosition, final double bulletDamage) {
-        final Velocity bulletSpeed = new VelocityImpl(0, SPEED);
+        final Velocity bulletSpeed = new VelocityImpl(0, BULLET_SPEED);
         final Velocity lowerBullet = StaticVelocity.velocityByDegree(bulletSpeed, -DEGREE_DISTANCE);
         final Velocity upperBullet = StaticVelocity.velocityByDegree(bulletSpeed, DEGREE_DISTANCE);
         return Arrays.asList(new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), 
-                RADIUS_SHAPE), bulletSpeed, bulletDamage, BulletType.FRIENDLY), 
-                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_SHAPE),
+                RADIUS_BULLET_SHAPE), bulletSpeed, bulletDamage, BulletType.FRIENDLY), 
+                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_BULLET_SHAPE),
                 lowerBullet, bulletDamage, BulletType.FRIENDLY), 
-                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_SHAPE),
+                new BulletImpl(new Circle(spaceshipPosition.getX(), spaceshipPosition.getY(), RADIUS_BULLET_SHAPE),
                 upperBullet, bulletDamage, BulletType.FRIENDLY));
     }
 
