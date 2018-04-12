@@ -1,5 +1,8 @@
 package settings.observers;
 
+/**
+ * This Class contains the common methods between the Settings Observer Classes.
+ */
 abstract class AbstractObserver implements Observer {
 
     private boolean initialized;

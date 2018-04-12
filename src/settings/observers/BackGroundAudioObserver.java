@@ -6,7 +6,7 @@ import settings.utilities.CheckBoxText;
 
 /**
  * 
- * Represents the Audio settings changes observer.
+ * This Class implements the audio settings changes observer.
  *
  */
 public final class BackGroundAudioObserver extends AbstractObserver {

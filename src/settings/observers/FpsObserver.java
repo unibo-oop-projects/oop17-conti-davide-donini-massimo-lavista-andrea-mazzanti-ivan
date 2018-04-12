@@ -5,7 +5,7 @@ import settings.defaultsettings.SettingsImpl;
 
 /**
  * 
- * Implements the Frame per seconds setting changes observer.
+ * This Class implements the frames per second setting changes observer.
  *
  */
 public final class FpsObserver extends AbstractObserver {

@@ -6,7 +6,7 @@ import settings.utilities.CheckBoxText;
 
 /**
  * 
- * Represents the No Damage Mode changes observer.
+ * This Class implements the No Damage Mode changes observer.
  *
  */
 public final class NoDamageModeObserver extends AbstractObserver {

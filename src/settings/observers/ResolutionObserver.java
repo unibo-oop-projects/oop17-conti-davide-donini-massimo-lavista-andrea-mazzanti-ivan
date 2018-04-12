@@ -7,7 +7,7 @@ import settings.defaultsettings.SettingsImpl;
 
 /**
  * 
- * Represents the resolution setting changes observer.
+ * This Class implements the resolution changes observer.
  *
  */
 public final class ResolutionObserver extends AbstractObserver {

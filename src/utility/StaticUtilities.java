@@ -12,7 +12,8 @@ import java.io.ObjectOutputStream;
 import java.util.Map;
 import java.util.Optional;
 
-import javafx.util.Pair;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+
 import model.data.GlobalData;
 import settings.defaultsettings.SettingsImpl;
 import settings.utilities.SettingsToSave;
@@ -130,7 +131,7 @@ public final class StaticUtilities {
      */
     private static void loadSavedSettings(final Map<?, ?> savedSettings) {
         SettingsImpl.getSettings().setSelectedresolution(
-                new Pair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
+                new ImmutablePair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
                         (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
         SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
         SettingsImpl.getSettings().setFullScreen((boolean) savedSettings.get(SettingsToSave.FULLSCREEN));

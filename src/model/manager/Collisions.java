@@ -6,6 +6,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.data.GameData;
@@ -19,7 +22,6 @@ import model.entities.powerup.PowerUpType;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import model.factories.PowerUpFactoryImpl;
-import model.utilities.Pair;
 
 /**
  * 
@@ -75,22 +77,22 @@ public final class Collisions {
      */
     private static void detectSpaceshipCollisions(final List<Pair<Entity, Entity>> detectedCollisions) {
 
-        Collisions.powerup.stream().forEach(powerup -> {
+        Collisions.powerup.forEach(powerup -> {
             if (Collisions.checkEntitiesIntersection(powerup, Collisions.spaceship)) {
-                detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, powerup));
+                detectedCollisions.add(new ImmutablePair<Entity, Entity>(Collisions.spaceship, powerup));
             }
         });
 
-        Collisions.enemies.stream().forEach(enemy -> {
+        Collisions.enemies.forEach(enemy -> {
             if (Collisions.checkEntitiesIntersection(enemy, Collisions.spaceship)) {
-                detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, enemy));
+                detectedCollisions.add(new ImmutablePair<Entity, Entity>(Collisions.spaceship, enemy));
             }
         });
 
         Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY))
                 .forEach(bullet -> {
                     if (Collisions.checkEntitiesIntersection(bullet, Collisions.spaceship)) {
-                        detectedCollisions.add(new Pair<Entity, Entity>(Collisions.spaceship, bullet));
+                        detectedCollisions.add(new ImmutablePair<Entity, Entity>(Collisions.spaceship, bullet));
                     }
                 });
 
@@ -106,9 +108,9 @@ public final class Collisions {
     private static void detectSpaceshipBuletsCollisions(final List<Pair<Entity, Entity>> detectedCollisions) {
         Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY))
                 .forEach(bullet -> {
-                    Collisions.enemies.stream().forEach(enemy -> {
+                    Collisions.enemies.forEach(enemy -> {
                         if (Collisions.checkEntitiesIntersection(bullet, enemy)) {
-                            detectedCollisions.add(new Pair<Entity, Entity>(bullet, enemy));
+                            detectedCollisions.add(new ImmutablePair<Entity, Entity>(bullet, enemy));
                         }
                     });
                 });
@@ -121,17 +123,18 @@ public final class Collisions {
      *            the list of the detected collisions.
      */
     private static void manageCollisions(final List<Pair<Entity, Entity>> detectedCollisions) {
-        detectedCollisions.stream().forEach(collision -> {
-            if (collision.getX() instanceof Spaceship || collision.getY() instanceof Spaceship) {
-                Collisions.manageSpaceshipCollisions(new HashSet<>(Arrays.asList(collision.getX(), collision.getY())));
+        detectedCollisions.forEach(collision -> {
+            if (collision.getKey() instanceof Spaceship || collision.getValue() instanceof Spaceship) {
+                Collisions.manageSpaceshipCollisions(
+                        new HashSet<>(Arrays.asList(collision.getKey(), collision.getValue())));
 
-            } else if ((collision.getX() instanceof Bullet
-                    && ((Bullet) collision.getX()).getBulletType().equals(BulletType.FRIENDLY))
-                    || (collision.getY() instanceof Bullet
-                            && ((Bullet) collision.getY()).getBulletType().equals(BulletType.FRIENDLY))) {
+            } else if ((collision.getKey() instanceof Bullet
+                    && ((Bullet) collision.getKey()).getBulletType().equals(BulletType.FRIENDLY))
+                    || (collision.getValue() instanceof Bullet
+                            && ((Bullet) collision.getValue()).getBulletType().equals(BulletType.FRIENDLY))) {
 
                 Collisions.manageSpaceshipBulletsCollisions(
-                        new HashSet<>(Arrays.asList(collision.getX(), collision.getY())));
+                        new HashSet<>(Arrays.asList(collision.getKey(), collision.getValue())));
             }
         });
     }
@@ -217,9 +220,7 @@ public final class Collisions {
      * @return true if there is an intersection between the two entities.
      */
     private static boolean checkEntitiesIntersection(final Entity entity, final Entity entity2) {
-
         return (Shape.intersect(entity.getShape(), entity2.getShape()).getBoundsInLocal().getWidth() != -1);
-
     }
 
     /**
@@ -231,6 +232,7 @@ public final class Collisions {
     public static Position getEnemyCenter(final Enemy enemy) {
         if (enemy.getShape() instanceof Rectangle) {
             final Rectangle r = ((Rectangle) enemy.getShape());
+
             return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2,
                     enemy.getPosition().getY() + r.getHeight() / 2);
         } else {

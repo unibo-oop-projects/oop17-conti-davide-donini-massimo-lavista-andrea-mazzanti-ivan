@@ -44,21 +44,11 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void initialize() {
-
-        /*
-         * this.observers.addAll(Arrays.asList(new
-         * ResolutionObserver(this.resolutioncombobox), new
-         * FpsObserver(this.fpscombobox), new
-         * BackGroundAudioObserver(this.bgaudiocheckbox), new
-         * NoDamageModeObserver(this.nodamagemodecheckbox)));
-         */
-
         this.observers.add(new ResolutionObserver(this.resolutioncombobox));
         this.observers.add(new FpsObserver(this.fpscombobox));
         this.observers.add(new BackGroundAudioObserver(this.bgaudiocheckbox));
         this.observers.add(new NoDamageModeObserver(this.nodamagemodecheckbox));
-
-        this.observers.stream().forEach(observer -> observer.update());
+        this.observers.forEach(observer -> observer.update());
 
         this.appybutton.setDisable(true);
 
@@ -71,7 +61,7 @@ public class SettingsController extends AbstractSecondarySceneController {
 
     @FXML
     private void applyChanges() {
-        this.observers.stream().forEach(observer -> observer.update());
+        this.observers.forEach(observer -> observer.update());
         this.saveSettingsToFile();
         this.getSceneFactory().openSettingsScene();
     }
