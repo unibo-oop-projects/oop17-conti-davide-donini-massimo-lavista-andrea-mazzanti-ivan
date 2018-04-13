@@ -56,7 +56,7 @@ public enum EntityType {
     /**
      * bullet.
      */
-    BULLET("bullet.png");
+    BULLET("bullet5.png");
 
 
     private static final String PATH = "/view/images/";
