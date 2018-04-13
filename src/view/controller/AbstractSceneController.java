@@ -3,7 +3,7 @@ package view.controller;
 import view.scenefactory.SceneFactory;
 
 /**
- * Factories the shared methods of the scenes.
+ * This Class factories the shared methods of the scenes.
  */
 public abstract class AbstractSceneController implements SceneController {
 
