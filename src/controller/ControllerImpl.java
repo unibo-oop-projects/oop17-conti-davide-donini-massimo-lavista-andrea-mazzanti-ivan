@@ -23,6 +23,8 @@ import controller.input.StopUp;
 import model.Model;
 import model.ModelImpl;
 import model.data.GlobalData;
+import sound.Sound;
+import sound.SoundImpl;
 import utility.StaticUtilities;
 import view.View;
 
@@ -44,6 +46,7 @@ public final class ControllerImpl implements Controller {
     private final LinkedList<Command> commandList;
     private final KeyInput keyInput;
     private final MoveDown moveDown;
+    private final Sound bagroundAudio;
 
     /**
      * The constructor of the class GameLoop.
@@ -62,6 +65,7 @@ public final class ControllerImpl implements Controller {
         moveDown = new MoveDown(this.keyInput);
         this.setChainOfKeyInput();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
+        this.bagroundAudio = new SoundImpl("/audio/acdc.mp3");
     }
 
     private void setChainOfKeyInput() {
@@ -96,6 +100,7 @@ public final class ControllerImpl implements Controller {
     public void startGame() {
         this.gameLoop = new GameLoop();
         this.gameLoop.start();
+        this.bagroundAudio.play();
     }
 
     @Override
@@ -110,6 +115,7 @@ public final class ControllerImpl implements Controller {
         if (commandType == CommandType.PAUSE) {
             this.stopGame();
             this.clearKeyInput();
+            this.bagroundAudio.pause();
             this.view.getSceneFactory().openPauseScene();
         } else {
             commandsList = Optional.of(this.moveDown.processRequest(commandType));
@@ -160,6 +166,7 @@ public final class ControllerImpl implements Controller {
         StaticUtilities.writeGlobalDataToFile(globalData);
         // writeFromFile(STORED_SETTINGS_FILE_NAME, data);
         this.view.closeGame(this.model.getGameData());
+        this.bagroundAudio.stop();
         this.stopGame();
     }
 
@@ -184,7 +191,7 @@ public final class ControllerImpl implements Controller {
                 lastTime = current;
             }
             if (model.isGameOver()) {
-                endGame();
+                ControllerImpl.this.endGame();
             }
         }
 
