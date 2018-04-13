@@ -12,7 +12,7 @@ public enum EntityType {
     /**
      * spaceship.
      */
-    SPACESHIP("spaceship.png"),
+    SPACESHIP("spaceship2.png"),
     /**
      * activeEnemy.
      */
