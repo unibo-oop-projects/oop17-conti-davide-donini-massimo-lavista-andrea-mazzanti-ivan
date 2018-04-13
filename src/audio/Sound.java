@@ -1,24 +1,24 @@
-package sound;
+package audio;
 
 /**
  * 
- * Represent the sound. 
+ * Provides the methods to manage a sound.
  *
  */
 public interface Sound {
 
     /**
-     * Play the sound.
+     * Plays the sound.
      */
     void play();
 
     /**
-     * Pause the sound.
+     * Pauses the sound.
      */
     void pause();
 
     /**
-     * Stop the sound.
+     * Stops the sound.
      */
     void stop();
 

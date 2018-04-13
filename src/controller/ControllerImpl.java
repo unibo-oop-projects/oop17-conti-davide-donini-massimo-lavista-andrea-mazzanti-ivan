@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
+import audio.Sound;
+import audio.utils.AudioPaths;
+import audio.BackGroundAudio;
 import controller.input.Command;
 import controller.input.CommandType;
 import controller.input.KeyInput;
@@ -23,8 +26,6 @@ import controller.input.StopUp;
 import model.Model;
 import model.ModelImpl;
 import model.data.GlobalData;
-import sound.Sound;
-import sound.SoundImpl;
 import utility.StaticUtilities;
 import view.View;
 
@@ -46,7 +47,7 @@ public final class ControllerImpl implements Controller {
     private final LinkedList<Command> commandList;
     private final KeyInput keyInput;
     private final MoveDown moveDown;
-    private final Sound bagroundAudio;
+    private Sound bagroundAudio;
 
     /**
      * The constructor of the class GameLoop.
@@ -65,7 +66,6 @@ public final class ControllerImpl implements Controller {
         moveDown = new MoveDown(this.keyInput);
         this.setChainOfKeyInput();
         this.inputMutex = new Semaphore(GREEN_SEMAPHORE);
-        this.bagroundAudio = new SoundImpl("/audio/acdc.mp3");
     }
 
     private void setChainOfKeyInput() {
@@ -94,6 +94,7 @@ public final class ControllerImpl implements Controller {
     public void initGame() {
         this.model.initGame();
         this.view.setStateGame(this.model.getEntities(), this.model.getGameData());
+        this.loadSounds();
     }
 
     @Override
@@ -115,7 +116,7 @@ public final class ControllerImpl implements Controller {
         if (commandType == CommandType.PAUSE) {
             this.stopGame();
             this.clearKeyInput();
-            this.bagroundAudio.pause();
+            this.pauseSounds();
             this.view.getSceneFactory().openPauseScene();
         } else {
             commandsList = Optional.of(this.moveDown.processRequest(commandType));
@@ -124,9 +125,8 @@ public final class ControllerImpl implements Controller {
             try {
                 this.inputMutex.acquire();
                 if (!this.commandList.contains(c)) {
-                    if (c.getCommandType() == CommandType.STOP_DOWN 
-                            || c.getCommandType() == CommandType.STOP_LEFT
-                            || c.getCommandType() == CommandType.STOP_RIGHT 
+                    if (c.getCommandType() == CommandType.STOP_DOWN || c.getCommandType() == CommandType.STOP_LEFT
+                            || c.getCommandType() == CommandType.STOP_RIGHT
                             || c.getCommandType() == CommandType.STOP_UP) {
                         this.commandList.add(0, c);
                     } else {
@@ -166,8 +166,20 @@ public final class ControllerImpl implements Controller {
         StaticUtilities.writeGlobalDataToFile(globalData);
         // writeFromFile(STORED_SETTINGS_FILE_NAME, data);
         this.view.closeGame(this.model.getGameData());
-        this.bagroundAudio.stop();
+        this.stopSounds();
         this.stopGame();
+    }
+
+    private void loadSounds() {
+        this.bagroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
+    }
+
+    private void pauseSounds() {
+        this.bagroundAudio.pause();
+    }
+
+    private void stopSounds() {
+        this.bagroundAudio.stop();
     }
 
     private class GameLoop extends Thread {
@@ -200,7 +212,7 @@ public final class ControllerImpl implements Controller {
                 ControllerImpl.this.inputMutex.acquire();
                 if (!ControllerImpl.this.commandList.isEmpty()) {
                     ControllerImpl.this.commandList.pop().execute(model);
-                } 
+                }
                 ControllerImpl.this.inputMutex.release();
             } catch (InterruptedException e) {
                 e.printStackTrace();

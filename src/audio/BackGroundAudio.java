@@ -1,25 +1,27 @@
-package sound;
+package audio;
 
+import audio.utils.AudioPaths;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 /**
  * 
- * Defines the sound.
+ * Implements a background audio.
  *
  */
-public final class SoundImpl implements Sound {
+public final class BackGroundAudio implements Sound {
 
     private final MediaPlayer mediaplayer;
 
     /**
      * 
      * @param path
-     *          the path's sound.
+     *            the path of the audio file.
      */
-    public SoundImpl(final String path) {
-        final Media sound = new Media(getClass().getResource(path).toString());
+    public BackGroundAudio(final AudioPaths path) {
+        final Media sound = new Media(getClass().getResource(path.toString()).toString());
         this.mediaplayer = new MediaPlayer(sound);
+        this.mediaplayer.setCycleCount(MediaPlayer.INDEFINITE);
     }
 
     @Override
@@ -29,7 +31,7 @@ public final class SoundImpl implements Sound {
 
     @Override
     public void pause() {
-        this.mediaplayer.pause(); 
+        this.mediaplayer.pause();
     }
 
     @Override
