@@ -52,11 +52,11 @@ public enum Screens {
     }
 
     /**
-     * Provides the scene names.
+     * Provides the scene path.
      * 
-     * @return the scenes name string.
+     * @return the scene path string.
      */
-    public String toString() {
+    public String getPath() {
         return Screens.PATH + this.sceneName;
     }
 }

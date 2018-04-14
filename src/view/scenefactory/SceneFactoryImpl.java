@@ -94,7 +94,6 @@ public final class SceneFactoryImpl implements SceneFactory {
         } else if (!SettingsImpl.getSettings().isFullScreen() && this.stage.getStyle().equals(StageStyle.UNDECORATED)) {
             this.createNewStage();
             this.stage.initStyle(StageStyle.DECORATED);
-            this.stage.setResizable(false);
         }
     }
 

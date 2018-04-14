@@ -27,23 +27,23 @@ public class SceneManagerImpl implements SceneManager {
 
     private final View view;
     private Stage stage;
-    private final Screens screens;
+    private final Screens screen;
 
     /**
      * 
      * @param stage
      *            the stage that must be loaded.
      * 
-     * @param screens
+     * @param screen
      *            the required scene name.
      * 
      * @param view
      *            reference to the object that contains the entire view.
      */
-    public SceneManagerImpl(final View view, final Stage stage, final Screens screens) {
+    public SceneManagerImpl(final View view, final Stage stage, final Screens screen) {
         this.view = view;
         this.stage = stage;
-        this.screens = screens;
+        this.screen = screen;
         this.loadScene();
     }
 
@@ -54,7 +54,7 @@ public class SceneManagerImpl implements SceneManager {
 
         try {
 
-            loader.setLocation(getClass().getResource(this.screens.toString()));
+            loader.setLocation(getClass().getResource(this.screen.getPath()));
             root = loader.load();
 
             /*
@@ -78,7 +78,7 @@ public class SceneManagerImpl implements SceneManager {
              * pressed.
              * 
              */
-            if (this.screens != Screens.GAME) {
+            if (this.screen != Screens.GAME) {
                 this.stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
                     if (e.getCode() == KeyCode.SPACE) {
                         e.consume();
@@ -86,7 +86,7 @@ public class SceneManagerImpl implements SceneManager {
                 });
             }
 
-            switch (this.screens) {
+            switch (this.screen) {
             case GAME:
                 this.view.startGame((GameSceneController) controller);
                 break;
@@ -110,6 +110,7 @@ public class SceneManagerImpl implements SceneManager {
             }
 
             this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
+            this.stage.setResizable(false);
 
             if (!SettingsImpl.getSettings().isFullScreen()) {
                 this.stage.sizeToScene();

@@ -22,9 +22,9 @@ public enum AudioPaths {
     /**
      * Provides the string of the audio file path.
      * 
-     * @return the scenes name string.
+     * @return the audio file path as string.
      */
-    public String toString() {
+    public String getPath() {
         return AudioPaths.PATH + this.audioName;
     }
 
