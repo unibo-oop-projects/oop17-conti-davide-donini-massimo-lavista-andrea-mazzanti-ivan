@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import javafx.scene.shape.Rectangle;
 import model.ModelImpl;
@@ -41,12 +42,14 @@ public class FiveKamikazeState extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
         this.n++;
 
-        for (int i = 1; i <= KAMIKAZE_NUMBER; i++) {
+        IntStream.iterate(1, i -> ++i)
+        .limit(KAMIKAZE_NUMBER)
+        .forEach(i -> {
             enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
                     new VelocityImpl(0, ENEMY_SPEED), 
                     new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH, 0 - KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
                     ENEMY_LIFE), super.getSpaceship()));
-        }
+        });
 
         return enemies;
     }

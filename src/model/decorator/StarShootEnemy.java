@@ -2,6 +2,7 @@ package model.decorator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import javafx.scene.shape.Circle;
 import model.entities.ActiveEnemyImpl;
@@ -50,12 +51,14 @@ public final class StarShootEnemy extends EnemyDecorator {
 
         final List<Bullet> bullets = new ArrayList<>();
 
-        for (int i = 1; i <= SHOOTS_NUMBER; i++) {
+        IntStream.iterate(1, i -> ++i)
+        .limit(SHOOTS_NUMBER)
+        .forEach(i -> {
             bullets.add(new BulletImpl(
                     new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
                     StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
                     ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
-        }
+        });
 
         return bullets;
     }
