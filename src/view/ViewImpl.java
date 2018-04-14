@@ -276,7 +276,8 @@ public final class ViewImpl extends Application implements View {
                      * this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
                      * this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
                      */
-                    for (final ViewEntity ve : currentStateEntities) {
+
+                    currentStateEntities.stream().forEach(ve -> {
                         if (ve.getShape() instanceof Circle) {
                             final Circle c = (Circle) ve.getShape();
                             this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX() - c.getRadius(),
@@ -286,7 +287,8 @@ public final class ViewImpl extends Application implements View {
                             this.gamecanvas.drawImage(ve.getPicture(), ve.getPosition().getX(), ve.getPosition().getY(),
                                     r.getWidth(), r.getHeight());
                         }
-                    }
+                    });
+
                 });
 
                 StaticUtilities.waitForNextFrame(period, current);

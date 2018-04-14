@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import javafx.scene.shape.Rectangle;
 import model.ModelImpl;
@@ -40,7 +41,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
     public Collection<Enemy> spawn() {
         final List<Enemy> enemies = new ArrayList<>();
 
-        for (int i = 1; i <= ENEMY_NUMBER; i++) {
+        IntStream.iterate(1, i -> ++i).limit(ENEMY_NUMBER).forEach(i -> {
             enemies.add(
                     super.getEnemyFactory()
                             .createStopEnemy(super.getEnemyFactory().createX3ShootEnemy(
@@ -49,7 +50,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
                                                     0 - ENEMY_DIMENSION / 2, ENEMY_DIMENSION, ENEMY_DIMENSION),
                                             ENEMY_LIFE, FIRE_RATE)),
                                     STOP_TIME));
-        }
+        });
 
         return enemies;
     }
