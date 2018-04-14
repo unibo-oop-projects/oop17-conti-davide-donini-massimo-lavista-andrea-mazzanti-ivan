@@ -220,13 +220,13 @@ public final class Collisions {
      * @return true if there is an intersection between the two entities.
      */
     private static boolean checkEntitiesIntersection(final Entity entity, final Entity entity2) {
-        return (Shape.intersect(entity.getShape(), entity2.getShape()).getBoundsInLocal().getWidth() != -1);
+        return Shape.intersect(entity.getShape(), entity2.getShape()).getBoundsInLocal().getWidth() != -1;
     }
 
     /**
      * 
      * @param enemy
-     *            studied.
+     *            a game enemy.
      * @return the enemy's center.
      */
     public static Position getEnemyCenter(final Enemy enemy) {

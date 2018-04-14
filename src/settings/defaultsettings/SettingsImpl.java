@@ -15,7 +15,7 @@ import org.apache.commons.lang3.tuple.Pair;
 
 /**
  * 
- * Implements the necessaries methods for changing the game settings.
+ * Implements the necessaries methods to change the game settings.
  *
  */
 public final class SettingsImpl implements Settings {
@@ -29,12 +29,12 @@ public final class SettingsImpl implements Settings {
     private static final Pair<Integer, Integer> SCREEN_RESOLUTION = new ImmutablePair<Integer, Integer>(
             (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth(),
             (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight());
-    private static final int DEFAULT_FPS = 60;
 
     private final List<Pair<Integer, Integer>> supportedresolutions = new ArrayList<>();
     private Pair<Integer, Integer> selectedresolution = new ImmutablePair<>(
             SettingsImpl.SCREEN_RESOLUTION.getKey() / 4 * 3, SettingsImpl.SCREEN_RESOLUTION.getValue() / 4 * 3);
 
+    private static final int DEFAULT_FPS = 60;
     private final Set<Integer> supportedFPS = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
             .getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getRefreshRate()));
     private int selectedFPS = DEFAULT_FPS;
@@ -105,7 +105,7 @@ public final class SettingsImpl implements Settings {
     }
 
     @Override
-    public Set<Integer> getFpsSet() {
+    public Set<Integer> getSupportedFps() {
         return this.supportedFPS;
     }
 
@@ -120,7 +120,7 @@ public final class SettingsImpl implements Settings {
     }
 
     @Override
-    public List<Pair<Integer, Integer>> getSupportedResolutionsList() {
+    public List<Pair<Integer, Integer>> getSupportedResolutions() {
         this.setScreenResolutions();
         return this.supportedresolutions.stream().distinct().collect(Collectors.toList());
     }

@@ -15,7 +15,7 @@ public final class FpsObserver extends AbstractObserver {
     /**
      * 
      * @param fpscombobox
-     *            the graphic Check Box where user can change the game frame rate.
+     *            the graphic CheckBox where user can change the game frame rate.
      */
     public FpsObserver(final ComboBox<Integer> fpscombobox) {
         super();
@@ -29,7 +29,7 @@ public final class FpsObserver extends AbstractObserver {
 
     @Override
     protected void initialize() {
-        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getFpsSet());
+        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedFps());
         this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
     }
 }

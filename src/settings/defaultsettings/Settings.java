@@ -7,13 +7,13 @@ import org.apache.commons.lang3.tuple.Pair;
 
 /**
  * 
- * Interface that provides the necessaries methods for changing the game
- * settings.
+ * Provides the necessaries methods to change the game settings.
  *
  */
 public interface Settings {
 
     /**
+     * Sets the game resolution selected by the user.
      * 
      * @param selectedresolution
      *            the resolution selected by the user.
@@ -22,19 +22,19 @@ public interface Settings {
 
     /**
      * 
-     * @return the string of the current game resolution.
+     * @return the current selected game resolution.
      */
     Pair<Integer, Integer> getSelectedresolution();
 
     /**
      * 
-     * @return the current resolution width.
+     * @return the current selected resolution width.
      */
     int getSelectedResolutionX();
 
     /**
      * 
-     * @return the current resolution height.
+     * @return the current selected resolution height.
      */
     int getSelectedResolutionY();
 
@@ -45,6 +45,7 @@ public interface Settings {
     int getSelectedFPS();
 
     /**
+     * Sets the game FPS selected by the user.
      * 
      * @param selectedFPS
      *            the game FPS selected by the user.
@@ -60,18 +61,18 @@ public interface Settings {
     double getScaleFactor();
 
     /**
-     * Provides the default FPS list.
+     * Provides the default FPS set.
      * 
-     * @return an Integer List of the default FPS.
+     * @return a Set of the default FPS.
      */
-    Set<Integer> getFpsSet();
+    Set<Integer> getSupportedFps();
 
     /**
      * Provides all the resolutions supported by the current screen.
      * 
-     * @return a String List of the resolutions supported by the current screen.
+     * @return a list of the resolutions supported by the current screen.
      */
-    List<Pair<Integer, Integer>> getSupportedResolutionsList();
+    List<Pair<Integer, Integer>> getSupportedResolutions();
 
     /**
      * 

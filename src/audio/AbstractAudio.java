@@ -24,6 +24,10 @@ public class AbstractAudio implements Sound {
         this.mediaplayer = new MediaPlayer(sound);
     }
 
+    /**
+     * Plays the sound in the default way. This method can be overridden if a
+     * particular Audio Class must play a sound in a different way.
+     */
     @Override
     public void play() {
         if (SettingsImpl.getSettings().isBackGroundAudioActivated()) {
@@ -31,11 +35,19 @@ public class AbstractAudio implements Sound {
         }
     }
 
+    /**
+     * Pauses the sound in the default way. This method can be overridden if a
+     * particular Audio Class must implement pause in a different way.
+     */
     @Override
     public void pause() {
         this.mediaplayer.pause();
     }
 
+    /**
+     * Stops the sound in the default way. This method can be overridden if a
+     * particular Audio Class must implement stop in a different way.
+     */
     @Override
     public void stop() {
         this.mediaplayer.stop();

@@ -2,7 +2,7 @@ package audio;
 
 /**
  * 
- * Provides the methods to manage a sound.
+ * Provides the necessaries methods to manage a sound.
  *
  */
 public interface Sound {

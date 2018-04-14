@@ -97,7 +97,7 @@ public interface View {
 
     /**
      * 
-     * @return the factory used to change page into view
+     * @return the factory used to change page into the view
      */
     SceneFactory getSceneFactory();
 

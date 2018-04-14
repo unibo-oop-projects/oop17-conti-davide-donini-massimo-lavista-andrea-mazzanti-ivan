@@ -1,7 +1,8 @@
 package settings.observers;
 
 /**
- * This Class contains the common methods between the Settings Observer Classes.
+ * This Class contains the methods in common between the Settings Observer
+ * Classes.
  */
 abstract class AbstractObserver implements Observer {
 

@@ -7,8 +7,9 @@ package audio.utils;
  *
  */
 public enum AudioPaths {
+
     /**
-     * The path of the background audio.
+     * The main background audio file name.
      */
     BACKGROUND("background.mp3");
 
