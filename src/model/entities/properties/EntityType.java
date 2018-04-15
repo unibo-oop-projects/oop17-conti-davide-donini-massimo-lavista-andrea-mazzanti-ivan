@@ -60,7 +60,19 @@ public enum EntityType {
     /**
      * Generic enemy bullet.
      */
-    GENERIC_ENEMY_BULLET("bullet9.png");
+    GENERIC_ENEMY_BULLET("bullet4.png"),
+    /**
+     * Generic enemy bullet.
+     */
+    AIM_ENEMY_BULLET("bullet9.png"),
+    /**
+     * Generic enemy bullet.
+     */
+    X3_ENEMY_BULLET("x3bulletshoot.png"),
+    /**
+     * Generic enemy bullet.
+     */
+    STAR_ENEMY_BULLET("starBullet.png");
 
     private static final String PATH = "/view/images/";
     private Image picture;

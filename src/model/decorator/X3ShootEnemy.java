@@ -74,4 +74,9 @@ public final class X3ShootEnemy extends EnemyDecorator {
     public double getScoreMultiplicator() {
         return SCORE_MULTIPLICATOR;
     }
+
+    @Override
+    public EntityType getBulletType() {
+        return EntityType.X3_ENEMY_BULLET;
+    }
 }
