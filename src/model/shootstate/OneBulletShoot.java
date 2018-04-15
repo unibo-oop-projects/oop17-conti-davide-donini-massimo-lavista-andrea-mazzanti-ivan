@@ -17,7 +17,7 @@ import model.entities.properties.VelocityImpl;
  * Implements behavior associated with a state: this behavior consists in firing only one bullet.
  *
  */
-public final class OneBulletShoot extends AbstractShoot implements ShootState {
+public final class OneBulletShoot extends AbstractShoot {
 
     private OneBulletShoot(final Optional<ShootState> nextState, final Optional<ShootState> previousState) {
         super();

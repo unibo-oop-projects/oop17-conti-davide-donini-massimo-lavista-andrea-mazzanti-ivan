@@ -19,7 +19,7 @@ import model.utilities.StaticVelocity;
  * Implements behavior associated with a state: this behavior consists in firing three bullets spaced 25 degrees.
  *
  */
-public final class ThreeBulletsShoot extends AbstractShoot implements ShootState {
+public final class ThreeBulletsShoot extends AbstractShoot {
 
     private static final int DEGREE_DISTANCE = 20;
 
