@@ -51,16 +51,16 @@ public final class X3ShootEnemy extends EnemyDecorator {
 
         final List<Bullet> bullets = new ArrayList<>();
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
-                this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
 
         final Velocity lower = StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
         final Velocity upper = StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), lower,
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
 
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), upper,
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
 
         return bullets;
     }

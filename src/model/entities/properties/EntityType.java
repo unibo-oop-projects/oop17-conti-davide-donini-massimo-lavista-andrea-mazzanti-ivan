@@ -60,17 +60,17 @@ public enum EntityType {
     /**
      * Generic enemy bullet.
      */
-    GENERIC_ENEMY_BULLET("bullet4.png"),
+    GENERIC_ENEMY_BULLET("genericBullet.png"),
     /**
-     * Generic enemy bullet.
+     * Aim enemy bullet.
      */
-    AIM_ENEMY_BULLET("bullet9.png"),
+    AIM_ENEMY_BULLET("aimBullet.png"),
     /**
-     * Generic enemy bullet.
+     * x3 shoot enemy bullet.
      */
-    X3_ENEMY_BULLET("x3bulletshoot.png"),
+    X3_ENEMY_BULLET("x3bulletShoot.png"),
     /**
-     * Generic enemy bullet.
+     * Star shoot enemy bullet.
      */
     STAR_ENEMY_BULLET("starBullet.png");
 

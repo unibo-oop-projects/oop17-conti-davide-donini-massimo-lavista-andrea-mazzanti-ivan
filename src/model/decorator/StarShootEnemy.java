@@ -55,7 +55,7 @@ public final class StarShootEnemy extends EnemyDecorator {
             bullets.add(new BulletImpl(
                     new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
                     StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
-                    ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                    ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
         });
 
         return bullets;
