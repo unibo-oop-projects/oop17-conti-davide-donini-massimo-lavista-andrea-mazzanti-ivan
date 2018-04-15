@@ -7,8 +7,7 @@ import javafx.fxml.FXML;
  * Implements the methods to launch the game in different modes.
  *
  */
-public final class SelectModeSceneControllerImpl extends AbstractSecondarySceneController
-        implements SelectModeSceneController {
+public final class SelectModeSceneControllerImpl extends AbstractSecondarySceneController {
 
     @FXML
     private void storyMode() {

@@ -224,17 +224,18 @@ public final class Collisions {
     }
 
     /**
+     * Provides the center of an enemy according to its shape.
      * 
      * @param enemy
      *            a game enemy.
-     * @return the enemy's center.
+     * @return the position of the center of the enemy.
      */
     public static Position getEnemyCenter(final Enemy enemy) {
         if (enemy.getShape() instanceof Rectangle) {
-            final Rectangle r = ((Rectangle) enemy.getShape());
+            final Rectangle rectangle = ((Rectangle) enemy.getShape());
 
-            return new PositionImpl(enemy.getPosition().getX() + r.getWidth() / 2,
-                    enemy.getPosition().getY() + r.getHeight() / 2);
+            return new PositionImpl(enemy.getPosition().getX() + rectangle.getWidth() / 2,
+                    enemy.getPosition().getY() + rectangle.getHeight() / 2);
         } else {
             return new PositionImpl(enemy.getPosition().getX(), enemy.getPosition().getY());
         }

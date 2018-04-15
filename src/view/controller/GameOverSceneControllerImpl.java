@@ -13,9 +13,8 @@ public class GameOverSceneControllerImpl extends AbstractSecondarySceneControlle
     @FXML
     private Label time, kills, score;
 
-    @Override
     @FXML
-    public final void newGame() {
+    private void newGame() {
         this.getSceneFactory().openSelectModeScene();
     }
 

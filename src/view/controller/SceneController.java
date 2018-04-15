@@ -16,7 +16,7 @@ public interface SceneController {
 
     /**
      * 
-     * @return factory used to change scene
+     * @return factory used to change scene.
      */
     SceneFactory getSceneFactory();
 

@@ -8,11 +8,6 @@ import model.data.GameData;
 public interface GameOverSceneController {
 
     /**
-     * Opens the Game mode Selection page.
-     */
-    void newGame();
-
-    /**
      * 
      * @param gameData
      *            game data received
