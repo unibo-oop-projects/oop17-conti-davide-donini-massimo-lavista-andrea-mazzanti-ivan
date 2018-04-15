@@ -47,7 +47,7 @@ public final class ControllerImpl implements Controller {
     private final LinkedList<Command> commandList;
     private final KeyInput keyInput;
     private final MoveDown moveDown;
-    private Sound bagroundAudio;
+    private Sound backgroundAudio;
 
     /**
      * The constructor of the class GameLoop.
@@ -101,7 +101,7 @@ public final class ControllerImpl implements Controller {
     public void startGame() {
         this.gameLoop = new GameLoop();
         this.gameLoop.start();
-        this.bagroundAudio.play();
+        this.backgroundAudio.play();
     }
 
     @Override
@@ -171,15 +171,15 @@ public final class ControllerImpl implements Controller {
     }
 
     private void loadSounds() {
-        this.bagroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
+        this.backgroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
     }
 
     private void pauseSounds() {
-        this.bagroundAudio.pause();
+        this.backgroundAudio.pause();
     }
 
     private void stopSounds() {
-        this.bagroundAudio.stop();
+        this.backgroundAudio.stop();
     }
 
     private class GameLoop extends Thread {
