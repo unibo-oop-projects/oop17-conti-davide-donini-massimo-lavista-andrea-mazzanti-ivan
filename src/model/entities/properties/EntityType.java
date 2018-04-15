@@ -54,10 +54,13 @@ public enum EntityType {
      */
     DEFENSE_POWER_UP("defensePowerUp.jpg"),
     /**
-     * bullet.
+     * Friendly bullet.
      */
-    BULLET("bullet5.png");
-
+    FIRENDLY_BULLET("bullet5.png"),
+    /**
+     * Generic enemy bullet.
+     */
+    GENERIC_ENEMY_BULLET("bullet9.png");
 
     private static final String PATH = "/view/images/";
     private Image picture;

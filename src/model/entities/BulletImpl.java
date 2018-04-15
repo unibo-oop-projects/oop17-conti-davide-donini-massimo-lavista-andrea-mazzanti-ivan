@@ -11,9 +11,9 @@ public final class BulletImpl extends AbstractEntity implements Bullet {
 
     private final double damage;
     private final BulletType bulletType;
+    private final EntityType entityType;
 
     /**
-     * The constructor of the class BulletImpl.
      * 
      * @param velocity
      *            initial entity's velocity.
@@ -26,9 +26,29 @@ public final class BulletImpl extends AbstractEntity implements Bullet {
      */
     public BulletImpl(final Shape shape, final Velocity velocity, final double damage, 
             final BulletType bulletType) {
+        this(shape, velocity, damage, bulletType, bulletType == BulletType.FRIENDLY
+                ? EntityType.FIRENDLY_BULLET : EntityType.GENERIC_ENEMY_BULLET);
+    }
+
+    /**
+     * 
+     * @param velocity
+     *            initial entity's velocity.
+     * @param shape
+     *            initial entity's shape.
+     * @param damage
+     *          the damage of the bullet.
+     * @param bulletType
+     *          the type of the bullet.
+     * @param entityType
+     *          the entity type of the bullet.
+     */
+    public BulletImpl(final Shape shape, final Velocity velocity, final double damage, 
+            final BulletType bulletType, final EntityType entityType) {
         super(shape, velocity);
         this.damage = damage;
         this.bulletType = bulletType;
+        this.entityType = entityType;
     }
 
     @Override
@@ -43,7 +63,7 @@ public final class BulletImpl extends AbstractEntity implements Bullet {
 
     @Override
     public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.BULLET);
+        return new ViewEntityImpl(this.getShape(), this.entityType);
     }
 
 }
