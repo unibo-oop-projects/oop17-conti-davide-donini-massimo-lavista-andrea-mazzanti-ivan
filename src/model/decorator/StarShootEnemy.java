@@ -51,13 +51,11 @@ public final class StarShootEnemy extends EnemyDecorator {
 
         final List<Bullet> bullets = new ArrayList<>();
 
-        IntStream.iterate(1, i -> ++i)
-        .limit(SHOOTS_NUMBER)
-        .forEach(i -> {
+        IntStream.iterate(1, i -> ++i).limit(SHOOTS_NUMBER).forEach(i -> {
             bullets.add(new BulletImpl(
                     new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
                     StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
-                    ActiveEnemyImpl.DAMAGE, BulletType.ENEMY));
+                    ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
         });
 
         return bullets;
@@ -71,5 +69,10 @@ public final class StarShootEnemy extends EnemyDecorator {
     @Override
     public double getScoreMultiplicator() {
         return SCORE_MULTIPLICATOR;
+    }
+
+    @Override
+    public EntityType getBulletType() {
+        return EntityType.STAR_ENEMY_BULLET;
     }
 }

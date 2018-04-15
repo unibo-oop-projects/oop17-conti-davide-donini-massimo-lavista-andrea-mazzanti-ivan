@@ -1,5 +1,6 @@
 package model.entities;
 
+import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 
 /**
@@ -14,4 +15,10 @@ public interface ActiveEnemy extends Shooter, Character, Enemy {
      * @return the bullet's velocity.
      */
     Velocity getBulletVelocity();
+
+    /**
+     * 
+     * @return the bullet's velocity.
+     */
+    EntityType getBulletType();
 }

@@ -72,4 +72,9 @@ public class AimEnemy extends ActiveEnemyImpl {
     public int getScore() {
         return (int) (super.getScore() * SCORE_MULTIPLICATOR);
     }
+
+    @Override
+    public EntityType getBulletType() {
+        return EntityType.AIM_ENEMY_BULLET;
+    }
 }

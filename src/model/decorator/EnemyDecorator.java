@@ -9,6 +9,7 @@ import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.ViewEntity;
 import model.entities.powerup.PowerUpType;
+import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 
@@ -147,9 +148,18 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return (int) (this.enemy.getScore() * this.getScoreMultiplicator());
     }
 
+    @Override
+    public EntityType getBulletType() {
+        if (this.enemy instanceof ActiveEnemy) {
+            return ((ActiveEnemy) this.enemy).getBulletType();
+        }
+        throw new UnsupportedOperationException();
+    }
+
     /**
      * 
      * Template method used to get the score multiplicator of the decoration.
+     * 
      * @return the score multiplicator
      */
     public abstract double getScoreMultiplicator();
