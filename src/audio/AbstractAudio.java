@@ -1,8 +1,11 @@
 package audio;
 
+import java.util.Optional;
+
 import audio.utils.AudioPaths;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 import settings.defaultsettings.SettingsImpl;
 
 /**
@@ -13,6 +16,7 @@ import settings.defaultsettings.SettingsImpl;
 public class AbstractAudio implements Sound {
 
     private final MediaPlayer mediaplayer;
+    private Optional<Duration> duration = Optional.empty();
 
     /**
      * 
@@ -22,6 +26,7 @@ public class AbstractAudio implements Sound {
     public AbstractAudio(final AudioPaths path) {
         final Media sound = new Media(getClass().getResource(path.getPath()).toExternalForm());
         this.mediaplayer = new MediaPlayer(sound);
+
     }
 
     /**
@@ -31,7 +36,11 @@ public class AbstractAudio implements Sound {
     @Override
     public void play() {
         if (SettingsImpl.getSettings().isBackGroundAudioActivated()) {
+            if (this.duration.isPresent()) {
+                this.mediaplayer.seek(this.duration.get());
+            }
             this.mediaplayer.play();
+
         }
     }
 
@@ -42,6 +51,7 @@ public class AbstractAudio implements Sound {
     @Override
     public void pause() {
         this.mediaplayer.pause();
+        this.duration = Optional.of(this.mediaplayer.getCurrentTime());
     }
 
     /**
