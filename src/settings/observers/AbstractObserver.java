@@ -21,5 +21,8 @@ abstract class AbstractObserver implements Observer {
 
     protected abstract void updateSetting();
 
+    /**
+     * Set the supported values and the initial value of the graphic node.
+     */
     protected abstract void initialize();
 }

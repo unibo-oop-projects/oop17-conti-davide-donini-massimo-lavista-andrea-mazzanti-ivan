@@ -8,7 +8,7 @@ import model.data.AchievementType;
 /**
  * Represent the scene for achievements.
  */
-public interface AchievementsSceneController extends SecondarySceneController {
+public interface AchievementsSceneController {
 
     /**
      * 

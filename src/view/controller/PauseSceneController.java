@@ -7,8 +7,4 @@ package view.controller;
  */
 public interface PauseSceneController {
 
-    /**
-     * Resumes the game.
-     */
-    void resumeGame();
 }

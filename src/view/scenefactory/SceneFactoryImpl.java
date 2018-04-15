@@ -83,7 +83,7 @@ public final class SceneFactoryImpl implements SceneFactory {
 
     private void openNewPage(final Screens screen) {
         this.checkFullScreen();
-        new SceneManagerImpl(view, this.stage, screen);
+        new SceneManagerImpl(this.view, this.stage, screen);
     }
 
     private void checkFullScreen() {

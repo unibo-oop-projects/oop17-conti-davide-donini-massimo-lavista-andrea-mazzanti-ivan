@@ -1,19 +1,22 @@
 package view.controller;
 
+import javafx.fxml.FXML;
+
 /**
  * 
  * Implements the methods to launch the game in different modes.
  *
  */
-public final class SelectModeSceneControllerImpl extends AbstractSecondarySceneController implements SelectModeSceneController {
+public final class SelectModeSceneControllerImpl extends AbstractSecondarySceneController
+        implements SelectModeSceneController {
 
-    @Override
-    public void storyMode() {
+    @FXML
+    private void storyMode() {
         this.getSceneFactory().openGameScene();
     }
 
-    @Override
-    public void survivalMode() {
+    @FXML
+    private void survivalMode() {
         this.getSceneFactory().openGameScene();
     }
 

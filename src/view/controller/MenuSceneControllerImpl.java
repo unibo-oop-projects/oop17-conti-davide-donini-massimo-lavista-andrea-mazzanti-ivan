@@ -9,39 +9,33 @@ import javafx.fxml.FXML;
  */
 public class MenuSceneControllerImpl extends AbstractSceneController implements MenuSceneController {
 
-    @Override
     @FXML
-    public final void newGame() {
+    private void newGame() {
         this.getSceneFactory().openSelectModeScene();
     }
 
-    @Override
     @FXML
-    public final void openSettings() {
+    private void openSettings() {
         this.getSceneFactory().openSettingsScene();
     }
 
-    @Override
     @FXML
-    public final void openAchievements() {
+    private void openAchievements() {
         this.getSceneFactory().openAchievementsScene();
     }
 
-    @Override
     @FXML
-    public final void openHighScores() {
+    private void openHighScores() {
         this.getSceneFactory().openHighScoresScene();
     }
 
-    @Override
     @FXML
-    public final void openManual() {
+    private void openManual() {
         this.getSceneFactory().openManualScene();
     }
 
-    @Override
     @FXML
-    public final void quitGame() {
+    private void quitGame() {
         Runtime.getRuntime().exit(0);
     }
 

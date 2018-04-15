@@ -1,5 +1,7 @@
 package view.controller;
 
+import javafx.fxml.FXML;
+
 /**
  * 
  * Implements the pause scene of the game.
@@ -7,8 +9,8 @@ package view.controller;
  */
 public final class PauseSceneControllerImpl extends AbstractSecondarySceneController implements PauseSceneController {
 
-    @Override
-    public void resumeGame() {
+    @FXML
+    private void resumeGame() {
         this.getSceneFactory().openGameScene();
     }
 

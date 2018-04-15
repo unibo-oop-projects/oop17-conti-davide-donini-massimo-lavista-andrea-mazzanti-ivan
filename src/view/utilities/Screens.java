@@ -44,19 +44,19 @@ public enum Screens {
      */
     GAME_OVER("GameOver.fxml");
 
-    private static final String PATH = "/view/scenes/";
-    private final String sceneName;
+    private static final String SCENES_PATH = "/view/scenes/";
+    private final String selectedSceneName;
 
     Screens(final String sceneName) {
-        this.sceneName = sceneName;
+        this.selectedSceneName = sceneName;
     }
 
     /**
-     * Provides the scene path.
+     * Provides the scenes path.
      * 
-     * @return the scene path string.
+     * @return the selected scene path as string.
      */
     public String getPath() {
-        return Screens.PATH + this.sceneName;
+        return Screens.SCENES_PATH + this.selectedSceneName;
     }
 }

@@ -152,8 +152,8 @@ public final class ViewImpl extends Application implements View {
      */
     private class ViewRender extends Thread {
 
+        private static final int BACKGROUND_VELOCITY_DIVIDING_FACTOR = 8;
         private volatile boolean running;
-
         private final int period;
         private List<ViewEntity> currentStateEntities;
         private GameData currentStateGameData;
@@ -177,10 +177,11 @@ public final class ViewImpl extends Application implements View {
             this.gameSceneController = gameSceneController;
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
             this.running = true;
-            this.backgroundVelocity = (double) period / 8;
+            this.backgroundVelocity = (double) period / BACKGROUND_VELOCITY_DIVIDING_FACTOR;
             this.backgroundPosition = new PositionImpl(0, 0);
             this.backgroundImage = new ImageView();
-            this.backgroundImage.setImage(new Image(getClass().getResourceAsStream("/view/images/red_space.jpg")));
+            this.backgroundImage
+                    .setImage(new Image(getClass().getResourceAsStream(BackgroundPaths.RED_SPACE.getPath())));
             this.backgroundImage.setRotate(90);
             this.backgroundImage.setPreserveRatio(true);
             this.backgroundImage.setFitWidth(ModelImpl.GAME_WIDTH);
@@ -317,6 +318,27 @@ public final class ViewImpl extends Application implements View {
             this.gamecanvas.drawImage(this.backgroundImage.getImage(), this.backgroundPosition.getX(),
                     this.backgroundPosition.getY() - this.backgroundImage.getImage().getHeight());
 
+        }
+    }
+
+    private enum BackgroundPaths {
+
+        RED_SPACE("red_space.jpg");
+
+        private static final String IMAGES_PATH = "/view/backgroundimages/";
+        private final String selectedBackground;
+
+        BackgroundPaths(final String selectedBackground) {
+            this.selectedBackground = selectedBackground;
+        }
+
+        /**
+         * Provides background image paths.
+         * 
+         * @return the selected background image path as string.
+         */
+        public String getPath() {
+            return BackgroundPaths.IMAGES_PATH + this.selectedBackground;
         }
     }
 

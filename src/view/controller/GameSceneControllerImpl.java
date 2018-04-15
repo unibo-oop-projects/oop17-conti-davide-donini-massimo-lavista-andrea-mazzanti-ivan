@@ -11,7 +11,7 @@ import view.utilities.DataConversions;
  * Implements the game scene.
  *
  */
-public final class GameSceneControllerImpl extends AbstractSecondarySceneController implements GameSceneController {
+public final class GameSceneControllerImpl extends AbstractSceneController implements GameSceneController {
 
     private static final int SECONDS_IN_A_MINUTE = 60;
 

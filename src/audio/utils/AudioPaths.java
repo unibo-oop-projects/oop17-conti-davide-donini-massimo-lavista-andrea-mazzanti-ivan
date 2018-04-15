@@ -13,7 +13,7 @@ public enum AudioPaths {
      */
     BACKGROUND("background.mp3");
 
-    private static final String PATH = "/audio/";
+    private static final String AUDIO_PATH = "/audio/";
     private final String audioName;
 
     AudioPaths(final String audioName) {
@@ -21,12 +21,12 @@ public enum AudioPaths {
     }
 
     /**
-     * Provides the string of the audio file path.
+     * Provides the selected audio file path.
      * 
-     * @return the audio file path as string.
+     * @return the selected audio file path as string.
      */
     public String getPath() {
-        return AudioPaths.PATH + this.audioName;
+        return AudioPaths.AUDIO_PATH + this.audioName;
     }
 
 }

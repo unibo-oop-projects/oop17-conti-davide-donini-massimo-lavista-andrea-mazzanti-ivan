@@ -9,7 +9,7 @@ import model.data.HighScore;
  * Represent the scene for high score.
  *
  */
-public interface HighScoresSceneController extends SecondarySceneController {
+public interface HighScoresSceneController {
 
     /**
      * 

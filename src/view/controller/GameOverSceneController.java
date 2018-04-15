@@ -5,7 +5,7 @@ import model.data.GameData;
 /**
  * Representation of the scene that appears after the end of the game.
  */
-public interface GameOverSceneController extends SecondarySceneController {
+public interface GameOverSceneController {
 
     /**
      * Opens the Game mode Selection page.
@@ -15,7 +15,7 @@ public interface GameOverSceneController extends SecondarySceneController {
     /**
      * 
      * @param gameData
-     *            game data receive
+     *            game data received
      */
     void setGameData(GameData gameData);
 

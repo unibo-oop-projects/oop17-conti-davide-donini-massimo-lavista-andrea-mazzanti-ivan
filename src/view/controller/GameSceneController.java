@@ -12,7 +12,7 @@ public interface GameSceneController {
 
     /**
      * 
-     * @return canvas.
+     * @return the canvas graphic node.
      */
     Canvas getCanvas();
 

@@ -8,6 +8,7 @@ import javafx.stage.Stage;
  *
  */
 public interface SceneFactory {
+
     /**
      * Sets a new game stage.
      * 

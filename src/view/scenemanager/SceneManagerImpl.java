@@ -130,7 +130,7 @@ public class SceneManagerImpl implements SceneManager {
     private enum StylePaths {
         DEFAULTSYLE("style.css");
 
-        private static final String STYLEPATH = "/view/style/";
+        private static final String STYLES_PATH = "/view/style/";
         private final String selectedStyle;
 
         StylePaths(final String selectedStyle) {
@@ -138,12 +138,12 @@ public class SceneManagerImpl implements SceneManager {
         }
 
         /**
-         * Provides the style sheets names.
+         * Provides the style sheets paths.
          * 
-         * @return the style sheets name string.
+         * @return the selected style sheet path as string.
          */
         public String getName() {
-            return StylePaths.STYLEPATH + this.selectedStyle;
+            return StylePaths.STYLES_PATH + this.selectedStyle;
         }
     }
 

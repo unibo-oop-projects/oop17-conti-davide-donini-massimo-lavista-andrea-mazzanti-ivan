@@ -3,7 +3,7 @@ package view.controller;
 import view.scenefactory.SceneFactory;
 
 /**
- * Represents a simple scenes.
+ * Represents a simple scene controller.
  */
 public interface SceneController {
 
