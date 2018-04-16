@@ -9,7 +9,6 @@ import java.util.Set;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
-import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import model.data.GameData;
 import model.entities.Bullet;
@@ -20,8 +19,8 @@ import model.entities.Spaceship;
 import model.entities.powerup.PowerUp;
 import model.entities.powerup.PowerUpType;
 import model.entities.properties.Position;
-import model.entities.properties.PositionImpl;
 import model.factories.PowerUpFactoryImpl;
+import model.utilities.Shapes;
 
 /**
  * 
@@ -196,7 +195,7 @@ public final class Collisions {
             enemy.decreaseLife(spaceshipBullet.getDamage());
             if (enemy.getLife() <= 0) {
                 if (enemy.getPowerUp().isPresent()) {
-                    final Position powerUpPosition = Collisions.getEnemyCenter(enemy);
+                    final Position powerUpPosition = Shapes.getEntityCenter(enemy);
                     final PowerUpType type = enemy.getPowerUp().get();
                     Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
                 }
@@ -221,24 +220,6 @@ public final class Collisions {
      */
     private static boolean checkEntitiesIntersection(final Entity entity, final Entity entity2) {
         return Shape.intersect(entity.getShape(), entity2.getShape()).getBoundsInLocal().getWidth() != -1;
-    }
-
-    /**
-     * Provides the center of an enemy according to its shape.
-     * 
-     * @param enemy
-     *            a game enemy.
-     * @return the position of the center of the enemy.
-     */
-    public static Position getEnemyCenter(final Enemy enemy) {
-        if (enemy.getShape() instanceof Rectangle) {
-            final Rectangle rectangle = ((Rectangle) enemy.getShape());
-
-            return new PositionImpl(enemy.getPosition().getX() + rectangle.getWidth() / 2,
-                    enemy.getPosition().getY() + rectangle.getHeight() / 2);
-        } else {
-            return new PositionImpl(enemy.getPosition().getX(), enemy.getPosition().getY());
-        }
     }
 
 }

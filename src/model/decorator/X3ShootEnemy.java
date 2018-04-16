@@ -15,7 +15,7 @@ import model.entities.ViewEntityImpl;
 import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
-import model.manager.Collisions;
+import model.utilities.Shapes;
 import model.utilities.StaticVelocity;
 
 /**
@@ -47,7 +47,7 @@ public final class X3ShootEnemy extends EnemyDecorator {
     @Override
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
-        final Position p = Collisions.getEnemyCenter(this);
+        final Position p = Shapes.getEntityCenter(this);
 
         final List<Bullet> bullets = new ArrayList<>();
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),

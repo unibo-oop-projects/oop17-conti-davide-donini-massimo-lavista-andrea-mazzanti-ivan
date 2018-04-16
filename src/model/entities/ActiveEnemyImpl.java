@@ -9,7 +9,7 @@ import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
-import model.manager.Collisions;
+import model.utilities.Shapes;
 
 /**
  * 
@@ -71,7 +71,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
 
-        final Position p = Collisions.getEnemyCenter(this);
+        final Position p = Shapes.getEntityCenter(this);
         return Arrays.asList(new BulletImpl(new Circle(p.getX(), p.getY(), RADIUS), this.getBulletVelocity(), DAMAGE,
                 BulletType.ENEMY, this.getBulletType()));
     }
