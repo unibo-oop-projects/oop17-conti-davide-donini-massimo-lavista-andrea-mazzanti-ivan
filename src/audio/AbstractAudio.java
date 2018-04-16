@@ -24,7 +24,7 @@ public class AbstractAudio implements Sound {
      *            the path of the audio file.
      */
     public AbstractAudio(final AudioPaths path) {
-        final Media sound = new Media(getClass().getResource(path.getPath()).toExternalForm());
+        final Media sound = new Media(AbstractAudio.class.getResource(path.getPath()).toExternalForm());
         this.mediaplayer = new MediaPlayer(sound);
 
     }
