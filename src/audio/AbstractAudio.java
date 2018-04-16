@@ -40,6 +40,7 @@ public class AbstractAudio implements Sound {
                 this.mediaplayer.seek(this.duration.get());
             }
             this.mediaplayer.play();
+            this.duration = Optional.empty();
 
         }
     }
@@ -51,7 +52,11 @@ public class AbstractAudio implements Sound {
     @Override
     public void pause() {
         this.mediaplayer.pause();
-        this.duration = Optional.of(this.mediaplayer.getCurrentTime());
+        /*
+         * Necessary to solve a bug with fast switch in Pause Status.
+         */
+        this.mediaplayer.setOnPaused(() -> this.duration = Optional.of(this.mediaplayer.getCurrentTime()));
+
     }
 
     /**
@@ -61,6 +66,7 @@ public class AbstractAudio implements Sound {
     @Override
     public void stop() {
         this.mediaplayer.stop();
+        this.duration = Optional.empty();
     }
 
     /**

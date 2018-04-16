@@ -47,7 +47,7 @@ public final class ControllerImpl implements Controller {
     private final LinkedList<Command> commandList;
     private final KeyInput keyInput;
     private final MoveDown moveDown;
-    private Sound backgroundAudio;
+    private Sound backgroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
 
     /**
      * The constructor of the class GameLoop.
@@ -171,6 +171,10 @@ public final class ControllerImpl implements Controller {
     }
 
     private void loadSounds() {
+        /*
+         * Necessary to solve a bug when MediaPlayer switches from pause to stop status.
+         */
+        this.backgroundAudio.stop();
         this.backgroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
     }
 
