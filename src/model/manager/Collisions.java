@@ -29,17 +29,12 @@ import model.utilities.Shapes;
  */
 public final class Collisions {
 
-    private static Spaceship spaceship;
-    private static List<Enemy> enemies;
-    private static List<PowerUp> powerup;
-    private static List<Bullet> bullets;
-    private static GameData gameData;
-
     private Collisions() {
 
     }
 
     /**
+     * Handles the collisions between the Spaceship and the others game entities.
      * 
      * @param spaceship
      *            the Spaceship controlled by the Player.
@@ -47,72 +42,65 @@ public final class Collisions {
      *            the list of every bullet.
      * @param enemies
      *            the list of the enemies.
-     * @param powerup
+     * @param powerups
      *            the list of the power up.
      * @param gameData
      *            the game data.
      */
-    public static void checkCollisions(final Spaceship spaceship, final List<Bullet> bullets, final List<Enemy> enemies,
-            final List<PowerUp> powerup, final GameData gameData) {
-
-        Collisions.spaceship = spaceship;
-        Collisions.enemies = enemies;
-        Collisions.powerup = powerup;
-        Collisions.bullets = bullets;
-        Collisions.gameData = gameData;
+    public static void handleSpaceshipCollisions(final Spaceship spaceship, final List<Bullet> bullets,
+            final List<Enemy> enemies, final List<PowerUp> powerups, final GameData gameData) {
 
         final List<Pair<Entity, Entity>> detectedCollisions = new ArrayList<>();
 
-        Collisions.detectSpaceshipCollisions(detectedCollisions);
-        Collisions.detectSpaceshipBuletsCollisions(detectedCollisions);
-        Collisions.manageCollisions(detectedCollisions);
-    }
-
-    /**
-     * Detects the collisions between the Spaceship and the others game entities.
-     * 
-     * @param detectedCollisions
-     *            the list of the detected collisions.
-     */
-    private static void detectSpaceshipCollisions(final List<Pair<Entity, Entity>> detectedCollisions) {
-
-        Collisions.powerup.forEach(powerup -> {
-            if (Collisions.checkEntitiesIntersection(powerup, Collisions.spaceship)) {
-                detectedCollisions.add(new ImmutablePair<Entity, Entity>(Collisions.spaceship, powerup));
+        powerups.forEach(powerup -> {
+            if (Collisions.checkEntitiesIntersection(powerup, spaceship)) {
+                detectedCollisions.add(new ImmutablePair<Entity, Entity>(spaceship, powerup));
             }
         });
 
-        Collisions.enemies.forEach(enemy -> {
-            if (Collisions.checkEntitiesIntersection(enemy, Collisions.spaceship)) {
-                detectedCollisions.add(new ImmutablePair<Entity, Entity>(Collisions.spaceship, enemy));
+        enemies.forEach(enemy -> {
+            if (Collisions.checkEntitiesIntersection(enemy, spaceship)) {
+                detectedCollisions.add(new ImmutablePair<Entity, Entity>(spaceship, enemy));
             }
         });
 
-        Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY))
-                .forEach(bullet -> {
-                    if (Collisions.checkEntitiesIntersection(bullet, Collisions.spaceship)) {
-                        detectedCollisions.add(new ImmutablePair<Entity, Entity>(Collisions.spaceship, bullet));
-                    }
-                });
+        bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY)).forEach(bullet -> {
+            if (Collisions.checkEntitiesIntersection(bullet, spaceship)) {
+                detectedCollisions.add(new ImmutablePair<Entity, Entity>(spaceship, bullet));
+            }
+        });
+
+        Collisions.manageCollisions(detectedCollisions, bullets, enemies, powerups, gameData);
 
     }
 
     /**
-     * Detects collisions between the bullets fired by the Spaceship and the enemy
+     * Handles collisions between the bullets fired by the Spaceship and the enemy
      * entities.
      * 
-     * @param detectedCollisions
-     *            the list of the detected collisions.
+     * @param bullets
+     *            the list of every bullet.
+     * @param enemies
+     *            the list of the enemies.
+     * @param powerups
+     *            the list of the power up.
+     * @param gameData
+     *            the game data.
      */
-    private static void detectSpaceshipBuletsCollisions(final List<Pair<Entity, Entity>> detectedCollisions) {
-        Collisions.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY))
-                .forEach(bullet -> {
-                    Collisions.enemies.forEach(enemy -> {
-                        if (Collisions.checkEntitiesIntersection(bullet, enemy)) {
-                            detectedCollisions.add(new ImmutablePair<Entity, Entity>(bullet, enemy));
-                        }
-                    });
-                });
+    public static void handleFriendlyBulletsCollisions(final List<Bullet> bullets, final List<Enemy> enemies,
+            final List<PowerUp> powerups, final GameData gameData) {
+
+        final List<Pair<Entity, Entity>> detectedCollisions = new ArrayList<>();
+
+        bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY)).forEach(bullet -> {
+            enemies.forEach(enemy -> {
+                if (Collisions.checkEntitiesIntersection(bullet, enemy)) {
+                    detectedCollisions.add(new ImmutablePair<Entity, Entity>(bullet, enemy));
+                }
+            });
+        });
+
+        Collisions.manageCollisions(detectedCollisions, bullets, enemies, powerups, gameData);
     }
 
     /**
@@ -120,12 +108,24 @@ public final class Collisions {
      * 
      * @param detectedCollisions
      *            the list of the detected collisions.
+     * @param bullets
+     *            the list of every bullet.
+     * @param enemies
+     *            the list of the enemies.
+     * @param powerups
+     *            the list of the power up.
+     * @param gameData
+     *            the game data.
      */
-    private static void manageCollisions(final List<Pair<Entity, Entity>> detectedCollisions) {
+    private static void manageCollisions(final List<Pair<Entity, Entity>> detectedCollisions,
+            final List<Bullet> bullets, final List<Enemy> enemies, final List<PowerUp> powerups,
+            final GameData gameData) {
+
         detectedCollisions.forEach(collision -> {
             if (collision.getKey() instanceof Spaceship || collision.getValue() instanceof Spaceship) {
                 Collisions.manageSpaceshipCollisions(
-                        new HashSet<>(Arrays.asList(collision.getKey(), collision.getValue())));
+                        new HashSet<>(Arrays.asList(collision.getKey(), collision.getValue())), bullets, enemies,
+                        powerups, gameData);
 
             } else if ((collision.getKey() instanceof Bullet
                     && ((Bullet) collision.getKey()).getBulletType().equals(BulletType.FRIENDLY))
@@ -133,19 +133,30 @@ public final class Collisions {
                             && ((Bullet) collision.getValue()).getBulletType().equals(BulletType.FRIENDLY))) {
 
                 Collisions.manageSpaceshipBulletsCollisions(
-                        new HashSet<>(Arrays.asList(collision.getKey(), collision.getValue())));
+                        new HashSet<>(Arrays.asList(collision.getKey(), collision.getValue())), bullets, enemies,
+                        powerups, gameData);
             }
         });
     }
 
     /**
+     * 
      * Manages the collisions between the Spaceship and one other game's entity.
      * 
      * @param collidingEntities
      *            a Set containing the Spaceship and an entity that collides with
      *            it.
+     * @param bullets
+     *            the list of every bullet.
+     * @param enemies
+     *            the list of the enemies.
+     * @param powerups
+     *            the list of the power up.
+     * @param gameData
+     *            the game data.
      */
-    private static void manageSpaceshipCollisions(final Set<Entity> collidingEntities) {
+    private static void manageSpaceshipCollisions(final Set<Entity> collidingEntities, final List<Bullet> bullets,
+            final List<Enemy> enemies, final List<PowerUp> powerups, final GameData gameData) {
 
         final Spaceship spaceship = (Spaceship) collidingEntities.stream().filter(entity -> entity instanceof Spaceship)
                 .iterator().next();
@@ -156,31 +167,42 @@ public final class Collisions {
 
         if (entity instanceof PowerUp) {
             spaceship.pickUpPowerUp(((PowerUp) entity).getType());
-            Collisions.gameData.increasePowerUpByType(((PowerUp) entity).getType());
-            Collisions.powerup.remove(entity);
+            gameData.increasePowerUpByType(((PowerUp) entity).getType());
+            powerups.remove(entity);
         } else if (entity instanceof Enemy) {
             final Enemy enemy = ((Enemy) entity);
             spaceship.decreaseLife(enemy.getCollisionDamage());
             enemy.decreaseLife(spaceship.getCollisionDamage());
             if (enemy.getLife() <= 0) {
-                Collisions.enemies.remove(enemy);
+                enemies.remove(enemy);
             }
         } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
             spaceship.decreaseLife(((Bullet) entity).getDamage());
-            Collisions.bullets.remove(entity);
+            bullets.remove(entity);
         }
 
     }
 
     /**
+     * 
      * Manages the collisions between a bullet fired by the Spaceship and one other
      * game's entity.
      * 
      * @param collidingEntities
      *            a Set containing a bullet fired by the Spaceship and an entity
      *            that collides with it.
+     * @param bullets
+     *            the list of every bullet.
+     * @param enemies
+     *            the list of the enemies.
+     * @param powerups
+     *            the list of the power up.
+     * @param gameData
+     *            the game data.
      */
-    private static void manageSpaceshipBulletsCollisions(final Set<Entity> collidingEntities) {
+    private static void manageSpaceshipBulletsCollisions(final Set<Entity> collidingEntities,
+            final List<Bullet> bullets, final List<Enemy> enemies, final List<PowerUp> powerups,
+            final GameData gameData) {
 
         final Bullet spaceshipBullet = (Bullet) collidingEntities.stream().filter(
                 entity -> entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.FRIENDLY))
@@ -197,14 +219,14 @@ public final class Collisions {
                 if (enemy.getPowerUp().isPresent()) {
                     final Position powerUpPosition = Shapes.getEntityCenter(enemy);
                     final PowerUpType type = enemy.getPowerUp().get();
-                    Collisions.powerup.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
+                    powerups.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
                 }
-                Collisions.gameData.increaseNumDeadEemies();
-                Collisions.gameData.addScore(enemy.getScore());
-                Collisions.enemies.remove(enemy);
+                gameData.increaseNumDeadEemies();
+                gameData.addScore(enemy.getScore());
+                enemies.remove(enemy);
 
             }
-            Collisions.bullets.remove(spaceshipBullet);
+            bullets.remove(spaceshipBullet);
         }
 
     }

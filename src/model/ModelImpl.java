@@ -190,10 +190,11 @@ public class ModelImpl implements Model {
     }
 
     /**
-     * Checks the collisions between Game Entities.
+     * Handles the collisions between Game Entities.
      */
     private void checkEntitiesCollisions() {
-        Collisions.checkCollisions(this.spaceship, this.bullets, this.enemies, this.powerUp, this.gameData);
+        Collisions.handleSpaceshipCollisions(this.spaceship, this.bullets, this.enemies, this.powerUp, this.gameData);
+        Collisions.handleFriendlyBulletsCollisions(this.bullets, this.enemies, this.powerUp, this.gameData);
     }
 
 }
