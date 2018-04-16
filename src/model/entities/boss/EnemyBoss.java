@@ -1,9 +1,12 @@
 package model.entities.boss;
 
+import java.util.List;
+
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
 import model.ModelImpl;
 import model.entities.AimEnemy;
+import model.entities.Bullet;
 import model.entities.Spaceship;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
@@ -63,6 +66,11 @@ public final class EnemyBoss extends AimEnemy {
     @Override
     public boolean canShoot() {
         return super.canShoot() && this.bossCanShoot;
+    }
+
+    @Override
+    public List<Bullet> shoot() {
+        return this.phase.shoot();
     }
 
     @Override

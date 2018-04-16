@@ -15,7 +15,7 @@ import model.factories.EnemyFactory;
 
 /**
  * 
- * First boss's phase.
+ * Second boss's phase.
  *
  */
 public final class PhaseTwo implements Phase {
