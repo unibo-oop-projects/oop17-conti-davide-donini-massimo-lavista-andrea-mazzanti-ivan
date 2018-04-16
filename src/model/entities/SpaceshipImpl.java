@@ -180,11 +180,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void decreaseLife(final double decrease) {
        if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
            super.decreaseLife(decrease);
-           this.shootState.getPreviosState().ifPresent(previousState -> {
-               this.shootState = previousState;
-               this.bulletDamage = FINAL_BULLET_DAMAGE;
-           });
        }
+       this.shootState.getPreviosState().ifPresent(previousState -> {
+           this.shootState = previousState;
+           this.bulletDamage = FINAL_BULLET_DAMAGE;
+       });
     }
 
     @Override
