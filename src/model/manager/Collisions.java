@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import org.apache.commons.lang3.tuple.ImmutablePair;
@@ -50,6 +51,12 @@ public final class Collisions {
     public static void handleSpaceshipCollisions(final Spaceship spaceship, final List<Bullet> bullets,
             final List<Enemy> enemies, final List<PowerUp> powerups, final GameData gameData) {
 
+        Objects.requireNonNull(spaceship);
+        Objects.requireNonNull(bullets);
+        Objects.requireNonNull(enemies);
+        Objects.requireNonNull(powerups);
+        Objects.requireNonNull(gameData);
+
         final List<Pair<Entity, Entity>> detectedCollisions = new ArrayList<>();
 
         powerups.forEach(powerup -> {
@@ -89,6 +96,11 @@ public final class Collisions {
      */
     public static void handleFriendlyBulletsCollisions(final List<Bullet> bullets, final List<Enemy> enemies,
             final List<PowerUp> powerups, final GameData gameData) {
+
+        Objects.requireNonNull(bullets);
+        Objects.requireNonNull(enemies);
+        Objects.requireNonNull(powerups);
+        Objects.requireNonNull(gameData);
 
         final List<Pair<Entity, Entity>> detectedCollisions = new ArrayList<>();
 

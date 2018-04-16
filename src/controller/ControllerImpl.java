@@ -2,6 +2,7 @@ package controller;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
@@ -174,7 +175,10 @@ public final class ControllerImpl implements Controller {
         /*
          * Necessary to solve a bug when MediaPlayer switches from pause to stop status.
          */
-        this.backgroundAudio.stop();
+        if (Objects.nonNull(this.backgroundAudio)) {
+            this.backgroundAudio.stop();
+        }
+
         this.backgroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
     }
 
