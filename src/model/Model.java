@@ -68,18 +68,18 @@ public interface Model {
     /**
      * Set the direction of the spaceship on the X axis.
      * 
-     * @param direction
+     * @param directionX
      *            direction axis X
      */
-    void setSpaceshipDirectionX(DirectionX direction);
+    void setSpaceshipDirectionX(DirectionX directionX);
 
     /**
      * Set the direction of the spaceship on the Y axis.
      * 
-     * @param direction
+     * @param directionY
      *            direction axis Y
      */
-    void setSpaceshipDirectionY(DirectionY direction);
+    void setSpaceshipDirectionY(DirectionY directionY);
 
     /**
      * Set spaceship of shoot.

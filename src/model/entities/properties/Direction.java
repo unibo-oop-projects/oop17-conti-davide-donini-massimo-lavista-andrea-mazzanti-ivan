@@ -7,19 +7,23 @@ package model.entities.properties;
  */
 public interface Direction {
 
-    /**
-     * 
-     * @param x
-     *        the new x direction.
-     */
-    void setDirectionX(DirectionX x);
+   /**
+    * 
+    * @param x
+    *        the new x direction.
+    * @return 
+    *        the new direction.
+    */
+    Direction setDirectionX(DirectionX x);
 
     /**
      * 
      * @param y
      *        the new y direction.
+     * @return 
+     *        the new direction.
      */
-    void setDirectionX(DirectionY y);
+    Direction setDirectionY(DirectionY y);
 
     /**
      * 
