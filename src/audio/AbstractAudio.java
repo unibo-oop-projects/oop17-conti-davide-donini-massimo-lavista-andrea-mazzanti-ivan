@@ -13,7 +13,7 @@ import settings.defaultsettings.SettingsImpl;
  * This Class factories the shared methods of the game's sounds.
  *
  */
-public class AbstractAudio implements Sound {
+public class AbstractAudio implements Audio {
 
     private final MediaPlayer mediaplayer;
     private Optional<Duration> duration = Optional.empty();

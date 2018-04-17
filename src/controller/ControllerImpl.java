@@ -6,9 +6,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
-import audio.Sound;
+import audio.Audio;
+import audio.AudioFactoryImpl;
+import audio.AudioFactoy;
 import audio.utils.AudioPaths;
-import audio.BackGroundAudio;
 import controller.input.Command;
 import controller.input.CommandType;
 import controller.input.KeyInput;
@@ -48,7 +49,8 @@ public final class ControllerImpl implements Controller {
     private final LinkedList<Command> commandList;
     private final KeyInput keyInput;
     private final MoveDown moveDown;
-    private Sound backgroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
+    private final AudioFactoy audioFactory = new AudioFactoryImpl();
+    private Audio backgroundAudio = this.audioFactory.createBackgroundAudio(AudioPaths.BACKGROUND);
 
     /**
      * The constructor of the class GameLoop.
@@ -179,7 +181,7 @@ public final class ControllerImpl implements Controller {
             this.backgroundAudio.stop();
         }
 
-        this.backgroundAudio = new BackGroundAudio(AudioPaths.BACKGROUND);
+        this.backgroundAudio = this.audioFactory.createBackgroundAudio(AudioPaths.BACKGROUND);
     }
 
     private void pauseSounds() {
