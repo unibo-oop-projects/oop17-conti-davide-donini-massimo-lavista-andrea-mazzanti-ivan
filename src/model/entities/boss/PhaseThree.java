@@ -2,7 +2,10 @@ package model.entities.boss;
 
 import java.util.Optional;
 
+import javafx.scene.shape.Circle;
+import model.ModelImpl;
 import model.entities.Spaceship;
+import model.entities.properties.VelocityImpl;
 import model.factories.EnemyFactory;
 
 /**
@@ -12,6 +15,8 @@ import model.factories.EnemyFactory;
  */
 public final class PhaseThree extends AbstractPhase {
 
+    private static final double PROPORTION = 1.0 / 5.0;
+
     /**
      * @param spaceship
      *          of the player.
@@ -19,6 +24,11 @@ public final class PhaseThree extends AbstractPhase {
      */
     public PhaseThree(final Spaceship spaceship, final EnemyFactory enemyFactory) {
         super(spaceship, enemyFactory);
+
+        super.getSubordinateEnemies().add(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createAimEnemy(
+                new VelocityImpl(0, 0), new Circle(ModelImpl.GAME_WIDTH / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
+        super.getSubordinateEnemies().add(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createAimEnemy(
+                new VelocityImpl(0, 0), new Circle(ModelImpl.GAME_WIDTH * 2 / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
     }
 
     @Override

@@ -8,6 +8,9 @@ import model.ModelImpl;
 import model.entities.AimEnemy;
 import model.entities.Bullet;
 import model.entities.Spaceship;
+import model.entities.ViewEntity;
+import model.entities.ViewEntityImpl;
+import model.entities.properties.EntityType;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
@@ -20,13 +23,14 @@ import model.factories.EnemyFactoryImpl;
  */
 public final class EnemyBoss extends AimEnemy {
 
-    private static final double PROPORTION = 1.0 / 5.0;
-    private static final int SPEED = -100;
+    private static final double PROPORTION = 1.0 / 6.0;
+    private static final int SPEED = 100;
+    private static final int DELTA = 50;
     private static final int RADIUS = 100;
     private static final int BOSS_LIFE = 100000;
     private static final int FIRST_PHASE_LIFE = BOSS_LIFE * 2 / 3;
     private static final int SECOND_PHASE_LIFE = BOSS_LIFE / 3;
-    private static final int FIRE_RATE = 200;
+    private static final int FIRE_RATE = 600;
 
     private boolean bossCanShoot;
     private int phaseNumber;
@@ -71,6 +75,7 @@ public final class EnemyBoss extends AimEnemy {
 
     @Override
     public List<Bullet> shoot() {
+        super.shoot();
         return this.phase.shoot();
     }
 
@@ -100,15 +105,15 @@ public final class EnemyBoss extends AimEnemy {
     }
 
     private void firstBehaviorManager() {
-        if (super.getPosition()
-                .equals(new PositionImpl(ModelImpl.GAME_WIDTH / 2, ModelImpl.GAME_HEIGHT * PROPORTION))) {
+        if (super.getPosition().getY() >= ModelImpl.GAME_HEIGHT * PROPORTION
+                && super.getPosition().getY() <= ModelImpl.GAME_HEIGHT * PROPORTION + DELTA) {
             super.setVelocity(new VelocityImpl(0, 0));
             this.bossCanShoot = true;
         }
     }
 
     private void secondBehaviorManager() {
-        if (super.getPosition().equals(new PositionImpl(ModelImpl.GAME_WIDTH / 2, ModelImpl.GAME_HEIGHT / 2))) {
+        if (super.getPosition().getY() >= ModelImpl.GAME_HEIGHT / 2) {
             super.setVelocity(new VelocityImpl(0, 0));
             this.bossCanShoot = true;
         }
@@ -116,5 +121,10 @@ public final class EnemyBoss extends AimEnemy {
 
     private void thirdBehaviorManager() {
         this.firstBehaviorManager();
+    }
+
+    @Override
+    public ViewEntity getEntityForView() {
+        return new ViewEntityImpl(this.getShape(), EntityType.ENEMY_BOSS);
     }
 }
