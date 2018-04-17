@@ -5,26 +5,34 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 import model.data.GameData;
 import model.data.GameDataImpl;
 import model.data.GlobalData;
 import model.data.GlobalDataImpl;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
+import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.Entity;
 import model.entities.Spaceship;
 import model.entities.SpaceshipImpl;
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
+import model.entities.properties.Position;
+import model.factories.PowerUpFactoryImpl;
 import model.manager.Collisions;
 import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
+import model.utilities.Shapes;
 import settings.defaultsettings.SettingsImpl;
 import model.entities.ViewEntity;
 import model.entities.powerup.PowerUp;
+import model.entities.powerup.PowerUpType;
 
 /**
  * Defines the main class of the model. Contains all the model entities and
@@ -105,7 +113,7 @@ public class ModelImpl implements Model {
         // delete unnecessary entities
         this.garbageCollector.deleteUnnecessaryEntities(this.enemies, this.powerUp, this.bullets);
         // check collisions
-        this.checkEntitiesCollisions();
+        this.performCollisions();
         // update game data
         this.gameData.addTime(timeElapsed);
         if (this.spaceship.isActiveShield()) {
@@ -192,9 +200,95 @@ public class ModelImpl implements Model {
     /**
      * Handles the collisions between Game Entities.
      */
-    private void checkEntitiesCollisions() {
-        Collisions.handleSpaceshipCollisions(this.spaceship, this.bullets, this.enemies, this.powerUp, this.gameData);
-        Collisions.handleFriendlyBulletsCollisions(this.bullets, this.enemies, this.powerUp, this.gameData);
+    private void performCollisions() {
+        this.handleSpaceshipCollisions();
+        this.handleFriendlyBulletsCollisions();
+    }
+
+    private void handleSpaceshipCollisions() {
+
+        final List<Pair<Spaceship, Entity>> detectedCollisions = new ArrayList<>();
+
+        this.powerUp.forEach(powerup -> {
+            if (Collisions.checkShapesIntersection(powerup.getShape(), this.spaceship.getShape())) {
+                detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, powerup));
+            }
+        });
+
+        this.enemies.forEach(enemy -> {
+            if (Collisions.checkShapesIntersection(enemy.getShape(), this.spaceship.getShape())) {
+                detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, enemy));
+            }
+        });
+
+        this.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY)).forEach(bullet -> {
+            if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
+                detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
+            }
+        });
+
+        /*
+         * Manage detected collisions.
+         */
+        detectedCollisions.forEach(collision -> {
+            final Spaceship spaceship = collision.getKey();
+            final Entity entity = collision.getValue();
+
+            if (entity instanceof PowerUp) {
+                spaceship.pickUpPowerUp(((PowerUp) entity).getType());
+                this.gameData.increasePowerUpByType(((PowerUp) entity).getType());
+                this.powerUp.remove(entity);
+            } else if (entity instanceof Enemy) {
+                final Enemy enemy = ((Enemy) entity);
+                spaceship.decreaseLife(enemy.getCollisionDamage());
+                enemy.decreaseLife(spaceship.getCollisionDamage());
+                if (enemy.getLife() <= 0) {
+                    this.enemies.remove(enemy);
+                }
+            } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
+                spaceship.decreaseLife(((Bullet) entity).getDamage());
+                this.bullets.remove(entity);
+            }
+
+        });
+    }
+
+    private void handleFriendlyBulletsCollisions() {
+
+        final List<Pair<Bullet, Entity>> detectedCollisions = new ArrayList<>();
+
+        this.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.FRIENDLY)).forEach(bullet -> {
+            this.enemies.forEach(enemy -> {
+                if (Collisions.checkShapesIntersection(bullet.getShape(), enemy.getShape())) {
+                    detectedCollisions.add(new ImmutablePair<Bullet, Entity>(bullet, enemy));
+                }
+            });
+        });
+
+        /*
+         * Manage detected collisions.
+         */
+        detectedCollisions.forEach(collision -> {
+            final Bullet friendlyBullet = collision.getKey();
+            final Entity entity = collision.getValue();
+
+            if (entity instanceof Enemy) {
+                final Enemy enemy = ((Enemy) entity);
+                enemy.decreaseLife(friendlyBullet.getDamage());
+                if (enemy.getLife() <= 0) {
+                    if (enemy.getPowerUp().isPresent()) {
+                        final Position powerUpPosition = Shapes.getEntityCenter(enemy);
+                        final PowerUpType type = enemy.getPowerUp().get();
+                        this.powerUp.add(new PowerUpFactoryImpl().createPowerUp(type, powerUpPosition));
+                    }
+                    this.gameData.increaseNumDeadEemies();
+                    this.gameData.addScore(enemy.getScore());
+                    this.enemies.remove(enemy);
+
+                }
+                this.bullets.remove(friendlyBullet);
+            }
+        });
     }
 
 }
