@@ -11,6 +11,7 @@ import model.entities.Spaceship;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
+import model.factories.EnemyFactoryImpl;
 
 /**
  * 
@@ -47,7 +48,7 @@ public final class EnemyBoss extends AimEnemy {
     private EnemyBoss(final Velocity velocity, final Shape shape, final double life, final int fireRate,
             final Spaceship spaceship) {
         super(velocity, shape, life, fireRate, spaceship);
-        this.phase = new PhaseOne(spaceship);
+        this.phase = new PhaseOne(spaceship, new EnemyFactoryImpl());
         this.phaseNumber = 1;
         this.bossCanShoot = false;
     }
