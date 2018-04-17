@@ -72,7 +72,7 @@ public enum EntityType {
     /**
      * x3 shoot enemy bullet.
      */
-    X3_ENEMY_BULLET("x3bulletShoot.png"),
+    X3_ENEMY_BULLET("x3bulletshoot.png"),
     /**
      * Star shoot enemy bullet.
      */
