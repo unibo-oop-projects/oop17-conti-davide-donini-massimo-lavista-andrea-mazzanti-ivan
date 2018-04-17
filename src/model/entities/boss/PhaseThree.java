@@ -1,11 +1,11 @@
 package model.entities.boss;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
-import model.entities.Bullet;
+import javafx.scene.shape.Circle;
+import model.ModelImpl;
 import model.entities.Spaceship;
+import model.entities.properties.VelocityImpl;
 import model.factories.EnemyFactory;
 
 /**
@@ -13,7 +13,9 @@ import model.factories.EnemyFactory;
  * Third boss's phase.
  *
  */
-public final class PhaseThree implements Phase {
+public final class PhaseThree extends AbstractPhase {
+
+    private static final double PROPORTION = 1.0 / 5.0;
 
     /**
      * @param spaceship
@@ -21,18 +23,12 @@ public final class PhaseThree implements Phase {
      * @param enemyFactory .
      */
     public PhaseThree(final Spaceship spaceship, final EnemyFactory enemyFactory) {
-        // TODO Auto-generated constructor stub
-    }
+        super(spaceship, enemyFactory);
 
-    @Override
-    public List<Bullet> shoot() {
-        final List<Bullet> bullets = new ArrayList<>();
-
-        this.subordinateEnemies.stream().forEach(e -> {
-            bullets.addAll(e.shoot());
-        });
-
-        return bullets;
+        super.getSubordinateEnemies().add(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createAimEnemy(
+                new VelocityImpl(0, 0), new Circle(ModelImpl.GAME_WIDTH / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
+        super.getSubordinateEnemies().add(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createAimEnemy(
+                new VelocityImpl(0, 0), new Circle(ModelImpl.GAME_WIDTH * 2 / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
     }
 
     @Override
