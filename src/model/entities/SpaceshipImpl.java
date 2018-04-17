@@ -2,11 +2,12 @@ package model.entities;
 
 import java.util.List;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Circle;
 import model.ModelImpl;
-import model.entities.properties.Direction;
-import model.entities.properties.DirectionImpl;
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
 import model.entities.powerup.PowerUpType;
@@ -53,8 +54,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private int shieldCounterElapsed;
     private boolean fire;
     private ShootState shootState;
-    private Direction direction;
-
+    private Pair<DirectionX, DirectionY> direction;
+    
     /**
      * The constructor of the class SpaceshipImpl.
      * 
@@ -74,7 +75,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
-        this.direction = new DirectionImpl();
+        this.direction = new ImmutablePair<DirectionX, DirectionY>(DirectionX.STOP, DirectionY.STOP);
         this.fire = false;
         this.shield = false;
         this.shieldCounterElapsed = 0;
@@ -219,25 +220,25 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         return MILLISECOND_IN_A_MINUT / this.fireRate;
     }
     @Override
-    public final Direction getDirection() {
+    public final Pair<DirectionX, DirectionY> getDirection() {
         return this.direction;
     }
 
     @Override
     public final void setDirectionX(final DirectionX directionX) {
-        this.direction = this.direction.setDirectionX(directionX);
+        this.direction = new ImmutablePair<>(directionX, this.direction.getRight());
         this.setVelocity();
     }
 
     @Override
     public final void setDirectionY(final DirectionY directionY) {
-        this.direction = this.direction.setDirectionY(directionY);
+        this.direction = new ImmutablePair<>(this.direction.getLeft(), directionY);
         this.setVelocity();
     }
 
     private void setVelocity() {
-        final DirectionX directionX = this.direction.getDirectionX();
-        final DirectionY directionY = this.direction.getDirectionY();
+        final DirectionX directionX = this.direction.getLeft();
+        final DirectionY directionY = this.direction.getRight();
         if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
             final double velocity = StaticVelocity.diagonalVelocity(MOVEMENT_VELOCITY);
             this.setVelocity(new VelocityImpl(velocity * directionX.getUnitVector(), 

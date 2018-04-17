@@ -169,14 +169,14 @@ public class ModelImpl implements Model {
 
     @Override
     public final void setSpaceshipDirectionX(final DirectionX directionX) {
-        if (this.spaceship.getDirection().getDirectionX() != directionX) {
+        if (this.spaceship.getDirection().getLeft() != directionX) {
             this.spaceship.setDirectionX(directionX);
         }
     }
 
     @Override
     public final void setSpaceshipDirectionY(final DirectionY directionY) {
-        if (this.spaceship.getDirection().getDirectionY() != directionY) {
+        if (this.spaceship.getDirection().getRight() != directionY) {
             this.spaceship.setDirectionY(directionY);
         }
     }
