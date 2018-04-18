@@ -124,7 +124,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
             case DAMAGE:
                 final double increaseDamage = (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
                                    / MAX_NUM_BULLET_DAMAGE_COLLECTED;
-                if (this.bulletDamage + increaseDamage < FINAL_BULLET_DAMAGE) {
+                if (this.bulletDamage + increaseDamage <= FINAL_BULLET_DAMAGE) {
                     this.bulletDamage += increaseDamage;
                 } else {
                     this.shootState.getNextState().ifPresent(nexteState -> {
