@@ -14,10 +14,18 @@ public interface Shooter {
 
     /**
      * Getter for the rate of fire.
+     * 
      * @return fire rate
      * 
      */
     int getFireRate();
+
+    /**
+     * Setter for the rate of fire.
+     * 
+     * @param fireRate to set.
+     */
+    void setFireRate(int fireRate);
 
     /**
      * @return true if the entity can shoot, otherwise false.

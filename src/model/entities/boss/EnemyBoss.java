@@ -11,7 +11,6 @@ import model.entities.Spaceship;
 import model.entities.ViewEntity;
 import model.entities.ViewEntityImpl;
 import model.entities.properties.EntityType;
-import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.factories.EnemyFactoryImpl;
@@ -30,7 +29,6 @@ public final class EnemyBoss extends AimEnemy {
     private static final int BOSS_LIFE = 100000;
     private static final int FIRST_PHASE_LIFE = BOSS_LIFE * 2 / 3;
     private static final int SECOND_PHASE_LIFE = BOSS_LIFE / 3;
-    private static final int FIRE_RATE = 600;
 
     private boolean bossCanShoot;
     private int phaseNumber;
@@ -64,7 +62,7 @@ public final class EnemyBoss extends AimEnemy {
      *            that the boss will try to destroy.
      */
     public EnemyBoss(final Spaceship spaceship) {
-        this(new VelocityImpl(0, SPEED), new Circle(ModelImpl.GAME_WIDTH / 2, -RADIUS, RADIUS), BOSS_LIFE, FIRE_RATE,
+        this(new VelocityImpl(0, SPEED), new Circle(ModelImpl.GAME_WIDTH / 2, -RADIUS, RADIUS), BOSS_LIFE, 1,
                 spaceship);
     }
 
@@ -109,6 +107,7 @@ public final class EnemyBoss extends AimEnemy {
                 && super.getPosition().getY() <= ModelImpl.GAME_HEIGHT * PROPORTION + DELTA) {
             super.setVelocity(new VelocityImpl(0, 0));
             this.bossCanShoot = true;
+            super.setFireRate(this.phase.getPhaseFireRate());
         }
     }
 
@@ -116,6 +115,7 @@ public final class EnemyBoss extends AimEnemy {
         if (super.getPosition().getY() >= ModelImpl.GAME_HEIGHT / 2) {
             super.setVelocity(new VelocityImpl(0, 0));
             this.bossCanShoot = true;
+            super.setFireRate(this.phase.getPhaseFireRate());
         }
     }
 

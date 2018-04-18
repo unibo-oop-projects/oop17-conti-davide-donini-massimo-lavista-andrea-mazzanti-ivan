@@ -70,8 +70,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
      * @param collisionDamage
      *            damage issued from the collision with other entity.
      */
-    public SpaceshipImpl(final Shape shape, final Velocity velocity,
-            final double life, final double maxLife, final double collisionDamage) {
+    public SpaceshipImpl(final Shape shape, final Velocity velocity, final double life, final double maxLife,
+            final double collisionDamage) {
         super(shape, velocity, life, maxLife, collisionDamage);
         this.bulletDamage = INITIAL_BULLET_DAMAGE;
         this.fireRate = INITIAL_FIRE_RATE;
@@ -83,22 +83,19 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     /**
-     * This constructor instantiate the spaceship with default values. 
-    */
+     * This constructor instantiate the spaceship with default values.
+     */
     public SpaceshipImpl() {
-        this(new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE), 
-                new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y), INIT_LIFE, MAX_LIFE, 
+        this(new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE),
+                new VelocityImpl(INIT_VELOCITY_AXIS_X, INIT_VELOCITY_AXIS_Y), INIT_LIFE, MAX_LIFE,
                 DAMAGE_COLLISION_DAMAGE);
     }
 
     private void setBulletShootState() {
         this.shootState = new OneBulletShoot.Builder().build();
-        final ShootState twoBulletShoot = new TwoBulletsShoot.Builder()
-                                                             .previoustState(this.shootState).build();
-        final ShootState threeBulletShoot = new ThreeBulletsShoot.Builder()
-                                                                 .previoustState(twoBulletShoot).build();
-        final ShootState fourBulletShoot = new FourBulletsShoot.Builder()
-                                                               .previoustState(threeBulletShoot).build();
+        final ShootState twoBulletShoot = new TwoBulletsShoot.Builder().previoustState(this.shootState).build();
+        final ShootState threeBulletShoot = new ThreeBulletsShoot.Builder().previoustState(twoBulletShoot).build();
+        final ShootState fourBulletShoot = new FourBulletsShoot.Builder().previoustState(threeBulletShoot).build();
         this.shootState.setNextState(twoBulletShoot);
         twoBulletShoot.setNextState(threeBulletShoot);
         threeBulletShoot.setNextState(fourBulletShoot);
@@ -116,37 +113,42 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     @Override
+    public final void setFireRate(final int fireRate) {
+        this.fireRate = fireRate;
+    }
+
+    @Override
     public final void pickUpPowerUp(final PowerUpType powerUp) {
         switch (powerUp) {
-            case LIFE:
-                super.incrementLife(LIFE_POWER_UP);
-                break;
-            case DAMAGE:
-                final double increaseDamage = (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
-                                   / MAX_NUM_BULLET_DAMAGE_COLLECTED;
-                if (this.bulletDamage + increaseDamage <= FINAL_BULLET_DAMAGE) {
-                    this.bulletDamage += increaseDamage;
-                } else {
-                    this.shootState.getNextState().ifPresent(nexteState -> {
-                        this.shootState = nexteState;
-                        this.bulletDamage = INITIAL_BULLET_DAMAGE;
-                    });
-                }
-                break;
-            case DEFENCE:
-                this.shield = true;
-                this.shieldCounterElapsed = 0;
-                break;
-            case RATE_OF_FIRE:
-                final int increaseRateOfFire = (INITIAL_FIRE_RATE - FINAL_FIRE_RATE)
-                                               / MAX_NUM_FIRE_RATE_COLLECTED;
-                if (this.fireRate > FINAL_FIRE_RATE) {
-                    this.fireRate = this.fireRate - increaseRateOfFire > FINAL_FIRE_RATE 
-                            ? this.fireRate - increaseRateOfFire : FINAL_FIRE_RATE;
-                }
-                break;
-            default:
-                break;
+        case LIFE:
+            super.incrementLife(LIFE_POWER_UP);
+            break;
+        case DAMAGE:
+            final double increaseDamage = (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE)
+                    / MAX_NUM_BULLET_DAMAGE_COLLECTED;
+            if (this.bulletDamage + increaseDamage <= FINAL_BULLET_DAMAGE) {
+                this.bulletDamage += increaseDamage;
+            } else {
+                this.shootState.getNextState().ifPresent(nexteState -> {
+                    this.shootState = nexteState;
+                    this.bulletDamage = INITIAL_BULLET_DAMAGE;
+                });
+            }
+            break;
+        case DEFENCE:
+            this.shield = true;
+            this.shieldCounterElapsed = 0;
+            break;
+        case RATE_OF_FIRE:
+            final int increaseRateOfFire = (INITIAL_FIRE_RATE - FINAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED;
+            if (this.fireRate > FINAL_FIRE_RATE) {
+                this.fireRate = this.fireRate - increaseRateOfFire > FINAL_FIRE_RATE
+                        ? this.fireRate - increaseRateOfFire
+                        : FINAL_FIRE_RATE;
+            }
+            break;
+        default:
+            break;
         }
     }
 
@@ -172,23 +174,24 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         }
     }
 
-    private Double computeCoordinate(final double coordinate, final double velocityCoordinate, 
+    private Double computeCoordinate(final double coordinate, final double velocityCoordinate,
             final int upperExtremeLimit) {
         final Circle circle = (Circle) super.getShape();
-        return coordinate + velocityCoordinate < circle.getRadius() ? LOWER_EXTREME_LIMIT + circle.getRadius() 
-            : coordinate + velocityCoordinate > upperExtremeLimit - circle.getRadius() 
-            ? upperExtremeLimit - circle.getRadius() : coordinate + velocityCoordinate;
+        return coordinate + velocityCoordinate < circle.getRadius() ? LOWER_EXTREME_LIMIT + circle.getRadius()
+                : coordinate + velocityCoordinate > upperExtremeLimit - circle.getRadius()
+                        ? upperExtremeLimit - circle.getRadius()
+                        : coordinate + velocityCoordinate;
     }
 
     @Override
     public final void decreaseLife(final double decrease) {
-       if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
-           super.decreaseLife(decrease);
-           this.shootState.getPreviosState().ifPresent(previousState -> {
-               this.shootState = previousState;
-               this.bulletDamage = FINAL_BULLET_DAMAGE;
-           });
-       }
+        if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
+            super.decreaseLife(decrease);
+            this.shootState.getPreviosState().ifPresent(previousState -> {
+                this.shootState = previousState;
+                this.bulletDamage = FINAL_BULLET_DAMAGE;
+            });
+        }
     }
 
     @Override
@@ -220,6 +223,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final int getBulletFiredForMinute() {
         return MILLISECOND_IN_A_MINUT / this.fireRate;
     }
+
     @Override
     public final Pair<DirectionX, DirectionY> getDirection() {
         return this.direction;
@@ -242,10 +246,10 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         final DirectionY directionY = this.direction.getRight();
         if (directionX != DirectionX.STOP && directionY != DirectionY.STOP) {
             final double velocity = StaticVelocity.diagonalVelocity(MOVEMENT_VELOCITY);
-            this.setVelocity(new VelocityImpl(velocity * directionX.getUnitVector(), 
-                    velocity * directionY.getUnitVector()));
+            this.setVelocity(
+                    new VelocityImpl(velocity * directionX.getUnitVector(), velocity * directionY.getUnitVector()));
         } else {
-            this.setVelocity(new VelocityImpl(MOVEMENT_VELOCITY * directionX.getUnitVector(), 
+            this.setVelocity(new VelocityImpl(MOVEMENT_VELOCITY * directionX.getUnitVector(),
                     MOVEMENT_VELOCITY * directionY.getUnitVector()));
         }
     }

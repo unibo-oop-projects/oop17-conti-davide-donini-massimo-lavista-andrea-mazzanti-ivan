@@ -20,12 +20,14 @@ public final class PhaseOne extends AbstractPhase {
     private static final int SUBORDINATE_RADIUS = 1;
     private static final double AIM_PROPORTION = 1.0 / 6.0;
     private static final double PROPORTION = 1.0 / 6.0;
+    private static final int FIRE_RATE = 800;
 
     /**
      * 
      * @param spaceship
      *            of the player.
-     * @param enemyFactory .
+     * @param enemyFactory
+     *            .
      */
     public PhaseOne(final Spaceship spaceship, final EnemyFactory enemyFactory) {
         super(spaceship, enemyFactory);
@@ -49,6 +51,11 @@ public final class PhaseOne extends AbstractPhase {
     @Override
     public Optional<Phase> getNextPhase() {
         return Optional.of(new PhaseTwo(super.getSpaceship(), super.getEnemyFactory()));
+    }
+
+    @Override
+    public int getPhaseFireRate() {
+        return FIRE_RATE;
     }
 
 }

@@ -29,7 +29,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     public static final double RADIUS = 16.0;
     private static final double SCORE_MULTIPLICATOR = 1.5;
 
-    private final int fireRate;
+    private int fireRate;
 
     /**
      * 
@@ -79,6 +79,11 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     @Override
     public int getFireRate() {
         return this.fireRate;
+    }
+
+    @Override
+    public void setFireRate(final int fireRate) {
+        this.fireRate = fireRate;
     }
 
     @Override
