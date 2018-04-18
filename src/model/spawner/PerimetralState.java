@@ -73,7 +73,7 @@ public final class PerimetralState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new BossState(super.getSpaceship()));
+        return Optional.of(new DoubleStarsState(super.getSpaceship()));
     }
 
     @Override

@@ -12,6 +12,7 @@ import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
 import model.entities.Spaceship;
+import model.entities.boss.EnemyBoss;
 import model.entities.properties.Velocity;
 
 /**
@@ -62,6 +63,11 @@ public final class EnemyFactoryImpl implements EnemyFactory {
     @Override
     public ComeBackEnemy createComeBackEnemy(final Enemy enemy, final int timeBeforeStop, final int timeStopped) {
         return new ComeBackEnemy(enemy, timeBeforeStop, timeStopped);
+    }
+
+    @Override
+    public EnemyBoss createEnemyBoss(final Spaceship spaceship) {
+        return new EnemyBoss(spaceship);
     }
 
 }

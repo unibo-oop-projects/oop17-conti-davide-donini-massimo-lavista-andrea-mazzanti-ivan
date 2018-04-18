@@ -19,7 +19,7 @@ import model.entities.properties.VelocityImpl;
 public final class DoubleStarsState extends AbstractState {
 
     private static final int SPAWN_DELAY = 5500;
-    private static final int ENEMY_LIFE = 200;
+    private static final int ENEMY_LIFE = 500;
     private static final double PROPORTION = 1.0 / 2.5;
     private static final int ENEMY_RADIUS = 80;
     private static final int ENEMY_SPEED = 75;
@@ -63,8 +63,8 @@ public final class DoubleStarsState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        // todo
-        return Optional.of(new DoubleLineState(super.getSpaceship()));
+        //todo
+        return Optional.of(new BossState(super.getSpaceship()));
     }
 
     @Override
