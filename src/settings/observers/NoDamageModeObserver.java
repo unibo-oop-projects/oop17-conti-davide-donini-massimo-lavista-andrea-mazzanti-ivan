@@ -1,7 +1,7 @@
 package settings.observers;
 
 import javafx.scene.control.CheckBox;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 import settings.utilities.CheckBoxText;
 
 /**

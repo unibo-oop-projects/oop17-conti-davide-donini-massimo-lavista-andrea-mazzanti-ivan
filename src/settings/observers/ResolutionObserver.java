@@ -3,7 +3,7 @@ package settings.observers;
 import java.util.stream.Collectors;
 
 import javafx.scene.control.ComboBox;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 
 /**
  * 

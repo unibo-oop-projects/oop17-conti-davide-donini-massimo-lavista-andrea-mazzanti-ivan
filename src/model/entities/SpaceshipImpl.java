@@ -20,7 +20,7 @@ import model.shootstate.OneBulletShoot;
 import model.shootstate.ThreeBulletsShoot;
 import model.shootstate.TwoBulletsShoot;
 import model.utilities.StaticVelocity;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 
 /**
  * Represent the player.

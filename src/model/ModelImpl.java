@@ -29,7 +29,7 @@ import model.manager.GarbageCollectorImpl;
 import model.spawner.EnemySpawnerState;
 import model.spawner.Spawner;
 import model.utilities.Shapes;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 import model.entities.ViewEntity;
 import model.entities.powerup.PowerUp;
 import model.entities.powerup.PowerUpType;

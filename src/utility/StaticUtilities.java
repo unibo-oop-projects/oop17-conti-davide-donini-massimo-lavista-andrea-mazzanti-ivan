@@ -15,7 +15,7 @@ import java.util.Optional;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
 import model.data.GlobalData;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 import settings.utilities.SettingsToSave;
 
 /**
