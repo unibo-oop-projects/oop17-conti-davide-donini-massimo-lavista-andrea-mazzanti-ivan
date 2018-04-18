@@ -222,27 +222,27 @@ public class SpaceshipTest {
         this.spacehip.setFire(true);
         assertTrue(this.spacehip.canShoot());
         assertEquals(this.spacehip.shoot().size(), 1);
-        this.checkUpGradeShoot(2, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
-        this.checkUpGradeShoot(3, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
-        this.checkUpGradeShoot(4, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
-        this.checkUpGradeShoot(4, BULLET_DAMAGE_COLLECTED1, FINAL_BULLET_DAMAGE);
-        this.checkDownGradeShoot(3);
-        this.checkDownGradeShoot(2);
-        this.checkDownGradeShoot(1);
-        this.checkDownGradeShoot(1);
+        this.checkUpgradeShoot(2, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
+        this.checkUpgradeShoot(3, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
+        this.checkUpgradeShoot(4, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
+        this.checkUpgradeShoot(4, BULLET_DAMAGE_COLLECTED1, FINAL_BULLET_DAMAGE);
+        this.checkDowngradeShoot(3);
+        this.checkDowngradeShoot(2);
+        this.checkDowngradeShoot(1);
+        this.checkDowngradeShoot(1);
         assertSame(this.spacehip.shoot().get(0).getBulletType(), BulletType.FRIENDLY);
         this.spacehip.setFire(false);
         assertFalse(this.spacehip.canShoot());
     }
 
-    private void checkUpGradeShoot(final int numBulletShoot, final int numBulletCollected, final double bulletDamage) {
+    private void checkUpgradeShoot(final int numBulletShoot, final int numBulletCollected, final double bulletDamage) {
         IntStream.iterate(0, i -> ++i).limit(numBulletCollected)
                                       .forEach(i -> this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE));
         assertEquals(this.spacehip.shoot().size(), numBulletShoot);
         assertEquals(this.spacehip.getSpaceshipDamage(), bulletDamage, MARGIN_0F_ERROR2);
     }
 
-    private void checkDownGradeShoot(final int numBulletShoot) {
+    private void checkDowngradeShoot(final int numBulletShoot) {
         this.spacehip.decreaseLife(1);
         assertEquals(this.spacehip.shoot().size(), numBulletShoot);
         assertEquals(this.spacehip.getSpaceshipDamage(), FINAL_BULLET_DAMAGE, MARGIN_0F_ERROR1);
