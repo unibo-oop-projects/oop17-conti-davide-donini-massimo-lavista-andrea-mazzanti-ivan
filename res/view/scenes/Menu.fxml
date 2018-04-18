@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
 <?import javafx.scene.canvas.*?>
 <?import javafx.geometry.*?>
 <?import java.lang.*?>
@@ -8,9 +9,6 @@
 <?import javafx.stage.Stage?>
 
 <BorderPane id="menu" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.controller.MenuSceneControllerImpl">
-   <top>
-      <Label id="title" text="MAGNUM CHAOS" BorderPane.alignment="CENTER" />
-   </top>
    <center>
       <GridPane prefHeight="600.0" prefWidth="800.0" BorderPane.alignment="CENTER">
         <columnConstraints>
@@ -63,4 +61,11 @@
          </children>
       </GridPane>
    </center>
+   <top>
+      <ImageView id="logo" fitHeight="250.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets top="20.0" />
+         </BorderPane.margin>
+      </ImageView>
+   </top>
 </BorderPane>
