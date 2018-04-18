@@ -50,7 +50,7 @@ public final class ControllerImpl implements Controller {
     private final KeyInput keyInput;
     private final MoveDown moveDown;
     private final AudioFactoy audioFactory = new AudioFactoryImpl();
-    private Audio backgroundAudio = this.audioFactory.createBackgroundAudio(AudioPaths.BACKGROUND);
+    private Audio backgroundAudio;
 
     /**
      * The constructor of the class GameLoop.

@@ -47,23 +47,23 @@ public class CollisionsTest {
         this.circle2.setCenterX(this.circle.getRadius());
         this.circle2.setCenterY(this.circle.getRadius());
         if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
-            fail("Shapes don't collide in the upper rith angle.");
+            fail("Shapes don't collide in the bottom rith angle.");
         }
 
         this.circle2.setCenterY(-this.circle.getRadius());
         if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
-            fail("Shapes don't collide in the bottom right angle.");
+            fail("Shapes don't collide in the upper right angle.");
         }
 
         this.circle2.setCenterX(-this.circle.getRadius());
         this.circle2.setCenterY(this.circle.getRadius());
         if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
-            fail("Shapes don't collide in the upper left angle.");
+            fail("Shapes don't collide in the bottom left angle.");
         }
 
         this.circle2.setCenterY(-this.circle.getRadius());
         if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
-            fail("Shapes don't collide in the bottom left angle.");
+            fail("Shapes don't collide in the upper left angle.");
         }
 
         this.circle2.setCenterX(OUT_CIRCLE_POSITION_X);
@@ -86,23 +86,23 @@ public class CollisionsTest {
         this.circle.setCenterX(this.rectangle.getWidth());
         this.circle.setCenterY(this.rectangle.getHeight());
         if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
-            fail("Shapes don't collide in the upper rith angle.");
+            fail("Shapes don't collide in the bottom rith angle.");
         }
 
         this.circle.setCenterY(-this.rectangle.getHeight());
         if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
-            fail("Shapes don't collide in the bottom right angle.");
+            fail("Shapes don't collide in the upper right angle.");
         }
 
         this.circle.setCenterX(this.rectangle.getX());
         this.circle.setCenterY(this.rectangle.getHeight());
         if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
-            fail("Shapes don't collide in the upper left angle.");
+            fail("Shapes don't collide in the bottom left angle.");
         }
 
         this.circle.setCenterY(-this.rectangle.getHeight());
         if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
-            fail("Shapes don't collide in the bottom left angle.");
+            fail("Shapes don't collide in the upper left angle.");
         }
 
         this.circle.setCenterX(OUT_CIRCLE_POSITION_X);
@@ -129,23 +129,23 @@ public class CollisionsTest {
         this.rectangle2.setX(this.rectangle.getWidth() - RECTANGLE_DELTA_SHIFT);
         this.rectangle2.setY(this.rectangle.getHeight() - RECTANGLE_DELTA_SHIFT);
         if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
-            fail("Shapes don't collide in the upper rith angle.");
+            fail("Shapes don't collide in the bottom rith angle.");
         }
 
         this.rectangle2.setY(-this.rectangle.getHeight() + RECTANGLE_DELTA_SHIFT);
         if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
-            fail("Shapes don't collide in the bottom right angle.");
+            fail("Shapes don't collide in the upper right angle.");
         }
 
-        this.rectangle2.setX(this.rectangle.getX());
+        this.rectangle2.setX(this.rectangle.getX() - this.rectangle2.getWidth() + RECTANGLE_DELTA_SHIFT);
         this.rectangle2.setY(this.rectangle.getHeight() - RECTANGLE_DELTA_SHIFT);
         if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
-            fail("Shapes don't collide in the upper left angle.");
+            fail("Shapes don't collide in the bottom left angle.");
         }
 
         this.rectangle2.setY(-this.rectangle.getHeight() + RECTANGLE_DELTA_SHIFT);
         if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
-            fail("Shapes don't collide in the bottom left angle.");
+            fail("Shapes don't collide in the upper left angle.");
         }
 
         this.rectangle2.setX(OUT_RECTANGLE_POSITION_X);
