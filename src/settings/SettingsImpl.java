@@ -1,4 +1,4 @@
-package settings.defaultsettings;
+package settings;
 
 import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;

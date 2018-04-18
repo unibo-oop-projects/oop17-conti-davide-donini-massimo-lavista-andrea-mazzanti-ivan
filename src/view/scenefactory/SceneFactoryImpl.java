@@ -2,7 +2,7 @@ package view.scenefactory;
 
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 import view.View;
 import view.scenemanager.SceneManagerImpl;
 import view.utilities.Screens;

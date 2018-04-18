@@ -6,7 +6,7 @@ import audio.utils.AudioPaths;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 
 /**
  * 

@@ -20,7 +20,7 @@ import model.shootstate.OneBulletShoot;
 import model.shootstate.ThreeBulletsShoot;
 import model.shootstate.TwoBulletsShoot;
 import model.utilities.StaticVelocity;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 
 /**
  * Represent the player.
@@ -34,7 +34,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final int FINAL_FIRE_RATE = 100;
     private static final int MAX_NUM_FIRE_RATE_COLLECTED = 8;
     private static final double LIFE_POWER_UP = 1.0;
-    private static final int DURATION_SHIELD = 10000;
+    private static final int DURATION_SHIELD = 6000;
     private static final double INIT_POSITION_AXIS_X = 600.0 * 3 / 7;
     private static final double INIT_POSITION_AXIS_Y = 500.0;
     private static final double INIT_VELOCITY_AXIS_X = 0.0;
@@ -55,7 +55,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private boolean fire;
     private ShootState shootState;
     private Pair<DirectionX, DirectionY> direction;
-    
+
     /**
      * The constructor of the class SpaceshipImpl.
      * 
@@ -83,7 +83,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     }
 
     /**
-     * The constructor of the class SpaceshipImpl does not take parameters . 
+     * This constructor instantiate the spaceship with default values. 
     */
     public SpaceshipImpl() {
         this(new Circle(INIT_POSITION_AXIS_X, INIT_POSITION_AXIS_Y, RADIUS_SHAPE), 
@@ -122,9 +122,10 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 super.incrementLife(LIFE_POWER_UP);
                 break;
             case DAMAGE:
-                if (this.bulletDamage < FINAL_BULLET_DAMAGE) {
-                    this.bulletDamage += (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
-                            / MAX_NUM_BULLET_DAMAGE_COLLECTED;
+                final double increaseDamage = (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE) 
+                                   / MAX_NUM_BULLET_DAMAGE_COLLECTED;
+                if (this.bulletDamage + increaseDamage < FINAL_BULLET_DAMAGE) {
+                    this.bulletDamage += increaseDamage;
                 } else {
                     this.shootState.getNextState().ifPresent(nexteState -> {
                         this.shootState = nexteState;
@@ -137,11 +138,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 this.shieldCounterElapsed = 0;
                 break;
             case RATE_OF_FIRE:
-                if (this.fireRate - (INITIAL_FIRE_RATE - FINAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED
-                        > FINAL_FIRE_RATE) {
-                    this.fireRate -= (INITIAL_FIRE_RATE - FINAL_FIRE_RATE) / MAX_NUM_FIRE_RATE_COLLECTED;
-                } else if (this.fireRate != FINAL_FIRE_RATE) {
-                    this.fireRate = FINAL_FIRE_RATE;
+                final int increaseRateOfFire = (INITIAL_FIRE_RATE - FINAL_FIRE_RATE)
+                                               / MAX_NUM_FIRE_RATE_COLLECTED;
+                if (this.fireRate > FINAL_FIRE_RATE) {
+                    this.fireRate = this.fireRate - increaseRateOfFire > FINAL_FIRE_RATE 
+                            ? this.fireRate - increaseRateOfFire : FINAL_FIRE_RATE;
                 }
                 break;
             default:

@@ -9,8 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
-
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 import settings.observers.BackGroundAudioObserver;
 import settings.observers.FpsObserver;
 import settings.observers.NoDamageModeObserver;

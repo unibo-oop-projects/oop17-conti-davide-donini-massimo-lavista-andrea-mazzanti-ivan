@@ -1,4 +1,4 @@
-package settings.defaultsettings;
+package settings;
 
 import java.util.List;
 import java.util.Set;

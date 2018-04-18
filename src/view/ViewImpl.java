@@ -24,7 +24,7 @@ import model.data.HighScore;
 import model.entities.ViewEntity;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
-import settings.defaultsettings.SettingsImpl;
+import settings.SettingsImpl;
 import utility.StaticUtilities;
 import view.controller.GameSceneController;
 import view.scenefactory.SceneFactory;
