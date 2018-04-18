@@ -12,7 +12,7 @@
    <center>
       <VBox alignment="CENTER" prefHeight="500.0" prefWidth="800.0">
          <children>
-            <GridPane prefHeight="500.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+            <GridPane prefHeight="450.0" prefWidth="800.0" BorderPane.alignment="CENTER">
               <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" />
                   <ColumnConstraints hgrow="SOMETIMES" maxWidth="277.0" minWidth="246.0" prefWidth="270.0" />
@@ -36,13 +36,13 @@
                   <Label text="NO DAMAGE MODE" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
                   <ComboBox fx:id="resolutioncombobox" onAction="#enableApplyButton" prefWidth="150.0" promptText="1920x1080" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
                   <ComboBox fx:id="fpscombobox" onAction="#enableApplyButton" prefWidth="150.0" promptText="60" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
-                  <CheckBox fx:id="bgaudiocheckbox" onAction="#enableApplyButton" mnemonicParsing="false" selected="true" text="ON" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
-                  <CheckBox fx:id="nodamagemodecheckbox" onAction="#enableApplyButton" mnemonicParsing="false" text="OFF" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                  <CheckBox fx:id="bgaudiocheckbox" mnemonicParsing="false" onAction="#enableApplyButton" selected="true" text="ON" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
+                  <CheckBox fx:id="nodamagemodecheckbox" mnemonicParsing="false" onAction="#enableApplyButton" text="OFF" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
                </children>
             </GridPane>
             <HBox maxHeight="100.0" maxWidth="800.0">
                <children>
-                  <GridPane prefHeight="100.0" prefWidth="375.0">
+                  <GridPane prefHeight="150.0" prefWidth="375.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" />
                       <ColumnConstraints hgrow="SOMETIMES" percentWidth="0.0" />
@@ -54,7 +54,7 @@
                       <RowConstraints vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                        <Button mnemonicParsing="false" onAction="#backtoMenu" text="BACK TO MENU" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
                      </children>
                   </GridPane>
                </children>
