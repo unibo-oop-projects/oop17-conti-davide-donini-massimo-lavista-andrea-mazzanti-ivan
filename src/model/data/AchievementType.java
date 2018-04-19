@@ -12,13 +12,13 @@ public enum AchievementType {
     /**
      * All types of obtainable achievements.
      */
-    GAMES_PLAYED(3, 10, 20),
+    GAMES_PLAYED(1, 3, 10, 20, 30),
     /**
      * time played in minute.
      */
-    TIME_PLAYED(4, 20, 60),
+    TIME_PLAYED(1, 4, 12, 25, 36),
     /***/
-    NUM_DEAD_ENEMIES(30, 100, 300), NUM_POWER_UP(5, 20, 50);
+    NUM_DEAD_ENEMIES(10, 30, 100, 300, 1000), NUM_POWER_UP(2, 5, 20, 50, 200);
 
     private final SortedSet<Integer> achievementsTargets;
 
