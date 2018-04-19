@@ -29,10 +29,10 @@ public final class PhaseThree extends AbstractPhase {
 
         super.getSubordinateEnemies().add(super.getEnemyFactory()
                 .createStarShootEnemy(super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, 0),
-                        new Circle(ModelImpl.GAME_WIDTH / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
+                        new Circle(ModelImpl.GAME_WIDTH * PROPORTION, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
         super.getSubordinateEnemies().add(super.getEnemyFactory()
                 .createStarShootEnemy(super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, 0),
-                        new Circle(ModelImpl.GAME_WIDTH * 2 / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1,
+                        new Circle(ModelImpl.GAME_WIDTH - ModelImpl.GAME_WIDTH * PROPORTION, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1,
                         spaceship)));
     }
 

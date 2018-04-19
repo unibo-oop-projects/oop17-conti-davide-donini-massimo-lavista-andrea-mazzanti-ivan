@@ -21,7 +21,8 @@ public abstract class AbstractPhase implements Phase {
     /**
      * @param spaceship
      *            of the player.
-     * @param enemyFactory .
+     * @param enemyFactory
+     *            .
      */
     public AbstractPhase(final Spaceship spaceship, final EnemyFactory enemyFactory) {
         this.spaceship = spaceship;

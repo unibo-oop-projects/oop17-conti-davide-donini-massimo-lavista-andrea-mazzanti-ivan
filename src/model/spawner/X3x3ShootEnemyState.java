@@ -25,7 +25,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
     private static final int ENEMY_NUMBER = 3;
     private static final int ENEMY_DIMENSION = 75;
     private static final int ENEMY_SPEED = 150;
-    private static final int FIRE_RATE = 900;
+    private static final int FIRE_RATE = 600;
     private static final int STOP_TIME = 600;
 
     /**

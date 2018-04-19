@@ -29,7 +29,33 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     public static final double RADIUS = 16.0;
     private static final double SCORE_MULTIPLICATOR = 1.5;
 
+    private final Velocity bulletVelocity;
+
     private int fireRate;
+
+    /**
+     * 
+     * @param velocity
+     *            initial enemy's velocity.
+     * @param shape
+     *            initial enemy's shape.
+     * @param life
+     *            initial enemy's life.
+     * @param maxLife
+     *            maximum life that the enemy can take on.
+     * @param collisionDamage
+     *            damage issued from the collision with other entity.
+     * @param fireRate
+     *            of the enemy.
+     * @param bulletVelocity
+     *            of the enemy.
+     */
+    public ActiveEnemyImpl(final Velocity velocity, final Shape shape, final double life, final double maxLife,
+            final double collisionDamage, final int fireRate, final Velocity bulletVelocity) {
+        super(velocity, shape, life, maxLife, collisionDamage);
+        this.fireRate = fireRate;
+        this.bulletVelocity = bulletVelocity;
+    }
 
     /**
      * 
@@ -48,8 +74,8 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
      */
     public ActiveEnemyImpl(final Velocity velocity, final Shape shape, final double life, final double maxLife,
             final double collisionDamage, final int fireRate) {
-        super(velocity, shape, life, maxLife, collisionDamage);
-        this.fireRate = fireRate;
+        this(velocity, shape, life, maxLife, collisionDamage, fireRate,
+                new VelocityImpl(velocity.getX() / 2, ENEMY_BULLET_SPEED));
     }
 
     /**
@@ -101,7 +127,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
 
     @Override
     public Velocity getBulletVelocity() {
-        return new VelocityImpl(super.getVelocity().getX() / 2, ENEMY_BULLET_SPEED);
+        return this.bulletVelocity;
     }
 
     @Override
