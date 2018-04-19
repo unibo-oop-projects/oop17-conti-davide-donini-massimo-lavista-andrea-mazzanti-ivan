@@ -10,14 +10,6 @@
 	-fx-font-size: 35;
 }
 
-#logo{
-	 -fx-image: url("title/title.png");
-}
-
-#gamedatatable{
-
-}
-
 Button {
 	 -fx-background-color: 
         #090a0c,
@@ -57,6 +49,10 @@ CheckBox{
 .check-box.box {
 	-fx-background-color: transparent;
 	-fx-border-color: red;
+}
+
+#menulogo{
+	 -fx-image: url("logos/menulogo.png");
 }
 
 #menu{

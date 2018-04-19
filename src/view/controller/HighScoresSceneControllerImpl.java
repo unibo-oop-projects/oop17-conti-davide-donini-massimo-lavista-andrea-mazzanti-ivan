@@ -28,8 +28,8 @@ public class HighScoresSceneControllerImpl extends AbstractSecondarySceneControl
             final Label name = new Label(i + 1 + ") " + hs.getName());
             final Label score = new Label(String.valueOf(hs.getScore()));
             // (node, columnIndex, rowIndex)
-            this.highScoresGridPane.add(name, 1, i + 1);
-            this.highScoresGridPane.add(score, 2, i + 1);
+            this.highScoresGridPane.add(name, 2, i + 1);
+            this.highScoresGridPane.add(score, 3, i + 1);
         }
     }
 }
