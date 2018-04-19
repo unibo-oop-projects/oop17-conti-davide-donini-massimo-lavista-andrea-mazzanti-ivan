@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
  * Factories the shared methods of the secondary menu scenes.
  *
  */
-public class AbstractSecondarySceneController extends AbstractSceneController {
+abstract class AbstractSecondarySceneController extends AbstractSceneController {
 
     /**
      * Opens the main menu scene.
