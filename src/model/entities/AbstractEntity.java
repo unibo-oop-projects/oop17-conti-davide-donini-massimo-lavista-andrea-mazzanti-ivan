@@ -3,7 +3,6 @@ package model.entities;
 import javafx.scene.shape.Shape;
 import javafx.scene.shape.Rectangle;
 
-import javafx.scene.shape.Circle;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.utilities.Shapes;
@@ -65,16 +64,9 @@ public abstract class AbstractEntity implements Entity {
     @Override
     public void update(final int time) {
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        if (this.shape instanceof Rectangle) {
-            final Rectangle rectange = (Rectangle) this.shape;
-            rectange.setX(rectange.getX() + velocity.getX());
-            rectange.setY(rectange.getY() + velocity.getY());
-            // rectange.setY(100);
-        } else if (this.shape instanceof Circle) {
-            final Circle circle = (Circle) this.getShape();
-            circle.setCenterX(circle.getCenterX() + velocity.getX());
-            circle.setCenterY(circle.getCenterY() + velocity.getY());
-        }
+        final Position shapePosition = Shapes.getPositionbyShape(this.shape);
+        Shapes.setShapePosition(this.shape, shapePosition.getX() + velocity.getX(), 
+                shapePosition.getY() + velocity.getY());
     }
 
 }

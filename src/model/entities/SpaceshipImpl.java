@@ -12,6 +12,7 @@ import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
 import model.entities.powerup.PowerUpType;
 import model.entities.properties.EntityType;
+import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.shootstate.ShootState;
@@ -19,6 +20,7 @@ import model.shootstate.FourBulletsShoot;
 import model.shootstate.OneBulletShoot;
 import model.shootstate.ThreeBulletsShoot;
 import model.shootstate.TwoBulletsShoot;
+import model.utilities.Shapes;
 import model.utilities.StaticVelocity;
 import settings.SettingsImpl;
 
@@ -159,10 +161,11 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void update(final int time) {
-        final Circle circle = (Circle) super.getShape();
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        circle.setCenterX(this.computeCoordinate(circle.getCenterX(), velocity.getX(), ModelImpl.GAME_WIDTH));
-        circle.setCenterY(this.computeCoordinate(circle.getCenterY(), velocity.getY(), ModelImpl.GAME_HEIGHT));
+        final Position spaceshipPosition = Shapes.getPositionbyShape(super.getShape());
+        Shapes.setShapePosition(super.getShape(), 
+                this.computeCoordinate(spaceshipPosition.getX(), velocity.getX(), ModelImpl.GAME_WIDTH), 
+                this.computeCoordinate(spaceshipPosition.getY(), velocity.getY(), ModelImpl.GAME_HEIGHT));
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }

@@ -38,6 +38,27 @@ public final class Shapes {
     /**
      * 
      * @param shape
+     *          entity's shape.
+     * @param x
+     *          the new x of shape's position.
+     * @param y
+     *          the new y of shape's position.
+     */
+    public static void setShapePosition(final Shape shape, final double x, final double y) {
+        if (shape instanceof Rectangle) {
+            final Rectangle rectangle = (Rectangle) shape;
+            rectangle.setX(x);
+            rectangle.setY(y);
+        } else if (shape instanceof Circle) {
+            final Circle circle = (Circle) shape;
+            circle.setCenterX(x);
+            circle.setCenterY(y);
+        }
+    }
+
+    /**
+     * 
+     * @param shape
      *            shape
      * @return copy of the shape received
      */
