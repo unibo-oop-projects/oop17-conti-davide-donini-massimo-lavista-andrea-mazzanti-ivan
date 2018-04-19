@@ -98,6 +98,16 @@ public interface EnemyFactory {
      * 
      * @param enemy
      *            decorated.
+     * @param bulletNumber
+     *            .
+     * @return an active enemy that shoot in all directions.
+     */
+    StarShootEnemy createStarShootEnemy(Enemy enemy, int bulletNumber);
+
+    /**
+     * 
+     * @param enemy
+     *            decorated.
      * @param timeBeforeStop
      *            .
      * @param timeStopped
@@ -108,10 +118,34 @@ public interface EnemyFactory {
 
     /**
      * @param spaceship
-     *          of the player.
+     *            of the player.
      * 
      * @return the enemy boss.
      */
     EnemyBoss createEnemyBoss(Spaceship spaceship);
+
+    /**
+     * 
+     * @param positionX
+     *            of the enemy.
+     * @param positionY
+     *            of the enemy.
+     * @param spaceship
+     *            that the enemy will aim.
+     * @return Aim enemy's prototype.
+     */
+    AimEnemy createAimEnemyPrototype(int positionX, int positionY, Spaceship spaceship);
+
+    /**
+     * 
+     * @param positionX
+     *            of the enemy.
+     * @param positionY
+     *            of the enemy.
+     * @param velocity
+     *            of the enemy's bullet.
+     * @return active enemy's prototype.
+     */
+    ActiveEnemy createActivePrototype(int positionX, int positionY, Velocity velocity);
 
 }
