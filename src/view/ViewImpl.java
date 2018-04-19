@@ -2,8 +2,14 @@ package view;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
+
+import audio.Audio;
+import audio.AudioFactoryImpl;
+import audio.AudioFactoy;
+import audio.utils.AudioPaths;
 import controller.Controller;
 import controller.ControllerImpl;
 import controller.input.CommandType;
@@ -48,6 +54,8 @@ public final class ViewImpl extends Application implements View {
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
     private boolean gamePaused;
+    private final AudioFactoy audioFactory = new AudioFactoryImpl();
+    private Audio backgroundAudio;
 
     /**
      * Initialize fields.
@@ -75,10 +83,10 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void startGame(final GameSceneController gameSceneController) {
-
         this.viewRender = new ViewRender(gameSceneController);
         this.viewRender.start();
-
+        this.loadSounds();
+        this.backgroundAudio.play();
     }
 
     @Override
@@ -88,6 +96,7 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void stopViewRender() {
+        this.pauseSounds();
         this.viewRender.stopRender();
     }
 
@@ -145,6 +154,28 @@ public final class ViewImpl extends Application implements View {
     @Override
     public SceneFactory getSceneFactory() {
         return this.sceneFactory;
+    }
+
+    private void loadSounds() {
+        /*
+         * Necessary to solve a bug when MediaPlayer switches from pause to stop status.
+         */
+        if (!this.gamePaused) {
+            if (Objects.nonNull(this.backgroundAudio)) {
+                this.stopSounds();
+            }
+
+            this.backgroundAudio = this.audioFactory.createBackgroundAudio(AudioPaths.BACKGROUND);
+        }
+
+    }
+
+    private void pauseSounds() {
+        this.backgroundAudio.pause();
+    }
+
+    private void stopSounds() {
+        this.backgroundAudio.stop();
     }
 
     /**
