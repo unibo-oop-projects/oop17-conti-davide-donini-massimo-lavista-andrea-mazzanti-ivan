@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import model.entities.Enemy;
 import model.entities.Spaceship;
-import model.entities.boss.EnemyBoss;
 
 /**
  * 
@@ -28,7 +27,7 @@ public final class BossState extends AbstractState {
 
     @Override
     public Collection<Enemy> spawn() {
-        return Arrays.asList(new EnemyBoss(super.getSpaceship()));
+        return Arrays.asList(super.getEnemyFactory().createEnemyBoss(super.getSpaceship()));
     }
 
     @Override

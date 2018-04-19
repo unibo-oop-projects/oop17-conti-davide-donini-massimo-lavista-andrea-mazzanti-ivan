@@ -16,19 +16,24 @@ import model.factories.EnemyFactory;
 public final class PhaseThree extends AbstractPhase {
 
     private static final double PROPORTION = 1.0 / 5.0;
+    private static final int FIRE_RATE = 400;
 
     /**
      * @param spaceship
-     *          of the player.
-     * @param enemyFactory .
+     *            of the player.
+     * @param enemyFactory
+     *            .
      */
     public PhaseThree(final Spaceship spaceship, final EnemyFactory enemyFactory) {
         super(spaceship, enemyFactory);
 
-        super.getSubordinateEnemies().add(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createAimEnemy(
-                new VelocityImpl(0, 0), new Circle(ModelImpl.GAME_WIDTH / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
-        super.getSubordinateEnemies().add(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createAimEnemy(
-                new VelocityImpl(0, 0), new Circle(ModelImpl.GAME_WIDTH * 2 / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
+        super.getSubordinateEnemies().add(super.getEnemyFactory()
+                .createStarShootEnemy(super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, 0),
+                        new Circle(ModelImpl.GAME_WIDTH / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
+        super.getSubordinateEnemies().add(super.getEnemyFactory()
+                .createStarShootEnemy(super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, 0),
+                        new Circle(ModelImpl.GAME_WIDTH * 2 / 3, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1,
+                        spaceship)));
     }
 
     @Override
@@ -36,4 +41,8 @@ public final class PhaseThree extends AbstractPhase {
         return Optional.empty();
     }
 
+    @Override
+    public int getPhaseFireRate() {
+        return FIRE_RATE;
+    }
 }

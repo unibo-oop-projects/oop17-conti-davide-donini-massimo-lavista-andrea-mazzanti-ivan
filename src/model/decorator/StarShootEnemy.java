@@ -28,6 +28,7 @@ public final class StarShootEnemy extends EnemyDecorator {
 
     private static final int SHOOTS_NUMBER = 16;
     private final ActiveEnemy enemy;
+    private final int shootNumber;
 
     /**
      * 
@@ -35,10 +36,22 @@ public final class StarShootEnemy extends EnemyDecorator {
      *            decorated.
      */
     public StarShootEnemy(final Enemy enemy) {
+        this(enemy, SHOOTS_NUMBER);
+    }
+
+    /**
+     * 
+     * @param enemy
+     *            decorated.
+     * @param shootNumber
+     *            .
+     */
+    public StarShootEnemy(final Enemy enemy, final int shootNumber) {
         super(enemy);
 
         if (enemy instanceof ActiveEnemy && !(enemy instanceof X3ShootEnemy)) {
             this.enemy = (ActiveEnemy) enemy;
+            this.shootNumber = shootNumber;
         } else {
             throw new UnsupportedOperationException();
         }
@@ -51,10 +64,10 @@ public final class StarShootEnemy extends EnemyDecorator {
 
         final List<Bullet> bullets = new ArrayList<>();
 
-        IntStream.iterate(1, i -> ++i).limit(SHOOTS_NUMBER).forEach(i -> {
+        IntStream.iterate(1, i -> ++i).limit(this.shootNumber).forEach(i -> {
             bullets.add(new BulletImpl(
                     new Circle(super.getPosition().getX(), super.getPosition().getY(), ActiveEnemyImpl.RADIUS),
-                    StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), i * 360 / SHOOTS_NUMBER),
+                    StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), i * 360 / this.shootNumber),
                     ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
         });
 

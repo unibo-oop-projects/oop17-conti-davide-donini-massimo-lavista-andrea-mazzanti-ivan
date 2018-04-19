@@ -118,6 +118,14 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     @Override
+    public void setFireRate(final int fireRate) {
+        if (this.enemy instanceof ActiveEnemy) {
+            ((ActiveEnemy) this.enemy).setFireRate(fireRate);
+        }
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
     public boolean canShoot() {
         if (this.enemy instanceof ActiveEnemy) {
             return ((ActiveEnemy) this.enemy).canShoot();

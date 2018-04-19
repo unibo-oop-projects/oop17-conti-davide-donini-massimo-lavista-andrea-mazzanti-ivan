@@ -22,4 +22,10 @@ public interface Phase {
      * @return the next state of the spawner.
      */
     Optional<Phase> getNextPhase();
+
+    /**
+     * 
+     * @return the phase's fire rate.
+     */
+    int getPhaseFireRate();
 }

@@ -11,6 +11,7 @@ import model.entities.AimEnemy;
 import model.entities.Enemy;
 import model.entities.PassiveEnemy;
 import model.entities.Spaceship;
+import model.entities.boss.EnemyBoss;
 import model.entities.properties.Velocity;
 
 /**
@@ -21,67 +22,96 @@ import model.entities.properties.Velocity;
 public interface EnemyFactory {
 
     /**
-     * @param velocity of the enemy.
-     * @param shape of the enemy.
-     * @param life of the enemy.
+     * @param velocity
+     *            of the enemy.
+     * @param shape
+     *            of the enemy.
+     * @param life
+     *            of the enemy.
      * @return a passive enemy.
      */
     PassiveEnemy createBasicPassive(Velocity velocity, Shape shape, int life);
 
     /**
-     * @param velocity of the enemy.
-     * @param shape of the enemy.
-     * @param life of the enemy.
-     * @param fireRate of the enemy.
+     * @param velocity
+     *            of the enemy.
+     * @param shape
+     *            of the enemy.
+     * @param life
+     *            of the enemy.
+     * @param fireRate
+     *            of the enemy.
      * @return an active enemy.
      */
     ActiveEnemy createBasicActive(Velocity velocity, Shape shape, int life, int fireRate);
 
     /**
-     * @param velocity of the enemy.
-     * @param shape of the enemy.
-     * @param life of the enemy.
-     * @param fireRate of the enemy.
-     * @param spaceship that the enemy will aim.
+     * @param velocity
+     *            of the enemy.
+     * @param shape
+     *            of the enemy.
+     * @param life
+     *            of the enemy.
+     * @param fireRate
+     *            of the enemy.
+     * @param spaceship
+     *            that the enemy will aim.
      * @return an active enemy that aims at the spaceship.
      */
     AimEnemy createAimEnemy(Velocity velocity, Shape shape, int life, int fireRate, Spaceship spaceship);
 
     /**
-     * @param enemy decorated.
-     * @param spaceship that the kamikaze will aim.
+     * @param enemy
+     *            decorated.
+     * @param spaceship
+     *            that the kamikaze will aim.
      * @return a kamikaze enemy.
      */
     KamikazeEnemy createKamikaze(Enemy enemy, Spaceship spaceship);
 
     /**
-     * @param enemy decorated.
-     * @param time before stop.
+     * @param enemy
+     *            decorated.
+     * @param time
+     *            before stop.
      * @return an enemy that stops after a while.
      */
     StopEnemy createStopEnemy(Enemy enemy, int time);
 
     /**
      * 
-     * @param enemy decorated.
+     * @param enemy
+     *            decorated.
      * @return an active enemy that shoots 3 bullets at time.
      */
     X3ShootEnemy createX3ShootEnemy(Enemy enemy);
 
     /**
      * 
-     * @param enemy decorated.
+     * @param enemy
+     *            decorated.
      * @return an active enemy that shoot in all directions.
      */
     StarShootEnemy createStarShootEnemy(Enemy enemy);
 
     /**
      * 
-     * @param enemy decorated.
-     * @param timeBeforeStop .
-     * @param timeStopped .
+     * @param enemy
+     *            decorated.
+     * @param timeBeforeStop
+     *            .
+     * @param timeStopped
+     *            .
      * @return an enemy comes back after a while.
      */
     ComeBackEnemy createComeBackEnemy(Enemy enemy, int timeBeforeStop, int timeStopped);
+
+    /**
+     * @param spaceship
+     *          of the player.
+     * 
+     * @return the enemy boss.
+     */
+    EnemyBoss createEnemyBoss(Spaceship spaceship);
 
 }
