@@ -1,5 +1,6 @@
 package model.factories;
 
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
 import model.decorator.ComeBackEnemy;
 import model.decorator.KamikazeEnemy;
@@ -14,6 +15,7 @@ import model.entities.PassiveEnemy;
 import model.entities.Spaceship;
 import model.entities.boss.EnemyBoss;
 import model.entities.properties.Velocity;
+import model.entities.properties.VelocityImpl;
 
 /**
  * 
@@ -23,20 +25,19 @@ import model.entities.properties.Velocity;
 public final class EnemyFactoryImpl implements EnemyFactory {
 
     @Override
-    public PassiveEnemy createBasicPassive(final Velocity velocity, 
-            final Shape shape, final int life) {
+    public PassiveEnemy createBasicPassive(final Velocity velocity, final Shape shape, final int life) {
         return new PassiveEnemy(velocity, shape, life);
     }
 
     @Override
-    public ActiveEnemy createBasicActive(final Velocity velocity, 
-            final Shape shape, final int life, final int fireRate) {
+    public ActiveEnemy createBasicActive(final Velocity velocity, final Shape shape, final int life,
+            final int fireRate) {
         return new ActiveEnemyImpl(velocity, shape, life, fireRate);
     }
 
     @Override
-    public AimEnemy createAimEnemy(final Velocity velocity, final Shape shape, 
-            final int life, final int fireRate, final Spaceship spaceship) {
+    public AimEnemy createAimEnemy(final Velocity velocity, final Shape shape, final int life, final int fireRate,
+            final Spaceship spaceship) {
         return new AimEnemy(velocity, shape, life, fireRate, spaceship);
     }
 
@@ -61,6 +62,11 @@ public final class EnemyFactoryImpl implements EnemyFactory {
     }
 
     @Override
+    public StarShootEnemy createStarShootEnemy(final Enemy enemy, final int bulletNumber) {
+        return new StarShootEnemy(enemy, bulletNumber);
+    }
+
+    @Override
     public ComeBackEnemy createComeBackEnemy(final Enemy enemy, final int timeBeforeStop, final int timeStopped) {
         return new ComeBackEnemy(enemy, timeBeforeStop, timeStopped);
     }
@@ -70,4 +76,13 @@ public final class EnemyFactoryImpl implements EnemyFactory {
         return new EnemyBoss(spaceship);
     }
 
+    @Override
+    public AimEnemy createAimEnemyPrototype(final int positionX, final int positionY, final Spaceship spaceship) {
+        return new AimEnemy(new VelocityImpl(0, 0), new Circle(positionX, positionY, 1), 1, 1, spaceship);
+    }
+
+    @Override
+    public ActiveEnemy createActivePrototype(final int positionX, final int positionY, final Velocity velocity) {
+        return new ActiveEnemyImpl(new VelocityImpl(0, 0), new Circle(positionX, positionY, 1), 1, 1, 1, 1, velocity);
+    }
 }

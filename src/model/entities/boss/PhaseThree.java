@@ -2,10 +2,8 @@ package model.entities.boss;
 
 import java.util.Optional;
 
-import javafx.scene.shape.Circle;
 import model.ModelImpl;
 import model.entities.Spaceship;
-import model.entities.properties.VelocityImpl;
 import model.factories.EnemyFactory;
 
 /**
@@ -27,13 +25,11 @@ public final class PhaseThree extends AbstractPhase {
     public PhaseThree(final Spaceship spaceship, final EnemyFactory enemyFactory) {
         super(spaceship, enemyFactory);
 
-        super.getSubordinateEnemies().add(super.getEnemyFactory()
-                .createStarShootEnemy(super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, 0),
-                        new Circle(ModelImpl.GAME_WIDTH * PROPORTION, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1, spaceship)));
-        super.getSubordinateEnemies().add(super.getEnemyFactory()
-                .createStarShootEnemy(super.getEnemyFactory().createAimEnemy(new VelocityImpl(0, 0),
-                        new Circle(ModelImpl.GAME_WIDTH - ModelImpl.GAME_WIDTH * PROPORTION, ModelImpl.GAME_HEIGHT * PROPORTION, 1), 1, 1,
-                        spaceship)));
+        super.getSubordinateEnemies().add(enemyFactory.createStarShootEnemy(enemyFactory.createAimEnemyPrototype(
+                (int) (ModelImpl.GAME_WIDTH * PROPORTION), (int) (ModelImpl.GAME_HEIGHT * PROPORTION), spaceship)));
+        super.getSubordinateEnemies().add(enemyFactory.createStarShootEnemy(
+                enemyFactory.createAimEnemyPrototype((int) (ModelImpl.GAME_WIDTH - ModelImpl.GAME_WIDTH * PROPORTION),
+                        (int) (ModelImpl.GAME_HEIGHT * PROPORTION), spaceship)));
     }
 
     @Override

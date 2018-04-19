@@ -77,9 +77,9 @@ public class ModelImpl implements Model {
     @Override
     public final List<ViewEntity> getEntities() {
         final List<Entity> entities = new ArrayList<>();
-        entities.addAll(this.enemies);
-        entities.addAll(this.powerUp);
         entities.addAll(this.bullets);
+        entities.addAll(this.powerUp);
+        entities.addAll(this.enemies);
         entities.add(this.spaceship);
         return entities.stream().map(Entity::getEntityForView).collect(Collectors.toList());
     }
@@ -152,7 +152,8 @@ public class ModelImpl implements Model {
 
     @Override
     public final boolean isGameOver() {
-        return ((Double) this.spaceship.getLife()).equals(0.0);
+        return ((Double) this.spaceship.getLife()).equals(0.0)
+                || (this.enemySpawner.isSpawnFinished() && this.enemies.isEmpty());
     }
 
     @Override
