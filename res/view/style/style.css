@@ -15,9 +15,7 @@
 }
 
 #gamedatatable{
-	-fx-font-size: 20;
-	-fx-border-width: 3;
-	-fx-border-color: #E50000;
+
 }
 
 Button {
@@ -51,7 +49,7 @@ ComboBox {
     -fx-effect: dropshadow( gaussian , rgba(255,255,255,0.5) , 0,0,0,1 );
 }
 CheckBox{
-	-fx-font-size: 13;
+	-fx-font-size: 15;
 	-fx-font-weight: bold;
     -fx-text-fill: f2f2f2;
     -fx-effect: dropshadow( gaussian , rgba(0.5,0.5,0.5,0.5) , 10,0,0,1 );
@@ -81,6 +79,9 @@ CheckBox{
 }
 #pause{
     -fx-background-image: url("backgrounds/pause.jpg");
+}
+#game{
+    -fx-background-image: url("backgrounds/game.jpg");
 }
 #gameover{
     -fx-background-image: url("backgrounds/gameover.jpg");

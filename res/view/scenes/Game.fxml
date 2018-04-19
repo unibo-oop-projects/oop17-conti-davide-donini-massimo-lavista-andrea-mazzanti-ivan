@@ -21,6 +21,7 @@
               </columnConstraints>
               <rowConstraints>
                 <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
                 <RowConstraints vgrow="SOMETIMES" />
                 <RowConstraints vgrow="SOMETIMES" />
                   <RowConstraints vgrow="SOMETIMES" />
@@ -30,42 +31,42 @@
                   <RowConstraints vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label id="title" text="GAME DATA" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
-                  <Label style="-fx-text-fill: lime;" text="LIFE:" GridPane.halignment="LEFT" GridPane.rowIndex="1">
+                  <Label id="title" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
+                  <Label style="-fx-text-fill: lime;" text="LIFE:" GridPane.halignment="LEFT" GridPane.rowIndex="2">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label style="-fx-text-fill: red;" text="DAMAGE:" GridPane.halignment="LEFT" GridPane.rowIndex="3">
+                  <Label style="-fx-text-fill: red;" text="DAMAGE:" GridPane.halignment="LEFT" GridPane.rowIndex="4">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label style="-fx-text-fill: ce9361;" text="RATE:" GridPane.halignment="LEFT" GridPane.rowIndex="4">
+                  <Label style="-fx-text-fill: ce9361;" text="RATE:" GridPane.halignment="LEFT" GridPane.rowIndex="5">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label style="-fx-text-fill: #41dcfd;" text="SHIELD:" GridPane.halignment="LEFT" GridPane.rowIndex="2">
+                  <Label style="-fx-text-fill: #41dcfd;" text="SHIELD:" GridPane.halignment="LEFT" GridPane.rowIndex="3">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label style="-fx-text-fill: orange;" text="KILLS:" GridPane.halignment="LEFT" GridPane.rowIndex="5">
+                  <Label style="-fx-text-fill: orange;" text="KILLS:" GridPane.halignment="LEFT" GridPane.rowIndex="6">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label style="-fx-text-fill: yellow;" text="SCORE:" GridPane.halignment="LEFT" GridPane.rowIndex="6">
+                  <Label style="-fx-text-fill: yellow;" text="SCORE:" GridPane.halignment="LEFT" GridPane.rowIndex="7">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label style="-fx-text-fill: white;" text="TIME:" GridPane.halignment="LEFT" GridPane.rowIndex="7">
+                  <Label style="-fx-text-fill: white;" text="TIME:" GridPane.halignment="LEFT" GridPane.rowIndex="8">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin></Label>
-                  <Label id="lifelabel" fx:id="life" style="-fx-text-fill: lime;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
-                  <Label id="damagelabel" fx:id="damage" style="-fx-text-fill: red;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
-                  <Label id="ratelabel" fx:id="rateOfFire" style="-fx-text-fill: ce9361;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
-                  <Label id="shieldlabel" fx:id="shield" style="-fx-text-fill: #41dcfd;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
-                  <Label id="killslabel" fx:id="kills" style="-fx-text-fill: orange;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5" />
-                  <Label id="scorelabel" fx:id="score" style="-fx-text-fill: yellow;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="6" />
-                  <Label id="timelabel" fx:id="time" style="-fx-text-fill: white;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="7" />
+                  <Label id="lifelabel" fx:id="life" style="-fx-text-fill: lime;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" />
+                  <Label id="damagelabel" fx:id="damage" style="-fx-text-fill: red;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="4" />
+                  <Label id="ratelabel" fx:id="rateOfFire" style="-fx-text-fill: ce9361;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5" />
+                  <Label id="shieldlabel" fx:id="shield" style="-fx-text-fill: #41dcfd;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" />
+                  <Label id="killslabel" fx:id="kills" style="-fx-text-fill: orange;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="6" />
+                  <Label id="scorelabel" fx:id="score" style="-fx-text-fill: yellow;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="7" />
+                  <Label id="timelabel" fx:id="time" style="-fx-text-fill: white;" text="0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="8" />
                </children>
             </GridPane>
          </children>

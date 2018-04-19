@@ -243,6 +243,7 @@ public class ModelImpl implements Model {
                 spaceship.decreaseLife(enemy.getCollisionDamage());
                 enemy.decreaseLife(spaceship.getCollisionDamage());
                 if (enemy.getLife() <= 0) {
+                    this.gameData.increaseNumDeadEemies();
                     this.enemies.remove(enemy);
                 }
             } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
