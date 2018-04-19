@@ -41,6 +41,7 @@ public class SpaceshipTest {
     private static final int INITIAL_FIRE_RATE = 400;
     private static final int FINAL_FIRE_RATE = 100;
     private static final int MAX_NUM_FIRE_RATE_COLLECTED = 8;
+    private static final int NUMBER_DAMAGE = 5;
     private static final int BULLET_DAMAGE_COLLECTED1 = 5;
     private static final int BULLET_DAMAGE_COLLECTED2 = 2;
     private static final int NUMBER_RATE_OF_FIRE = 8;
@@ -235,16 +236,16 @@ public class SpaceshipTest {
         assertFalse(this.spacehip.canShoot());
     }
 
-    private void checkUpgradeShoot(final int numBulletShoot, final int numBulletCollected, final double bulletDamage) {
-        IntStream.iterate(0, i -> ++i).limit(numBulletCollected)
+    private void checkUpgradeShoot(final int numBulletsShoot, final int numBulletsCollected, final double bulletDamage) {
+        IntStream.iterate(0, i -> ++i).limit(numBulletsCollected)
                                       .forEach(i -> this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE));
-        assertEquals(this.spacehip.shoot().size(), numBulletShoot);
+        assertEquals(this.spacehip.shoot().size(), numBulletsShoot);
         assertEquals(this.spacehip.getSpaceshipDamage(), bulletDamage, MARGIN_0F_ERROR2);
     }
 
-    private void checkDowngradeShoot(final int numBulletShoot) {
+    private void checkDowngradeShoot(final int numBullet2Shoot) {
         this.spacehip.decreaseLife(1);
-        assertEquals(this.spacehip.shoot().size(), numBulletShoot);
+        assertEquals(this.spacehip.shoot().size(), numBullet2Shoot);
         assertEquals(this.spacehip.getSpaceshipDamage(), FINAL_BULLET_DAMAGE, MARGIN_0F_ERROR1);
     }
 
@@ -265,12 +266,16 @@ public class SpaceshipTest {
      */
     @Test
     public void testPickUpPowerUpDefence() {
+        IntStream.iterate(0, i -> ++i).limit(NUMBER_DAMAGE)
+                                      .forEach(i -> this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE));
         this.spacehip.pickUpPowerUp(PowerUpType.DEFENCE);
         this.spacehip.decreaseLife(1.0);
         assertEquals(this.spacehip.getLife(), INITIAL_LIFE, MARGIN_0F_ERROR2);
+        assertEquals(this.spacehip.shoot().size(), 2);
         this.spacehip.update(ELAPSED3);
         this.spacehip.decreaseLife(1.0);
         assertEquals(this.spacehip.getLife(), 2.0, MARGIN_0F_ERROR2);
+        assertEquals(this.spacehip.shoot().size(), 1);
     }
 
     /**
