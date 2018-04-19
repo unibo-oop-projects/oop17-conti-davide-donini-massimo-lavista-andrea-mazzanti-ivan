@@ -1,5 +1,6 @@
 package model.spawner;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Optional;
 
@@ -23,7 +24,8 @@ public final class EnemySpawnerState implements Spawner {
 
     /**
      * 
-     * @param spaceship of the player.
+     * @param spaceship
+     *            of the player.
      */
     public EnemySpawnerState(final Spaceship spaceship) {
         this.spawnDelay = INITIAL_SPAWN_TIME;
@@ -55,15 +57,26 @@ public final class EnemySpawnerState implements Spawner {
     @Override
     public Collection<Enemy> spawn() {
         this.timeElapsed = 0;
-        final Collection<Enemy> enemies = this.state.get().spawn();
-        this.enemySpawned += enemies.size();
+        final Collection<Enemy> enemies;
 
-        this.setSpawnDelay(this.state.get().getSpawnDelay());
+        if (this.state.isPresent()) {
+            enemies = this.state.get().spawn();
 
-        if (this.state.get().isStateEnded()) {
-            this.state = this.state.get().getNextState();
+            this.setSpawnDelay(this.state.get().getSpawnDelay());
+            this.enemySpawned += enemies.size();
+
+            if (this.state.get().isStateEnded()) {
+                this.state = this.state.get().getNextState();
+            }
+        } else {
+            enemies = new ArrayList<>();
         }
 
         return enemies;
+    }
+
+    @Override
+    public boolean isSpawnFinished() {
+        return !this.state.isPresent();
     }
 }

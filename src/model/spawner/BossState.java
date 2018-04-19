@@ -37,7 +37,7 @@ public final class BossState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new BossState(super.getSpaceship()));
+        return Optional.empty();
     }
 
     @Override

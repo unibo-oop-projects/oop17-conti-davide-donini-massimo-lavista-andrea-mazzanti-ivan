@@ -14,7 +14,7 @@ public interface Spawner {
     /**
      * 
      * @param elapsed
-     *          time elapsed from the previous update.
+     *            time elapsed from the previous update.
      */
     void update(int elapsed);
 
@@ -27,7 +27,7 @@ public interface Spawner {
     /**
      * 
      * @param delay
-     *          new spawn delay.
+     *            new spawn delay.
      */
     void setSpawnDelay(int delay);
 
@@ -42,4 +42,10 @@ public interface Spawner {
      * @return the number of enemy spawned.
      */
     int getEnemySpawned();
+
+    /**
+     * 
+     * @return true if all enemies are already spawned.
+     */
+    boolean isSpawnFinished();
 }
