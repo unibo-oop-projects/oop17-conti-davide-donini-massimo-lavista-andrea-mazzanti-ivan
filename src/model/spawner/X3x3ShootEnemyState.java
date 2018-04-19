@@ -32,9 +32,20 @@ public final class X3x3ShootEnemyState extends AbstractState {
      * 
      * @param spaceship
      *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public X3x3ShootEnemyState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
      */
     public X3x3ShootEnemyState(final Spaceship spaceship) {
-        super(spaceship);
+        this(spaceship, 1);
     }
 
     @Override
@@ -42,14 +53,13 @@ public final class X3x3ShootEnemyState extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
 
         IntStream.iterate(1, i -> ++i).limit(ENEMY_NUMBER).forEach(i -> {
-            enemies.add(
-                    super.getEnemyFactory()
-                            .createStopEnemy(super.getEnemyFactory().createX3ShootEnemy(
-                                    super.getEnemyFactory().createBasicActive(new VelocityImpl(0, ENEMY_SPEED),
-                                            new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH,
-                                                    0 - ENEMY_DIMENSION / 2, ENEMY_DIMENSION, ENEMY_DIMENSION),
-                                            ENEMY_LIFE, FIRE_RATE)),
-                                    STOP_TIME));
+            enemies.add(super.getEnemyFactory().createStopEnemy(
+                    super.getEnemyFactory().createX3ShootEnemy(super.getEnemyFactory().createBasicActive(
+                            new VelocityImpl(0, ENEMY_SPEED),
+                            new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH, 0 - ENEMY_DIMENSION / 2,
+                                    ENEMY_DIMENSION, ENEMY_DIMENSION),
+                            (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE)),
+                    STOP_TIME));
         });
 
         return enemies;
@@ -62,7 +72,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new BacksideKamikaze(super.getSpaceship()));
+        return Optional.of(new BacksideKamikazeState(super.getSpaceship(), super.getDifficulty()));
     }
 
     @Override

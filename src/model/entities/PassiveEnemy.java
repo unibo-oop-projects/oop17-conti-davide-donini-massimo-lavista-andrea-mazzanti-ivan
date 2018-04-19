@@ -18,8 +18,8 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
 
     private static final int LIFE_POX = 50;
     private static final int DEFENCE_POX = 50;
-    private static final int ATTACK_DAMAGE_POX = 150;
-    private static final int RATE_OF_FIRE_POX = 150;
+    private static final int ATTACK_DAMAGE_POX = 225;
+    private static final int RATE_OF_FIRE_POX = 175;
     private static final int SCORE = 100;
     private Optional<PowerUpType> powerUp;
 

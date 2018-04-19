@@ -36,10 +36,21 @@ public final class PerimetralState extends AbstractState {
      * 
      * @param spaceship
      *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public PerimetralState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+        this.enemiesSpawned = 0;
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
      */
     public PerimetralState(final Spaceship spaceship) {
-        super(spaceship);
-        this.enemiesSpawned = 0;
+        this(spaceship, 1);
     }
 
     @Override
@@ -61,8 +72,8 @@ public final class PerimetralState extends AbstractState {
                     ModelImpl.GAME_WIDTH * PROPORTION * (this.enemiesSpawned - ENEMY_LINE * 2), RADIUS);
         }
 
-        return Arrays.asList(super.getEnemyFactory().createComeBackEnemy(
-                super.getEnemyFactory().createAimEnemy(velocity, shape, ENEMY_LIFE, FIRE_RATE, super.getSpaceship()),
+        return Arrays.asList(super.getEnemyFactory().createComeBackEnemy(super.getEnemyFactory()
+                .createAimEnemy(velocity, shape, (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE, super.getSpaceship()),
                 TIME_BEFORE_STOP, TIME_STOPPED));
     }
 
@@ -73,7 +84,7 @@ public final class PerimetralState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new DoubleStarsState(super.getSpaceship()));
+        return Optional.of(new DoubleStarsState(super.getSpaceship(), super.getDifficulty()));
     }
 
     @Override

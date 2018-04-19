@@ -17,7 +17,7 @@ import model.entities.properties.VelocityImpl;
  * State that spawn kamikaze at the backside of the player.
  *
  */
-public final class BacksideKamikaze extends AbstractState {
+public final class BacksideKamikazeState extends AbstractState {
 
     private static final int SPAWN_DELAY = 1500;
     private static final int ENEMY_LIFE = 25;
@@ -30,9 +30,20 @@ public final class BacksideKamikaze extends AbstractState {
      * 
      * @param spaceship
      *            of the player.
+     * @param difficulty
+     *            of the state.
      */
-    public BacksideKamikaze(final Spaceship spaceship) {
-        super(spaceship);
+    public BacksideKamikazeState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
+     */
+    public BacksideKamikazeState(final Spaceship spaceship) {
+        this(spaceship, 1);
     }
 
     @Override
@@ -40,10 +51,14 @@ public final class BacksideKamikaze extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
 
         IntStream.iterate(1, i -> ++i).limit(KAMIKAZE_NUMBER).forEach(i -> {
-            enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
-                    new VelocityImpl(0, -ENEMY_SPEED), new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH,
-                            ModelImpl.GAME_HEIGHT + KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION),
-                    ENEMY_LIFE), super.getSpaceship()));
+            enemies.add(
+                    super.getEnemyFactory().createKamikaze(
+                            super.getEnemyFactory().createBasicPassive(new VelocityImpl(0, -ENEMY_SPEED),
+                                    new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH,
+                                            ModelImpl.GAME_HEIGHT + KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION,
+                                            KAMIKAZE_DIMENSION),
+                                    (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2))),
+                            super.getSpaceship()));
         });
 
         return enemies;
@@ -56,7 +71,7 @@ public final class BacksideKamikaze extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new PerimetralState(super.getSpaceship()));
+        return Optional.of(new PerimetralState(super.getSpaceship(), super.getDifficulty()));
     }
 
     @Override

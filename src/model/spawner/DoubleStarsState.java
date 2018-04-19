@@ -18,13 +18,25 @@ import model.entities.properties.VelocityImpl;
  */
 public final class DoubleStarsState extends AbstractState {
 
-    private static final int SPAWN_DELAY = 5500;
+    private static final int SPAWN_DELAY = 6500;
     private static final int ENEMY_LIFE = 500;
     private static final double PROPORTION = 1.0 / 2.5;
     private static final int ENEMY_RADIUS = 80;
     private static final int ENEMY_SPEED = 75;
     private static final int FIRE_RATE = 900;
     private static final int STOP_TIME = 2000;
+    private static final int MAX_DIFFICULTY = 3;
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public DoubleStarsState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+    }
 
     /**
      * 
@@ -32,26 +44,27 @@ public final class DoubleStarsState extends AbstractState {
      *            of the player.
      */
     public DoubleStarsState(final Spaceship spaceship) {
-        super(spaceship);
+        this(spaceship, 1);
     }
 
     @Override
     public Collection<Enemy> spawn() {
         final List<Enemy> enemies = new ArrayList<>();
 
-        enemies.add(super.getEnemyFactory().createStopEnemy(super.getEnemyFactory()
-                .createStarShootEnemy(super.getEnemyFactory().createBasicActive(new VelocityImpl(ENEMY_SPEED, 0),
-                        new Circle(-ENEMY_RADIUS, PROPORTION * ModelImpl.GAME_HEIGHT, ENEMY_RADIUS), ENEMY_LIFE,
-                        FIRE_RATE)),
-                STOP_TIME));
         enemies.add(
                 super.getEnemyFactory()
-                        .createStopEnemy(super.getEnemyFactory().createStarShootEnemy(
-                                super.getEnemyFactory().createBasicActive(new VelocityImpl(-ENEMY_SPEED, 0),
-                                        new Circle(ModelImpl.GAME_WIDTH + ENEMY_RADIUS,
-                                                PROPORTION * ModelImpl.GAME_HEIGHT, ENEMY_RADIUS),
-                                        ENEMY_LIFE, FIRE_RATE)),
+                        .createStopEnemy(
+                                super.getEnemyFactory().createStarShootEnemy(
+                                        super.getEnemyFactory().createBasicActive(new VelocityImpl(ENEMY_SPEED, 0),
+                                                new Circle(-ENEMY_RADIUS, PROPORTION * ModelImpl.GAME_HEIGHT,
+                                                        ENEMY_RADIUS),
+                                                (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE)),
                                 STOP_TIME));
+        enemies.add(super.getEnemyFactory()
+                .createStopEnemy(super.getEnemyFactory().createStarShootEnemy(super.getEnemyFactory().createBasicActive(
+                        new VelocityImpl(-ENEMY_SPEED, 0), new Circle(ModelImpl.GAME_WIDTH + ENEMY_RADIUS,
+                                PROPORTION * ModelImpl.GAME_HEIGHT, ENEMY_RADIUS),
+                        (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE)), STOP_TIME));
 
         return enemies;
     }
@@ -63,8 +76,10 @@ public final class DoubleStarsState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        //todo
-        return Optional.of(new BossState(super.getSpaceship()));
+        if (super.getDifficulty() == MAX_DIFFICULTY) {
+            return Optional.of(new BossState(super.getSpaceship()));
+        }
+        return Optional.of(new DoubleLineState(super.getSpaceship(), super.getDifficulty() + 1));
     }
 
     @Override

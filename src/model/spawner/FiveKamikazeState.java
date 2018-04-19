@@ -30,11 +30,23 @@ public class FiveKamikazeState extends AbstractState {
 
     /**
      * 
-     * @param spaceship of the player.
+     * @param spaceship
+     *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public FiveKamikazeState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+        this.n = 0;
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
      */
     public FiveKamikazeState(final Spaceship spaceship) {
-        super(spaceship);
-        this.n = 0;
+        this(spaceship, 1);
     }
 
     @Override
@@ -42,13 +54,13 @@ public class FiveKamikazeState extends AbstractState {
         final List<Enemy> enemies = new ArrayList<>();
         this.n++;
 
-        IntStream.iterate(1, i -> ++i)
-        .limit(KAMIKAZE_NUMBER)
-        .forEach(i -> {
-            enemies.add(super.getEnemyFactory().createKamikaze(super.getEnemyFactory().createBasicPassive(
-                    new VelocityImpl(0, ENEMY_SPEED), 
-                    new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH, 0 - KAMIKAZE_DIMENSION / 2, KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION), 
-                    ENEMY_LIFE), super.getSpaceship()));
+        IntStream.iterate(1, i -> ++i).limit(KAMIKAZE_NUMBER).forEach(i -> {
+            enemies.add(super.getEnemyFactory().createKamikaze(
+                    super.getEnemyFactory().createBasicPassive(new VelocityImpl(0, ENEMY_SPEED),
+                            new Rectangle(PROPORTION * i * ModelImpl.GAME_WIDTH, 0 - KAMIKAZE_DIMENSION / 2,
+                                    KAMIKAZE_DIMENSION, KAMIKAZE_DIMENSION),
+                            (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2))),
+                    super.getSpaceship()));
         });
 
         return enemies;
@@ -61,7 +73,7 @@ public class FiveKamikazeState extends AbstractState {
 
     @Override
     public final Optional<State> getNextState() {
-        return Optional.of(new ObliqueAimEnemiesState(super.getSpaceship()));
+        return Optional.of(new ObliqueAimEnemiesState(super.getSpaceship(), super.getDifficulty()));
     }
 
     @Override

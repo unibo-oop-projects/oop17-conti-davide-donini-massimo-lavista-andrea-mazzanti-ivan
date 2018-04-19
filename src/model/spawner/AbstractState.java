@@ -18,14 +18,28 @@ public abstract class AbstractState implements State {
     private final Spaceship spaceship;
 
     private final EnemyFactory enemyFactory;
+    private final int difficulty;
 
     /**
      * 
-     * @param spaceship of the player.
+     * @param spaceship
+     *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public AbstractState(final Spaceship spaceship, final int difficulty) {
+        this.spaceship = spaceship;
+        this.difficulty = difficulty;
+        this.enemyFactory = new EnemyFactoryImpl();
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
      */
     public AbstractState(final Spaceship spaceship) {
-        this.spaceship = spaceship;
-        this.enemyFactory = new EnemyFactoryImpl();
+        this(spaceship, 1);
     }
 
     /**
@@ -33,7 +47,7 @@ public abstract class AbstractState implements State {
      * @return player's spaceship.
      */
     public Spaceship getSpaceship() {
-        return spaceship;
+        return this.spaceship;
     }
 
     /**
@@ -41,7 +55,15 @@ public abstract class AbstractState implements State {
      * @return enemy factory.
      */
     public EnemyFactory getEnemyFactory() {
-        return enemyFactory;
+        return this.enemyFactory;
+    }
+
+    /**
+     * 
+     * @return the difficulty of the state.
+     */
+    public int getDifficulty() {
+        return this.difficulty;
     }
 
     @Override

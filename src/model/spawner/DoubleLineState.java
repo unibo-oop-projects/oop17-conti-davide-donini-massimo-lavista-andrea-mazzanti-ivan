@@ -12,7 +12,8 @@ import model.entities.properties.VelocityImpl;
 
 /**
  * 
- * State that spawns two line of enemies: the first from right, the second from left.
+ * State that spawns two line of enemies: the first from right, the second from
+ * left.
  *
  */
 public final class DoubleLineState extends AbstractState {
@@ -27,24 +28,39 @@ public final class DoubleLineState extends AbstractState {
     private static final double PROPORTION_Y = 1.0 / 7.5;
 
     private int enemiesSpawned;
+
     /**
      * 
-     * @param spaceship of the player.
+     * @param spaceship
+     *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public DoubleLineState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+        this.enemiesSpawned = 0;
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
      */
     public DoubleLineState(final Spaceship spaceship) {
-        super(spaceship);
-        this.enemiesSpawned = 0;
+        this(spaceship, 1);
     }
 
     @Override
     public Collection<Enemy> spawn() {
         this.enemiesSpawned++;
         if (this.enemiesSpawned <= ENEMY_LINE) {
-            return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(-ENEMY_SPEED, 0), new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+            return Arrays.asList(super.getEnemyFactory().createBasicActive(new VelocityImpl(-ENEMY_SPEED, 0),
+                    new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
+                    ENEMY_LIFE * super.getDifficulty(), FIRE_RATE));
         } else {
-            return Arrays.asList(super.getEnemyFactory().createBasicActive(
-                    new VelocityImpl(ENEMY_SPEED, 0), new Circle(-RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS), ENEMY_LIFE, FIRE_RATE));
+            return Arrays.asList(super.getEnemyFactory().createBasicActive(new VelocityImpl(ENEMY_SPEED, 0),
+                    new Circle(-RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
+                    (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE));
         }
     }
 
@@ -56,7 +72,7 @@ public final class DoubleLineState extends AbstractState {
     @Override
     public Optional<State> getNextState() {
         // TODO Auto-generated method stub
-        return Optional.of(new FiveKamikazeState(super.getSpaceship()));
+        return Optional.of(new FiveKamikazeState(super.getSpaceship(), super.getDifficulty()));
     }
 
     @Override

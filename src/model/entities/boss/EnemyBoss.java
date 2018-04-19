@@ -26,9 +26,9 @@ public final class EnemyBoss extends AimEnemy {
     private static final int SPEED = 100;
     private static final int DELTA = 50;
     private static final int RADIUS = 100;
-    private static final int BOSS_LIFE = 50000;
-    private static final int FIRST_PHASE_LIFE = BOSS_LIFE * 2 / 3;
-    private static final int SECOND_PHASE_LIFE = BOSS_LIFE / 3;
+    private static final int BOSS_LIFE = 100000;
+    private static final int FIRST_PHASE_LIFE = BOSS_LIFE * 5 / 8;
+    private static final int SECOND_PHASE_LIFE = BOSS_LIFE * 3 / 8;
 
     private boolean bossCanShoot;
     private int phaseNumber;

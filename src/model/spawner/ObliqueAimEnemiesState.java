@@ -33,9 +33,20 @@ public final class ObliqueAimEnemiesState extends AbstractState {
      * 
      * @param spaceship
      *            of the player.
+     * @param difficulty
+     *            of the state.
+     */
+    public ObliqueAimEnemiesState(final Spaceship spaceship, final int difficulty) {
+        super(spaceship, difficulty);
+    }
+
+    /**
+     * 
+     * @param spaceship
+     *            of the player.
      */
     public ObliqueAimEnemiesState(final Spaceship spaceship) {
-        super(spaceship);
+        this(spaceship, 1);
     }
 
     @Override
@@ -45,11 +56,11 @@ public final class ObliqueAimEnemiesState extends AbstractState {
 
         enemies.add(super.getEnemyFactory().createAimEnemy(new VelocityImpl(-ENEMY_SPEED, -ENEMY_SPEED / 2),
                 new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
-                ENEMY_LIFE, FIRE_RATE, super.getSpaceship()));
+                (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE, super.getSpaceship()));
 
         enemies.add(super.getEnemyFactory().createAimEnemy(new VelocityImpl(ENEMY_SPEED, -ENEMY_SPEED / 2),
                 new Circle(0 - RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
-                ENEMY_LIFE, FIRE_RATE, super.getSpaceship()));
+                (int) (ENEMY_LIFE * Math.pow(super.getDifficulty(), 2)), FIRE_RATE, super.getSpaceship()));
 
         return enemies;
 
@@ -62,7 +73,7 @@ public final class ObliqueAimEnemiesState extends AbstractState {
 
     @Override
     public Optional<State> getNextState() {
-        return Optional.of(new X3x3ShootEnemyState(super.getSpaceship()));
+        return Optional.of(new X3x3ShootEnemyState(super.getSpaceship(), super.getDifficulty()));
     }
 
     @Override
