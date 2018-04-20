@@ -72,8 +72,8 @@ public class SettingsSceneControllerImpl extends AbstractSecondarySceneControlle
 
         final Map<SettingsToSave, Object> settingsToSave = new HashMap<>();
 
-        settingsToSave.put(SettingsToSave.RESOLUTION_WIDTH, SettingsImpl.getSettings().getSelectedResolutionX());
-        settingsToSave.put(SettingsToSave.RESOLUTION_HEIGHT, SettingsImpl.getSettings().getSelectedResolutionY());
+        settingsToSave.put(SettingsToSave.RESOLUTION_WIDTH, SettingsImpl.getSettings().getSelectedresolution().getKey());
+        settingsToSave.put(SettingsToSave.RESOLUTION_HEIGHT, SettingsImpl.getSettings().getSelectedresolution().getValue());
         settingsToSave.put(SettingsToSave.FPS, SettingsImpl.getSettings().getSelectedFPS());
         settingsToSave.put(SettingsToSave.FULLSCREEN, SettingsImpl.getSettings().isFullScreen());
         settingsToSave.put(SettingsToSave.BACKGROUND_AUDIO, SettingsImpl.getSettings().isBackGroundAudioActivated());

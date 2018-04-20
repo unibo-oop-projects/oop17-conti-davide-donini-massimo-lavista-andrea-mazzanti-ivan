@@ -28,18 +28,6 @@ public interface Settings {
 
     /**
      * 
-     * @return the current selected resolution width.
-     */
-    int getSelectedResolutionX();
-
-    /**
-     * 
-     * @return the current selected resolution height.
-     */
-    int getSelectedResolutionY();
-
-    /**
-     * 
      * @return the game FPS selected by the user.
      */
     int getSelectedFPS();

@@ -28,11 +28,7 @@
                 <RowConstraints vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <HBox alignment="TOP_CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
-                     <children>
-                        <Label text="Use ARROW KEYS to move your Spaceship!&#10;Press X to shoot!&#10;Collect PowerUps to improve your power!&#10;Press ESC to pause the Game.&#10;STORY MODE: kill all the enemies to win!&#10;SURIVIVAL MODE: kill as many enemies &#10;as you can and survive as long as possible!" />
-                     </children>
-                  </HBox>
+                  <Label text="Use ARROW KEYS to move your Spaceship!&#10;Press X to shoot!&#10;Collect PowerUps to improve your power!&#10;Press ESC to pause the Game.&#10;STORY MODE: kill all the enemies to win!&#10;SURIVIVAL MODE: kill as many enemies &#10;as you can and survive as long as possible!" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP" />
                </children>
             </GridPane>
             <HBox maxHeight="100.0" maxWidth="800.0">
