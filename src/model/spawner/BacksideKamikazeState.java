@@ -33,7 +33,7 @@ public final class BacksideKamikazeState extends AbstractState {
      * @param difficulty
      *            of the state.
      */
-    public BacksideKamikazeState(final Spaceship spaceship, final int difficulty) {
+    public BacksideKamikazeState(final Spaceship spaceship, final double difficulty) {
         super(spaceship, difficulty);
     }
 

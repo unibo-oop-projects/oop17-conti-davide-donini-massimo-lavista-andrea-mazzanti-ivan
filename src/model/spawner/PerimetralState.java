@@ -39,7 +39,7 @@ public final class PerimetralState extends AbstractState {
      * @param difficulty
      *            of the state.
      */
-    public PerimetralState(final Spaceship spaceship, final int difficulty) {
+    public PerimetralState(final Spaceship spaceship, final double difficulty) {
         super(spaceship, difficulty);
         this.enemiesSpawned = 0;
     }

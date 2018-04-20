@@ -36,7 +36,7 @@ public final class DoubleLineState extends AbstractState {
      * @param difficulty
      *            of the state.
      */
-    public DoubleLineState(final Spaceship spaceship, final int difficulty) {
+    public DoubleLineState(final Spaceship spaceship, final double difficulty) {
         super(spaceship, difficulty);
         this.enemiesSpawned = 0;
     }
@@ -56,7 +56,7 @@ public final class DoubleLineState extends AbstractState {
         if (this.enemiesSpawned <= ENEMY_LINE) {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(new VelocityImpl(-ENEMY_SPEED, 0),
                     new Circle(ModelImpl.GAME_WIDTH + RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),
-                    ENEMY_LIFE * super.getDifficulty(), FIRE_RATE));
+                    (int) (ENEMY_LIFE * super.getDifficulty()), FIRE_RATE));
         } else {
             return Arrays.asList(super.getEnemyFactory().createBasicActive(new VelocityImpl(ENEMY_SPEED, 0),
                     new Circle(-RADIUS, ModelImpl.GAME_HEIGHT * PROPORTION_Y, RADIUS),

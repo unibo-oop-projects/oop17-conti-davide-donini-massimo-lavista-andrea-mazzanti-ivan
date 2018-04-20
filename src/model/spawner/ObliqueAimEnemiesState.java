@@ -36,7 +36,7 @@ public final class ObliqueAimEnemiesState extends AbstractState {
      * @param difficulty
      *            of the state.
      */
-    public ObliqueAimEnemiesState(final Spaceship spaceship, final int difficulty) {
+    public ObliqueAimEnemiesState(final Spaceship spaceship, final double difficulty) {
         super(spaceship, difficulty);
     }
 

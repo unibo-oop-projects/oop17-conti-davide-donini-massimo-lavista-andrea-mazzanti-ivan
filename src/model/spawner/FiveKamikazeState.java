@@ -35,7 +35,7 @@ public class FiveKamikazeState extends AbstractState {
      * @param difficulty
      *            of the state.
      */
-    public FiveKamikazeState(final Spaceship spaceship, final int difficulty) {
+    public FiveKamikazeState(final Spaceship spaceship, final double difficulty) {
         super(spaceship, difficulty);
         this.n = 0;
     }

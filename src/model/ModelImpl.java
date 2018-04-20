@@ -26,7 +26,7 @@ import model.factories.PowerUpFactoryImpl;
 import model.manager.Collisions;
 import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
-import model.spawner.EnemySpawnerState;
+import model.spawner.StoryModeSpawner;
 import model.spawner.Spawner;
 import model.utilities.Shapes;
 import settings.SettingsImpl;
@@ -101,7 +101,7 @@ public class ModelImpl implements Model {
         this.gameData.setLife(this.spaceship.getLife());
         this.gameData.setDamage(this.spaceship.getSpaceshipDamage());
         this.gameData.setRateOfFire(this.spaceship.getBulletFiredForMinute());
-        this.enemySpawner = new EnemySpawnerState(this.spaceship);
+        this.enemySpawner = new StoryModeSpawner(this.spaceship);
 
         this.enemies.clear();
         this.bullets.clear();

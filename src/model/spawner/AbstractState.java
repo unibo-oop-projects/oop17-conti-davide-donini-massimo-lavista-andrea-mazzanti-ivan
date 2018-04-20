@@ -18,7 +18,7 @@ public abstract class AbstractState implements State {
     private final Spaceship spaceship;
 
     private final EnemyFactory enemyFactory;
-    private final int difficulty;
+    private final double difficulty;
 
     /**
      * 
@@ -27,7 +27,7 @@ public abstract class AbstractState implements State {
      * @param difficulty
      *            of the state.
      */
-    public AbstractState(final Spaceship spaceship, final int difficulty) {
+    public AbstractState(final Spaceship spaceship, final double difficulty) {
         this.spaceship = spaceship;
         this.difficulty = difficulty;
         this.enemyFactory = new EnemyFactoryImpl();
@@ -62,7 +62,7 @@ public abstract class AbstractState implements State {
      * 
      * @return the difficulty of the state.
      */
-    public int getDifficulty() {
+    public double getDifficulty() {
         return this.difficulty;
     }
 

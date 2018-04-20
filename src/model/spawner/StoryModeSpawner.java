@@ -12,7 +12,7 @@ import model.entities.Spaceship;
  * The spawner for enemies.
  * 
  */
-public final class EnemySpawnerState implements Spawner {
+public class StoryModeSpawner implements Spawner {
 
     private static final int INITIAL_SPAWN_TIME = 2000;
 
@@ -27,7 +27,7 @@ public final class EnemySpawnerState implements Spawner {
      * @param spaceship
      *            of the player.
      */
-    public EnemySpawnerState(final Spaceship spaceship) {
+    public StoryModeSpawner(final Spaceship spaceship) {
         this.spawnDelay = INITIAL_SPAWN_TIME;
         this.enemySpawned = 0;
         this.timeElapsed = 0;
@@ -52,6 +52,16 @@ public final class EnemySpawnerState implements Spawner {
     @Override
     public int getEnemySpawned() {
         return this.enemySpawned;
+    }
+
+    @Override
+    public Optional<State> getState() {
+        return state;
+    }
+
+    @Override
+    public void setState(final Optional<State> state) {
+        this.state = state;
     }
 
     @Override
