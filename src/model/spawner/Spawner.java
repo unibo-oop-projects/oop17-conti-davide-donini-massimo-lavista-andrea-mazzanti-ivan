@@ -1,6 +1,7 @@
 package model.spawner;
 
 import java.util.Collection;
+import java.util.Optional;
 
 import model.entities.Enemy;
 
@@ -48,4 +49,17 @@ public interface Spawner {
      * @return true if all enemies are already spawned.
      */
     boolean isSpawnFinished();
+
+    /**
+     * 
+     * @return the actual state of the spawner.
+     */
+    Optional<State> getState();
+
+    /**
+     * 
+     * @param state
+     *            to set.
+     */
+    void setState(Optional<State> state);
 }

@@ -35,7 +35,7 @@ public final class X3x3ShootEnemyState extends AbstractState {
      * @param difficulty
      *            of the state.
      */
-    public X3x3ShootEnemyState(final Spaceship spaceship, final int difficulty) {
+    public X3x3ShootEnemyState(final Spaceship spaceship, final double difficulty) {
         super(spaceship, difficulty);
     }
 

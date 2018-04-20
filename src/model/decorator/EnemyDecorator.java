@@ -126,6 +126,11 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     @Override
+    public void setPosition(final Position position) {
+        this.enemy.setPosition(position);
+    }
+
+    @Override
     public boolean canShoot() {
         if (this.enemy instanceof ActiveEnemy) {
             return ((ActiveEnemy) this.enemy).canShoot();
