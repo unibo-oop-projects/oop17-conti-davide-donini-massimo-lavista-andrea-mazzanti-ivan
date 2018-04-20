@@ -63,8 +63,8 @@ public class SceneManagerImpl implements SceneManager {
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 
-            root.setPrefSize(SettingsImpl.getSettings().getSelectedResolutionX(),
-                    SettingsImpl.getSettings().getSelectedResolutionY());
+            root.setPrefSize(SettingsImpl.getSettings().getSelectedresolution().getKey(),
+                    SettingsImpl.getSettings().getSelectedresolution().getValue());
 
             root.getChildrenUnmodifiable().stream().forEach(e -> {
                 e.setScaleX(SettingsImpl.getSettings().getScaleFactor());

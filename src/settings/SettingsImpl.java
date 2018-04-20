@@ -79,16 +79,6 @@ public final class SettingsImpl implements Settings {
     }
 
     @Override
-    public int getSelectedResolutionX() {
-        return this.selectedresolution.getKey();
-    }
-
-    @Override
-    public int getSelectedResolutionY() {
-        return this.selectedresolution.getValue();
-    }
-
-    @Override
     public int getSelectedFPS() {
         return this.selectedFPS;
     }
