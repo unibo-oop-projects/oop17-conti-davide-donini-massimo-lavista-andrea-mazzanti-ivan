@@ -1,9 +1,11 @@
 package model.entities;
 
 import javafx.scene.shape.Shape;
+
 import javafx.scene.shape.Rectangle;
 
 import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.utilities.Shapes;
 
@@ -44,18 +46,23 @@ public abstract class AbstractEntity implements Entity {
     }
 
     @Override
+    public final void setShape(final Shape shape) {
+        this.shape = shape;
+    }
+
+    @Override
     public final Position getPosition() {
         return Shapes.getPositionbyShape(this.shape);
     }
 
     @Override
-    public final void setVelocity(final Velocity velocity) {
-        this.velocity = velocity;
+    public final void setPosition(final Position position) {
+        Shapes.setShapePosition(this.shape, position);
     }
 
     @Override
-    public final void setShape(final Shape shape) {
-        this.shape = shape;
+    public final void setVelocity(final Velocity velocity) {
+        this.velocity = velocity;
     }
 
     /**
@@ -64,9 +71,9 @@ public abstract class AbstractEntity implements Entity {
     @Override
     public void update(final int time) {
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        final Position shapePosition = Shapes.getPositionbyShape(this.shape);
-        Shapes.setShapePosition(this.shape, shapePosition.getX() + velocity.getX(), 
-                shapePosition.getY() + velocity.getY());
+        final Position shapePosition = this.getPosition();
+        this.setPosition(new PositionImpl(shapePosition.getX() + velocity.getX(), 
+                shapePosition.getY() + velocity.getY()));
     }
 
 }

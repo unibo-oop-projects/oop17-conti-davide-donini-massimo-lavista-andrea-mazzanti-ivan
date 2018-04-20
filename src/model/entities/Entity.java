@@ -18,6 +18,13 @@ public interface Entity {
 
     /**
      * 
+     * @param position
+     *          the new entity's position.
+     */
+    void setPosition(Position position);
+
+    /**
+     * 
      * @return entity's velocity
      */
     Velocity getVelocity();

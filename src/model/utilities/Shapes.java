@@ -39,20 +39,18 @@ public final class Shapes {
      * 
      * @param shape
      *          entity's shape.
-     * @param x
-     *          the new x of shape's position.
-     * @param y
-     *          the new y of shape's position.
+     * @param position
+     *          the new entity's position.
      */
-    public static void setShapePosition(final Shape shape, final double x, final double y) {
+    public static void setShapePosition(final Shape shape, final Position position) {
         if (shape instanceof Rectangle) {
             final Rectangle rectangle = (Rectangle) shape;
-            rectangle.setX(x);
-            rectangle.setY(y);
+            rectangle.setX(position.getX());
+            rectangle.setY(position.getY());
         } else if (shape instanceof Circle) {
             final Circle circle = (Circle) shape;
-            circle.setCenterX(x);
-            circle.setCenterY(y);
+            circle.setCenterX(position.getX());
+            circle.setCenterY(position.getY());
         }
     }
 
