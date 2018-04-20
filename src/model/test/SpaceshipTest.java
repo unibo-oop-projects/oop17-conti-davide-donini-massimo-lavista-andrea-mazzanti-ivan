@@ -42,11 +42,13 @@ public class SpaceshipTest {
     private static final int FINAL_FIRE_RATE = 100;
     private static final int MAX_NUM_FIRE_RATE_COLLECTED = 8;
     private static final int NUMBER_DAMAGE = 5;
-    private static final int BULLET_DAMAGE_COLLECTED1 = 5;
-    private static final int BULLET_DAMAGE_COLLECTED2 = 2;
+    private static final int BULLET_DAMAGE_COLLECTED1 = 2;
+    private static final int BULLET_DAMAGE_COLLECTED2 = 4;
+    private static final int BULLET_DAMAGE_COLLECTED3 = 5;
     private static final int NUMBER_RATE_OF_FIRE = 8;
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final double FINAL_BULLET_DAMAGE = 100.0;
+    private static final double AVERAGE_DAMAGE_BULLET = FINAL_BULLET_DAMAGE / 2;
     private static final double BULLET_DAMAGE = 43.75;
     private static final int ELAPSED1 = 100;
     private static final int ELAPSED2 = 450;
@@ -223,10 +225,10 @@ public class SpaceshipTest {
         this.spacehip.setFire(true);
         assertTrue(this.spacehip.canShoot());
         assertEquals(this.spacehip.shoot().size(), 1);
-        this.checkUpgradeShoot(2, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
-        this.checkUpgradeShoot(3, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
-        this.checkUpgradeShoot(4, BULLET_DAMAGE_COLLECTED1, INITIAL_BULLET_DAMAGE);
-        this.checkUpgradeShoot(4, BULLET_DAMAGE_COLLECTED1, FINAL_BULLET_DAMAGE);
+        this.checkUpgradeShoot(2, BULLET_DAMAGE_COLLECTED3, AVERAGE_DAMAGE_BULLET);
+        this.checkUpgradeShoot(3, BULLET_DAMAGE_COLLECTED2, AVERAGE_DAMAGE_BULLET);
+        this.checkUpgradeShoot(4, BULLET_DAMAGE_COLLECTED2, AVERAGE_DAMAGE_BULLET);
+        this.checkUpgradeShoot(4, BULLET_DAMAGE_COLLECTED2, FINAL_BULLET_DAMAGE);
         this.checkDowngradeShoot(3);
         this.checkDowngradeShoot(2);
         this.checkDowngradeShoot(1);
@@ -287,7 +289,7 @@ public class SpaceshipTest {
         this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE);
         assertEquals(this.spacehip.getSpaceshipDamage(), BULLET_DAMAGE, MARGIN_0F_ERROR2);
         this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE);
-        IntStream.iterate(0, i -> ++i).limit(BULLET_DAMAGE_COLLECTED2)
+        IntStream.iterate(0, i -> ++i).limit(BULLET_DAMAGE_COLLECTED1)
                                       .forEach(i -> this.spacehip.pickUpPowerUp(PowerUpType.DAMAGE));
         assertEquals(this.spacehip.getSpaceshipDamage(), FINAL_BULLET_DAMAGE, MARGIN_0F_ERROR2);
     }

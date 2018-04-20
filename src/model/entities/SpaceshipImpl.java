@@ -13,6 +13,7 @@ import model.entities.properties.DirectionY;
 import model.entities.powerup.PowerUpType;
 import model.entities.properties.EntityType;
 import model.entities.properties.Position;
+import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.shootstate.ShootState;
@@ -20,7 +21,6 @@ import model.shootstate.FourBulletsShoot;
 import model.shootstate.OneBulletShoot;
 import model.shootstate.ThreeBulletsShoot;
 import model.shootstate.TwoBulletsShoot;
-import model.utilities.Shapes;
 import model.utilities.StaticVelocity;
 import settings.SettingsImpl;
 
@@ -31,6 +31,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     private static final double INITIAL_BULLET_DAMAGE = 25.0;
     private static final double FINAL_BULLET_DAMAGE = 100.0;
+    private static final double AVERAGE_DAMAGE_BULLET = FINAL_BULLET_DAMAGE / 2;
     private static final int MAX_NUM_BULLET_DAMAGE_COLLECTED = 4;
     private static final int INITIAL_FIRE_RATE = 400;
     private static final int FINAL_FIRE_RATE = 100;
@@ -49,6 +50,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     private static final int LOWER_EXTREME_LIMIT = 0;
     private static final int MILLISECOND_IN_A_MINUT = 60000;
     private static final double MOVEMENT_VELOCITY = 330.0;
+    private static final double MARGIN_0F_ERROR = 0.1;
 
     private double bulletDamage;
     private int fireRate;
@@ -128,12 +130,13 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
         case DAMAGE:
             final double increaseDamage = (FINAL_BULLET_DAMAGE - INITIAL_BULLET_DAMAGE)
                     / MAX_NUM_BULLET_DAMAGE_COLLECTED;
-            if (this.bulletDamage + increaseDamage <= FINAL_BULLET_DAMAGE) {
-                this.bulletDamage += increaseDamage;
+            if (this.bulletDamage < FINAL_BULLET_DAMAGE) {
+                this.bulletDamage = this.bulletDamage + increaseDamage < FINAL_BULLET_DAMAGE - MARGIN_0F_ERROR
+                        ? this.bulletDamage + increaseDamage : FINAL_BULLET_DAMAGE;
             } else {
                 this.shootState.getNextState().ifPresent(nexteState -> {
                     this.shootState = nexteState;
-                    this.bulletDamage = INITIAL_BULLET_DAMAGE;
+                    this.bulletDamage = AVERAGE_DAMAGE_BULLET;
                 });
             }
             break;
@@ -162,10 +165,10 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     @Override
     public final void update(final int time) {
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
-        final Position spaceshipPosition = Shapes.getPositionbyShape(super.getShape());
-        Shapes.setShapePosition(super.getShape(), 
-                this.computeCoordinate(spaceshipPosition.getX(), velocity.getX(), ModelImpl.GAME_WIDTH), 
-                this.computeCoordinate(spaceshipPosition.getY(), velocity.getY(), ModelImpl.GAME_HEIGHT));
+        final Position spaceshipPosition = this.getPosition();
+        super.setPosition(new PositionImpl(this.computeCoordinate(spaceshipPosition.getX(), velocity.getX(), 
+                ModelImpl.GAME_WIDTH), this.computeCoordinate(spaceshipPosition.getY(), velocity.getY(), 
+                        ModelImpl.GAME_HEIGHT)));
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }
