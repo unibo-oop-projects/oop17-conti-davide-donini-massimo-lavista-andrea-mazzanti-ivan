@@ -21,18 +21,13 @@ import controller.input.StopMovement;
 import controller.input.StopRight;
 import controller.input.StopShoot;
 import controller.input.StopUp;
+import controller.utilities.Entities;
 import model.Model;
 import model.ModelImpl;
 import model.data.GlobalData;
-import model.entities.Enemy;
-import model.entities.Entity;
-import model.entities.Spaceship;
-import model.entities.powerup.PowerUp;
 import utility.StaticUtilities;
 import view.View;
-import view.entities.EntityType;
 import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -142,43 +137,7 @@ public final class ControllerImpl implements Controller {
     }
 
     private List<ViewEntity> getEntitiesForView() {
-        return this.model.getEntities().stream().map(e -> convertEntityForView(e)).collect(Collectors.toList());
-    }
-
-    private ViewEntity convertEntityForView(final Entity entity) {
-        EntityType type;
-        // spaceship
-        if (entity instanceof Spaceship) {
-            type = EntityType.SPACESHIP;
-        } else {
-            // powerups
-            if (entity instanceof PowerUp) {
-                switch (((PowerUp) entity).getType()) {
-                case LIFE:
-                    type = EntityType.LIFE_POWER_UP;
-                    break;
-                case DAMAGE:
-                    type = EntityType.ATTACK_POWER_UP;
-                    break;
-                case RATE_OF_FIRE:
-                    type = EntityType.RATE_OF_FIRE_POWER_UP;
-                    break;
-                default:
-                    type = EntityType.DEFENSE_POWER_UP;
-                    break;
-                }
-            } else {
-                // enemies
-                if (entity instanceof Enemy) {
-                    //TODO effettua disinzione nemici
-                    type = EntityType.ACTIVE_ENEMY;
-                } else {
-                    //TODO effettua distinzione proiettili
-                    type = EntityType.GENERIC_ENEMY_BULLET;
-                }
-            }
-        }
-        return new ViewEntityImpl(entity.getShape(), type);
+        return this.model.getEntities().stream().map(e -> Entities.convertEntityForView(e)).collect(Collectors.toList());
     }
 
     private void clearKeyInput() {
