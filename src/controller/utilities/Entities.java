@@ -1,7 +1,10 @@
 package controller.utilities;
 
+import model.decorator.ComeBackEnemy;
+import model.decorator.EnemyDecorator;
 import model.decorator.KamikazeEnemy;
 import model.decorator.StarShootEnemy;
+import model.decorator.StopEnemy;
 import model.decorator.X3ShootEnemy;
 import model.entities.ActiveEnemy;
 import model.entities.AimEnemy;
@@ -25,8 +28,9 @@ public final class Entities {
 
     /**
      * 
-     * @param entity model's entity
-     * @return the model's entity converted into view's entity 
+     * @param entity
+     *            model's entity
+     * @return the model's entity converted into view's entity
      */
     public static ViewEntity convertEntityForView(final Entity entity) {
         EntityType type;
@@ -53,22 +57,28 @@ public final class Entities {
             } else {
                 // enemies
                 if (entity instanceof Enemy) {
-                    if (entity instanceof KamikazeEnemy) {
+                    final Enemy enemy;
+                    if (entity instanceof EnemyDecorator && !(entity instanceof KamikazeEnemy)) {
+                        enemy = ((EnemyDecorator) entity).getDecoratedEnemy();
+                    } else {
+                        enemy = (Enemy) entity;
+                    }
+                    if (enemy instanceof KamikazeEnemy) {
                         type = EntityType.KAMIKAZE;
                     } else {
-                        if (entity instanceof StarShootEnemy) {
+                        if (enemy instanceof StarShootEnemy) {
                             type = EntityType.STAR_SHOOT_ENEMY;
                         } else {
-                            if (entity instanceof X3ShootEnemy) {
+                            if (enemy instanceof X3ShootEnemy) {
                                 type = EntityType.X3_SHOOT_ENEMY;
                             } else {
-                                if (entity instanceof EnemyBoss) {
+                                if (enemy instanceof EnemyBoss) {
                                     type = EntityType.ENEMY_BOSS;
                                 } else {
-                                    if (entity instanceof AimEnemy) {
+                                    if (enemy instanceof AimEnemy) {
                                         type = EntityType.ACTIVE_ENEMY;
                                     } else {
-                                        if (entity instanceof ActiveEnemy) {
+                                        if (enemy instanceof ActiveEnemy) {
                                             type = EntityType.ACTIVE_ENEMY;
                                         } else {
                                             type = EntityType.PASSIVE_ENEMY;
@@ -79,7 +89,7 @@ public final class Entities {
                         }
                     }
                 } else {
-                    //bullets
+                    // bullets
                     switch (((Bullet) entity).getBulletType()) {
                     case FRIENDLY:
                         type = EntityType.FIRENDLY_BULLET;
