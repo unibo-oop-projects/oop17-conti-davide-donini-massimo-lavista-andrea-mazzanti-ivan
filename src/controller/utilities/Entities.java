@@ -3,13 +3,13 @@ package controller.utilities;
 import model.decorator.KamikazeEnemy;
 import model.decorator.StarShootEnemy;
 import model.decorator.X3ShootEnemy;
-import model.entities.ActiveEnemyImpl;
+import model.entities.ActiveEnemy;
 import model.entities.AimEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
 import model.entities.Entity;
-import model.entities.PassiveEnemy;
 import model.entities.Spaceship;
+import model.entities.boss.EnemyBoss;
 import model.entities.powerup.PowerUp;
 import view.entities.EntityType;
 import view.entities.ViewEntity;
@@ -53,26 +53,25 @@ public final class Entities {
             } else {
                 // enemies
                 if (entity instanceof Enemy) {
-                    final Enemy enemy = (Enemy) entity;
-                    if (enemy instanceof KamikazeEnemy) {
+                    if (entity instanceof KamikazeEnemy) {
                         type = EntityType.KAMIKAZE;
                     } else {
-                        if (enemy instanceof StarShootEnemy) {
+                        if (entity instanceof StarShootEnemy) {
                             type = EntityType.STAR_SHOOT_ENEMY;
                         } else {
-                            if (enemy instanceof X3ShootEnemy) {
+                            if (entity instanceof X3ShootEnemy) {
                                 type = EntityType.X3_SHOOT_ENEMY;
                             } else {
-                                if (enemy instanceof ActiveEnemyImpl) {
-                                    type = EntityType.ACTIVE_ENEMY;
+                                if (entity instanceof EnemyBoss) {
+                                    type = EntityType.ENEMY_BOSS;
                                 } else {
-                                    if (enemy instanceof AimEnemy) {
-                                        type = EntityType.AIM_ENEMY;
+                                    if (entity instanceof AimEnemy) {
+                                        type = EntityType.ACTIVE_ENEMY;
                                     } else {
-                                        if (enemy instanceof PassiveEnemy) {
-                                            type = EntityType.PASSIVE_ENEMY;
+                                        if (entity instanceof ActiveEnemy) {
+                                            type = EntityType.ACTIVE_ENEMY;
                                         } else {
-                                            type = EntityType.ENEMY_BOSS;
+                                            type = EntityType.PASSIVE_ENEMY;
                                         }
                                     }
                                 }
