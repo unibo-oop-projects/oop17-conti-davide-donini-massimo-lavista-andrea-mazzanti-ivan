@@ -11,7 +11,6 @@ import model.ModelImpl;
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
 import model.entities.powerup.PowerUpType;
-import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.Velocity;
@@ -198,11 +197,6 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                 this.bulletDamage = FINAL_BULLET_DAMAGE;
             });
         }
-    }
-
-    @Override
-    public final ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.SPACESHIP);
     }
 
     @Override

@@ -4,12 +4,12 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.entities.Enemy;
 import model.entities.Spaceship;
-import model.entities.ViewEntity;
-import model.entities.ViewEntityImpl;
-import model.entities.properties.EntityType;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
 import model.utilities.StaticVelocity;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -72,11 +72,6 @@ public final class KamikazeEnemy extends EnemyDecorator {
                 }
             }
         }
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.KAMIKAZE);
     }
 
     @Override

@@ -1,7 +1,7 @@
 package model.entities;
 
-import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
+import view.entities.EntityType;
 
 /**
  * 

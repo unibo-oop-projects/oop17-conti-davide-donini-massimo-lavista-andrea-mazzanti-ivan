@@ -9,7 +9,6 @@ import model.entities.properties.Velocity;
  */
 public interface Entity {
 
-
     /**
      * 
      * @return entity's position
@@ -19,7 +18,7 @@ public interface Entity {
     /**
      * 
      * @param position
-     *          the new entity's position.
+     *            the new entity's position.
      */
     void setPosition(Position position);
 
@@ -57,9 +56,4 @@ public interface Entity {
      */
     void update(int time);
 
-    /**
-     * 
-     * @return ViewEntity that contains only data necessary to draw the entity.
-     */
-    ViewEntity getEntityForView();
 }

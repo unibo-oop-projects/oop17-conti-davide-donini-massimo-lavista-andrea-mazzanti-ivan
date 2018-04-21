@@ -10,13 +10,13 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.BulletType;
 import model.entities.Enemy;
-import model.entities.ViewEntity;
-import model.entities.ViewEntityImpl;
-import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.utilities.Shapes;
 import model.utilities.StaticVelocity;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -63,11 +63,6 @@ public final class X3ShootEnemy extends EnemyDecorator {
                 ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
 
         return bullets;
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.X3_SHOOT_ENEMY);
     }
 
     @Override

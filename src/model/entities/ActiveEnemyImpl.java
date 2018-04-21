@@ -5,11 +5,13 @@ import java.util.List;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Shape;
-import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.utilities.Shapes;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -128,11 +130,6 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     @Override
     public Velocity getBulletVelocity() {
         return this.bulletVelocity;
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.ACTIVE_ENEMY);
     }
 
     @Override

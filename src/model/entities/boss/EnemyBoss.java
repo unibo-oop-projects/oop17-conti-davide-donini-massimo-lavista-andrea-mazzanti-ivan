@@ -8,12 +8,12 @@ import model.ModelImpl;
 import model.entities.AimEnemy;
 import model.entities.Bullet;
 import model.entities.Spaceship;
-import model.entities.ViewEntity;
-import model.entities.ViewEntityImpl;
-import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.factories.EnemyFactoryImpl;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -121,10 +121,5 @@ public final class EnemyBoss extends AimEnemy {
 
     private void thirdBehaviorManager() {
         this.firstBehaviorManager();
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.ENEMY_BOSS);
     }
 }

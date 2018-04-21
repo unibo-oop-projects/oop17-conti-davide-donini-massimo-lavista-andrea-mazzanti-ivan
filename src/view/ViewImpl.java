@@ -27,12 +27,12 @@ import model.data.Achievement;
 import model.data.AchievementType;
 import model.data.GameData;
 import model.data.HighScore;
-import model.entities.ViewEntity;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import settings.SettingsImpl;
 import utility.StaticUtilities;
 import view.controller.GameSceneController;
+import view.entities.ViewEntity;
 import view.scenefactory.SceneFactory;
 import view.scenefactory.SceneFactoryImpl;
 
@@ -73,7 +73,7 @@ public final class ViewImpl extends Application implements View {
         stage.setOnCloseRequest(e -> Runtime.getRuntime().exit(0));
         this.sceneFactory.setStage(stage);
         this.sceneFactory.openMenuScene();
-
+        this.loadImages();
     }
 
     @Override
@@ -154,6 +154,14 @@ public final class ViewImpl extends Application implements View {
     @Override
     public SceneFactory getSceneFactory() {
         return this.sceneFactory;
+    }
+
+    private void loadImages() {
+        try {
+            Class.forName("view.entities.EntityType");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
     private void loadSounds() {

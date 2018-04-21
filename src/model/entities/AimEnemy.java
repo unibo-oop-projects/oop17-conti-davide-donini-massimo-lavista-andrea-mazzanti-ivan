@@ -1,9 +1,11 @@
 package model.entities;
 
 import javafx.scene.shape.Shape;
-import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
 import model.utilities.StaticVelocity;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -61,11 +63,6 @@ public class AimEnemy extends ActiveEnemyImpl {
     @Override
     public Velocity getBulletVelocity() {
         return StaticVelocity.setAbsoluteSpeed(this.spaceship.getPosition().sub(super.getPosition()), BULLET_SPEED);
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.AIM_ENEMY);
     }
 
     @Override

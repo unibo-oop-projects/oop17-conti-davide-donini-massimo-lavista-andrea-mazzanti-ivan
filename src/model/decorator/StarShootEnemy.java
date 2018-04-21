@@ -11,10 +11,10 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.BulletType;
 import model.entities.Enemy;
-import model.entities.ViewEntity;
-import model.entities.ViewEntityImpl;
-import model.entities.properties.EntityType;
 import model.utilities.StaticVelocity;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -72,11 +72,6 @@ public final class StarShootEnemy extends EnemyDecorator {
         });
 
         return bullets;
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.STAR_SHOOT_ENEMY);
     }
 
     @Override

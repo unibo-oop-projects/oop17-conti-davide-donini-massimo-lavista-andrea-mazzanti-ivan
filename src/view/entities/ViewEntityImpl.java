@@ -1,7 +1,6 @@
-package model.entities;
+package view.entities;
 
 import javafx.scene.image.Image;
-import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.utilities.Shapes;
 import javafx.scene.shape.Shape;

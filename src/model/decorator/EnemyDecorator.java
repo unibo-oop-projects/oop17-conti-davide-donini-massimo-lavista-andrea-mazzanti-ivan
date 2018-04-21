@@ -7,11 +7,11 @@ import javafx.scene.shape.Shape;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
 import model.entities.Enemy;
-import model.entities.ViewEntity;
 import model.entities.powerup.PowerUpType;
-import model.entities.properties.EntityType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
 
 /**
  * 
@@ -144,11 +144,6 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
             return ((ActiveEnemy) this.enemy).getBulletVelocity();
         }
         throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return this.enemy.getEntityForView();
     }
 
     @Override

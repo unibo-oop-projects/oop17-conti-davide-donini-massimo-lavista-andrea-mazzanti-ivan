@@ -3,7 +3,7 @@ package model;
 import java.util.List;
 import java.util.Optional;
 
-import model.entities.ViewEntity;
+import model.entities.Entity;
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
 import model.data.GameData;
@@ -18,7 +18,7 @@ public interface Model {
      * 
      * @return the list of entities
      */
-    List<ViewEntity> getEntities();
+    List<Entity> getEntities();
 
     /**
      * 

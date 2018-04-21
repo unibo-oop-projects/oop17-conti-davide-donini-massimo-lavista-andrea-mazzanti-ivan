@@ -1,4 +1,4 @@
-package model.entities.properties;
+package view.entities;
 
 import javafx.scene.image.Image;
 

@@ -7,8 +7,8 @@ import model.data.Achievement;
 import model.data.AchievementType;
 import model.data.GameData;
 import model.data.HighScore;
-import model.entities.ViewEntity;
 import view.controller.GameSceneController;
+import view.entities.ViewEntity;
 import view.scenefactory.SceneFactory;
 
 /**

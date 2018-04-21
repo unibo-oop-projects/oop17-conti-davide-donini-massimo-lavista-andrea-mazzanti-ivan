@@ -1,4 +1,4 @@
-package model.entities;
+package view.entities;
 
 import javafx.scene.image.Image;
 import javafx.scene.shape.Shape;

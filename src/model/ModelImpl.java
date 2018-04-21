@@ -30,7 +30,6 @@ import model.spawner.StoryModeSpawner;
 import model.spawner.Spawner;
 import model.utilities.Shapes;
 import settings.SettingsImpl;
-import model.entities.ViewEntity;
 import model.entities.powerup.PowerUp;
 import model.entities.powerup.PowerUpType;
 
@@ -71,17 +70,16 @@ public class ModelImpl implements Model {
         this.powerUp = new ArrayList<>();
         this.globalData = globalData.isPresent() ? globalData.get() : new GlobalDataImpl();
         this.garbageCollector = new GarbageCollectorImpl(GAME_WIDTH, GAME_HEIGHT);
-        this.loadImages();
     }
 
     @Override
-    public final List<ViewEntity> getEntities() {
+    public final List<Entity> getEntities() {
         final List<Entity> entities = new ArrayList<>();
         entities.addAll(this.bullets);
         entities.addAll(this.powerUp);
         entities.addAll(this.enemies);
         entities.add(this.spaceship);
-        return entities.stream().map(Entity::getEntityForView).collect(Collectors.toList());
+        return entities.stream().collect(Collectors.toList());
     }
 
     @Override
@@ -187,14 +185,6 @@ public class ModelImpl implements Model {
     public final void setSpaceshipDirectionY(final DirectionY directionY) {
         if (this.spaceship.getDirection().getRight() != directionY) {
             this.spaceship.setDirectionY(directionY);
-        }
-    }
-
-    private void loadImages() {
-        try {
-            Class.forName("model.entities.properties.EntityType");
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
         }
     }
 

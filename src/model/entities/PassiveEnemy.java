@@ -5,8 +5,10 @@ import java.util.Random;
 
 import javafx.scene.shape.Shape;
 import model.entities.powerup.PowerUpType;
-import model.entities.properties.EntityType;
 import model.entities.properties.Velocity;
+import view.entities.EntityType;
+import view.entities.ViewEntity;
+import view.entities.ViewEntityImpl;
 
 /**
  * This abstract class factories the common methods between different types of enemies.
@@ -80,11 +82,6 @@ public class PassiveEnemy extends AbstractCharacter implements Enemy {
     @Override
     public Optional<PowerUpType> getPowerUp() {
         return this.powerUp;
-    }
-
-    @Override
-    public ViewEntity getEntityForView() {
-        return new ViewEntityImpl(this.getShape(), EntityType.PASSIVE_ENEMY);
     }
 
     @Override
