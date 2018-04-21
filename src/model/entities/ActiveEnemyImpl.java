@@ -9,9 +9,6 @@ import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.utilities.Shapes;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -101,7 +98,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
 
         final Position p = Shapes.getEntityCenter(this);
         return Arrays.asList(new BulletImpl(new Circle(p.getX(), p.getY(), RADIUS), this.getBulletVelocity(), DAMAGE,
-                BulletType.ENEMY, this.getBulletType()));
+                BulletType.AIM_ENEMY));
     }
 
     @Override
@@ -138,7 +135,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
     }
 
     @Override
-    public EntityType getBulletType() {
-        return EntityType.GENERIC_ENEMY_BULLET;
+    public BulletType getBulletType() {
+        return BulletType.ACTIVE_ENEMY;
     }
 }

@@ -7,5 +7,5 @@ public enum BulletType {
     /**
      * All type of bullets.
      */
-    ENEMY, FRIENDLY;
+    FRIENDLY, ENEMY, ACTIVE_ENEMY, AIM_ENEMY, X3_ENEMY, STAR_ENEMY;
 }

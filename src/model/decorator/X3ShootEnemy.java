@@ -14,9 +14,6 @@ import model.entities.properties.Position;
 import model.entities.properties.Velocity;
 import model.utilities.Shapes;
 import model.utilities.StaticVelocity;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -51,16 +48,16 @@ public final class X3ShootEnemy extends EnemyDecorator {
 
         final List<Bullet> bullets = new ArrayList<>();
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS),
-                this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
+                this.enemy.getBulletVelocity(), ActiveEnemyImpl.DAMAGE, this.getBulletType()));
 
         final Velocity lower = StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), -DEGREE_DISTANCE);
         final Velocity upper = StaticVelocity.velocityByDegree(this.enemy.getBulletVelocity(), DEGREE_DISTANCE);
 
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), lower,
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
+                ActiveEnemyImpl.DAMAGE, this.getBulletType()));
 
         bullets.add(new BulletImpl(new Circle(p.getX(), p.getY(), ActiveEnemyImpl.RADIUS), upper,
-                ActiveEnemyImpl.DAMAGE, BulletType.ENEMY, this.getBulletType()));
+                ActiveEnemyImpl.DAMAGE, this.getBulletType()));
 
         return bullets;
     }
@@ -71,7 +68,7 @@ public final class X3ShootEnemy extends EnemyDecorator {
     }
 
     @Override
-    public EntityType getBulletType() {
-        return EntityType.X3_ENEMY_BULLET;
+    public BulletType getBulletType() {
+        return BulletType.X3_ENEMY;
     }
 }

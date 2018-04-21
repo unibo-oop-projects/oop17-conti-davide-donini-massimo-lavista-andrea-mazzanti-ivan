@@ -3,9 +3,6 @@ package model.entities;
 import javafx.scene.shape.Shape;
 import model.entities.properties.Velocity;
 import model.utilities.StaticVelocity;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * 
@@ -71,7 +68,7 @@ public class AimEnemy extends ActiveEnemyImpl {
     }
 
     @Override
-    public EntityType getBulletType() {
-        return EntityType.AIM_ENEMY_BULLET;
+    public BulletType getBulletType() {
+        return BulletType.AIM_ENEMY;
     }
 }

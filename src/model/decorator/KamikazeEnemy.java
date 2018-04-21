@@ -7,9 +7,6 @@ import model.entities.Spaceship;
 import model.entities.properties.PositionImpl;
 import model.entities.properties.VelocityImpl;
 import model.utilities.StaticVelocity;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * 

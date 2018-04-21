@@ -6,9 +6,6 @@ import java.util.Random;
 import javafx.scene.shape.Shape;
 import model.entities.powerup.PowerUpType;
 import model.entities.properties.Velocity;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * This abstract class factories the common methods between different types of enemies.

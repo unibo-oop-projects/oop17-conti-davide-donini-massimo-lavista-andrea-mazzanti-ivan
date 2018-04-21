@@ -6,12 +6,11 @@ import java.util.Optional;
 import javafx.scene.shape.Shape;
 import model.entities.ActiveEnemy;
 import model.entities.Bullet;
+import model.entities.BulletType;
 import model.entities.Enemy;
 import model.entities.powerup.PowerUpType;
 import model.entities.properties.Position;
 import model.entities.properties.Velocity;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
 
 /**
  * 
@@ -157,7 +156,7 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     @Override
-    public EntityType getBulletType() {
+    public BulletType getBulletType() {
         if (this.enemy instanceof ActiveEnemy) {
             return ((ActiveEnemy) this.enemy).getBulletType();
         }
