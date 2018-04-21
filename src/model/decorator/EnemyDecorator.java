@@ -35,6 +35,14 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         this.enemy = enemy;
     }
 
+    /**
+     * 
+     * @return the enemy decorated.
+     */
+    public Enemy getDecoratedEnemy() {
+        return this.enemy;
+    }
+
     @Override
     public double getCollisionDamage() {
         return this.enemy.getCollisionDamage();

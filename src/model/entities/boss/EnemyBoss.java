@@ -11,9 +11,6 @@ import model.entities.Spaceship;
 import model.entities.properties.Velocity;
 import model.entities.properties.VelocityImpl;
 import model.factories.EnemyFactoryImpl;
-import view.entities.EntityType;
-import view.entities.ViewEntity;
-import view.entities.ViewEntityImpl;
 
 /**
  * 
