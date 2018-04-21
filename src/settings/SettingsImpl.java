@@ -50,9 +50,7 @@ public final class SettingsImpl implements Settings {
     }
 
     /**
-     * Getter of the singleton of this class.
-     * 
-     * @return an initialized object of type Settings.
+     * @return the Settings instance.
      */
     public static SettingsImpl getSettings() {
         if (Objects.isNull(singleton)) {

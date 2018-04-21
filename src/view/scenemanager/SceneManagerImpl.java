@@ -86,6 +86,18 @@ public class SceneManagerImpl implements SceneManager {
                 });
             }
 
+            this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
+            this.stage.setResizable(false);
+
+            if (!SettingsImpl.getSettings().isFullScreen()) {
+                this.stage.sizeToScene();
+                this.stage.centerOnScreen();
+            }
+
+            if (!this.stage.isShowing()) {
+                this.stage.show();
+            }
+
             switch (this.screen) {
             case GAME:
                 this.view.startGame((GameSceneController) controller);
@@ -107,18 +119,6 @@ public class SceneManagerImpl implements SceneManager {
                 break;
             default:
                 break;
-            }
-
-            this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
-            this.stage.setResizable(false);
-
-            if (!SettingsImpl.getSettings().isFullScreen()) {
-                this.stage.sizeToScene();
-                this.stage.centerOnScreen();
-            }
-
-            if (!this.stage.isShowing()) {
-                this.stage.show();
             }
 
         } catch (IOException e) {
