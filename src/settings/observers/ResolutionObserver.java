@@ -26,7 +26,7 @@ public final class ResolutionObserver extends AbstractObserver {
 
     @Override
     protected void updateSetting() {
-        SettingsImpl.getSettings().setSelectedresolution(SettingsImpl.getSettings().getSupportedResolutions()
+        SettingsImpl.getSettings().setSelectedResolution(SettingsImpl.getSettings().getSupportedResolutions()
                 .get(this.resolutioncombobox.getSelectionModel().getSelectedIndex()));
     }
 

@@ -130,7 +130,7 @@ public final class StaticUtilities {
      * Loads the saved settings.
      */
     private static void loadSavedSettings(final Map<?, ?> savedSettings) {
-        SettingsImpl.getSettings().setSelectedresolution(
+        SettingsImpl.getSettings().setSelectedResolution(
                 new ImmutablePair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
                         (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
         SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));

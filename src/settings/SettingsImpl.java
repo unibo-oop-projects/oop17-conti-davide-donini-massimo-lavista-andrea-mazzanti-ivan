@@ -62,7 +62,7 @@ public final class SettingsImpl implements Settings {
     }
 
     @Override
-    public void setSelectedresolution(final Pair<Integer, Integer> selectedresolution) {
+    public void setSelectedResolution(final Pair<Integer, Integer> selectedresolution) {
         this.selectedresolution = selectedresolution;
 
         if (this.selectedresolution.getKey().equals(SettingsImpl.SCREEN_RESOLUTION.getKey())

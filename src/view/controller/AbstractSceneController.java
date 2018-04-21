@@ -18,6 +18,7 @@ public abstract class AbstractSceneController implements SceneController {
      * 
      * @return view containing scenes.
      */
+    @Override
     public final SceneFactory getSceneFactory() {
         return this.sceneFactory;
     }

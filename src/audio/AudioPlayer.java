@@ -5,7 +5,7 @@ package audio;
  * Provides the necessaries methods to manage an Audio.
  *
  */
-public interface Audio {
+public interface AudioPlayer {
 
     /**
      * Plays the audio.

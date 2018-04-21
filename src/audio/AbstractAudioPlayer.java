@@ -13,7 +13,7 @@ import settings.SettingsImpl;
  * This Class factories the shared methods of the game's sounds.
  *
  */
-public class AbstractAudio implements Audio {
+public class AbstractAudioPlayer implements AudioPlayer {
 
     private final MediaPlayer mediaplayer;
     private Optional<Duration> duration = Optional.empty();
@@ -23,8 +23,8 @@ public class AbstractAudio implements Audio {
      * @param path
      *            the path of the audio file.
      */
-    public AbstractAudio(final AudioPaths path) {
-        final Media sound = new Media(AbstractAudio.class.getResource(path.getPath()).toExternalForm());
+    public AbstractAudioPlayer(final AudioPaths path) {
+        final Media sound = new Media(AbstractAudioPlayer.class.getResource(path.getPath()).toExternalForm());
         this.mediaplayer = new MediaPlayer(sound);
 
     }

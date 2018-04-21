@@ -8,7 +8,7 @@ import javafx.scene.media.MediaPlayer;
  * Implements a background audio.
  *
  */
-public final class BackGroundAudio extends AbstractAudio {
+public final class BackGroundAudio extends AbstractAudioPlayer {
 
     /**
      * 

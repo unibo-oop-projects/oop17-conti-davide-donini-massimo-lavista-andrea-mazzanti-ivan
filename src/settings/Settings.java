@@ -18,7 +18,7 @@ public interface Settings {
      * @param selectedresolution
      *            the resolution selected by the user.
      */
-    void setSelectedresolution(Pair<Integer, Integer> selectedresolution);
+    void setSelectedResolution(Pair<Integer, Integer> selectedresolution);
 
     /**
      * 
