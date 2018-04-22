@@ -26,6 +26,7 @@ public final class DoubleStarsState extends AbstractState {
     private static final int FIRE_RATE = 900;
     private static final int STOP_TIME = 2200;
     private static final int MAX_DIFFICULTY = 3;
+    private static final int BOSS_DELAY = 10000;
 
     /**
      * 
@@ -86,7 +87,7 @@ public final class DoubleStarsState extends AbstractState {
 
     @Override
     public int getSpawnDelay() {
-        return SPAWN_DELAY;
+        return this.getDifficulty() == MAX_DIFFICULTY ? BOSS_DELAY : SPAWN_DELAY;
     }
 
 }
