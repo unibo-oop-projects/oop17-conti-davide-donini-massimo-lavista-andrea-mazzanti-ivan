@@ -10,7 +10,7 @@ import settings.SettingsImpl;
  * This Class implements the resolution changes observer.
  *
  */
-public final class ResolutionObserver extends AbstractObserver {
+public class ResolutionObserver extends AbstractObserver {
 
     private final ComboBox<String> resolutioncombobox;
 
@@ -25,13 +25,13 @@ public final class ResolutionObserver extends AbstractObserver {
     }
 
     @Override
-    protected void updateSetting() {
+    protected final void updateSetting() {
         SettingsImpl.getSettings().setSelectedResolution(SettingsImpl.getSettings().getSupportedResolutions()
                 .get(this.resolutioncombobox.getSelectionModel().getSelectedIndex()));
     }
 
     @Override
-    protected void initialize() {
+    protected final void initialize() {
         this.resolutioncombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutions().stream()
                 .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList()));
 

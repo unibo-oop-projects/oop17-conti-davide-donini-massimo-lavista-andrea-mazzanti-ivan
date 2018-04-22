@@ -27,9 +27,11 @@ import model.manager.Collisions;
 import model.manager.GarbageCollector;
 import model.manager.GarbageCollectorImpl;
 import model.spawner.StoryModeSpawner;
+import model.spawner.InfiniteModeSpawner;
 import model.spawner.Spawner;
 import model.utilities.Shapes;
 import settings.SettingsImpl;
+import utility.GameModes;
 import model.entities.powerup.PowerUp;
 import model.entities.powerup.PowerUpType;
 
@@ -93,13 +95,25 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final void initGame() {
+    public final void initGame(final GameModes gameMode) {
         this.gameData = new GameDataImpl();
         this.spaceship = new SpaceshipImpl();
         this.gameData.setLife(this.spaceship.getLife());
         this.gameData.setDamage(this.spaceship.getSpaceshipDamage());
         this.gameData.setRateOfFire(this.spaceship.getBulletFiredForMinute());
-        this.enemySpawner = new StoryModeSpawner(this.spaceship);
+
+        switch (gameMode) {
+
+        case SURVIVAL_MODE:
+            this.enemySpawner = new InfiniteModeSpawner(this.spaceship);
+            break;
+
+        case STORY_MODE:
+        default:
+            this.enemySpawner = new StoryModeSpawner(this.spaceship);
+            break;
+
+        }
 
         this.enemies.clear();
         this.bullets.clear();
@@ -213,10 +227,10 @@ public class ModelImpl implements Model {
         });
 
         this.bullets.stream().filter(bullet -> !bullet.getBulletType().equals(BulletType.FRIENDLY)).forEach(bullet -> {
-                    if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
-                        detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
-                    }
-                });
+            if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
+                detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
+            }
+        });
 
         /*
          * Manage detected collisions.

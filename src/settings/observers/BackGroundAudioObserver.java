@@ -9,7 +9,7 @@ import settings.utilities.CheckBoxText;
  * This Class implements the audio settings changes observer.
  *
  */
-public final class BackGroundAudioObserver extends AbstractObserver {
+public class BackGroundAudioObserver extends AbstractObserver {
 
     private final CheckBox bgaudiocheckbox;
 
@@ -25,12 +25,12 @@ public final class BackGroundAudioObserver extends AbstractObserver {
     }
 
     @Override
-    protected void updateSetting() {
+    protected final void updateSetting() {
         SettingsImpl.getSettings().setBackGroundAudio(this.bgaudiocheckbox.isSelected());
     }
 
     @Override
-    protected void initialize() {
+    protected final void initialize() {
         this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
         this.bgaudiocheckbox.selectedProperty().addListener(e -> this.setText());
         this.setText();

@@ -10,7 +10,7 @@ import javafx.fxml.FXML;
 public class MenuSceneControllerImpl extends AbstractSceneController {
 
     @FXML
-    private void newGame() {
+    private void openGameModeSelection() {
         this.getSceneFactory().openSelectModeScene();
     }
 

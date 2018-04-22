@@ -1,6 +1,7 @@
 package view.scenefactory;
 
 import javafx.stage.Stage;
+import utility.GameModes;
 
 /**
  * 
@@ -68,5 +69,13 @@ public interface SceneFactory {
      * Opens the game over scene.
      */
     void openGameOverScene();
+
+    /**
+     * Sets the game over scene.
+     * 
+     * @param gameMode
+     *            the game mode that must be loaded.
+     */
+    void setGameMode(GameModes gameMode);
 
 }

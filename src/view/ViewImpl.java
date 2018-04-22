@@ -30,6 +30,7 @@ import model.data.HighScore;
 import model.entities.properties.Position;
 import model.entities.properties.PositionImpl;
 import settings.SettingsImpl;
+import utility.GameModes;
 import utility.StaticUtilities;
 import view.controller.GameSceneController;
 import view.entities.ViewEntity;
@@ -82,8 +83,8 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void startGame(final GameSceneController gameSceneController) {
-        this.viewRender = new ViewRender(gameSceneController);
+    public void startGame(final GameSceneController gameSceneController, final GameModes gameMode) {
+        this.viewRender = new ViewRender(gameSceneController, gameMode);
         this.viewRender.start();
         this.loadSounds();
         this.backgroundAudio.play();
@@ -197,6 +198,7 @@ public final class ViewImpl extends Application implements View {
         private List<ViewEntity> currentStateEntities;
         private GameData currentStateGameData;
         private final GameSceneController gameSceneController;
+        private final GameModes gameMode;
         private final GraphicsContext gamecanvas;
         private final double backgroundVelocity;
         private Position backgroundPosition;
@@ -210,10 +212,11 @@ public final class ViewImpl extends Application implements View {
          *            the labels that display the game data.
          * 
          */
-        ViewRender(final GameSceneController gameSceneController) {
+        ViewRender(final GameSceneController gameSceneController, final GameModes gameMode) {
             super();
             this.period = 1000 / SettingsImpl.getSettings().getSelectedFPS();
             this.gameSceneController = gameSceneController;
+            this.gameMode = gameMode;
             this.gamecanvas = this.gameSceneController.getCanvas().getGraphicsContext2D();
             this.running = true;
             this.backgroundVelocity = (double) period / BACKGROUND_VELOCITY_DIVIDING_FACTOR;
@@ -286,7 +289,7 @@ public final class ViewImpl extends Application implements View {
                 controller.startGame();
             } else {
                 gamePaused = true;
-                controller.initGame();
+                controller.initGame(this.gameMode);
                 controller.startGame();
             }
             while (this.running) {
