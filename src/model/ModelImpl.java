@@ -169,7 +169,7 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final boolean isHighscore() {
+    public final boolean isHighScore() {
         return this.globalData.isHighscore(this.gameData.getScore());
     }
 

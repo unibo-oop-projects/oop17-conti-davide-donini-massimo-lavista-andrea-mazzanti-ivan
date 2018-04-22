@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.Optional;
+
 import controller.input.CommandType;
 import utility.GameModes;
 
@@ -26,6 +28,15 @@ public interface Controller {
      * Stop the game.
      */
     void stopGame();
+
+    /**
+     * 
+     * Save the game just ended.
+     * 
+     * @param name
+     *            player's name
+     */
+    void saveGame(Optional<String> name);
 
     /**
      * Add the command at the commandList.

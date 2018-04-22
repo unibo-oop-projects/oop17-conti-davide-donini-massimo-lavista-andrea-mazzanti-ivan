@@ -1,5 +1,7 @@
 package view.controller;
 
+import java.util.Optional;
+
 import javafx.scene.canvas.Canvas;
 import model.data.GameData;
 
@@ -22,5 +24,11 @@ public interface GameSceneController {
      *            game data to display into labels
      */
     void setGameData(GameData gameData);
+
+    /**
+     * 
+     * @return the name written by player at the end of the game
+     */
+    Optional<String> askPlayerName();
 
 }

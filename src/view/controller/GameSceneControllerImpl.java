@@ -1,8 +1,11 @@
 package view.controller;
 
+import java.util.Optional;
+
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextInputDialog;
 import model.data.GameData;
 import view.utilities.DataConversions;
 
@@ -35,6 +38,16 @@ public final class GameSceneControllerImpl extends AbstractSceneController imple
         this.kills.setText(String.valueOf(gameData.getNumDeadEemies()));
         this.score.setText(String.valueOf(gameData.getScore()));
         this.time.setText(DataConversions.getTimeFromMilliseconds(gameData.getTimer()));
+    }
+
+    @Override
+    public Optional<String> askPlayerName() {
+        TextInputDialog dialog = new TextInputDialog("");
+        dialog.setTitle("Game Over");
+        dialog.setHeaderText("Congratulations, that's a new high score");
+        dialog.setContentText("Please enter your name:");
+        Optional<String> name = dialog.showAndWait();
+        return name;
     }
 
 }

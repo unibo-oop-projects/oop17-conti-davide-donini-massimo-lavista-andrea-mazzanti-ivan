@@ -39,7 +39,6 @@ public final class ControllerImpl implements Controller {
 
     private static final int GREEN_SEMAPHORE = 1;
     private static final int PERIOD = 16;
-    private static final String USER_NAME = System.getProperty("user.name");
 
     private GameLoop gameLoop;
     private final Model model;
@@ -109,6 +108,14 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
+    public void saveGame(final Optional<String> name) {
+        final GlobalData globalData = this.model.getGlobalData();
+        this.model.endGame(name);
+        this.setMenuGlobalData(globalData);
+        StaticUtilities.writeGlobalDataToFile(globalData);
+    }
+
+    @Override
     public void notifyCommand(final CommandType commandType) {
         Optional<List<Optional<Command>>> commandsList = Optional.empty();
         if (commandType == CommandType.PAUSE) {
@@ -160,12 +167,7 @@ public final class ControllerImpl implements Controller {
     }
 
     private void endGame() {
-        final GlobalData globalData = this.model.getGlobalData();
-        this.model.endGame(Optional.ofNullable(USER_NAME));
-        this.setMenuGlobalData(globalData);
-        StaticUtilities.writeGlobalDataToFile(globalData);
-        // writeFromFile(STORED_SETTINGS_FILE_NAME, data);
-        this.view.closeGame(this.model.getGameData());
+        this.view.closeGame(this.model.getGameData(), this.model.isHighScore());
         this.stopGame();
     }
 
