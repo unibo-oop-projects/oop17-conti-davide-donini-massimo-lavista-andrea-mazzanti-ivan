@@ -2,8 +2,7 @@ package view.sceneloader;
 
 /**
  * 
- * Interface that provides the necessary methods for switching between game
- * scenes.
+ * Interface that provides the necessary methods to load game scenes.
  *
  */
 public interface SceneLoader {

@@ -21,7 +21,7 @@ import view.utilities.Screens;
 
 /**
  * 
- * Implements the necessary methods for switching between game scenes.
+ * Implements the necessary methods to load game scenes.
  *
  */
 public class SceneLoaderImpl implements SceneLoader {
