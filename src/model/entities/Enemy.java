@@ -11,6 +11,7 @@ import model.entities.powerup.PowerUpType;
  */
 
 public interface Enemy extends Character {
+
     /**
      * @return the power up that may spawn after the enemy death.
      */
@@ -18,7 +19,7 @@ public interface Enemy extends Character {
 
     /**
      * 
-     * @return the score get after killing the enemy.
+     * @return the score got after killing the enemy.
      */
     int getScore();
 }

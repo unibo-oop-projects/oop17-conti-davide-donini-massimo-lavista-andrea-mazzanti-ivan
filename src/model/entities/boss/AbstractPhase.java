@@ -30,6 +30,9 @@ public abstract class AbstractPhase implements Phase {
         this.subordinateEnemies = new ArrayList<>();
     }
 
+    /**
+     * @return list of the new bullets.
+     */
     @Override
     public List<Bullet> shoot() {
         final List<Bullet> bullets = new ArrayList<>();

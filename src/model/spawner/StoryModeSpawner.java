@@ -34,36 +34,67 @@ public class StoryModeSpawner implements Spawner {
         this.state = Optional.of(new InitialState(spaceship));
     }
 
+    /**
+     * 
+     * @param elapsed
+     *            time elapsed from the previous update.
+     */
     @Override
     public void update(final int elapsed) {
         this.timeElapsed += elapsed;
     }
 
+    /**
+     * 
+     * @return true if an enemy can be spawned.
+     */
     @Override
     public boolean canSpawn() {
         return this.timeElapsed >= this.spawnDelay && this.state.isPresent();
     }
 
+    /**
+     * 
+     * @param delay
+     *            new spawn delay.
+     */
     @Override
     public void setSpawnDelay(final int delay) {
         this.spawnDelay = delay;
     }
 
+    /**
+     * 
+     * @return the number of enemy spawned.
+     */
     @Override
     public int getEnemySpawned() {
         return this.enemySpawned;
     }
 
+    /**
+     * 
+     * @return the actual state of the spawner.
+     */
     @Override
     public Optional<State> getState() {
         return state;
     }
 
+    /**
+     * 
+     * @param state
+     *            to set.
+     */
     @Override
     public void setState(final Optional<State> state) {
         this.state = state;
     }
 
+    /**
+     * 
+     * @return a collection of enemies that have just spawned.
+     */
     @Override
     public Collection<Enemy> spawn() {
         this.timeElapsed = 0;
@@ -85,6 +116,10 @@ public class StoryModeSpawner implements Spawner {
         return enemies;
     }
 
+    /**
+     * 
+     * @return true if all enemies are already spawned.
+     */
     @Override
     public boolean isSpawnFinished() {
         return !this.state.isPresent();

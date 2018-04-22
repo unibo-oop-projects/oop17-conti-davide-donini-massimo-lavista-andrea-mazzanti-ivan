@@ -92,6 +92,9 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
         this(velocity, shape, life, life, 1, fireRate);
     }
 
+    /**
+     * @return list of the new bullets.
+     */
     @Override
     public List<Bullet> shoot() {
         super.setCounterElapsed(0);
@@ -101,21 +104,38 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
                 this.getBulletType()));
     }
 
+    /**
+     * Getter for the rate of fire.
+     * 
+     * @return fire rate
+     * 
+     */
     @Override
     public int getFireRate() {
         return this.fireRate;
     }
 
+    /**
+     * Setter for the rate of fire.
+     * 
+     * @param fireRate to set.
+     */
     @Override
     public void setFireRate(final int fireRate) {
         this.fireRate = fireRate;
     }
 
+    /**
+     * @return true if the entity can shoot, otherwise false.
+     */
     @Override
     public boolean canShoot() {
         return super.getCounterElapsed() >= this.fireRate;
     }
 
+    /**
+     * Update the entity's position according to velocity and position.
+     */
     @Override
     public void update(final int time) {
         super.update(time);
@@ -124,16 +144,28 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
         }
     }
 
+    /**
+     * 
+     * @return the bullet velocity
+     */
     @Override
     public Velocity getBulletVelocity() {
         return this.bulletVelocity;
     }
 
+    /**
+     * 
+     * @return the score got after killing the enemy.
+     */
     @Override
     public int getScore() {
         return (int) (super.getScore() * SCORE_MULTIPLICATOR);
     }
 
+    /**
+     * 
+     * @return the bullet type.
+     */
     @Override
     public BulletType getBulletType() {
         return BulletType.ACTIVE_ENEMY;

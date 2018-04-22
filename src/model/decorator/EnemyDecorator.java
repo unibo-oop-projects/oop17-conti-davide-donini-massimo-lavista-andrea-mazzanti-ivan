@@ -43,71 +43,137 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return this.enemy;
     }
 
+    /**
+     * 
+     * @return the damage issued from the collision with other entity.
+     */
     @Override
     public double getCollisionDamage() {
         return this.enemy.getCollisionDamage();
     }
 
+    /**
+     * 
+     * @return the sum of the elapsed.
+     */
     @Override
     public int getCounterElapsed() {
         return this.enemy.getCounterElapsed();
     }
 
+    /**
+     * Set the variable 'counterElapsed' to a certain value.
+     * @param counterElapsed 
+     *                  to set
+     */
     @Override
     public void setCounterElapsed(final int counterElapsed) {
         this.enemy.setCounterElapsed(counterElapsed);
     }
 
+    /**
+     * Get the health of this enemy.
+     * 
+     * @return the health
+     */
     @Override
     public double getLife() {
         return this.enemy.getLife();
     }
 
+    /**
+     * Get the max health of this enemy.
+     * 
+     * @return the max health
+     */
     @Override
     public double getMaxLife() {
         return this.enemy.getMaxLife();
     }
 
+    /**
+     * The method called when this enemy has been damaged.
+     * 
+     * @param decrease
+     *            The quantity of life to decrease
+     */
     @Override
     public void decreaseLife(final double decrease) {
         this.enemy.decreaseLife(decrease);
     }
 
+    /**
+     * The method called when this entity regenerate the health.
+     * 
+     * @param increment
+     *            The quantity of life to increment
+     */
     @Override
     public void incrementLife(final double increment) {
         this.enemy.incrementLife(increment);
     }
 
+    /**
+     * 
+     * @return enemy's position
+     */
     @Override
     public Position getPosition() {
         return this.enemy.getPosition();
     }
 
+    /**
+     * 
+     * @return enemy's velocity
+     */
     @Override
     public Velocity getVelocity() {
         return this.enemy.getVelocity();
     }
 
+    /**
+     * 
+     * @return enemy's shape
+     */
     @Override
     public Shape getShape() {
         return this.enemy.getShape();
     }
 
+    /**
+     * 
+     * @param velocity
+     *            to set
+     */
     @Override
     public void setVelocity(final Velocity velocity) {
         this.enemy.setVelocity(velocity);
     }
 
+    /**
+     * 
+     * @param shape
+     *            to set
+     */
     @Override
     public void setShape(final Shape shape) {
         this.enemy.setShape(shape);
     }
 
+    /**
+     * Update enemy's status.
+     * 
+     * @param time
+     *            time elapsed from last update
+     */
     @Override
     public void update(final int time) {
         this.enemy.update(time);
     }
 
+    /**
+     * @return list of the new bullets.
+     */
     @Override
     public List<Bullet> shoot() {
         if (this.enemy instanceof ActiveEnemy) {
@@ -116,6 +182,12 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         throw new UnsupportedOperationException();
     }
 
+    /**
+     * Getter for the rate of fire.
+     * 
+     * @return fire rate
+     * 
+     */
     @Override
     public int getFireRate() {
         if (this.enemy instanceof ActiveEnemy) {
@@ -124,6 +196,11 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         throw new UnsupportedOperationException();
     }
 
+    /**
+     * Setter for the rate of fire.
+     * 
+     * @param fireRate to set.
+     */
     @Override
     public void setFireRate(final int fireRate) {
         if (this.enemy instanceof ActiveEnemy) {
@@ -132,11 +209,19 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         throw new UnsupportedOperationException();
     }
 
+    /**
+     * 
+     * @param position
+     *            the new enemy's position.
+     */
     @Override
     public void setPosition(final Position position) {
         this.enemy.setPosition(position);
     }
 
+    /**
+     * @return true if the entity can shoot, otherwise false.
+     */
     @Override
     public boolean canShoot() {
         if (this.enemy instanceof ActiveEnemy) {
@@ -145,6 +230,10 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return false;
     }
 
+    /**
+     * 
+     * @return the bullet's velocity.
+     */
     @Override
     public Velocity getBulletVelocity() {
         if (this.enemy instanceof ActiveEnemy) {
@@ -153,16 +242,27 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         throw new UnsupportedOperationException();
     }
 
+    /**
+     * @return the power up that may spawn after the enemy death.
+     */
     @Override
     public Optional<PowerUpType> getPowerUp() {
         return this.enemy.getPowerUp();
     }
 
+    /**
+     * 
+     * @return the score got after killing the enemy.
+     */
     @Override
     public int getScore() {
         return (int) (this.enemy.getScore() * this.getScoreMultiplicator());
     }
 
+    /**
+     * 
+     * @return the bullet's type.
+     */
     @Override
     public BulletType getBulletType() {
         if (this.enemy instanceof ActiveEnemy) {

@@ -57,16 +57,28 @@ public class AimEnemy extends ActiveEnemyImpl {
         this(velocity, shape, life, life, 1, fireRate, spaceship);
     }
 
+    /**
+     * 
+     * @return the bullet velocity
+     */
     @Override
     public Velocity getBulletVelocity() {
         return StaticVelocity.setAbsoluteSpeed(this.spaceship.getPosition().sub(super.getPosition()), BULLET_SPEED);
     }
 
+    /**
+     * 
+     * @return the score got after killing the enemy.
+     */
     @Override
     public int getScore() {
         return (int) (super.getScore() * SCORE_MULTIPLICATOR);
     }
 
+    /**
+     * 
+     * @return the bullet type.
+     */
     @Override
     public BulletType getBulletType() {
         return BulletType.AIM_ENEMY;
