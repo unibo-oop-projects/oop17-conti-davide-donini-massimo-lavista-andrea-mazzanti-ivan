@@ -18,7 +18,7 @@ public enum AchievementType {
      */
     TIME_PLAYED(1, 4, 12, 25, 36),
     /***/
-    NUM_DEAD_ENEMIES(10, 30, 100, 300, 1000), NUM_POWER_UP(2, 5, 20, 50, 200);
+    NUM_DEAD_ENEMIES(30, 100, 300, 1000, 3000), NUM_POWER_UP(5, 20, 50, 200, 500);
 
     private final SortedSet<Integer> achievementsTargets;
 

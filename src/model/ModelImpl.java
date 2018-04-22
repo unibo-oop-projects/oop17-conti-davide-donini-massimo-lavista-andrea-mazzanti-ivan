@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
-import org.omg.Messaging.SyncScopeHelper;
 
 import model.data.GameData;
 import model.data.GameDataImpl;
