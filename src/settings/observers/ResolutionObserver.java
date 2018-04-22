@@ -40,6 +40,13 @@ public class ResolutionObserver extends AbstractObserver {
 
         this.resolutioncombobox.getSelectionModel()
                 .select(this.resolutioncombobox.getSelectionModel().getSelectedItem());
+
+        /*
+         * Required if for some reason the selected index still equals to -1.
+         */
+        if (this.resolutioncombobox.getSelectionModel().getSelectedIndex() == -1) {
+            this.resolutioncombobox.getSelectionModel().selectFirst();
+        }
     }
 
 }
