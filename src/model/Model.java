@@ -59,7 +59,7 @@ public interface Model {
      * 
      * @return true if the player's score is a new high scores
      */
-    boolean isHighscore();
+    boolean isHighScore();
 
     /**
      * End the game, update global data and delete entities.

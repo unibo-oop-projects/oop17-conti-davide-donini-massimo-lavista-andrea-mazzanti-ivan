@@ -89,7 +89,8 @@ public class GlobalDataImpl implements GlobalData {
                 .forEach(p -> this.numPowerUp.put(p, this.numPowerUp.get(p) + gameData.getNumPowerUpTakenByType(p)));
         this.timePlayed += gameData.getTimer();
         if (isHighscore(gameData.getScore())) {
-            this.highScores.add(new HighScoreImpl(name.get(), gameData.getScore()));
+            this.highScores.add(new HighScoreImpl((name.isPresent() && !name.get().isEmpty()) ? name.get() : "player",
+                    gameData.getScore()));
             /* Store only the first NUM_HIGHSCORES bests scores */
             if (this.highScores.size() > NUM_HIGHSCORES) {
                 this.highScores.remove(this.highScores.stream().min(HIGH_SCORES_COMPARATOR).get());

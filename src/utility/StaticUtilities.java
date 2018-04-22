@@ -23,11 +23,11 @@ import settings.utilities.SettingsToSave;
  */
 public final class StaticUtilities {
 
-    private static final String USER_HOME = System.getProperty("user.home");
-    private static final String STORED_DATA_FILE_NAME = "MagnumChaosStoredData";
-    private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosStoredSettings";
-    private static final String STORED_DATA_FILE_PATH = USER_HOME + File.separator + STORED_DATA_FILE_NAME;
-    private static final String STORED_SETTINGS_FILE_PATH = USER_HOME + File.separator + STORED_SETTINGS_FILE_NAME;
+    private static final String CURRENT_FOLDER =  System.getProperty("user.dir");
+    private static final String STORED_DATA_FILE_NAME = "MagnumChaosData";
+    private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosSettings";
+    private static final String STORED_DATA_FILE_PATH = CURRENT_FOLDER + File.separator + STORED_DATA_FILE_NAME;
+    private static final String STORED_SETTINGS_FILE_PATH = CURRENT_FOLDER + File.separator + STORED_SETTINGS_FILE_NAME;
 
     private StaticUtilities() {
 

@@ -1,10 +1,8 @@
 package controller.utilities;
 
-import model.decorator.ComeBackEnemy;
 import model.decorator.EnemyDecorator;
 import model.decorator.KamikazeEnemy;
 import model.decorator.StarShootEnemy;
-import model.decorator.StopEnemy;
 import model.decorator.X3ShootEnemy;
 import model.entities.ActiveEnemy;
 import model.entities.AimEnemy;
@@ -76,7 +74,7 @@ public final class Entities {
                                     type = EntityType.ENEMY_BOSS;
                                 } else {
                                     if (enemy instanceof AimEnemy) {
-                                        type = EntityType.ACTIVE_ENEMY;
+                                        type = EntityType.AIM_ENEMY;
                                     } else {
                                         if (enemy instanceof ActiveEnemy) {
                                             type = EntityType.ACTIVE_ENEMY;
@@ -91,6 +89,7 @@ public final class Entities {
                 } else {
                     // bullets
                     switch (((Bullet) entity).getBulletType()) {
+
                     case FRIENDLY:
                         type = EntityType.FIRENDLY_BULLET;
                         break;

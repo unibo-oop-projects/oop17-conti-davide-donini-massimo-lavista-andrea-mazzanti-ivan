@@ -102,12 +102,10 @@ public final class ViewImpl extends Application implements View {
     }
 
     @Override
-    public void closeGame(final GameData gameData) {
+    public void closeGame(final GameData gameData, final boolean isHighScore) {
+        this.viewRender.endGame(isHighScore);
         this.stateGameData = gameData;
         this.resetGame();
-        Platform.runLater(() -> {
-            this.sceneFactory.openGameOverScene();
-        });
     }
 
     @Override
@@ -173,10 +171,8 @@ public final class ViewImpl extends Application implements View {
             if (Objects.nonNull(this.backgroundAudio)) {
                 this.stopSounds();
             }
-
             this.backgroundAudio = this.audioFactory.createBackgroundAudio(AudioPaths.BACKGROUND);
         }
-
     }
 
     private void pauseSounds() {
@@ -193,7 +189,7 @@ public final class ViewImpl extends Application implements View {
     private class ViewRender extends Thread {
 
         private static final int BACKGROUND_VELOCITY_DIVIDING_FACTOR = 8;
-        private volatile boolean running;
+        private volatile boolean running, endGame, askName;
         private final int period;
         private List<ViewEntity> currentStateEntities;
         private GameData currentStateGameData;
@@ -305,20 +301,8 @@ public final class ViewImpl extends Application implements View {
                 Platform.runLater(() -> {
 
                     updateBackground();
-                    // this.gamecanvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
                     this.gameSceneController.setGameData(currentStateGameData);
-                    /*
-                     * this.gamecanvas.setFill(Color.RED); this.gamecanvas.setStroke(Color.YELLOW);
-                     * this.gamecanvas.setLineWidth(2.0); this.gamecanvas.fillOval(70, 80, 25, 25);
-                     * this.gamecanvas.strokeOval(70, 80, 25, 25);
-                     * 
-                     * this.gamecanvas.fillRect(20, 40, 40, 20); this.gamecanvas.strokeRect(20, 40,
-                     * 40, 20);
-                     * 
-                     * this.gamecanvas.fillRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                     * this.gamecanvas.strokeRoundRect(120, -10, 60, 40, 30.0, 20.0);
-                     */
 
                     currentStateEntities.stream().forEach(ve -> {
                         if (ve.getShape() instanceof Circle) {
@@ -336,15 +320,27 @@ public final class ViewImpl extends Application implements View {
 
                 StaticUtilities.waitForNextFrame(period, current);
             }
+            if (this.endGame) {
+                if (this.askName) {
+                    Platform.runLater(() -> {
+                        controller.saveGame(this.gameSceneController.askPlayerName());
+                    });
+                }
+                Platform.runLater(() -> {
+                    sceneFactory.openGameOverScene();
+                });
+            }
         }
 
         public final void stopRender() {
             this.running = false;
         }
 
-        /*
-         * public void resumeGame() { this.running = true; super.resume(); }
-         */
+        public final void endGame(final boolean askName) {
+            this.endGame = true;
+            this.askName = askName;
+        }
+
         @Override
         public void start() {
             this.running = true;

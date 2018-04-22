@@ -45,12 +45,15 @@ public interface View {
     void stopViewRender();
 
     /**
+     * 
      * Close game scene.
      * 
      * @param gameData
      *            the data relative to the game just finished.
+     * @param isHighScore
+     *            true if the new score is an high score
      */
-    void closeGame(GameData gameData);
+    void closeGame(GameData gameData, boolean isHighScore);
 
     /**
      * Causes the game to reset.
