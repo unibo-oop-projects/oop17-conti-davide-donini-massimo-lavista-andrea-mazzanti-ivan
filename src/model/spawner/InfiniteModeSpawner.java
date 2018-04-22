@@ -33,9 +33,7 @@ public final class InfiniteModeSpawner extends StoryModeSpawner {
 
     @Override
     public Collection<Enemy> spawn() {
-        super.spawn();
-
-        final Collection<Enemy> enemies = super.getState().get().spawn();
+        final Collection<Enemy> enemies = super.spawn();
 
         if (super.getState().get().isStateEnded()) {
             super.setState(this.createRandomState());

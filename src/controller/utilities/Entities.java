@@ -89,6 +89,7 @@ public final class Entities {
                 } else {
                     // bullets
                     switch (((Bullet) entity).getBulletType()) {
+
                     case FRIENDLY:
                         type = EntityType.FIRENDLY_BULLET;
                         break;
