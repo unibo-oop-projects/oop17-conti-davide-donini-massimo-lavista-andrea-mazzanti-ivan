@@ -35,7 +35,7 @@ public class CollisionsTest {
             RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
 
     /**
-     * Test the circles collisions.
+     * Tests the collisions between circles.
      */
     @Test
     public void testCirclesCollisions() {
@@ -74,7 +74,7 @@ public class CollisionsTest {
     }
 
     /**
-     * Test the Circle-Rectangle collisions.
+     * Tests the Circle-Rectangle collisions.
      */
     @Test
     public void testCircleRectangleCollisions() {
@@ -113,7 +113,7 @@ public class CollisionsTest {
     }
 
     /**
-     * Test the rectangles Collisions.
+     * Tests the collisions between rectangles.
      */
     @Test
     public void testRectanglesCollisions() {

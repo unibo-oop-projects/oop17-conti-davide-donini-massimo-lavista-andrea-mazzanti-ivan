@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
-import org.omg.Messaging.SyncScopeHelper;
 
 import model.data.GameData;
 import model.data.GameDataImpl;
@@ -214,10 +213,10 @@ public class ModelImpl implements Model {
         });
 
         this.bullets.stream().filter(bullet -> !bullet.getBulletType().equals(BulletType.FRIENDLY)).forEach(bullet -> {
-                    if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
-                        detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
-                    }
-                });
+            if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
+                detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
+            }
+        });
 
         /*
          * Manage detected collisions.
