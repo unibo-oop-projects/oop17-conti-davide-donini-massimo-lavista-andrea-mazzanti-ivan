@@ -1,4 +1,4 @@
-package view.scenemanager;
+package view.sceneloader;
 
 import java.io.IOException;
 
@@ -10,6 +10,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import settings.SettingsImpl;
+import utility.GameModes;
 import view.View;
 import view.controller.AchievementsSceneController;
 import view.controller.GameOverSceneController;
@@ -23,11 +24,12 @@ import view.utilities.Screens;
  * Implements the necessary methods for switching between game scenes.
  *
  */
-public class SceneManagerImpl implements SceneManager {
+public class SceneLoaderImpl implements SceneLoader {
 
     private final View view;
     private Stage stage;
     private final Screens screen;
+    private final GameModes gameMode;
 
     /**
      * 
@@ -39,11 +41,14 @@ public class SceneManagerImpl implements SceneManager {
      * 
      * @param view
      *            reference to the object that contains the entire view.
+     * @param gameMode
+     *            the game mode selected by the user.
      */
-    public SceneManagerImpl(final View view, final Stage stage, final Screens screen) {
+    public SceneLoaderImpl(final View view, final Stage stage, final Screens screen, final GameModes gameMode) {
         this.view = view;
         this.stage = stage;
         this.screen = screen;
+        this.gameMode = gameMode;
         this.loadScene();
     }
 
@@ -100,7 +105,7 @@ public class SceneManagerImpl implements SceneManager {
 
             switch (this.screen) {
             case GAME:
-                this.view.startGame((GameSceneController) controller);
+                this.view.startGame((GameSceneController) controller, this.gameMode);
                 break;
             case GAME_OVER:
                 final GameOverSceneController goController = (GameOverSceneController) controller;

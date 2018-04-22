@@ -6,6 +6,7 @@ import java.util.Optional;
 import model.entities.Entity;
 import model.entities.properties.DirectionX;
 import model.entities.properties.DirectionY;
+import utility.GameModes;
 import model.data.GameData;
 import model.data.GlobalData;
 
@@ -34,8 +35,11 @@ public interface Model {
 
     /**
      * Initialize state of model to start the game.
+     * 
+     * @param gameMode
+     *            the game mode that must be loaded.
      */
-    void initGame();
+    void initGame(GameModes gameMode);
 
     /**
      * Update the state of the application.
@@ -85,7 +89,7 @@ public interface Model {
      * Set spaceship of shoot.
      *
      * @param shoot
-     *          indicates if the spaceship can shoot.
+     *            indicates if the spaceship can shoot.
      */
     void setSpaceshipShoot(boolean shoot);
 

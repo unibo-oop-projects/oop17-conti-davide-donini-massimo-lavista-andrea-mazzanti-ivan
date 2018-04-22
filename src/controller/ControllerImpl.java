@@ -25,6 +25,7 @@ import controller.utilities.Entities;
 import model.Model;
 import model.ModelImpl;
 import model.data.GlobalData;
+import utility.GameModes;
 import utility.StaticUtilities;
 import view.View;
 import view.entities.ViewEntity;
@@ -90,8 +91,8 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void initGame() {
-        this.model.initGame();
+    public void initGame(final GameModes gameMode) {
+        this.model.initGame(gameMode);
         this.view.setStateGame(this.getEntitiesForView(), this.model.getGameData());
     }
 

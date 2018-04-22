@@ -3,8 +3,9 @@ package view.scenefactory;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import settings.SettingsImpl;
+import utility.GameModes;
 import view.View;
-import view.scenemanager.SceneManagerImpl;
+import view.sceneloader.SceneLoaderImpl;
 import view.utilities.Screens;
 
 /**
@@ -14,8 +15,9 @@ import view.utilities.Screens;
  */
 public final class SceneFactoryImpl implements SceneFactory {
 
-    private Stage stage;
     private final View view;
+    private Stage stage;
+    private GameModes gameMode = GameModes.STORY_MODE;
 
     /**
      * 
@@ -81,9 +83,14 @@ public final class SceneFactoryImpl implements SceneFactory {
         this.openNewPage(Screens.GAME_OVER);
     }
 
+    @Override
+    public void setGameMode(final GameModes gameMode) {
+        this.gameMode = gameMode;
+    }
+
     private void openNewPage(final Screens screen) {
         this.checkFullScreen();
-        new SceneManagerImpl(this.view, this.stage, screen);
+        new SceneLoaderImpl(this.view, this.stage, screen, this.gameMode);
     }
 
     private void checkFullScreen() {

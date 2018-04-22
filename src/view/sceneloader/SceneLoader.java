@@ -1,4 +1,4 @@
-package view.scenemanager;
+package view.sceneloader;
 
 /**
  * 
@@ -6,7 +6,7 @@ package view.scenemanager;
  * scenes.
  *
  */
-public interface SceneManager {
+public interface SceneLoader {
 
     /**
      * Loads a game scene.

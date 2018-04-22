@@ -7,6 +7,7 @@ import model.data.Achievement;
 import model.data.AchievementType;
 import model.data.GameData;
 import model.data.HighScore;
+import utility.GameModes;
 import view.controller.GameSceneController;
 import view.entities.ViewEntity;
 import view.scenefactory.SceneFactory;
@@ -26,9 +27,12 @@ public interface View {
     /**
      * 
      * @param gameSceneController
-     *            javaFX controller of game scene
+     *            javaFX controller of game scene.
+     * 
+     * @param gameMode
+     *            the game mode that must be loaded.
      */
-    void startGame(GameSceneController gameSceneController);
+    void startGame(GameSceneController gameSceneController, GameModes gameMode);
 
     /**
      * Start thread that renders view.

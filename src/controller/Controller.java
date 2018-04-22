@@ -1,6 +1,7 @@
 package controller;
 
 import controller.input.CommandType;
+import utility.GameModes;
 
 /**
  * Allows the game to run such as starting and stopping the game loop,
@@ -10,8 +11,11 @@ public interface Controller {
 
     /**
      * Initialize game's model.
+     * 
+     * @param gameMode
+     *            the game mode that must be loaded.
      */
-    void initGame();
+    void initGame(GameModes gameMode);
 
     /**
      * Start game loop that update model and give to view data.
