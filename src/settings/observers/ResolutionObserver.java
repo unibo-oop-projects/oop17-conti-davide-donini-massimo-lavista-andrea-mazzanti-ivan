@@ -37,6 +37,9 @@ public class ResolutionObserver extends AbstractObserver {
 
         this.resolutioncombobox.setValue(SettingsImpl.getSettings().getSelectedresolution().getKey() + "x"
                 + SettingsImpl.getSettings().getSelectedresolution().getValue());
+
+        this.resolutioncombobox.getSelectionModel()
+                .select(this.resolutioncombobox.getSelectionModel().getSelectedItem());
     }
 
 }
