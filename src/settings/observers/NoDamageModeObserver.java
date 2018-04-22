@@ -9,7 +9,7 @@ import settings.utilities.CheckBoxText;
  * This Class implements the No Damage Mode changes observer.
  *
  */
-public final class NoDamageModeObserver extends AbstractObserver {
+public class NoDamageModeObserver extends AbstractObserver {
 
     private final CheckBox nodamagemodecheckbox;
 
@@ -25,12 +25,12 @@ public final class NoDamageModeObserver extends AbstractObserver {
     }
 
     @Override
-    protected void updateSetting() {
+    protected final void updateSetting() {
         SettingsImpl.getSettings().setNoDamageMode(this.nodamagemodecheckbox.isSelected());
     }
 
     @Override
-    protected void initialize() {
+    protected final void initialize() {
         this.nodamagemodecheckbox.setSelected(SettingsImpl.getSettings().isNoDamageMode());
         this.nodamagemodecheckbox.selectedProperty().addListener(e -> this.setText());
         this.setText();

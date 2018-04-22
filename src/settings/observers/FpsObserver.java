@@ -8,7 +8,7 @@ import settings.SettingsImpl;
  * This Class implements the frames per second setting changes observer.
  *
  */
-public final class FpsObserver extends AbstractObserver {
+public class FpsObserver extends AbstractObserver {
 
     private final ComboBox<Integer> fpscombobox;
 
@@ -23,12 +23,12 @@ public final class FpsObserver extends AbstractObserver {
     }
 
     @Override
-    protected void updateSetting() {
+    protected final void updateSetting() {
         SettingsImpl.getSettings().setSelectedFPS(this.fpscombobox.getValue());
     }
 
     @Override
-    protected void initialize() {
+    protected final void initialize() {
         this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedFps());
         this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
     }
