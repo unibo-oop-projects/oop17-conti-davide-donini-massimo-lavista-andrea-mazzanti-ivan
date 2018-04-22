@@ -98,7 +98,7 @@ public class ActiveEnemyImpl extends PassiveEnemy implements ActiveEnemy {
 
         final Position p = Shapes.getEntityCenter(this);
         return Arrays.asList(new BulletImpl(new Circle(p.getX(), p.getY(), RADIUS), this.getBulletVelocity(), DAMAGE,
-                BulletType.AIM_ENEMY));
+                BulletType.ACTIVE_ENEMY));
     }
 
     @Override
