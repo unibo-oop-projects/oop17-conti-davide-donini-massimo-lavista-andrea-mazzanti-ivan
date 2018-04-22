@@ -103,9 +103,7 @@ public final class ViewImpl extends Application implements View {
 
     @Override
     public void closeGame(final GameData gameData, final boolean isHighScore) {
-        if (isHighScore) {
-            this.viewRender.askName();
-        }
+        this.viewRender.endGame(isHighScore);
         this.stateGameData = gameData;
         this.resetGame();
     }
@@ -191,7 +189,7 @@ public final class ViewImpl extends Application implements View {
     private class ViewRender extends Thread {
 
         private static final int BACKGROUND_VELOCITY_DIVIDING_FACTOR = 8;
-        private volatile boolean running, askName;
+        private volatile boolean running, endGame, askName;
         private final int period;
         private List<ViewEntity> currentStateEntities;
         private GameData currentStateGameData;
@@ -322,22 +320,25 @@ public final class ViewImpl extends Application implements View {
 
                 StaticUtilities.waitForNextFrame(period, current);
             }
-            if (this.askName) {
+            if (this.endGame) {
+                if (this.askName) {
+                    Platform.runLater(() -> {
+                        controller.saveGame(this.gameSceneController.askPlayerName());
+                    });
+                }
                 Platform.runLater(() -> {
-                    controller.saveGame(this.gameSceneController.askPlayerName());
+                    sceneFactory.openGameOverScene();
                 });
             }
-            Platform.runLater(() -> {
-                sceneFactory.openGameOverScene();
-            });
         }
 
         public final void stopRender() {
             this.running = false;
         }
 
-        public final void askName() {
-            this.askName = true;
+        public final void endGame(final boolean askName) {
+            this.endGame = true;
+            this.askName = askName;
         }
 
         @Override
