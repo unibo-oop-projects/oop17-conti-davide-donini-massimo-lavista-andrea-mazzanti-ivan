@@ -76,7 +76,7 @@ public final class Entities {
                                     type = EntityType.ENEMY_BOSS;
                                 } else {
                                     if (enemy instanceof AimEnemy) {
-                                        type = EntityType.ACTIVE_ENEMY;
+                                        type = EntityType.AIM_ENEMY;
                                     } else {
                                         if (enemy instanceof ActiveEnemy) {
                                             type = EntityType.ACTIVE_ENEMY;
