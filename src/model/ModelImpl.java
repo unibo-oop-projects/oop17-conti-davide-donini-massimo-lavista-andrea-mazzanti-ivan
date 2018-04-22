@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
+import org.omg.Messaging.SyncScopeHelper;
 
 import model.data.GameData;
 import model.data.GameDataImpl;
@@ -212,11 +213,11 @@ public class ModelImpl implements Model {
             }
         });
 
-        this.bullets.stream().filter(bullet -> bullet.getBulletType().equals(BulletType.ENEMY)).forEach(bullet -> {
-            if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
-                detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
-            }
-        });
+        this.bullets.stream().filter(bullet -> !bullet.getBulletType().equals(BulletType.FRIENDLY)).forEach(bullet -> {
+                    if (Collisions.checkShapesIntersection(bullet.getShape(), this.spaceship.getShape())) {
+                        detectedCollisions.add(new ImmutablePair<Spaceship, Entity>(this.spaceship, bullet));
+                    }
+                });
 
         /*
          * Manage detected collisions.
@@ -237,7 +238,7 @@ public class ModelImpl implements Model {
                     this.gameData.increaseNumDeadEemies();
                     this.enemies.remove(enemy);
                 }
-            } else if (entity instanceof Bullet && ((Bullet) entity).getBulletType().equals(BulletType.ENEMY)) {
+            } else if (entity instanceof Bullet && !((Bullet) entity).getBulletType().equals(BulletType.FRIENDLY)) {
                 spaceship.decreaseLife(((Bullet) entity).getDamage());
                 this.bullets.remove(entity);
             }
