@@ -10,26 +10,26 @@ import settings.SettingsImpl;
  */
 public class FpsObserver extends AbstractObserver {
 
-    private final ComboBox<Integer> fpscombobox;
+    private final ComboBox<Integer> fpsComboBox;
 
     /**
      * 
-     * @param fpscombobox
+     * @param fpsComboBox
      *            the graphic CheckBox where user can change the game frame rate.
      */
-    public FpsObserver(final ComboBox<Integer> fpscombobox) {
+    public FpsObserver(final ComboBox<Integer> fpsComboBox) {
         super();
-        this.fpscombobox = fpscombobox;
+        this.fpsComboBox = fpsComboBox;
     }
 
     @Override
     protected final void updateSetting() {
-        SettingsImpl.getSettings().setSelectedFPS(this.fpscombobox.getValue());
+        SettingsImpl.getSettings().setSelectedFPS(this.fpsComboBox.getValue());
     }
 
     @Override
     protected final void initialize() {
-        this.fpscombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedFps());
-        this.fpscombobox.setValue(SettingsImpl.getSettings().getSelectedFPS());
+        this.fpsComboBox.getItems().addAll(SettingsImpl.getSettings().getSupportedFps());
+        this.fpsComboBox.setValue(SettingsImpl.getSettings().getSelectedFPS());
     }
 }

@@ -93,17 +93,17 @@ public interface Settings {
 
     /**
      * 
-     * @return true if "No Damage Mode" is selected, false otherwise.
+     * @return true if Training Mode is selected, false otherwise.
      */
-    boolean isNoDamageMode();
+    boolean isTrainingMode();
 
     /**
-     * Causes the "No Damage Mode" to be enabled or disabled.
+     * Causes the Training Mode to be enabled or disabled.
      * 
-     * @param nodamageMode
-     *            the "No Damage Mode" flag. It is true if god mode is selected,
-     *            false otherwise.
+     * @param trainingMode
+     *            the Training Mode flag. It is true if god mode is selected, false
+     *            otherwise.
      */
-    void setNoDamageMode(boolean nodamageMode);
+    void setTrainingMode(boolean trainingMode);
 
 }

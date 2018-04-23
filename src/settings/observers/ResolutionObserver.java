@@ -12,40 +12,42 @@ import settings.SettingsImpl;
  */
 public class ResolutionObserver extends AbstractObserver {
 
-    private final ComboBox<String> resolutioncombobox;
+    private final ComboBox<String> resolutionComboBox;
 
     /**
      * 
-     * @param resolutioncombobox
+     * @param resolutionComboBox
      *            the graphic ComboBox where user can change the game resolution.
      */
-    public ResolutionObserver(final ComboBox<String> resolutioncombobox) {
+    public ResolutionObserver(final ComboBox<String> resolutionComboBox) {
         super();
-        this.resolutioncombobox = resolutioncombobox;
+        this.resolutionComboBox = resolutionComboBox;
     }
 
     @Override
     protected final void updateSetting() {
         SettingsImpl.getSettings().setSelectedResolution(SettingsImpl.getSettings().getSupportedResolutions()
-                .get(this.resolutioncombobox.getSelectionModel().getSelectedIndex()));
+                .get(this.resolutionComboBox.getSelectionModel().getSelectedIndex()));
     }
 
     @Override
     protected final void initialize() {
-        this.resolutioncombobox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutions().stream()
+        this.resolutionComboBox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutions().stream()
                 .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList()));
 
-        this.resolutioncombobox.setValue(SettingsImpl.getSettings().getSelectedresolution().getKey() + "x"
+        this.resolutionComboBox.setValue(SettingsImpl.getSettings().getSelectedresolution().getKey() + "x"
                 + SettingsImpl.getSettings().getSelectedresolution().getValue());
 
-        this.resolutioncombobox.getSelectionModel()
-                .select(this.resolutioncombobox.getSelectionModel().getSelectedItem());
+        this.resolutionComboBox.getSelectionModel()
+                .select(this.resolutionComboBox.getSelectionModel().getSelectedItem());
 
         /*
          * Required if for some reason the selected index still equals to -1.
          */
-        if (this.resolutioncombobox.getSelectionModel().getSelectedIndex() == -1) {
-            this.resolutioncombobox.getSelectionModel().selectFirst();
+        if (this.resolutionComboBox.getSelectionModel().getSelectedIndex() == -1) {
+            this.resolutionComboBox.getSelectionModel()
+                    .select(SettingsImpl.getSettings().getSupportedResolutions().size() / 2);
+            this.updateSetting();
         }
     }
 
