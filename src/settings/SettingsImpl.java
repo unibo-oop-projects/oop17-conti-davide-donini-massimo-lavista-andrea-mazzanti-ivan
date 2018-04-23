@@ -148,6 +148,7 @@ public final class SettingsImpl implements Settings {
      * Provides some resolutions supported by this screen.
      */
     private void setScreenResolutions() {
+        this.supportedresolutions.clear();
         for (int i = SettingsImpl.FIRST_SCREEN_PROPORTION; i <= SettingsImpl.LAST_SCREEN_PROPORTION; i++) {
             this.supportedresolutions.add(new ImmutablePair<>((int) SettingsImpl.SCREEN_RESOLUTION.getKey() * i / 8,
                     (int) SettingsImpl.SCREEN_RESOLUTION.getValue() * i / SettingsImpl.LAST_SCREEN_PROPORTION));
