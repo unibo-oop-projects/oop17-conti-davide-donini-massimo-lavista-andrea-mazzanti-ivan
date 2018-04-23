@@ -103,12 +103,14 @@ public class ModelImpl implements Model {
         this.gameData.setRateOfFire(this.spaceship.getBulletFiredForMinute());
 
         switch (gameMode) {
+        case STORY_MODE:
+            this.enemySpawner = new StoryModeSpawner(this.spaceship);
+            break;
 
         case SURVIVAL_MODE:
             this.enemySpawner = new InfiniteModeSpawner(this.spaceship);
             break;
 
-        case STORY_MODE:
         default:
             this.enemySpawner = new StoryModeSpawner(this.spaceship);
             break;
