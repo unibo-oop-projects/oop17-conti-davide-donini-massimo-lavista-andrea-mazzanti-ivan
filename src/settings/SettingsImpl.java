@@ -32,7 +32,7 @@ public final class SettingsImpl implements Settings {
 
     private final List<Pair<Integer, Integer>> supportedresolutions = new ArrayList<>();
     private Pair<Integer, Integer> selectedresolution = new ImmutablePair<>(
-            SettingsImpl.SCREEN_RESOLUTION.getKey() / 4 * 3, SettingsImpl.SCREEN_RESOLUTION.getValue() / 4 * 3);
+            SettingsImpl.SCREEN_RESOLUTION.getKey() * 3 / 4, SettingsImpl.SCREEN_RESOLUTION.getValue() * 3 / 4);
 
     private static final int DEFAULT_FPS = 60;
     private final Set<Integer> supportedFPS = new TreeSet<>(Arrays.asList(10, 20, 30, 60, GraphicsEnvironment
