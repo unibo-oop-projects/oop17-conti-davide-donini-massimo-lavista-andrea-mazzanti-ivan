@@ -25,6 +25,7 @@ import controller.utilities.Entities;
 import model.Model;
 import model.ModelImpl;
 import model.data.GlobalData;
+import settings.SettingsImpl;
 import utility.GameModes;
 import utility.StaticUtilities;
 import view.View;
@@ -167,7 +168,7 @@ public final class ControllerImpl implements Controller {
     }
 
     private void endGame() {
-        this.view.closeGame(this.model.getGameData(), this.model.isHighScore());
+        this.view.closeGame(this.model.getGameData(), this.model.isHighScore() && !SettingsImpl.getSettings().isNoDamageMode());
         this.stopGame();
     }
 
