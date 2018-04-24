@@ -177,7 +177,7 @@ public class ModelImpl implements Model {
 
     @Override
     public final void endGame(final Optional<String> name) {
-        if (!SettingsImpl.getSettings().isNoDamageMode()) {
+        if (!SettingsImpl.getSettings().isTrainingMode()) {
             this.globalData.addGameData(this.gameData, name);
         }
         this.enemies.clear();
@@ -247,14 +247,19 @@ public class ModelImpl implements Model {
                 this.powerUp.remove(entity);
             } else if (entity instanceof Enemy) {
                 final Enemy enemy = ((Enemy) entity);
-                spaceship.decreaseLife(enemy.getCollisionDamage());
+                if (!SettingsImpl.getSettings().isTrainingMode()) {
+                    spaceship.decreaseLife(enemy.getCollisionDamage());
+                }
+
                 enemy.decreaseLife(spaceship.getCollisionDamage());
                 if (enemy.getLife() <= 0) {
                     this.gameData.increaseNumDeadEemies();
                     this.enemies.remove(enemy);
                 }
             } else if (entity instanceof Bullet && !((Bullet) entity).getBulletType().equals(BulletType.FRIENDLY)) {
-                spaceship.decreaseLife(((Bullet) entity).getDamage());
+                if (!SettingsImpl.getSettings().isTrainingMode()) {
+                    spaceship.decreaseLife(((Bullet) entity).getDamage());
+                }
                 this.bullets.remove(entity);
             }
 

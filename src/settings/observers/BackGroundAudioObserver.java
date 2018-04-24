@@ -11,34 +11,34 @@ import settings.utilities.CheckBoxText;
  */
 public class BackGroundAudioObserver extends AbstractObserver {
 
-    private final CheckBox bgaudiocheckbox;
+    private final CheckBox bgAudioCheckBox;
 
     /**
      * 
-     * @param bgaudiocheckbox
+     * @param bgAudioCheckBox
      *            the graphic CheckBox where user can activate or deactivate the
      *            audio of the game.
      */
-    public BackGroundAudioObserver(final CheckBox bgaudiocheckbox) {
+    public BackGroundAudioObserver(final CheckBox bgAudioCheckBox) {
         super();
-        this.bgaudiocheckbox = bgaudiocheckbox;
+        this.bgAudioCheckBox = bgAudioCheckBox;
     }
 
     @Override
     protected final void updateSetting() {
-        SettingsImpl.getSettings().setBackGroundAudio(this.bgaudiocheckbox.isSelected());
+        SettingsImpl.getSettings().setBackGroundAudio(this.bgAudioCheckBox.isSelected());
     }
 
     @Override
     protected final void initialize() {
-        this.bgaudiocheckbox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
-        this.bgaudiocheckbox.selectedProperty().addListener(e -> this.setText());
+        this.bgAudioCheckBox.setSelected(SettingsImpl.getSettings().isBackGroundAudioActivated());
+        this.bgAudioCheckBox.selectedProperty().addListener(e -> this.setText());
         this.setText();
     }
 
     private void setText() {
-        this.bgaudiocheckbox.setText(
-                this.bgaudiocheckbox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
+        this.bgAudioCheckBox.setText(
+                this.bgAudioCheckBox.isSelected() ? CheckBoxText.CHECKED.getText() : CheckBoxText.UNCHECKED.getText());
     }
 
 }

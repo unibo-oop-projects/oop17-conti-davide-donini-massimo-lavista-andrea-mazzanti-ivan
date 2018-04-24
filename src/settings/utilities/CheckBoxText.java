@@ -11,9 +11,9 @@ public enum CheckBoxText {
      */
     CHECKED("ON"),
     /**
-     * Text of a checked "No Damage Mode" CheckBox.
+     * Text of a checked Training Mode CheckBox.
      */
-    NODAMAGEMODE_CHECKED("ON (Your score will not be saved)"),
+    TRAININGMODE_CHECKED("ON (Your score will not be saved)"),
     /**
      * Text of a standard unchecked CheckBox.
      */

@@ -21,7 +21,6 @@ import model.shootstate.OneBulletShoot;
 import model.shootstate.ThreeBulletsShoot;
 import model.shootstate.TwoBulletsShoot;
 import model.utilities.StaticVelocity;
-import settings.SettingsImpl;
 
 /**
  * Represent the player.
@@ -131,7 +130,8 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
                     / MAX_NUM_BULLET_DAMAGE_COLLECTED;
             if (this.bulletDamage < FINAL_BULLET_DAMAGE) {
                 this.bulletDamage = this.bulletDamage + increaseDamage < FINAL_BULLET_DAMAGE - MARGIN_0F_ERROR
-                        ? this.bulletDamage + increaseDamage : FINAL_BULLET_DAMAGE;
+                        ? this.bulletDamage + increaseDamage
+                        : FINAL_BULLET_DAMAGE;
             } else {
                 this.shootState.getNextState().ifPresent(nextState -> {
                     this.shootState = nextState;
@@ -165,9 +165,9 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
     public final void update(final int time) {
         final Velocity velocity = this.getVelocity().mul(TRANSFORMATION_FROM_MILLISECOND_TO_SECOND * time);
         final Position spaceshipPosition = this.getPosition();
-        super.setPosition(new PositionImpl(this.computeCoordinate(spaceshipPosition.getX(), velocity.getX(), 
-                ModelImpl.GAME_WIDTH), this.computeCoordinate(spaceshipPosition.getY(), velocity.getY(), 
-                        ModelImpl.GAME_HEIGHT)));
+        super.setPosition(new PositionImpl(
+                this.computeCoordinate(spaceshipPosition.getX(), velocity.getX(), ModelImpl.GAME_WIDTH),
+                this.computeCoordinate(spaceshipPosition.getY(), velocity.getY(), ModelImpl.GAME_HEIGHT)));
         if (super.getCounterElapsed() < this.fireRate) {
             super.setCounterElapsed(super.getCounterElapsed() + time);
         }
@@ -190,7 +190,7 @@ public class SpaceshipImpl extends AbstractCharacter implements Spaceship {
 
     @Override
     public final void decreaseLife(final double decrease) {
-        if (!this.shield && !SettingsImpl.getSettings().isNoDamageMode()) {
+        if (!this.shield) {
             super.decreaseLife(decrease);
             this.shootState.getPreviosState().ifPresent(previousState -> {
                 this.shootState = previousState;

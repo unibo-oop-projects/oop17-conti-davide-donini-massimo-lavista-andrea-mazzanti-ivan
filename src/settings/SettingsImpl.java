@@ -41,7 +41,7 @@ public final class SettingsImpl implements Settings {
 
     private boolean fullScreen;
     private boolean backgroundaudio = true;
-    private boolean nodamageMode;
+    private boolean trainingMode;
 
     private static SettingsImpl singleton;
 
@@ -61,7 +61,18 @@ public final class SettingsImpl implements Settings {
 
     @Override
     public void setSelectedResolution(final Pair<Integer, Integer> selectedresolution) {
-        this.selectedresolution = selectedresolution;
+        if (this.supportedresolutions.isEmpty()) {
+            this.setScreenResolutions();
+        }
+
+        /*
+         * Required if the selected resolution is not suitable for this screen.
+         */
+        if (!this.supportedresolutions.contains(selectedresolution)) {
+            this.selectedresolution = this.supportedresolutions.get(this.supportedresolutions.size() / 2);
+        } else {
+            this.selectedresolution = selectedresolution;
+        }
 
         if (this.selectedresolution.getKey().equals(SettingsImpl.SCREEN_RESOLUTION.getKey())
                 && this.selectedresolution.getValue().equals(SettingsImpl.SCREEN_RESOLUTION.getValue())) {
@@ -124,19 +135,20 @@ public final class SettingsImpl implements Settings {
     }
 
     @Override
-    public boolean isNoDamageMode() {
-        return this.nodamageMode;
+    public boolean isTrainingMode() {
+        return this.trainingMode;
     }
 
     @Override
-    public void setNoDamageMode(final boolean nodamageMode) {
-        this.nodamageMode = nodamageMode;
+    public void setTrainingMode(final boolean trainingMode) {
+        this.trainingMode = trainingMode;
     }
 
     /**
      * Provides some resolutions supported by this screen.
      */
     private void setScreenResolutions() {
+        this.supportedresolutions.clear();
         for (int i = SettingsImpl.FIRST_SCREEN_PROPORTION; i <= SettingsImpl.LAST_SCREEN_PROPORTION; i++) {
             this.supportedresolutions.add(new ImmutablePair<>((int) SettingsImpl.SCREEN_RESOLUTION.getKey() * i / 8,
                     (int) SettingsImpl.SCREEN_RESOLUTION.getValue() * i / SettingsImpl.LAST_SCREEN_PROPORTION));

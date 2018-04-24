@@ -12,7 +12,7 @@ import javafx.scene.control.ComboBox;
 import settings.SettingsImpl;
 import settings.observers.BackGroundAudioObserver;
 import settings.observers.FpsObserver;
-import settings.observers.NoDamageModeObserver;
+import settings.observers.TrainingModeObserver;
 import settings.observers.Observer;
 import settings.observers.ResolutionObserver;
 import settings.utilities.SettingsToSave;
@@ -26,36 +26,36 @@ import utility.StaticUtilities;
 public class SettingsSceneControllerImpl extends AbstractSecondarySceneController {
 
     @FXML
-    private Button appybutton;
+    private Button applyButton;
     @FXML
-    private ComboBox<String> resolutioncombobox;
+    private ComboBox<String> resolutionComboBox;
 
     @FXML
-    private ComboBox<Integer> fpscombobox;
+    private ComboBox<Integer> fpsComboBox;
 
     @FXML
-    private CheckBox bgaudiocheckbox;
+    private CheckBox bgAudioCheckBox;
 
     @FXML
-    private CheckBox nodamagemodecheckbox;
+    private CheckBox trainingModeCheckBox;
 
     private final List<Observer> observers = new ArrayList<>();
 
     @FXML
     private void initialize() {
-        this.observers.add(new ResolutionObserver(this.resolutioncombobox));
-        this.observers.add(new FpsObserver(this.fpscombobox));
-        this.observers.add(new BackGroundAudioObserver(this.bgaudiocheckbox));
-        this.observers.add(new NoDamageModeObserver(this.nodamagemodecheckbox));
+        this.observers.add(new ResolutionObserver(this.resolutionComboBox));
+        this.observers.add(new FpsObserver(this.fpsComboBox));
+        this.observers.add(new BackGroundAudioObserver(this.bgAudioCheckBox));
+        this.observers.add(new TrainingModeObserver(this.trainingModeCheckBox));
         this.observers.forEach(observer -> observer.update());
 
-        this.appybutton.setDisable(true);
+        this.applyButton.setDisable(true);
 
     }
 
     @FXML
     private void enableApplyButton() {
-        this.appybutton.setDisable(false);
+        this.applyButton.setDisable(false);
     }
 
     @FXML
@@ -76,7 +76,7 @@ public class SettingsSceneControllerImpl extends AbstractSecondarySceneControlle
         settingsToSave.put(SettingsToSave.FPS, SettingsImpl.getSettings().getSelectedFPS());
         settingsToSave.put(SettingsToSave.FULLSCREEN, SettingsImpl.getSettings().isFullScreen());
         settingsToSave.put(SettingsToSave.BACKGROUND_AUDIO, SettingsImpl.getSettings().isBackGroundAudioActivated());
-        settingsToSave.put(SettingsToSave.NODAMAGEMODE, SettingsImpl.getSettings().isNoDamageMode());
+        settingsToSave.put(SettingsToSave.TRAININGMODE, SettingsImpl.getSettings().isTrainingMode());
 
         StaticUtilities.writeSettingsToFile(settingsToSave);
     }

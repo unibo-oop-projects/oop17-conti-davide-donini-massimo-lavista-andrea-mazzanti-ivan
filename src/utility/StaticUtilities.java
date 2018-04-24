@@ -136,7 +136,7 @@ public final class StaticUtilities {
         SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
         SettingsImpl.getSettings().setFullScreen((boolean) savedSettings.get(SettingsToSave.FULLSCREEN));
         SettingsImpl.getSettings().setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
-        SettingsImpl.getSettings().setNoDamageMode((boolean) savedSettings.get(SettingsToSave.NODAMAGEMODE));
+        SettingsImpl.getSettings().setTrainingMode((boolean) savedSettings.get(SettingsToSave.TRAININGMODE));
     }
 
     /**
