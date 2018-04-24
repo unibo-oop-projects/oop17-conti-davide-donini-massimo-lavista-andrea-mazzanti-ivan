@@ -168,7 +168,7 @@ public final class ControllerImpl implements Controller {
     }
 
     private void endGame() {
-        this.view.closeGame(this.model.getGameData(), this.model.isHighScore() && !SettingsImpl.getSettings().isNoDamageMode());
+        this.view.closeGame(this.model.getGameData(), this.model.isHighScore() && !SettingsImpl.getSettings().isTrainingMode());
         this.stopGame();
     }
 
