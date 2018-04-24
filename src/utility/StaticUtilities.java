@@ -23,7 +23,7 @@ import settings.utilities.SettingsToSave;
  */
 public final class StaticUtilities {
 
-    private static final String CURRENT_FOLDER =  System.getProperty("user.dir");
+    private static final String CURRENT_FOLDER = System.getProperty("user.dir");
     private static final String STORED_DATA_FILE_NAME = "MagnumChaosData";
     private static final String STORED_SETTINGS_FILE_NAME = "MagnumChaosSettings";
     private static final String STORED_DATA_FILE_PATH = CURRENT_FOLDER + File.separator + STORED_DATA_FILE_NAME;
@@ -127,19 +127,6 @@ public final class StaticUtilities {
     }
 
     /**
-     * Loads the saved settings.
-     */
-    private static void loadSavedSettings(final Map<?, ?> savedSettings) {
-        SettingsImpl.getSettings().setSelectedResolution(
-                new ImmutablePair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
-                        (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
-        SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
-        SettingsImpl.getSettings().setFullScreen((boolean) savedSettings.get(SettingsToSave.FULLSCREEN));
-        SettingsImpl.getSettings().setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
-        SettingsImpl.getSettings().setTrainingMode((boolean) savedSettings.get(SettingsToSave.TRAININGMODE));
-    }
-
-    /**
      * 
      * @param globalData
      *            global data to write
@@ -155,6 +142,19 @@ public final class StaticUtilities {
      */
     public static void writeSettingsToFile(final Map<SettingsToSave, Object> settingsToSave) {
         StaticUtilities.writeToFile(STORED_SETTINGS_FILE_PATH, settingsToSave, false);
+    }
+
+    /*
+     * Loads the saved settings.
+     */
+    private static void loadSavedSettings(final Map<?, ?> savedSettings) {
+        SettingsImpl.getSettings().setSelectedResolution(
+                new ImmutablePair<Integer, Integer>((int) savedSettings.get(SettingsToSave.RESOLUTION_WIDTH),
+                        (int) savedSettings.get(SettingsToSave.RESOLUTION_HEIGHT)));
+        SettingsImpl.getSettings().setSelectedFPS((int) savedSettings.get(SettingsToSave.FPS));
+        SettingsImpl.getSettings().setFullScreen((boolean) savedSettings.get(SettingsToSave.FULLSCREEN));
+        SettingsImpl.getSettings().setBackGroundAudio((boolean) savedSettings.get(SettingsToSave.BACKGROUND_AUDIO));
+        SettingsImpl.getSettings().setTrainingMode((boolean) savedSettings.get(SettingsToSave.TRAININGMODE));
     }
 
 }

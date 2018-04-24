@@ -204,7 +204,7 @@ public class ModelImpl implements Model {
         }
     }
 
-    /**
+    /*
      * Handles the collisions between Game Entities.
      */
     private void performCollisions() {

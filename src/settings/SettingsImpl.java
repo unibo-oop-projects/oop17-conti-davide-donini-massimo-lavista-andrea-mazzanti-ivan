@@ -144,7 +144,7 @@ public final class SettingsImpl implements Settings {
         this.trainingMode = trainingMode;
     }
 
-    /**
+    /*
      * Provides some resolutions supported by this screen.
      */
     private void setScreenResolutions() {
