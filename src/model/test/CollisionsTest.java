@@ -6,6 +6,18 @@ import org.junit.Test;
 
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import model.entities.Bullet;
+import model.entities.BulletImpl;
+import model.entities.BulletType;
+import model.entities.Enemy;
+import model.entities.Entity;
+import model.entities.Spaceship;
+import model.entities.SpaceshipImpl;
+import model.entities.powerup.PowerUp;
+import model.entities.properties.PositionImpl;
+import model.entities.properties.VelocityImpl;
+import model.factories.EnemyFactoryImpl;
+import model.factories.PowerUpFactoryImpl;
 import model.manager.Collisions;
 
 /**
@@ -18,139 +30,201 @@ public class CollisionsTest {
     private static final double INITIAL_SHAPES_POSITION_X = 0.0;
     private static final double INITIAL_SHAPES_POSITION_Y = 0.0;
 
-    private static final double OUT_CIRCLE_POSITION_X = 7.0;
-    private static final double OUT_RECTANGLE_POSITION_X = 4.0;
-
     private static final double RECTANGLE_WIDTH = 3.0;
     private static final double RECTANGLE_HEIGHT = 2.0;
     private static final double RECTANGLE_DELTA_SHIFT = 0.1;
     private static final double CIRCLE_RADIUS = 3.0;
     private static final double CIRCLE2_RADIUS = 2.0;
 
-    private final Circle circle = new Circle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, CIRCLE_RADIUS);
-    private final Circle circle2 = new Circle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, CIRCLE2_RADIUS);
-    private final Rectangle rectangle = new Rectangle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y,
-            RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
-    private final Rectangle rectangle2 = new Rectangle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y,
-            RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
+    private final Spaceship spaceship = new SpaceshipImpl(
+            new Circle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, CIRCLE_RADIUS), new VelocityImpl(0, 0), 3,
+            5, 100);
+
+    private final Enemy circleEnemy = new EnemyFactoryImpl().createBasicActive(new VelocityImpl(0, 0),
+            new Circle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, CIRCLE_RADIUS), 3, 5);
+    private final Enemy squareEnemy = new EnemyFactoryImpl().createBasicActive(new VelocityImpl(0, 0),
+            new Rectangle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, RECTANGLE_WIDTH, RECTANGLE_HEIGHT), 3,
+            5);
+
+    private final Bullet friendlyBullet = new BulletImpl(
+            new Circle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, CIRCLE2_RADIUS), new VelocityImpl(0, 0), 1,
+            BulletType.FRIENDLY);
+    private final Bullet enemyBullet = new BulletImpl(
+            new Circle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, CIRCLE2_RADIUS), new VelocityImpl(0, 0), 1,
+            BulletType.ACTIVE_ENEMY);
+
+    private final PowerUp powerUp = new PowerUpFactoryImpl().createRandomPowerUp(new PositionImpl(0, 0));
 
     /**
+     * Test the Spaceship collisions.
+     */
+    @Test
+    public void testSpaceShipCollisions() {
+        this.testCollisions(this.spaceship, this.enemyBullet);
+        this.testCollisions(this.spaceship, this.circleEnemy);
+        this.testCollisions(this.spaceship, this.squareEnemy);
+        this.testCollisions(this.spaceship, this.powerUp);
+    }
+
+    /**
+     * Test the collisions of the bullets fired by the Spaceship.
+     */
+    @Test
+    public void testFriendlyBulletCollisions() {
+        this.testCollisions(this.friendlyBullet, this.circleEnemy);
+    }
+
+    /**
+     * Test the collisions of the Spaceship created with a different shape.
+     */
+    @Test
+    public void testAlternativeSspaceShipCollision() {
+        final Spaceship spaceship = new SpaceshipImpl(
+                new Rectangle(INITIAL_SHAPES_POSITION_X, INITIAL_SHAPES_POSITION_Y, RECTANGLE_WIDTH, RECTANGLE_HEIGHT),
+                new VelocityImpl(0, 0), 3, 5, 100);
+
+        this.testCollisions(spaceship, this.enemyBullet);
+        this.testCollisions(spaceship, this.circleEnemy);
+        this.testCollisions(spaceship, this.squareEnemy);
+        this.testCollisions(spaceship, this.powerUp);
+    }
+
+    private void testCollisions(final Entity entity, final Entity entity2) {
+        entity.setPosition(entity2.getPosition());
+
+        if (entity.getShape() instanceof Circle && entity2.getShape() instanceof Circle) {
+            this.testCirclesCollisions((Circle) entity.getShape(), (Circle) entity2.getShape());
+        } else if (entity.getShape() instanceof Circle && entity2.getShape() instanceof Rectangle) {
+            this.testCircleRectangleCollisions((Circle) entity.getShape(), (Rectangle) entity2.getShape());
+        } else if (entity.getShape() instanceof Rectangle && entity2.getShape() instanceof Circle) {
+            this.testCircleRectangleCollisions((Circle) entity2.getShape(), (Rectangle) entity.getShape());
+        } else if (entity.getShape() instanceof Rectangle && entity2.getShape() instanceof Rectangle) {
+            this.testRectanglesCollisions((Rectangle) entity2.getShape(), (Rectangle) entity.getShape());
+        } else {
+            if (!Collisions.checkShapesIntersection(entity.getShape(), entity2.getShape())) {
+                fail("Entities don't collide.");
+            }
+        }
+    }
+
+    /*
      * Tests the collisions between circles.
      */
-    @Test
-    public void testCirclesCollisions() {
+    private void testCirclesCollisions(final Circle circle, final Circle circle2) {
 
-        if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
+        if (!Collisions.checkShapesIntersection(circle, circle2)) {
             fail("Shapes don't collide in the middle.");
         }
 
-        this.circle2.setCenterX(this.circle.getRadius());
-        this.circle2.setCenterY(this.circle.getRadius());
-        if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
+        circle2.setCenterX(circle.getRadius());
+        circle2.setCenterY(circle.getRadius());
+        if (!Collisions.checkShapesIntersection(circle, circle2)) {
             fail("Shapes don't collide in the bottom rith angle.");
         }
 
-        this.circle2.setCenterY(-this.circle.getRadius());
-        if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
+        circle2.setCenterX(circle.getRadius());
+        circle2.setCenterY(-circle.getRadius());
+        if (!Collisions.checkShapesIntersection(circle, circle2)) {
             fail("Shapes don't collide in the upper right angle.");
         }
 
-        this.circle2.setCenterX(-this.circle.getRadius());
-        this.circle2.setCenterY(this.circle.getRadius());
-        if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
+        circle2.setCenterX(-circle.getRadius());
+        circle2.setCenterY(circle.getRadius());
+        if (!Collisions.checkShapesIntersection(circle, circle2)) {
             fail("Shapes don't collide in the bottom left angle.");
         }
 
-        this.circle2.setCenterY(-this.circle.getRadius());
-        if (!Collisions.checkShapesIntersection(this.circle, this.circle2)) {
+        circle2.setCenterX(-circle.getRadius());
+        circle2.setCenterY(-circle.getRadius());
+        if (!Collisions.checkShapesIntersection(circle, circle2)) {
             fail("Shapes don't collide in the upper left angle.");
         }
 
-        this.circle2.setCenterX(OUT_CIRCLE_POSITION_X);
-        this.circle2.setCenterY(this.circle.getCenterY());
-        if (Collisions.checkShapesIntersection(this.circle, this.circle2)) {
+        circle2.setCenterX(circle.getCenterX() + circle.getRadius() + circle2.getRadius());
+        circle2.setCenterY(circle.getCenterY() + circle.getRadius() + circle2.getRadius());
+        if (Collisions.checkShapesIntersection(circle, circle2)) {
             fail("Shapes must not collide here.");
         }
     }
 
-    /**
+    /*
      * Tests the Circle-Rectangle collisions.
      */
-    @Test
-    public void testCircleRectangleCollisions() {
+    private void testCircleRectangleCollisions(final Circle circle, final Rectangle rectangle) {
 
-        if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
+        if (!Collisions.checkShapesIntersection(circle, rectangle)) {
             fail("Shapes don't collide in the middle.");
         }
 
-        this.circle.setCenterX(this.rectangle.getWidth());
-        this.circle.setCenterY(this.rectangle.getHeight());
-        if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
+        circle.setCenterX(rectangle.getX() + rectangle.getWidth());
+        circle.setCenterY(rectangle.getY() + rectangle.getHeight());
+        if (!Collisions.checkShapesIntersection(circle, rectangle)) {
             fail("Shapes don't collide in the bottom rith angle.");
         }
 
-        this.circle.setCenterY(-this.rectangle.getHeight());
-        if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
+        circle.setCenterX(rectangle.getX() + rectangle.getWidth());
+        circle.setCenterY(rectangle.getY());
+        if (!Collisions.checkShapesIntersection(circle, rectangle)) {
             fail("Shapes don't collide in the upper right angle.");
         }
 
-        this.circle.setCenterX(this.rectangle.getX());
-        this.circle.setCenterY(this.rectangle.getHeight());
-        if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
+        circle.setCenterX(rectangle.getX());
+        circle.setCenterY(rectangle.getY() + rectangle.getWidth());
+        if (!Collisions.checkShapesIntersection(circle, rectangle)) {
             fail("Shapes don't collide in the bottom left angle.");
         }
 
-        this.circle.setCenterY(-this.rectangle.getHeight());
-        if (!Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
+        circle.setCenterX(rectangle.getX());
+        circle.setCenterY(rectangle.getY());
+        if (!Collisions.checkShapesIntersection(circle, rectangle)) {
             fail("Shapes don't collide in the upper left angle.");
         }
 
-        this.circle.setCenterX(OUT_CIRCLE_POSITION_X);
-        this.circle.setCenterY(this.rectangle.getY());
-        if (Collisions.checkShapesIntersection(this.circle, this.rectangle)) {
+        circle.setCenterX(rectangle.getX() + rectangle.getWidth() + circle.getRadius());
+        circle.setCenterY(rectangle.getY());
+        if (Collisions.checkShapesIntersection(circle, rectangle)) {
             fail("Shapes must not collide here.");
         }
     }
 
-    /**
+    /*
      * Tests the collisions between rectangles.
      */
-    @Test
-    public void testRectanglesCollisions() {
+    private void testRectanglesCollisions(final Rectangle rectangle, final Rectangle rectangle2) {
 
-        this.rectangle.setX(INITIAL_SHAPES_POSITION_X);
-        this.rectangle.setY(INITIAL_SHAPES_POSITION_Y);
-        this.rectangle2.setX(this.rectangle.getX());
-        this.rectangle2.setY(this.rectangle.getY());
-        if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
+        rectangle2.setX(rectangle.getX());
+        rectangle2.setY(rectangle.getY());
+        if (!Collisions.checkShapesIntersection(rectangle, rectangle2)) {
             fail("Shapes don't collide in the middle.");
         }
 
-        this.rectangle2.setX(this.rectangle.getWidth() - RECTANGLE_DELTA_SHIFT);
-        this.rectangle2.setY(this.rectangle.getHeight() - RECTANGLE_DELTA_SHIFT);
-        if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
+        rectangle2.setX(rectangle.getX() + rectangle.getWidth() - RECTANGLE_DELTA_SHIFT);
+        rectangle2.setY(rectangle.getY() + rectangle.getHeight() - RECTANGLE_DELTA_SHIFT);
+        if (!Collisions.checkShapesIntersection(rectangle, rectangle2)) {
             fail("Shapes don't collide in the bottom rith angle.");
         }
 
-        this.rectangle2.setY(-this.rectangle.getHeight() + RECTANGLE_DELTA_SHIFT);
-        if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
+        rectangle2.setX(rectangle.getX() + rectangle.getWidth() - RECTANGLE_DELTA_SHIFT);
+        rectangle2.setY(rectangle.getY() - rectangle2.getHeight() + RECTANGLE_DELTA_SHIFT);
+        if (!Collisions.checkShapesIntersection(rectangle, rectangle2)) {
             fail("Shapes don't collide in the upper right angle.");
         }
 
-        this.rectangle2.setX(this.rectangle.getX() - this.rectangle2.getWidth() + RECTANGLE_DELTA_SHIFT);
-        this.rectangle2.setY(this.rectangle.getHeight() - RECTANGLE_DELTA_SHIFT);
-        if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
+        rectangle2.setX(rectangle.getX() - rectangle2.getWidth() + RECTANGLE_DELTA_SHIFT);
+        rectangle2.setY(rectangle.getY() + rectangle.getHeight() - RECTANGLE_DELTA_SHIFT);
+        if (!Collisions.checkShapesIntersection(rectangle, rectangle2)) {
             fail("Shapes don't collide in the bottom left angle.");
         }
 
-        this.rectangle2.setY(-this.rectangle.getHeight() + RECTANGLE_DELTA_SHIFT);
-        if (!Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
+        rectangle2.setX(rectangle.getX() - rectangle2.getWidth() + RECTANGLE_DELTA_SHIFT);
+        rectangle2.setY(rectangle.getY() - rectangle2.getHeight() + RECTANGLE_DELTA_SHIFT);
+        if (!Collisions.checkShapesIntersection(rectangle, rectangle2)) {
             fail("Shapes don't collide in the upper left angle.");
         }
 
-        this.rectangle2.setX(OUT_RECTANGLE_POSITION_X);
-        this.rectangle2.setY(this.rectangle.getY());
-        if (Collisions.checkShapesIntersection(this.rectangle, this.rectangle2)) {
+        rectangle2.setX(rectangle.getX() + rectangle.getWidth());
+        rectangle2.setY(rectangle.getY());
+        if (Collisions.checkShapesIntersection(rectangle, rectangle2)) {
             fail("Shapes must not collide here.");
         }
     }
