@@ -9,7 +9,7 @@ import settings.utilities.CheckBoxText;
  * This Class implements the Training Mode changes observer.
  *
  */
-public class TrainingModeObserver extends AbstractObserver {
+public class TrainingModeObserver implements Observer {
 
     private final CheckBox trainingModeCheckBox;
 
@@ -20,20 +20,15 @@ public class TrainingModeObserver extends AbstractObserver {
      *            Training Mode.
      */
     public TrainingModeObserver(final CheckBox trainingModeCheckBox) {
-        super();
         this.trainingModeCheckBox = trainingModeCheckBox;
-    }
-
-    @Override
-    protected final void updateSetting() {
-        SettingsImpl.getSettings().setTrainingMode(this.trainingModeCheckBox.isSelected());
-    }
-
-    @Override
-    protected final void initialize() {
         this.trainingModeCheckBox.setSelected(SettingsImpl.getSettings().isTrainingMode());
         this.trainingModeCheckBox.selectedProperty().addListener(e -> this.setText());
         this.setText();
+    }
+
+    @Override
+    public final void updateSetting() {
+        SettingsImpl.getSettings().setTrainingMode(this.trainingModeCheckBox.isSelected());
     }
 
     private void setText() {

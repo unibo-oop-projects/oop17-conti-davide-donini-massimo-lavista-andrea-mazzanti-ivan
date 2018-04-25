@@ -1,6 +1,7 @@
 package view.controller;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,11 +44,9 @@ public class SettingsSceneControllerImpl extends AbstractSecondarySceneControlle
 
     @FXML
     private void initialize() {
-        this.observers.add(new ResolutionObserver(this.resolutionComboBox));
-        this.observers.add(new FpsObserver(this.fpsComboBox));
-        this.observers.add(new BackGroundAudioObserver(this.bgAudioCheckBox));
-        this.observers.add(new TrainingModeObserver(this.trainingModeCheckBox));
-        this.observers.forEach(observer -> observer.update());
+        this.observers.addAll(Arrays.asList(new ResolutionObserver(this.resolutionComboBox),
+                new FpsObserver(this.fpsComboBox), new BackGroundAudioObserver(this.bgAudioCheckBox),
+                new TrainingModeObserver(this.trainingModeCheckBox)));
 
         this.applyButton.setDisable(true);
 
@@ -60,7 +59,7 @@ public class SettingsSceneControllerImpl extends AbstractSecondarySceneControlle
 
     @FXML
     private void applyChanges() {
-        this.observers.forEach(observer -> observer.update());
+        this.observers.forEach(observer -> observer.updateSetting());
         this.saveSettingsToFile();
         this.getSceneFactory().openSettingsScene();
     }
