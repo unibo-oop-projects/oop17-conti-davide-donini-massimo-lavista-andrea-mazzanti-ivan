@@ -1,9 +1,9 @@
 package model.test;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.util.List;
 import java.util.Map;
@@ -29,6 +29,8 @@ public class GlobalDataTest {
     private final GlobalData globalData = new GlobalDataImpl();
     private static final int TIME_PLAYED_IN_MS = 120000;
     private static final int TIME_PLAYED_IN_MINUTE = 2;
+    private static final String ACHIEVEMENTS = "Achievements error";
+    private static final String HIGH_SCORES = "High scores error";
 
     private GameData generateGameData() {
         final GameData gameData = new GameDataImpl();
@@ -57,17 +59,17 @@ public class GlobalDataTest {
         final Optional<String> pippo = Optional.of("pippo");
         final Optional<String> pluto = Optional.of("pluto");
         this.globalData.addGameData(gameData, pippo);
-        assertEquals(globalData.getAchievements().get(AchievementType.GAMES_PLAYED).getPlayerValue(), 1);
-        assertNotEquals(globalData.getAchievements().get(AchievementType.NUM_DEAD_ENEMIES).getPlayerValue(), 3);
-        assertEquals(globalData.getAchievements().get(AchievementType.TIME_PLAYED).getPlayerValue(), TIME_PLAYED_IN_MINUTE);
-        assertEquals(globalData.getAchievements().get(AchievementType.NUM_POWER_UP).getPlayerValue(), 3);
-        assertFalse(this.globalData.getHighScores().contains(new HighScoreImpl("pippo", 100)));
+        assertEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.GAMES_PLAYED).getPlayerValue(), 1);
+        assertNotEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.NUM_DEAD_ENEMIES).getPlayerValue(), 3);
+        assertEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.TIME_PLAYED).getPlayerValue(), TIME_PLAYED_IN_MINUTE);
+        assertEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.NUM_POWER_UP).getPlayerValue(), 3);
+        assertFalse(HIGH_SCORES, this.globalData.getHighScores().contains(new HighScoreImpl("pippo", 100)));
         this.globalData.addGameData(gameData, pluto);
-        assertNotEquals(globalData.getAchievements().get(AchievementType.GAMES_PLAYED).getPlayerValue(), 1);
-        assertEquals(globalData.getAchievements().get(AchievementType.NUM_DEAD_ENEMIES).getPlayerValue(), 8);
-        assertNotEquals(globalData.getAchievements().get(AchievementType.TIME_PLAYED).getPlayerValue(), TIME_PLAYED_IN_MINUTE);
-        assertNotEquals(globalData.getAchievements().get(AchievementType.NUM_POWER_UP).getPlayerValue(), 4);
-        assertTrue(this.globalData.getHighScores().contains(new HighScoreImpl("pluto", 1000)));
+        assertNotEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.GAMES_PLAYED).getPlayerValue(), 1);
+        assertEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.NUM_DEAD_ENEMIES).getPlayerValue(), 8);
+        assertNotEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.TIME_PLAYED).getPlayerValue(), TIME_PLAYED_IN_MINUTE);
+        assertNotEquals(ACHIEVEMENTS, globalData.getAchievements().get(AchievementType.NUM_POWER_UP).getPlayerValue(), 4);
+        assertTrue(HIGH_SCORES, this.globalData.getHighScores().contains(new HighScoreImpl("pluto", 1000)));
     }
 
     /**
@@ -80,8 +82,8 @@ public class GlobalDataTest {
         globalData.addGameData(gameData, paperino);
         final List<HighScore> hs = this.globalData.getHighScores();
         final Map<AchievementType, Achievement> a = this.globalData.getAchievements();
-        assertEquals(this.globalData.getHighScores(), hs);
-        assertEquals(this.globalData.getAchievements(), a);
+        assertEquals(HIGH_SCORES, this.globalData.getHighScores(), hs);
+        assertEquals(ACHIEVEMENTS, this.globalData.getAchievements(), a);
         globalData.addGameData(gameData, paperino);
         assertNotEquals(this.globalData.getHighScores(), hs);
         assertNotEquals(this.globalData.getAchievements(), a);

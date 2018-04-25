@@ -19,15 +19,22 @@ import model.entities.powerup.PowerUpType;
  */
 public class GameDataTest {
 
+    private static final String POWER_UP = "Power up counter error";
+    private static final String DEAD_ENEMIES = "Dead enemies counter error";
+    private static final String SHIELD = "Shield error";
+    private static final String TIMER = "Timer counter error";
+    private static final String SCORE = "Score error";
+
     private final GameData gd = new GameDataImpl();
     private static final double DELTA = 0.1;
 
-    private void testCounter(final Runnable inc, final Supplier<Integer> get) {
+    private boolean testCounter(final String errorMessage, final Runnable inc, final Supplier<Integer> get) {
         final int length = 10;
         for (int i = 1; i <= length; i++) {
             inc.run();
-            assertEquals((int) get.get(), i);
+            assertEquals(errorMessage, (int) get.get(), i);
         }
+        return true;
     }
 
     /**
@@ -38,14 +45,14 @@ public class GameDataTest {
         final double firstLife = 3.0, secondLife = 4.0, thirdLife = 5.0;
         this.gd.setLife(firstLife);
         assertEquals(this.gd.getLife(), firstLife, DELTA);
-        assertEquals(this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 0);
+        assertEquals(POWER_UP, this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 0);
         this.gd.setLife(secondLife);
         gd.increasePowerUpByType(PowerUpType.LIFE);
         assertEquals(this.gd.getLife(), secondLife, DELTA);
-        assertEquals(this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 1);
+        assertEquals(POWER_UP, this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 1);
         this.gd.setLife(thirdLife);
         assertEquals(this.gd.getLife(), thirdLife, DELTA);
-        assertEquals(this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 1);
+        assertEquals(POWER_UP, this.gd.getNumPowerUpTakenByType(PowerUpType.LIFE), 1);
     }
 
     /**
@@ -56,10 +63,10 @@ public class GameDataTest {
         int score = 1000;
         final int addingScore = 500;
         this.gd.addScore(score);
-        assertEquals(this.gd.getScore(), score);
+        assertEquals(SCORE, this.gd.getScore(), score);
         score += addingScore;
         this.gd.addScore(addingScore);
-        assertEquals(this.gd.getScore(), score);
+        assertEquals(SCORE, this.gd.getScore(), score);
     }
 
     /**
@@ -67,7 +74,7 @@ public class GameDataTest {
      */
     @Test
     public final void testDeadEemies() {
-        testCounter(() -> this.gd.increaseNumDeadEemies(), () -> this.gd.getNumDeadEemies());
+        assertTrue(DEAD_ENEMIES, testCounter(DEAD_ENEMIES, () -> this.gd.increaseNumDeadEemies(), () -> this.gd.getNumDeadEemies()));
     }
 
     /**
@@ -76,13 +83,13 @@ public class GameDataTest {
     @Test
     public final void testTimer() {
         final int firstTime = 2500, secondTime = 10000, thirdTime = 120000;
-        assertEquals(this.gd.getTimer(), 0);
+        assertEquals(TIMER, this.gd.getTimer(), 0);
         this.gd.addTime(firstTime);
-        assertEquals(this.gd.getTimer(), firstTime);
+        assertEquals(TIMER, this.gd.getTimer(), firstTime);
         this.gd.addTime(secondTime);
-        assertEquals(this.gd.getTimer(), firstTime + secondTime);
+        assertEquals(TIMER, this.gd.getTimer(), firstTime + secondTime);
         this.gd.addTime(thirdTime);
-        assertEquals(this.gd.getTimer(), firstTime + secondTime + thirdTime);
+        assertEquals(TIMER, this.gd.getTimer(), firstTime + secondTime + thirdTime);
     }
 
     /**
@@ -90,27 +97,27 @@ public class GameDataTest {
      */
     @Test
     public final void testPowerUp() {
-        testCounter(() -> this.gd.increasePowerUpByType(PowerUpType.DAMAGE), () -> this.gd.getNumPowerUpTakenByType(PowerUpType.DAMAGE));
-        testCounter(() -> this.gd.increasePowerUpByType(PowerUpType.RATE_OF_FIRE), () -> this.gd.getNumPowerUpTakenByType(PowerUpType.RATE_OF_FIRE));
-        assertFalse(this.gd.isDefensePowerUpActive());
+        assertTrue(POWER_UP, testCounter(POWER_UP, () -> this.gd.increasePowerUpByType(PowerUpType.DAMAGE),
+                () -> this.gd.getNumPowerUpTakenByType(PowerUpType.DAMAGE)));
+        assertTrue(POWER_UP, testCounter(POWER_UP, () -> this.gd.increasePowerUpByType(PowerUpType.RATE_OF_FIRE),
+                () -> this.gd.getNumPowerUpTakenByType(PowerUpType.RATE_OF_FIRE)));
+        assertFalse(SHIELD, this.gd.isDefensePowerUpActive());
         this.gd.turnOnShield();
-        assertTrue(this.gd.isDefensePowerUpActive());
+        assertTrue(SHIELD, this.gd.isDefensePowerUpActive());
         this.gd.turnOnShield();
-        assertTrue(this.gd.isDefensePowerUpActive());
+        assertTrue(SHIELD, this.gd.isDefensePowerUpActive());
         this.gd.turnOffShield();
-        assertFalse(this.gd.isDefensePowerUpActive());
+        assertFalse(SHIELD, this.gd.isDefensePowerUpActive());
     }
 
     private void testUnsupported(final Runnable inc) {
         try {
             inc.run();
-            fail();
-            System.out.println("Exception not catched");
+            fail("UnsupportedOperationException not catched");
         } catch (UnsupportedOperationException exp) {
-            System.out.println("Exception catched");
+            System.out.print("");
         } catch (Exception e) {
-            System.out.println("Exception not catched");
-            fail();
+            fail("UnsupportedOperationException not catched");
         }
     }
 
@@ -130,7 +137,8 @@ public class GameDataTest {
         testUnsupported(() -> ugd.turnOffShield());
         /* check if ugd is a copy of gd */
         gd.increasePowerUpByType(PowerUpType.DAMAGE);
-        assertNotEquals(ugd.getNumPowerUpTakenByType(PowerUpType.DAMAGE), gd.getNumPowerUpTakenByType(PowerUpType.DAMAGE));
+        assertNotEquals(ugd.getNumPowerUpTakenByType(PowerUpType.DAMAGE),
+                gd.getNumPowerUpTakenByType(PowerUpType.DAMAGE));
         gd.turnOnShield();
         assertNotEquals(ugd.isDefensePowerUpActive(), gd.isDefensePowerUpActive());
     }

@@ -42,12 +42,11 @@ public final class GameSceneControllerImpl extends AbstractSceneController imple
 
     @Override
     public Optional<String> askPlayerName() {
-        TextInputDialog dialog = new TextInputDialog("");
+        final TextInputDialog dialog = new TextInputDialog("");
         dialog.setTitle("Game Over");
         dialog.setHeaderText("Congratulations, that's a new high score");
         dialog.setContentText("Please enter your name:");
-        Optional<String> name = dialog.showAndWait();
-        return name;
+        return dialog.showAndWait();
     }
 
 }
