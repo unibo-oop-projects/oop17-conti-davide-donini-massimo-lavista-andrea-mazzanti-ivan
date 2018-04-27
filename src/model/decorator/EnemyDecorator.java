@@ -250,12 +250,8 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return this.enemy.getPowerUp();
     }
 
-    /**
-     * 
-     * @return the score got after killing the enemy.
-     */
     @Override
-    public int getScore() {
+    public final int getScore() {
         return (int) (this.enemy.getScore() * this.getScoreMultiplicator());
     }
 
