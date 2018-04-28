@@ -27,39 +27,24 @@ import view.utilities.Screens;
 public class SceneLoaderImpl implements SceneLoader {
 
     private final View view;
-    private Stage stage;
-    private final Screens screen;
-    private final GameModes gameMode;
 
     /**
      * 
-     * @param stage
-     *            the stage that must be loaded.
-     * 
-     * @param screen
-     *            the required scene name.
-     * 
      * @param view
      *            reference to the object that contains the entire view.
-     * @param gameMode
-     *            the game mode selected by the user.
      */
-    public SceneLoaderImpl(final View view, final Stage stage, final Screens screen, final GameModes gameMode) {
+    public SceneLoaderImpl(final View view) {
         this.view = view;
-        this.stage = stage;
-        this.screen = screen;
-        this.gameMode = gameMode;
-        this.loadScene();
     }
 
     @Override
-    public final void loadScene() {
+    public final void loadScene(final Stage stage, final Screens screen, final GameModes gameMode) {
         final Region root;
         final FXMLLoader loader = new FXMLLoader();
 
         try {
 
-            loader.setLocation(getClass().getResource(this.screen.getPath()));
+            loader.setLocation(getClass().getResource(screen.getPath()));
             root = loader.load();
 
             /*
@@ -76,36 +61,36 @@ public class SceneLoaderImpl implements SceneLoader {
                 e.setScaleY(SettingsImpl.getSettings().getScaleFactor());
             });
 
-            this.stage.setScene(new Scene(root));
+            stage.setScene(new Scene(root));
 
             /*
              * Required to make sure that no buttons event is called, when space bar is
              * pressed.
              * 
              */
-            if (this.screen != Screens.GAME) {
-                this.stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (screen != Screens.GAME) {
+                stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {
                     if (e.getCode() == KeyCode.SPACE) {
                         e.consume();
                     }
                 });
             }
 
-            this.stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
-            this.stage.setResizable(false);
+            stage.getScene().getStylesheets().add(StylePaths.DEFAULTSYLE.getName());
+            stage.setResizable(false);
 
             if (!SettingsImpl.getSettings().isFullScreen()) {
-                this.stage.sizeToScene();
-                this.stage.centerOnScreen();
+                stage.sizeToScene();
+                stage.centerOnScreen();
             }
 
-            if (!this.stage.isShowing()) {
-                this.stage.show();
+            if (!stage.isShowing()) {
+                stage.show();
             }
 
-            switch (this.screen) {
+            switch (screen) {
             case GAME:
-                this.view.startGame((GameSceneController) controller, this.gameMode);
+                this.view.startGame((GameSceneController) controller, gameMode);
                 break;
             case GAME_OVER:
                 final GameOverSceneController goController = (GameOverSceneController) controller;
