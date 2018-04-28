@@ -47,9 +47,7 @@ public class SceneLoaderImpl implements SceneLoader {
             loader.setLocation(getClass().getResource(screen.getPath()));
             root = loader.load();
 
-            /*
-             * Gets controller and give view's reference.
-             */
+            // Gets controller and give view's reference.
             final SceneController controller = loader.getController();
             controller.setSceneFactory(this.view.getSceneFactory());
 
@@ -66,7 +64,6 @@ public class SceneLoaderImpl implements SceneLoader {
             /*
              * Required to make sure that no buttons event is called, when space bar is
              * pressed.
-             * 
              */
             if (screen != Screens.GAME) {
                 stage.getScene().addEventFilter(KeyEvent.KEY_PRESSED, e -> {

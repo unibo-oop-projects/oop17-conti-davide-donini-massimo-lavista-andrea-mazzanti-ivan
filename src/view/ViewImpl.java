@@ -164,9 +164,7 @@ public final class ViewImpl extends Application implements View {
     }
 
     private void loadSounds() {
-        /*
-         * Necessary to solve a bug when MediaPlayer switches from pause to stop status.
-         */
+        // Necessary to solve a bug when MediaPlayer switches from pause to stop status.
         if (!this.gamePaused) {
             if (Objects.nonNull(this.backgroundAudio)) {
                 this.stopSounds();

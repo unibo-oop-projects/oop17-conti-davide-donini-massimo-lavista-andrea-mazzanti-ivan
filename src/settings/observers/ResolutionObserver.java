@@ -30,9 +30,7 @@ public class ResolutionObserver implements Observer {
                 .get(this.resolutionComboBox.getSelectionModel().getSelectedIndex()));
     }
 
-    /*
-     * Initializes the graphic node.
-     */
+    /* Initializes the graphic node. */
     private void initialize() {
         this.resolutionComboBox.getItems().addAll(SettingsImpl.getSettings().getSupportedResolutions().stream()
                 .map(resolution -> resolution.getKey() + "x" + resolution.getValue()).collect(Collectors.toList()));
@@ -42,9 +40,7 @@ public class ResolutionObserver implements Observer {
         this.resolutionComboBox.getSelectionModel()
                 .select(this.resolutionComboBox.getSelectionModel().getSelectedItem());
 
-        /*
-         * Required if for some reason the selected index still equals to -1.
-         */
+        // Required if for some reason the selected index still equals to -1.
         if (this.resolutionComboBox.getSelectionModel().getSelectedIndex() == -1) {
             this.resolutionComboBox.getSelectionModel()
                     .select(SettingsImpl.getSettings().getSupportedResolutions().size() / 2);

@@ -65,9 +65,7 @@ public final class SettingsImpl implements Settings {
             this.setScreenResolutions();
         }
 
-        /*
-         * Required if the selected resolution is not suitable for this screen.
-         */
+        // Required if the selected resolution is not suitable for this screen.
         if (!this.supportedresolutions.contains(selectedresolution)) {
             this.selectedresolution = this.supportedresolutions.get(this.supportedresolutions.size() / 2);
         } else {
@@ -144,9 +142,7 @@ public final class SettingsImpl implements Settings {
         this.trainingMode = trainingMode;
     }
 
-    /*
-     * Provides some resolutions supported by this screen.
-     */
+    /* Provides some resolutions supported by this screen. */
     private void setScreenResolutions() {
         this.supportedresolutions.clear();
         for (int i = SettingsImpl.FIRST_SCREEN_PROPORTION; i <= SettingsImpl.LAST_SCREEN_PROPORTION; i++) {

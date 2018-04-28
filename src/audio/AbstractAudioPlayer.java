@@ -52,9 +52,7 @@ public class AbstractAudioPlayer implements AudioPlayer {
     @Override
     public void pause() {
         this.mediaplayer.pause();
-        /*
-         * Necessary to solve a bug with fast switch in Pause Status.
-         */
+        // Necessary to solve a bug with fast switch in Pause Status.
         this.mediaplayer.setOnPaused(() -> this.duration = Optional.of(this.mediaplayer.getCurrentTime()));
 
     }

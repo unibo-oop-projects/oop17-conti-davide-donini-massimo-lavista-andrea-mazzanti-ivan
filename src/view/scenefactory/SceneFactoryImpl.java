@@ -5,7 +5,6 @@ import javafx.stage.StageStyle;
 import settings.SettingsImpl;
 import utility.GameModes;
 import view.View;
-import view.sceneloader.SceneLoader;
 import view.sceneloader.SceneLoaderImpl;
 import view.utilities.Screens;
 
@@ -16,7 +15,7 @@ import view.utilities.Screens;
  */
 public final class SceneFactoryImpl implements SceneFactory {
 
-    private final SceneLoader sceneLoader;
+    private final View view;
     private Stage stage;
     private GameModes gameMode = GameModes.STORY_MODE;
 
@@ -26,7 +25,7 @@ public final class SceneFactoryImpl implements SceneFactory {
      *            reference to the object that contains the entire view
      */
     public SceneFactoryImpl(final View view) {
-        this.sceneLoader = new SceneLoaderImpl(view);
+        this.view = view;
     }
 
     @Override
@@ -91,7 +90,7 @@ public final class SceneFactoryImpl implements SceneFactory {
 
     private void openNewPage(final Screens screen) {
         this.checkFullScreen();
-        this.sceneLoader.loadScene(this.stage, screen, this.gameMode);
+        new SceneLoaderImpl(this.view).loadScene(this.stage, screen, this.gameMode);
     }
 
     private void checkFullScreen() {

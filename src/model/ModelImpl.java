@@ -204,9 +204,7 @@ public class ModelImpl implements Model {
         }
     }
 
-    /*
-     * Handles the collisions between Game Entities.
-     */
+    /* Handles the collisions between Game Entities. */
     private void performCollisions() {
         this.handleSpaceshipCollisions();
         this.handleFriendlyBulletsCollisions();
@@ -234,9 +232,7 @@ public class ModelImpl implements Model {
             }
         });
 
-        /*
-         * Manage detected collisions.
-         */
+        // Manage detected collisions.
         detectedCollisions.forEach(collision -> {
             final Spaceship spaceship = collision.getKey();
             final Entity entity = collision.getValue();
@@ -278,9 +274,7 @@ public class ModelImpl implements Model {
             });
         });
 
-        /*
-         * Manage detected collisions.
-         */
+        // Manage detected collisions.
         detectedCollisions.forEach(collision -> {
             final Bullet friendlyBullet = collision.getKey();
             final Entity entity = collision.getValue();
