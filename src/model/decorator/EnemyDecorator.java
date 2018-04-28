@@ -18,7 +18,7 @@ import model.entities.properties.Velocity;
  *
  */
 
-public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
+public abstract class EnemyDecorator implements ActiveEnemy {
 
     /**
      * Zero approximated.
@@ -39,7 +39,7 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
      * 
      * @return the enemy decorated.
      */
-    public Enemy getDecoratedEnemy() {
+    public final Enemy getDecoratedEnemy() {
         return this.enemy;
     }
 
@@ -63,8 +63,9 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
 
     /**
      * Set the variable 'counterElapsed' to a certain value.
-     * @param counterElapsed 
-     *                  to set
+     * 
+     * @param counterElapsed
+     *            to set
      */
     @Override
     public void setCounterElapsed(final int counterElapsed) {
@@ -199,7 +200,8 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     /**
      * Setter for the rate of fire.
      * 
-     * @param fireRate to set.
+     * @param fireRate
+     *            to set.
      */
     @Override
     public void setFireRate(final int fireRate) {
@@ -220,6 +222,7 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     /**
+     * 
      * @return true if the entity can shoot, otherwise false.
      */
     @Override
@@ -250,11 +253,6 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
         return this.enemy.getPowerUp();
     }
 
-    @Override
-    public final int getScore() {
-        return (int) (this.enemy.getScore() * this.getScoreMultiplicator());
-    }
-
     /**
      * 
      * @return the bullet's type.
@@ -268,8 +266,15 @@ public abstract class EnemyDecorator implements Enemy, ActiveEnemy {
     }
 
     /**
+     * Template method used to get the score of the decoration.
      * 
-     * Template method used to get the score multiplicator of the decoration.
+     */
+    @Override
+    public final int getScore() {
+        return (int) (this.enemy.getScore() * this.getScoreMultiplicator());
+    }
+
+    /**
      * 
      * @return the score multiplicator
      */

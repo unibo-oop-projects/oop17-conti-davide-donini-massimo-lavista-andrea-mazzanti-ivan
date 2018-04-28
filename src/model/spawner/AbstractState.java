@@ -46,7 +46,7 @@ public abstract class AbstractState implements State {
      * 
      * @return player's spaceship.
      */
-    public Spaceship getSpaceship() {
+    public final Spaceship getSpaceship() {
         return this.spaceship;
     }
 
@@ -54,7 +54,7 @@ public abstract class AbstractState implements State {
      * 
      * @return enemy factory.
      */
-    public EnemyFactory getEnemyFactory() {
+    public final EnemyFactory getEnemyFactory() {
         return this.enemyFactory;
     }
 

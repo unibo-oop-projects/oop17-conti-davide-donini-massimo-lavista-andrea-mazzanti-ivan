@@ -30,11 +30,8 @@ public abstract class AbstractPhase implements Phase {
         this.subordinateEnemies = new ArrayList<>();
     }
 
-    /**
-     * @return list of the new bullets.
-     */
     @Override
-    public List<Bullet> shoot() {
+    public final List<Bullet> shoot() {
         final List<Bullet> bullets = new ArrayList<>();
 
         this.subordinateEnemies.stream().forEach(e -> {
@@ -48,7 +45,7 @@ public abstract class AbstractPhase implements Phase {
      * 
      * @return subordinate enemies.
      */
-    public List<ActiveEnemy> getSubordinateEnemies() {
+    public final List<ActiveEnemy> getSubordinateEnemies() {
         return subordinateEnemies;
     }
 
@@ -56,7 +53,7 @@ public abstract class AbstractPhase implements Phase {
      * 
      * @return the enemy factory
      */
-    public EnemyFactory getEnemyFactory() {
+    public final EnemyFactory getEnemyFactory() {
         return enemyFactory;
     }
 
@@ -64,7 +61,7 @@ public abstract class AbstractPhase implements Phase {
      * 
      * @return the spaceship.
      */
-    public Spaceship getSpaceship() {
+    public final Spaceship getSpaceship() {
         return spaceship;
     }
 
