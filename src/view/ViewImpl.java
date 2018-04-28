@@ -8,7 +8,7 @@ import java.util.concurrent.Semaphore;
 
 import audio.AudioPlayer;
 import audio.AudioPlayerFactoryImpl;
-import audio.AudioPlayerFactoy;
+import audio.AudioPlayerFactory;
 import audio.utils.AudioPaths;
 import controller.Controller;
 import controller.ControllerImpl;
@@ -55,7 +55,7 @@ public final class ViewImpl extends Application implements View {
     private final Semaphore stateModelMutex;
     private final SceneFactory sceneFactory;
     private boolean gamePaused;
-    private final AudioPlayerFactoy audioFactory = new AudioPlayerFactoryImpl();
+    private final AudioPlayerFactory audioFactory = new AudioPlayerFactoryImpl();
     private AudioPlayer backgroundAudio;
 
     /**

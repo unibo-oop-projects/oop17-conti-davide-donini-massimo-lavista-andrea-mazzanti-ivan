@@ -7,7 +7,7 @@ import audio.utils.AudioPaths;
  * Represents a factory of different game audio.
  *
  */
-public interface AudioPlayerFactoy {
+public interface AudioPlayerFactory {
 
     /**
      * Creates a background audio with the provided audio path.
