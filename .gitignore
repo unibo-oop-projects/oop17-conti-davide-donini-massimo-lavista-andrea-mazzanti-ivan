@@ -1,11 +1,9 @@
 bin/
-
-doc/
-
 *.log
 
-*.pdf
 
-MagnumChaosData
+
+MagnumChaos
+Data
 
 MagnumChaosSettings
