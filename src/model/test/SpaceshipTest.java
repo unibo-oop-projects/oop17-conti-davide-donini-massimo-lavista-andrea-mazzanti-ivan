@@ -245,9 +245,9 @@ public class SpaceshipTest {
         assertEquals(this.spacehip.getSpaceshipDamage(), bulletDamage, MARGIN_0F_ERROR2);
     }
 
-    private void checkDowngradeShoot(final int numBullet2Shoot) {
+    private void checkDowngradeShoot(final int numBulletsShoot) {
         this.spacehip.decreaseLife(1);
-        assertEquals(this.spacehip.shoot().size(), numBullet2Shoot);
+        assertEquals(this.spacehip.shoot().size(), numBulletsShoot);
         assertEquals(this.spacehip.getSpaceshipDamage(), FINAL_BULLET_DAMAGE, MARGIN_0F_ERROR1);
     }
 
